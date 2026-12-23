@@ -1,0 +1,1 @@
+Biblioteca pessoal extraída da ROM fornecida. Uso local autorizado. Extraia após o patch 0.16.2, na pasta do index.html. Não publique ou redistribua os gráficos sem autorização dos titulares. Não contém a ROM.
