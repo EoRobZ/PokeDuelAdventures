@@ -14,6 +14,17 @@ const WorldArt=(()=>{
  function pebble(x,y,s=1){oval(x+1,y+2,5*s,2*s,'#5b765257');poly([[x-5*s,y],[x-3*s,y-4*s],[x+3*s,y-5*s],[x+6*s,y-1*s],[x+4*s,y+3*s],[x-3*s,y+3*s]],'#8a9691');poly([[x-3*s,y-3*s],[x+3*s,y-4*s],[x+4*s,y-1*s],[x-3*s,y]],'#c0c7ac')}
  function ground(a,x,y,m){const P=palettes[m],X=x*T,Y=y*T,t=get(a,x,y),v=r(x,y),n=[[0,-1],[1,0],[0,1],[-1,0]];f(X,Y,T,T,P.soil);
   for(let k=0;k<23;k++){let dx=Math.floor(r(x,y,k+10)*30),dy=Math.floor(r(y,x,k+50)*30);f(X+dx,Y+dy,1+(k%3===0?2:0),k%7===0?2:1,k%3?P.dark:P.light)}
+  const atlas=m?'tiles_forest':'tiles_village';
+  if(['plain','tree','house','path'].includes(t)&&ExternalArt11.get(atlas)){
+    const path=t==='path', corner=(dx,dy)=>{const cells=[[0,0],[dx,0],[0,dy],[dx,dy]];return cells.filter(([i,j])=>road(get(a,x+i,y+j))).length>=2?1:0};
+    const idx=corner(-1,-1)*8+corner(1,-1)*4+corner(-1,1)*2+corner(1,1);
+    if(t==='tree'){ExternalArt11.drawTile(c,atlas,Math.floor(v*4),0,X,Y);return;}
+    if(path||t==='plain'){
+      if(idx>0&&idx<15){ExternalArt11.drawTile(c,atlas,idx%8,1+Math.floor(idx/8),X,Y);return;}
+      if(path){ExternalArt11.drawTile(c,atlas,Math.floor(v*4),3,X,Y);return;}
+    }
+    ExternalArt11.drawTile(c,atlas,t==='plain'&&v>.72?4+Math.floor(v*4):Math.floor(v*4),0,X,Y);return;
+  }
   if(t==='tree'){f(X,Y,T,T,m?'#52785d':'#548748');for(let k=0;k<12;k++)f(X+r(x,y,k)*29,Y+r(y,x,k+30)*29,3,2,m?'#476f53':'#45713c');return}
   if(road(t)){
    f(X,Y,T,T,P.path);for(const [dx,dy] of n){if(road(get(a,x+dx,y+dy))||get(a,x+dx,y+dy)==='bridge')continue;for(let k=0;k<8;k++){let z=1+Math.floor(r(x+dx*k,y+dy*k,k+18)*3);if(dx)f(X+(dx>0?32-z:0),Y+k*4,z,4,P.edge);else f(X+k*4,Y+(dy>0?32-z:0),4,z,P.edge)}}
@@ -37,9 +48,9 @@ const WorldArt=(()=>{
  }
  function pine(X,Y,s,seed,m){oval(X,Y+s*.6,s*.72,s*.2,'#294c3a66');f(X-3,Y-2,6,s*.72,'#735037');f(X-1,Y,2,s*.6,'#a77b4f');for(let k=0;k<4;k++){const top=Y-s*1.32+k*s*.40,w=s*(.28+k*.17);poly([[X,top],[X-w-3,top+s*.65],[X-w+2,top+s*.72],[X+w+3,top+s*.72],[X+w,top+s*.61]],'#1d5044');poly([[X-1,top+2],[X-w,top+s*.59],[X-2,top+s*.47],[X+2,top+s*.60],[X+2,top+5]],m?'#518c6b':'#4b9761');for(let j=0;j<5;j++)f(X-w+3+r(seed,k,j)*w,top+s*.4+r(k,seed,j+8)*s*.13,3,2,'#83bd7c')}}
  function forest(a,m){
-  if(WorldTextures10.oak&&WorldTextures10.pine){
+  if(WorldTextures10.oak&&WorldTextures10.pine || ExternalArt11.get('tree_oak')){
    // The art is not the collision map: large, irregular trees sit over the unchanged forest cells.
-   const drawTree=(x,y,v,edge)=>{let kind=v<.27?'pine':!m&&v>.89?'blossom':'oak',im=WorldTextures10[kind]||WorldTextures10.oak;const w=(kind==='blossom'?66:kind==='pine'?43:57)*(edge?.87:1.06),h=w*im.height/im.width;const X=x*T+16+(v-.5)*11,Y=y*T+26;oval(X,Y,Math.round(w*.34),5,'#294a354d');c.save();if(v>.5){c.translate(X,Y);c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h)}else c.drawImage(im,X-w/2,Y-h,w,h);c.restore()};
+   const drawTree=(x,y,v,edge)=>{let kind=v<.27?'pine':!m&&v>.89?'blossom':'oak',im=ExternalArt11.get(kind==='pine'?'tree_pine':kind==='blossom'?'tree_cherry':m&&v>.78?'tree_autumn':m?'tree_big':'tree_oak')||WorldTextures10[kind]||WorldTextures10.oak;if(!im)return;const w=(kind==='blossom'?66:kind==='pine'?43:57)*(edge?.87:1.06),h=w*im.height/im.width;const X=x*T+16+(v-.5)*11,Y=y*T+26;oval(X,Y,Math.round(w*.34),5,'#294a354d');c.save();if(v>.5){c.translate(X,Y);c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h)}else c.drawImage(im,X-w/2,Y-h,w,h);c.restore()};
    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
      const edge=[[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>get(a,x+dx,y+dy)!=='tree'),v=r(x,y,4);
      if(!edge&&(x+y)%2===1)continue;
@@ -55,6 +66,8 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
  }}
  function stone(x,y,w,h){if(WorldTextures10.boulder&&w>=23){c.drawImage(WorldTextures10.boulder,x,y-6,w,h+7);return}poly([[x,y+4],[x+w*.3,y],[x+w*.75,y+2],[x+w,y+h*.4],[x+w-2,y+h],[x+2,y+h],[x-2,y+h*.55]],'#536862');poly([[x,y+4],[x+w*.3,y],[x+w*.75,y+2],[x+w-2,y+h*.36],[x+w*.3,y+h*.42]],'#a2aaa0');poly([[x+2,y+h*.5],[x+w*.3,y+h*.42],[x+w*.6,y+h*.56],[x+w*.5,y+h-1],[x+3,y+h-1]],'#788781')}
  function house(x,y,w,h,colors,kind){const X=x*T,Y=y*T,A=w*T,B=h*T,[roof,shade,hi]=colors,wall='#f1d7aa';
+  const external=ExternalArt11.get(kind==='shop'?'shop_general':kind==='gym'?'house_large_manor':S.map===1?'house_small_log':'shop_potion');
+  if(external){const ww=A,hh=Math.min(B+48,ww*external.height/external.width);c.drawImage(external,X,Y+B-hh,ww,hh);const label=kind==='heal'?'✚':kind==='shop'?'$':'★';f(X+A/2-8,Y+B-hh+5,16,13,'#233c3b');c.fillStyle='#fff4cf';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(label,X+A/2,Y+B-hh+15);return}
   // Footprint aligned to blocked house tiles; eaves extend north only.
   f(X-2,Y+B-2,A+6,5,'#355d4366');f(X+1,Y+2,A-2,B-2,'#614e41');f(X+4,Y+5,A-8,B-8,wall);f(X+4,Y+B-7,A-8,4,'#b99670');
   for(let i=0;i<Math.floor(A/16);i++)f(X+5+i*16,Y+6,2,B-12,'#c3a17a');
@@ -73,7 +86,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
   // Irregular transition details soften the tile grid, while leaving collision footprints untouched.
   const P=palettes[m];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
    const t=get(a,x,y),X=x*T,Y=y*T;
-   if(t==='path')for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
+   if(t==='path'&&!ExternalArt11.get(m?'tiles_forest':'tiles_village'))for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
     const n=get(a,x+dx,y+dy);if(!['plain','grass'].includes(n))continue;
     for(let k=0;k<8;k++){const d=Math.floor(r(x+dx,y+dy,k+201)*4),q=k*4;
      if(!d)continue;const col=n==='grass'?P.grass:P.soil;
@@ -85,6 +98,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
   // Rocks remain within impassable cells. The top-left woodland is a natural wall.
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)==='tree'&&get(a,x,y+1)==='plain'&&r(x,y,40)>.72)stone(x*T+3,y*T+11,25,17);if(get(a,x,y)==='bridge')bridge(x,y)}
   forest(a,m);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)!=='tree'||get(a,x,y+1)!=='plain'||r(x,y,83)<.83)continue;const prop=ExternalArt11.get(m?'mushroom_giant':'lamp_post');if(prop)c.drawImage(prop,x*T+8,y*T-9,16,32);}
   if(!m){cascade(24,8);house(4,7,2,1,['#b84e47','#713735','#ec8b69'],'heal');house(8,7,2,2,['#476eac','#304768','#88abd4'],'shop');house(24,2,3,1,['#9c7451','#634c40','#ccad78'],'gym');sign(27,8,1);sign(3,9,1)}else{house(18,3,2,1,['#498b92','#2c5b63','#91beb5'],'heal');sign(2,6,-1)}
   target.imageSmoothingEnabled=false;target.clearRect(0,0,960,576);target.drawImage(p,0,0);
  }

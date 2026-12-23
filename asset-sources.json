@@ -1,0 +1,303 @@
+[
+  {
+    "id": "tiles_village",
+    "path": "environments/tilesets/village.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_forest",
+    "path": "environments/tilesets/forest.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_swamp",
+    "path": "environments/tilesets/swamp.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_desert",
+    "path": "environments/tilesets/desert.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_snow",
+    "path": "environments/tilesets/snow.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_ruins",
+    "path": "environments/tilesets/ruins.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_dungeon",
+    "path": "environments/tilesets/dungeon.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_castle",
+    "path": "environments/tilesets/castle.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_research_lab",
+    "path": "environments/tilesets/research_lab.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_space_colony",
+    "path": "environments/tilesets/space_colony.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tiles_cyber_city",
+    "path": "environments/tilesets/cyber_city.png",
+    "width": 256,
+    "height": 128,
+    "category": "Terreno"
+  },
+  {
+    "id": "tree_oak",
+    "path": "environments/props/tree_oak.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_cherry",
+    "path": "environments/props/tree_cherry.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_big",
+    "path": "environments/props/tree_big.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_autumn",
+    "path": "environments/props/tree_autumn.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_pine",
+    "path": "environments/props/tree_pine.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "well",
+    "path": "environments/props/well.png",
+    "width": 32,
+    "height": 32,
+    "category": "Cenário"
+  },
+  {
+    "id": "lamp_post",
+    "path": "environments/props/lamp_post.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "mushroom_giant",
+    "path": "environments/props/mushroom_giant.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_palm",
+    "path": "environments/props/tree_palm.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_dead",
+    "path": "environments/props/tree_dead.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_willow",
+    "path": "environments/props/tree_willow.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "tree_snowpine",
+    "path": "environments/props/tree_snowpine.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "crystal_cluster",
+    "path": "environments/props/crystal_cluster.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "statue_ruin",
+    "path": "environments/props/statue_ruin.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "pillar_ruin",
+    "path": "environments/props/pillar_ruin.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "fountain",
+    "path": "environments/props/fountain.png",
+    "width": 64,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "antenna",
+    "path": "environments/props/antenna.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "specimen_tank",
+    "path": "environments/props/specimen_tank.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "cyber_tree",
+    "path": "environments/props/cyber_tree.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "vending_machine",
+    "path": "environments/props/vending_machine.png",
+    "width": 32,
+    "height": 64,
+    "category": "Cenário"
+  },
+  {
+    "id": "house_small_cottage",
+    "path": "buildings/small_houses/house_small_cottage.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "house_small_thatch",
+    "path": "buildings/small_houses/house_small_thatch.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "house_small_stone",
+    "path": "buildings/small_houses/house_small_stone.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "house_small_log",
+    "path": "buildings/small_houses/house_small_log.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "shop_general",
+    "path": "buildings/shops/shop_general.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "shop_potion",
+    "path": "buildings/shops/shop_potion.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "shop_armory",
+    "path": "buildings/shops/shop_armory.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "shop_bakery",
+    "path": "buildings/shops/shop_bakery.png",
+    "width": 96,
+    "height": 96,
+    "category": "Construção"
+  },
+  {
+    "id": "house_large_manor",
+    "path": "buildings/large_houses/house_large_manor.png",
+    "width": 128,
+    "height": 128,
+    "category": "Construção"
+  },
+  {
+    "id": "house_large_townhouse",
+    "path": "buildings/large_houses/house_large_townhouse.png",
+    "width": 128,
+    "height": 128,
+    "category": "Construção"
+  },
+  {
+    "id": "house_large_villa",
+    "path": "buildings/large_houses/house_large_villa.png",
+    "width": 128,
+    "height": 128,
+    "category": "Construção"
+  },
+  {
+    "id": "house_large_lodge",
+    "path": "buildings/large_houses/house_large_lodge.png",
+    "width": 128,
+    "height": 128,
+    "category": "Construção"
+  }
+]
