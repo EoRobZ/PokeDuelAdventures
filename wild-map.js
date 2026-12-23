@@ -1,0 +1,67 @@
+'use strict';
+// Alpha 0.6 — encontros visíveis. O relógio corre apenas na exploração.
+const WILD_MAP={perHabitat:2,minLife:18000,maxLife:28000,respawnMin:2200,respawnMax:4500,fade:1500,moveMin:1800,moveMax:3900,moveDuration:360};
+const wildSpawns=new Map(),wildSlots=[],wildTiles=new Map();
+let wildClock=0,wildLast=0;
+function wildRange(min,max){return min+Math.random()*(max-min)}
+function wildExploring(){return S.mode==='free'&&!B&&$('starter').hidden&&$('evolution').hidden&&S.team.length>0&&$('rpg-overlay').hidden&&$('interior').hidden&&!document.hidden}
+function resetWildMap(){
+ wildSpawns.clear();wildSlots.length=0;wildTiles.clear();$('wild-layer').replaceChildren();wildClock=0;
+ for(const habitat of Object.keys(habitats)){
+  const cells=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(terrain[y][x]==='grass'&&pass(x,y)&&zone(x,y)===habitat)cells.push({x,y});
+  wildTiles.set(habitat,cells);
+  for(let i=0;i<WILD_MAP.perHabitat;i++)wildSlots.push({habitat,readyAt:i===0?0:900+Math.random()*1000,spawn:null});
+ }
+ wildLast=performance.now();
+ tickWildMap(wildLast);
+}
+function initWildMap(){resetWildMap();setInterval(()=>tickWildMap(performance.now()),200);}
+function positionWild(spawn){
+ spawn.el.style.left=`${(spawn.x+.5)/W*100}%`;spawn.el.style.top=`${(spawn.y+.5)/H*100}%`;spawn.el.dataset.tile=spawn.key;
+}
+function occupiedWild(x,y){return wildSpawns.has(`${x},${y}`)||[...wildSpawns.values()].some(s=>s.previous&&s.previous.x===x&&s.previous.y===y&&wildClock-s.movedAt<WILD_MAP.moveDuration)}
+function createWild(slot){
+ const cells=(wildTiles.get(slot.habitat)||[]).filter(({x,y})=>!(x===S.x&&y===S.y)&&!occupiedWild(x,y));
+ if(!cells.length){slot.readyAt=wildClock+1000;return}
+ const {x,y}=cells[Math.floor(Math.random()*cells.length)],enc=rollWild(slot.habitat,active().lv),key=`${x},${y}`;
+ const el=document.createElement('div');el.className='wild-pokemon';el.style.left=`${(x+.5)/W*100}%`;el.style.top=`${(y+.5)/H*100}%`;el.dataset.id=enc.id;el.dataset.tile=key;
+ const image=document.createElement('img');image.dataset.pokemon=enc.id;image.alt=species[enc.id].name;image.draggable=false;
+ const name=document.createElement('span');name.className='wild-name';name.textContent=species[enc.id].name;
+ el.append(image,name);$('wild-layer').append(el);setSprite(image,enc.id);
+ const spawn={...enc,shiny:Math.random()<shinyChance(S.mode),x,y,key,el,slot,expires:wildClock+wildRange(WILD_MAP.minLife,WILD_MAP.maxLife),nextMove:wildClock+wildRange(WILD_MAP.moveMin,WILD_MAP.moveMax),previous:null,movedAt:0};
+ if(spawn.shiny){el.classList.add('shiny-sprite');name.textContent='✦ '+name.textContent;}slot.spawn=spawn;wildSpawns.set(key,spawn);
+}
+function removeWild(spawn){
+ if(wildSpawns.get(spawn.key)!==spawn)return;
+ wildSpawns.delete(spawn.key);spawn.el.remove();spawn.slot.spawn=null;spawn.slot.readyAt=wildClock+wildRange(WILD_MAP.respawnMin,WILD_MAP.respawnMax);
+}
+// Passos curtos entre células do mesmo habitat; nunca atravessa obstáculos ou o jogador.
+function wanderWild(spawn){
+ spawn.nextMove=wildClock+wildRange(WILD_MAP.moveMin,WILD_MAP.moveMax);
+ if(spawn.expires-wildClock<=WILD_MAP.fade+WILD_MAP.moveDuration)return;
+ if(Math.random()<.20)return; // pausa natural
+ const options=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>({x:spawn.x+dx,y:spawn.y+dy})).filter(({x,y})=>pass(x,y)&&terrain[y][x]==='grass'&&zone(x,y)===spawn.slot.habitat&&!(x===S.x&&y===S.y)&&!occupiedWild(x,y));
+ if(!options.length)return;
+ const {x,y}=options[Math.floor(Math.random()*options.length)];
+ wildSpawns.delete(spawn.key);spawn.previous={x:spawn.x,y:spawn.y};spawn.movedAt=wildClock;
+ spawn.x=x;spawn.y=y;spawn.key=`${x},${y}`;wildSpawns.set(spawn.key,spawn);positionWild(spawn);
+}
+function tickWildMap(now){
+ const dt=Math.max(0,Math.min(500,now-wildLast));wildLast=now;
+ const enabled=wildExploring();$('wild-layer').hidden=!enabled;
+ if(!enabled)return;
+ wildClock+=dt;
+ for(const spawn of [...wildSpawns.values()]){
+  if(spawn.expires<=wildClock){removeWild(spawn);continue}
+  spawn.el.classList.toggle('leaving',spawn.expires-wildClock<=WILD_MAP.fade);
+  if(wildClock>=spawn.nextMove)wanderWild(spawn);
+ }
+ for(const slot of wildSlots)if(!slot.spawn&&slot.readyAt<=wildClock)createWild(slot);
+}
+function touchWild(x,y){
+ const spawn=wildSpawns.get(`${x},${y}`)||[...wildSpawns.values()].find(s=>s.previous?.x===x&&s.previous?.y===y&&wildClock-s.movedAt<WILD_MAP.moveDuration);if(!spawn||spawn.expires<=wildClock)return false;
+ start(spawn.id,spawn.lv,'wild',spawn.shiny);
+ if(!B)return false;
+ removeWild(spawn);$('wild-layer').hidden=true;return true;
+}
