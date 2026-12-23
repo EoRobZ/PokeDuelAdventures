@@ -12,18 +12,18 @@ const WorldArt=(()=>{
  function grassBlade(x,y,pal,s=1){poly([[x-4*s,y-9*s],[x,y-5*s],[x+1*s,y-15*s],[x+4*s,y-6*s],[x+9*s,y-12*s],[x+6*s,y],[x-1*s,y]],pal.blade[0]);poly([[x-4*s,y-8*s],[x,y-4*s],[x+1*s,y-13*s],[x+2*s,y-2*s],[x-1*s,y-1*s]],pal.blade[2]);poly([[x+3*s,y-2*s],[x+8*s,y-11*s],[x+5*s,y-1*s]],pal.blade[3]);}
  function blossom(x,y,color){f(x,y+2,2,5,'#447b46');f(x-3,y,8,3,color);f(x,y-3,2,9,color);f(x,y+1,2,2,'#f0d05f')}
  function pebble(x,y,s=1){oval(x+1,y+2,5*s,2*s,'#5b765257');poly([[x-5*s,y],[x-3*s,y-4*s],[x+3*s,y-5*s],[x+6*s,y-1*s],[x+4*s,y+3*s],[x-3*s,y+3*s]],'#8a9691');poly([[x-3*s,y-3*s],[x+3*s,y-4*s],[x+4*s,y-1*s],[x-3*s,y]],'#c0c7ac')}
- function ground(a,x,y,m){const P=palettes[m],X=x*T,Y=y*T,t=get(a,x,y),v=r(x,y),n=[[0,-1],[1,0],[0,1],[-1,0]];f(X,Y,T,T,P.soil);
+ function ground(a,x,y,m){if(RomArt14.draw(c,a,x,y))return;const P=palettes[m],X=x*T,Y=y*T,t=get(a,x,y),v=r(x,y),n=[[0,-1],[1,0],[0,1],[-1,0]];f(X,Y,T,T,P.soil);
   for(let k=0;k<23;k++){let dx=Math.floor(r(x,y,k+10)*30),dy=Math.floor(r(y,x,k+50)*30);f(X+dx,Y+dy,1+(k%3===0?2:0),k%7===0?2:1,k%3?P.dark:P.light)}
   const atlas=m?'tiles_forest':'tiles_village';
-  if(['plain','tree','house','path'].includes(t)&&ExternalArt11.get(atlas)){
+  if(['plain','tree','house','path','grass'].includes(t)&&ExternalArt11.get(atlas)){
     const path=t==='path', corner=(dx,dy)=>{const cells=[[0,0],[dx,0],[0,dy],[dx,dy]];return cells.filter(([i,j])=>road(get(a,x+i,y+j))).length>=2?1:0};
     const idx=corner(-1,-1)*8+corner(1,-1)*4+corner(-1,1)*2+corner(1,1);
     if(t==='tree'){ExternalArt11.drawTile(c,atlas,Math.floor(v*4),0,X,Y);return;}
-    if(path||t==='plain'){
+    if(path||t==='plain'||t==='grass'){
       if(idx>0&&idx<15){ExternalArt11.drawTile(c,atlas,idx%8,1+Math.floor(idx/8),X,Y);return;}
       if(path){ExternalArt11.drawTile(c,atlas,Math.floor(v*4),3,X,Y);return;}
     }
-    ExternalArt11.drawTile(c,atlas,t==='plain'&&v>.72?4+Math.floor(v*4):Math.floor(v*4),0,X,Y);return;
+    ExternalArt11.drawTile(c,atlas,(t==='plain'||t==='grass')&&v>.72?4+Math.floor(v*4):Math.floor(v*4),0,X,Y);return;
   }
   if(t==='tree'){f(X,Y,T,T,m?'#52785d':'#548748');for(let k=0;k<12;k++)f(X+r(x,y,k)*29,Y+r(y,x,k+30)*29,3,2,m?'#476f53':'#45713c');return}
   if(road(t)){
@@ -36,7 +36,8 @@ const WorldArt=(()=>{
    if(t==='water'&&v>.84){oval(X+15,Y+20,6,4,'#366e59');oval(X+14,Y+18,5,3,'#7aaf66');f(X+15,Y+17,5,1,P.water);if(v>.94)blossom(X+11,Y+14,'#f3a9cf')}
    if(t==='water'&&v>.45)effects.push({kind:'ripple',x:X+8+r(x,y,123)*12,y:Y+10+r(x,y,124)*12,phase:r(x,y,13)*8});return
   }
-  if(t==='grass'){f(X,Y,T,T,P.grass);const tex=WorldTextures10['grass'+(1+Math.floor(v*3))];if(tex){c.save();c.globalAlpha=.78;if(m)c.filter='hue-rotate(15deg) saturate(.72)';c.drawImage(tex,X,Y,T,T);c.restore();}for(let k=0;k<(tex?2:7);k++){const xx=X+3+r(x,y,k+9)*26,yy=Y+13+r(y,x,k+15)*18;grassBlade(xx,yy,P,.65+r(x,y,k+30)*.36)}if(v>.72)effects.push({kind:'grass',x:X+10,y:Y+21,phase:v*10,pal:P.blade});return}
+  if(t==='grass')return; // same ground as surrounding meadow; foliage is composited separately.
+
   if(t==='plain'&&v>.64){for(let k=0;k<3;k++)blossom(X+7+r(x,y,k+30)*18,Y+7+r(y,x,k+80)*18,v>.83?(m?'#bdb1e6':'#f8b8ca'):'#f8f0cb');if(v>.96)effects.push({kind:'petal',x:X+16,y:Y+10,phase:v*9})}else if(t==='plain'&&v>.55){pebble(X+16,Y+18,.7)}
  }
  const oak=[['#1c4d36','#29633c','#43863f','#71b348','#9dd061'],['#234c42','#326c52','#4c9060','#78ad72','#adcf8e'],['#70465b','#9b5178','#c77299','#eea1be','#ffd0dc'],['#5e5236','#9a733b','#c79642','#e2b852','#f5d879']];
@@ -50,7 +51,7 @@ const WorldArt=(()=>{
  function forest(a,m){
   if(WorldTextures10.oak&&WorldTextures10.pine || ExternalArt11.get('tree_oak')){
    // The art is not the collision map: large, irregular trees sit over the unchanged forest cells.
-   const drawTree=(x,y,v,edge)=>{let kind=v<.27?'pine':!m&&v>.89?'blossom':'oak',im=ExternalArt11.get(kind==='pine'?'tree_pine':kind==='blossom'?'tree_cherry':m&&v>.78?'tree_autumn':m?'tree_big':'tree_oak')||WorldTextures10[kind]||WorldTextures10.oak;if(!im)return;const w=(kind==='blossom'?66:kind==='pine'?43:57)*(edge?.87:1.06),h=w*im.height/im.width;const X=x*T+16+(v-.5)*11,Y=y*T+26;oval(X,Y,Math.round(w*.34),5,'#294a354d');c.save();if(v>.5){c.translate(X,Y);c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h)}else c.drawImage(im,X-w/2,Y-h,w,h);c.restore()};
+   const drawTree=(x,y,v,edge)=>{let kind=v<.27?'pine':!m&&v>.89?'blossom':'oak',im=RomArt14.tree||ExternalArt11.get(kind==='pine'?'tree_pine':kind==='blossom'?'tree_cherry':m&&v>.78?'tree_autumn':m?'tree_big':'tree_oak')||WorldTextures10[kind]||WorldTextures10.oak;if(!im)return;const w=(kind==='blossom'?66:kind==='pine'?43:57)*(edge?.87:1.06),h=w*im.height/im.width;const X=x*T+16+(v-.5)*11,Y=y*T+26;oval(X,Y,Math.round(w*.34),5,'#294a354d');c.save();if(v>.5){c.translate(X,Y);c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h)}else c.drawImage(im,X-w/2,Y-h,w,h);c.restore()};
    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
      const edge=[[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>get(a,x+dx,y+dy)!=='tree'),v=r(x,y,4);
      if(!edge&&(x+y)%2===1)continue;
@@ -66,6 +67,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
  }}
  function stone(x,y,w,h){if(WorldTextures10.boulder&&w>=23){c.drawImage(WorldTextures10.boulder,x,y-6,w,h+7);return}poly([[x,y+4],[x+w*.3,y],[x+w*.75,y+2],[x+w,y+h*.4],[x+w-2,y+h],[x+2,y+h],[x-2,y+h*.55]],'#536862');poly([[x,y+4],[x+w*.3,y],[x+w*.75,y+2],[x+w-2,y+h*.36],[x+w*.3,y+h*.42]],'#a2aaa0');poly([[x+2,y+h*.5],[x+w*.3,y+h*.42],[x+w*.6,y+h*.56],[x+w*.5,y+h-1],[x+3,y+h-1]],'#788781')}
  function house(x,y,w,h,colors,kind){const X=x*T,Y=y*T,A=w*T,B=h*T,[roof,shade,hi]=colors,wall='#f1d7aa';
+  const native=RomArt14.buildings[kind];if(native){const ww=A,hh=ww*native.height/native.width;c.drawImage(native,X,Y+B-hh,ww,hh);return;}
   const external=ExternalArt11.get(kind==='shop'?'shop_general':kind==='gym'?'house_large_manor':S.map===1?'house_small_log':'shop_potion');
   if(external){const ww=A,hh=Math.min(B+48,ww*external.height/external.width);c.drawImage(external,X,Y+B-hh,ww,hh);const label=kind==='heal'?'✚':kind==='shop'?'$':'★';f(X+A/2-8,Y+B-hh+5,16,13,'#233c3b');c.fillStyle='#fff4cf';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(label,X+A/2,Y+B-hh+15);return}
   // Footprint aligned to blocked house tiles; eaves extend north only.
@@ -79,26 +81,36 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
   for(let xx of [X+8,X+A-20]){let yy=Y+11;f(xx-1,yy-1,14,12,'#685341');f(xx+1,yy+1,10,8,'#6db4c7');f(xx+2,yy+2,2,6,'#cfefe6');f(xx+5,yy,1,10,'#534f44');f(xx,yy+4,12,1,'#534f44');f(xx-2,yy+10,16,2,'#ae8d6b');}
   if(kind==='heal'||kind==='shop'){f(X+A/2-7,top+7,14,14,'#f9e3b3');if(kind==='heal'){f(X+A/2-2,top+9,4,10,'#bc4d49');f(X+A/2-5,top+12,10,4,'#bc4d49')}else{f(X+A/2-4,top+12,8,6,'#537b9b');f(X+A/2-2,top+10,4,3,'#537b9b')}}else{f(X+A/2-10,top+9,20,10,'#dab981');f(X+A/2-6,top+12,12,4,'#815a42')}
  }
- function sign(x,y,dir){const X=x*T+16,Y=y*T+13;if(WorldTextures10.woodsign){c.drawImage(WorldTextures10.woodsign,X-12,Y-12,24,29);return}f(X-2,Y+3,4,13,'#765034');f(X-10,Y-4,20,10,'#65452f');f(X-8,Y-3,16,7,'#d6ae67');f(X-6,Y,12,2,'#715033');f(X+(dir>0?4:-6),Y-2,2,6,'#715033')}
+ function sign(x,y,dir){const X=x*T+16,Y=y*T+13;if(RomArt14.actor(c,103,X,Y+12,'down',false,1.5))return;if(WorldTextures10.woodsign){c.drawImage(WorldTextures10.woodsign,X-12,Y-12,24,29);return}f(X-2,Y+3,4,13,'#765034');f(X-10,Y-4,20,10,'#65452f');f(X-8,Y-3,16,7,'#d6ae67');f(X-6,Y,12,2,'#715033');f(X+(dir>0?4:-6),Y-2,2,6,'#715033')}
  function bridge(x,y){let X=x*T,Y=y*T;f(X+2,Y,28,32,'#704b32');for(let j=0;j<32;j+=6){f(X+5,Y+j,22,5,j%12?'#b57a4c':'#c8955d');f(X+5,Y+j,22,1,'#e4b27a')}f(X+1,Y,4,32,'#d2a26a');f(X+27,Y,4,32,'#d2a26a');f(X+1,Y+2,6,5,'#70492d');f(X+25,Y+2,6,5,'#70492d')}
  function cascade(x,y){const X=x*T,Y=y*T;stone(X-9,Y-6,25,35);stone(X+20,Y-7,24,37);f(X+4,Y-4,24,9,'#b6cab2');f(X+7,Y+1,20,31,'#5ebad0');f(X+10,Y+1,13,31,'#a4e0e4');f(X+13,Y+1,5,31,'#e6f7ed');oval(X+17,Y+32,19,6,'#7ed9da');oval(X+17,Y+34,13,3,'#e9f8e5');effects.push({kind:'falls',x:X+8,y:Y+1,phase:0})}
  function paint(target,a,m){effects=[];c.imageSmoothingEnabled=false;for(let y=0;y<H;y++)for(let x=0;x<W;x++)ground(a,x,y,m);
   // Irregular transition details soften the tile grid, while leaving collision footprints untouched.
   const P=palettes[m];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
    const t=get(a,x,y),X=x*T,Y=y*T;
-   if(t==='path'&&!ExternalArt11.get(m?'tiles_forest':'tiles_village'))for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
+   if(t==='path'&&!RomArt14.has('path')&&!ExternalArt11.get(m?'tiles_forest':'tiles_village'))for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
     const n=get(a,x+dx,y+dy);if(!['plain','grass'].includes(n))continue;
     for(let k=0;k<8;k++){const d=Math.floor(r(x+dx,y+dy,k+201)*4),q=k*4;
-     if(!d)continue;const col=n==='grass'?P.grass:P.soil;
+     if(!d)continue;const col=P.soil;
      if(dx)f(X+(dx>0?T-d:0),Y+q,d,3,col);else f(X+q,Y+(dy>0?T-d:0),3,d,col);
     }
    }
-   if(t==='water')for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){if(wet(get(a,x+dx,y+dy)))continue;for(let k=0;k<4;k++){const d=2+Math.floor(r(x+dx,y+dy,k+141)*3),q=k*8+1;const col=k%2?'#74c6c6':P.shallow;if(dx)f(X+(dx>0?T-d-2:2),Y+q,d,5,col);else f(X+q,Y+(dy>0?T-d-2:2),5,d,col)}}
+   if(t==='water'&&!RomArt14.has('water'))for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){if(wet(get(a,x+dx,y+dy)))continue;for(let k=0;k<4;k++){const d=2+Math.floor(r(x+dx,y+dy,k+141)*3),q=k*8+1;const col=k%2?'#74c6c6':P.shallow;if(dx)f(X+(dx>0?T-d-2:2),Y+q,d,5,col);else f(X+q,Y+(dy>0?T-d-2:2),5,d,col)}}
+  }
+  const plants=RomArt14.has('grass')?[]:NaturalGrass12.paint(c,a,m);
+  for(let i=0;i<plants.length;i+=19){const p=plants[i];effects.push({kind:'grass',x:p.x,y:p.y,phase:r(p.x,p.y,99)*8,pal:P.blade});}
+  // Non-blocking, small decoration on selected plain cells, also with imported floor art.
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    if(get(a,x,y)!=='plain')continue;const v=r(x,y,301);const X=x*T+Math.round(8+r(x,y,303)*16),Y=y*T+Math.round(12+r(x,y,304)*14);
+    const role=v>.91?'flower':v>.86?'rock':v>.83?'bush':null;if(!role)continue;
+    const im=!RomArt14.enabled()&&ExtraArt12.enabled()?ExtraArt12.get(role):null;
+    if(im){const w=role==='bush'?22:15,h=Math.min(30,Math.round(w*im.height/im.width));c.drawImage(im,X-w/2,Y-h,w,h)}
+    else if(!RomArt14.enabled()&&ExternalArt11.get(m?'tiles_forest':'tiles_village')){if(role==='flower')blossom(X,Y,m?'#c6b9ee':'#f8b8ca');else if(role==='rock')pebble(X,Y,.7);else{oval(X,Y,7,3,'#326448');oval(X-2,Y-3,5,4,'#6ba153');f(X-4,Y-5,3,1,'#a8c97d')}}
   }
   // Rocks remain within impassable cells. The top-left woodland is a natural wall.
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)==='tree'&&get(a,x,y+1)==='plain'&&r(x,y,40)>.72)stone(x*T+3,y*T+11,25,17);if(get(a,x,y)==='bridge')bridge(x,y)}
   forest(a,m);
-  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)!=='tree'||get(a,x,y+1)!=='plain'||r(x,y,83)<.83)continue;const prop=ExternalArt11.get(m?'mushroom_giant':'lamp_post');if(prop)c.drawImage(prop,x*T+8,y*T-9,16,32);}
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)!=='tree'||get(a,x,y+1)!=='plain'||r(x,y,83)<.83)continue;const prop=RomArt14.enabled()?null:ExternalArt11.get(m?'mushroom_giant':'lamp_post');if(prop)c.drawImage(prop,x*T+8,y*T-9,16,32);}
   if(!m){cascade(24,8);house(4,7,2,1,['#b84e47','#713735','#ec8b69'],'heal');house(8,7,2,2,['#476eac','#304768','#88abd4'],'shop');house(24,2,3,1,['#9c7451','#634c40','#ccad78'],'gym');sign(27,8,1);sign(3,9,1)}else{house(18,3,2,1,['#498b92','#2c5b63','#91beb5'],'heal');sign(2,6,-1)}
   target.imageSmoothingEnabled=false;target.clearRect(0,0,960,576);target.drawImage(p,0,0);
  }

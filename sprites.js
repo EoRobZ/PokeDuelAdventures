@@ -36,7 +36,9 @@ function candidates(id){
  return arr.filter((v,i)=>arr.findIndex(a=>a.url===v.url)===i);
 }
 function setSprite(img,id){
- if(!img||!species[id])return;const epoch=String(spriteEpoch);if(img.dataset.sprite===id&&img.dataset.epoch===epoch)return;
+ if(!img||!species[id])return;
+ const rom=typeof RomArt14!=='undefined'&&RomArt14.monsters[species[id].num];if(rom){const sh=!!img.closest('.shiny-sprite'),back=img.id==='ownimg',src=rom[(sh?2:0)+(back?1:0)];img.onerror=img.onload=null;img.dataset.sprite=id;img.dataset.format='rom';img.classList.add('native-pokemon');img.alt=species[id].name;img.title=species[id].name+' · FireRed';if(img.src!==src)img.src=src;return;}
+ img.classList.remove('native-pokemon');const epoch=String(spriteEpoch);if(img.dataset.sprite===id&&img.dataset.epoch===epoch)return;
  img.dataset.sprite=id;img.dataset.epoch=epoch;img.alt=species[id].name;img.dataset.format='loading';img.title='Carregando sprite…';
  const list=candidates(id);if(resolved[id])list.unshift(resolved[id]);let i=0;
  const current=()=>img.dataset.sprite===id&&img.dataset.epoch===epoch;
@@ -48,9 +50,9 @@ function refreshSprites(){document.querySelectorAll('img[data-pokemon]').forEach
 function indexedGifs(){return Object.keys(spriteIndex).filter(id=>species[id]&&spriteIndex[id].some(p=>extension(p)==='gif'))}
 function spriteStatus(extra=''){
  const n=Object.keys(spriteIndex).length,g=new Set([...indexedGifs(),...verifiedGif]).size;
- const message=extra||(n?`${n} espécies indexadas · ${g} com GIF.`:`${g} GIF(s) localizado(s). Se necessário, selecione a pasta sprites/pokemon.`);
+ const native=typeof RomArt14!=='undefined'?Object.keys(RomArt14.monsters).length:0;const message=extra||(native?`${native} espécies com sprites FireRed (normal e shiny).`:null)||(n?`${n} espécies indexadas · ${g} com GIF.`:`${g} GIF(s) localizado(s). Se necessário, selecione a pasta sprites/pokemon.`);
  document.querySelectorAll('.sprite-status').forEach(e=>e.textContent=message);
- const starters=[...document.querySelectorAll('#choices img')],note=document.getElementById('starter-note');if(note)note.textContent=starters.some(img=>img.dataset.format==='loading')?'Localizando seus parceiros…':starters.some(img=>img.dataset.format!=='gif')?'Alguns parceiros estão sem GIF. Selecione a pasta pokemon dentro de sprites.':'Os quatro parceiros têm GIF localizado. Escolha seu inicial.';
+ const starters=[...document.querySelectorAll('#choices img')],note=document.getElementById('starter-note');if(note)note.textContent=native?'Sprites nativos disponíveis. Escolha seu inicial.':starters.some(img=>img.dataset.format==='loading')?'Localizando seus parceiros…':starters.some(img=>img.dataset.format!=='gif')?'Alguns parceiros estão sem GIF. Selecione a pasta pokemon dentro de sprites.':'Os quatro parceiros têm GIF localizado. Escolha seu inicial.';
 }
 function importSprites(files){
  let paths=[],objects={};

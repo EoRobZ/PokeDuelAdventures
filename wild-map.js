@@ -30,7 +30,7 @@ function createWild(slot){
  const name=document.createElement('span');name.className='wild-name';name.textContent=species[enc.id].name;
  el.append(image,name);$('wild-layer').append(el);setSprite(image,enc.id);
  const spawn={...enc,shiny:Math.random()<shinyChance(S.mode),x,y,key,el,slot,expires:wildClock+wildRange(WILD_MAP.minLife,WILD_MAP.maxLife),nextMove:wildClock+wildRange(WILD_MAP.moveMin,WILD_MAP.moveMax),previous:null,movedAt:0};
- if(spawn.shiny){el.classList.add('shiny-sprite');name.textContent='✦ '+name.textContent;}slot.spawn=spawn;wildSpawns.set(key,spawn);
+ if(spawn.shiny){el.classList.add('shiny-sprite');name.textContent='✦ '+name.textContent;setSprite(image,enc.id);}slot.spawn=spawn;wildSpawns.set(key,spawn);
 }
 function removeWild(spawn){
  if(wildSpawns.get(spawn.key)!==spawn)return;

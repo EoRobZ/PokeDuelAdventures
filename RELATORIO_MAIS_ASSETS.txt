@@ -1,0 +1,12 @@
+﻿JA INSTALADO: Kenney Roguelike RPG
+FALHA download Kenney Tiny Town: Exceção ao chamar "OpenRead" com "1" argumento(s): "O registro Final de Diretório Central não foi localizado."
+OK Kenney Tiny Town: https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/main/packs/tiny-town.zip
+FALHA download Kenney Tiny Dungeon: Exceção ao chamar "OpenRead" com "1" argumento(s): "O registro Final de Diretório Central não foi localizado."
+OK Kenney Tiny Dungeon: https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/main/packs/tiny-dungeon.zip
+FALHA download Kenney Roguelike Characters: Exceção ao chamar "OpenRead" com "1" argumento(s): "O registro Final de Diretório Central não foi localizado."
+OK Kenney Foliage: https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/main/packs/foliage-pack.zip
+OK Kenney RPG Urban: https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/main/packs/rpg-urban-pack.zip
+OK Ninja Adventure (arte do projeto de exemplo): https://codeload.github.com/pixel-boy/NinjaAdventure/zip/refs/heads/main
+OK Superpowers Asset Packs: https://codeload.github.com/sparklinlabs/superpowers-asset-packs/zip/refs/heads/master
+PNG maiores e audio permanecem nas pastas de origem; nao sao aplicados automaticamente.
+Total indexado: 3407

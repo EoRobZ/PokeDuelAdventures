@@ -7,9 +7,10 @@ if(!pass(S.x,S.y)){const cells=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if
 function rnd(x,y,k=0){return ((Math.sin(x*127.1+y*311.7+k*79.3)*43758.5453)%1+1)%1}function ellipse(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}function round(c,x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}function tree(c,x,y,i,j){const v=rnd(i,j,5),a=x+16,b=y+15;ellipse(c,a+2,b+13,16,6,'#234e3566');round(c,a-3,b+2,7,13,2,'#725136');c.fillStyle='#a38354';c.fillRect(a-2,b+4,2,10);const dark=v>.5?'#235c45':'#286346',mid=v>.5?'#347b54':'#3c8150',light=v>.5?'#55a265':'#70a85b';ellipse(c,a,b-1,16,14,dark);ellipse(c,a-8,b-5,9,10,mid);ellipse(c,a+8,b-5,10,11,mid);ellipse(c,a,b-10,11,10,mid);ellipse(c,a-4,b-12,7,5,light);ellipse(c,a-9,b-7,4,3,light);if(v>.86){ellipse(c,a+6,b-5,2,2,'#e3bd6d');ellipse(c,a-7,b+1,2,2,'#e3bd6d');}}
 
 const bg=document.createElement('canvas');bg.width=C.width;bg.height=C.height;const g=bg.getContext('2d');function paintMap(){WorldArt.paint(g,terrain,S.map);}paintMap();for(const el of document.querySelectorAll('.mode-scene'))el.style.backgroundImage=`linear-gradient(#17342d44,#13272266),url(${bg.toDataURL('image/png')})`;
-Promise.all([WorldTextureReady10,ExternalArt11.ready]).then(()=>{paintMap();for(const el of document.querySelectorAll('.mode-scene'))el.style.backgroundImage=`linear-gradient(#17342d44,#13272266),url(${bg.toDataURL('image/png')})`;});
+Promise.all([WorldTextureReady10,ExternalArt11.ready,NaturalGrass12.ready,ExtraArt12.ready,RomArt14.ready]).then(()=>{paintMap();for(const el of document.querySelectorAll('.mode-scene'))el.style.backgroundImage=`linear-gradient(#17342d44,#13272266),url(${bg.toDataURL('image/png')})`;});
 let visualMove=null;let facing=S.facing||'down';
-function person(x,y,col,player=false,direction='down',walking=false){
+function person(x,y,col,player=false,direction='down',walking=false,id=0){
+ if(RomArt14.actor(ctx,id,x*T+16,y*T+30,direction,walking))return;
  const a=Math.round(x*T+16),b=Math.round(y*T+13),stride=walking?Math.round(Math.sin(performance.now()/35)*2):0;
  ellipse(ctx,a,b+15,11,4,'#16372d77');const q=(dx,dy,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(a+dx,b+dy,w,h)};
  const cap=player?'#b64143':col,capLight=player?'#e9745d':col;
@@ -25,7 +26,7 @@ function person(x,y,col,player=false,direction='down',walking=false){
 function draw(){const now=performance.now();ctx.imageSmoothingEnabled=false;ctx.drawImage(bg,0,0);WorldArt.animate(ctx,now,S.map);
  let px=S.x,py=S.y,walking=false;if(visualMove){let t=Math.min(1,(now-visualMove.time)/105);if(t>=1)visualMove=null;else{walking=true;px=visualMove.x+(S.x-visualMove.x)*t;py=visualMove.y+(S.y-visualMove.y)*t;}}
  const people=[...npcs.map(n=>({...n,player:false})),{x:px,y:py,color:'#e5cf83',player:true}].sort((a,b)=>a.y-b.y);
- for(const n of people)person(n.x,n.y,n.color,n.player,n.player?facing:'down',n.player&&walking);
+ for(const n of people)person(n.x,n.y,n.color,n.player,n.player?facing:'down',n.player&&walking,n.player?(S.avatar===7?7:0):({heal:64,shop:68,trainer:22,leader:80,ranger:56}[n.kind]??25));
  for(const n of npcs){if(Math.abs(n.x-S.x)+Math.abs(n.y-S.y)>4)continue;ctx.font='bold 11px system-ui';ctx.textAlign='center';const label=n.name,w=ctx.measureText(label).width;round(ctx,n.x*T+16-w/2-6,n.y*T-17,w+12,16,5,'#142f32ef');ctx.fillStyle='#fff5dd';ctx.fillText(label,n.x*T+16,n.y*T-5)}
  requestAnimationFrame(draw);
 }requestAnimationFrame(draw);
