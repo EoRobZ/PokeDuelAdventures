@@ -67,7 +67,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
  }}
  function stone(x,y,w,h){if(WorldTextures10.boulder&&w>=23){c.drawImage(WorldTextures10.boulder,x,y-6,w,h+7);return}poly([[x,y+4],[x+w*.3,y],[x+w*.75,y+2],[x+w,y+h*.4],[x+w-2,y+h],[x+2,y+h],[x-2,y+h*.55]],'#536862');poly([[x,y+4],[x+w*.3,y],[x+w*.75,y+2],[x+w-2,y+h*.36],[x+w*.3,y+h*.42]],'#a2aaa0');poly([[x+2,y+h*.5],[x+w*.3,y+h*.42],[x+w*.6,y+h*.56],[x+w*.5,y+h-1],[x+3,y+h-1]],'#788781')}
  function house(x,y,w,h,colors,kind){const X=x*T,Y=y*T,A=w*T,B=h*T,[roof,shade,hi]=colors,wall='#f1d7aa';
-  const native=RomArt14.buildings[kind];if(native){const ww=A,hh=ww*native.height/native.width;c.drawImage(native,X,Y+B-hh,ww,hh);return;}
+  const native=RomArt14.buildings[kind];if(native){const base=Y+B,scale=kind==='gym'?1:1.25,ww=native.width*scale,hh=native.height*scale;const door=kind==='shop'?2.5/4:kind==='gym'?2.5/6:.5;const anchor=(x+(kind==='gym'?1.5:.5))*T;c.drawImage(native,Math.round(anchor-ww*door),Math.round(base-hh),ww,hh);return;}
   const external=ExternalArt11.get(kind==='shop'?'shop_general':kind==='gym'?'house_large_manor':S.map===1?'house_small_log':'shop_potion');
   if(external){const ww=A,hh=Math.min(B+48,ww*external.height/external.width);c.drawImage(external,X,Y+B-hh,ww,hh);const label=kind==='heal'?'✚':kind==='shop'?'$':'★';f(X+A/2-8,Y+B-hh+5,16,13,'#233c3b');c.fillStyle='#fff4cf';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(label,X+A/2,Y+B-hh+15);return}
   // Footprint aligned to blocked house tiles; eaves extend north only.
