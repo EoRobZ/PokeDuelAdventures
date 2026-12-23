@@ -28,7 +28,7 @@ function createWild(slot){
  const el=document.createElement('div');el.className='wild-pokemon';el.style.left=`${(x+.5)/W*100}%`;el.style.top=`${(y+.5)/H*100}%`;el.dataset.id=enc.id;el.dataset.tile=key;
  const image=document.createElement('img');image.dataset.pokemon=enc.id;image.alt=species[enc.id].name;image.draggable=false;
  const name=document.createElement('span');name.className='wild-name';name.textContent=species[enc.id].name;
- el.append(image,name);$('wild-layer').append(el);setSprite(image,enc.id);
+ el.append(image,name);$('wild-layer').append(el);facePokemon(image,x<S.x?'right':'left');setSprite(image,enc.id);
  const spawn={...enc,shiny:Math.random()<shinyChance(S.mode),x,y,key,el,slot,expires:wildClock+wildRange(WILD_MAP.minLife,WILD_MAP.maxLife),nextMove:wildClock+wildRange(WILD_MAP.moveMin,WILD_MAP.moveMax),previous:null,movedAt:0};
  if(spawn.shiny){el.classList.add('shiny-sprite');name.textContent='✦ '+name.textContent;setSprite(image,enc.id);}slot.spawn=spawn;wildSpawns.set(key,spawn);
 }
@@ -45,6 +45,7 @@ function wanderWild(spawn){
  if(!options.length)return;
  const {x,y}=options[Math.floor(Math.random()*options.length)];
  wildSpawns.delete(spawn.key);spawn.previous={x:spawn.x,y:spawn.y};spawn.movedAt=wildClock;
+ if(x!==spawn.x)facePokemon(spawn.el.querySelector('img'),x>spawn.x?'right':'left');
  spawn.x=x;spawn.y=y;spawn.key=`${x},${y}`;wildSpawns.set(spawn.key,spawn);positionWild(spawn);
 }
 function tickWildMap(now){
