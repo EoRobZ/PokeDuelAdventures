@@ -8,11 +8,55 @@ const WorldArt=(()=>{
  function oval(x,y,rx,ry,col){for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(1-j*j/(ry*ry)));f(x-w,y+j,w*2+1,1,col)}}
  function clump(x,y,w,h,col){poly([[x+3,y],[x+w-4,y],[x+w-1,y+3],[x+w,y+h-4],[x+w-4,y+h],[x+3,y+h],[x,y+h-3],[x,y+4]],col)}
  const wet=t=>t==='water'||t==='bridge';const road=t=>t==='path';const get=(a,x,y)=>a[y]?.[x];
+ // Grass floor compositor: keeps the FireRed foliage pixels but replaces its opaque green tile floor
+ // with the same plain-ground tile used by the surrounding map.
+ const grassBaseBuffer=document.createElement('canvas'),grassTopBuffer=document.createElement('canvas');
+ let grassUnderlayKinds=new Map();
+ function prepareGrassUnderlays(a){
+  grassUnderlayKinds=new Map();const H=a.length,W=a[0]?.length||0,seen=new Set(),dirs=[[0,-1],[1,0],[0,1],[-1,0]],priority={path:6,shorepath:6,gravel:5,sand:4,paving:4,plain:1};
+  const id=(x,y)=>y*W+x;
+  for(let sy=0;sy<H;sy++)for(let sx=0;sx<W;sx++){
+   if(get(a,sx,sy)!=='grass'||seen.has(id(sx,sy)))continue;
+   const cells=[],queue=[[sx,sy]];seen.add(id(sx,sy));
+   for(let qi=0;qi<queue.length;qi++){const [x,y]=queue[qi];cells.push([x,y]);for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||get(a,nx,ny)!=='grass'||seen.has(id(nx,ny)))continue;seen.add(id(nx,ny));queue.push([nx,ny]);}}
+   const dist=new Map(),kind=new Map(),front=[];
+   for(const [x,y] of cells){let best=null,bp=-1;for(const [dx,dy] of dirs){const k=get(a,x+dx,y+dy),p=priority[k]??-1;if(k!=='grass'&&p>bp){best=k;bp=p;}}if(best){const n=id(x,y);dist.set(n,0);kind.set(n,best);front.push([x,y]);}}
+   if(!front.length){for(const [x,y] of cells)grassUnderlayKinds.set(id(x,y),'plain');continue;}
+   for(let qi=0;qi<front.length;qi++){const [x,y]=front[qi],n=id(x,y),d=dist.get(n),k=kind.get(n);for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy,nn=id(nx,ny);if(get(a,nx,ny)!=='grass')continue;const old=dist.get(nn);if(old===undefined||d+1<old){dist.set(nn,d+1);kind.set(nn,k);front.push([nx,ny]);}else if(d+1===old&&(priority[k]??0)>(priority[kind.get(nn)]??0)){kind.set(nn,k);}}}
+   for(const [x,y] of cells)grassUnderlayKinds.set(id(x,y),kind.get(id(x,y))||'plain');
+  }
+ }
+ grassBaseBuffer.width=grassBaseBuffer.height=grassTopBuffer.width=grassTopBuffer.height=T;
+ const grassBaseCtx=grassBaseBuffer.getContext('2d',{willReadFrequently:true}),grassTopCtx=grassTopBuffer.getContext('2d',{willReadFrequently:true});
+ function drawRomCell(ctx,a,x,y,kind){const old=a[y][x];a[y][x]=kind;ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(-x*T,-y*T);let ok=false;try{ok=RomArt14.draw(ctx,a,x,y)}finally{ctx.restore();a[y][x]=old}return !!ok}
+ function drawGrassWithoutFloor(target,a,x,y,m){
+  if(typeof RomArt14==='undefined'||!RomArt14||typeof RomArt14.draw!=='function')return false;
+  grassBaseCtx.clearRect(0,0,T,T);grassTopCtx.clearRect(0,0,T,T);
+  const underlay=(typeof HeartGold251!=='undefined'&&HeartGold251.active(m))?'plain':(grassUnderlayKinds.get(y*(a[0]?.length||0)+x)||'plain');if(!drawRomCell(grassBaseCtx,a,x,y,underlay)||!drawRomCell(grassTopCtx,a,x,y,'grass'))return false;
+  let base,top;try{base=grassBaseCtx.getImageData(0,0,T,T);top=grassTopCtx.getImageData(0,0,T,T)}catch(_){return false}
+  const b=base.data,g=top.data,out=grassTopCtx.createImageData(T,T),d=out.data;
+  for(let i=0;i<d.length;i+=4){
+   const br=b[i],bg=b[i+1],bb=b[i+2],tr=g[i],tg=g[i+1],tb=g[i+2];
+   const baseLum=br*.2126+bg*.7152+bb*.0722,topLum=tr*.2126+tg*.7152+tb*.0722;
+   const green=tg>tr*1.08&&tg>tb*.92;
+   const foliage=green&&topLum<baseLum-17&&Math.abs(tg-bg)>10;
+   if(foliage){d[i]=tr;d[i+1]=tg;d[i+2]=tb;d[i+3]=255}else d[i+3]=0;
+  }
+  grassTopCtx.putImageData(out,0,0);
+  // HeartGold mode: the grass tile is foliage only. Reuse the exact same plain-ground
+  // tile as neighboring cells, then composite the FireRed foliage with transparency.
+  // This prevents the opaque green floor baked into the FireRed grass metatile from
+  // appearing as a rectangular patch on routes, shores and clearings.
+  if(typeof HeartGold251!=='undefined'&&HeartGold251.active(m)&&HeartGold251.grassBase(target,x,y,m)){
+   target.drawImage(grassTopBuffer,x*T,y*T);return true;
+  }
+  target.drawImage(grassBaseBuffer,x*T,y*T);target.drawImage(grassTopBuffer,x*T,y*T);return true;
+ }
  const palettes=[{soil:'#9dca6c',light:'#b4d981',dark:'#88b35c',grass:'#559446',blade:['#36713a','#4c8e3c','#77b94a','#a4d966'],water:'#2388a8',shallow:'#4cb9bc',shore:'#b9d18e',path:'#e5bb83',edge:'#c19b64'}, {soil:'#8fba83',light:'#a9cda0',dark:'#7ba673',grass:'#4c875f',blade:['#32684a','#438553','#68ad6c','#a7cf83'],water:'#286e96',shallow:'#519fb2',shore:'#a9cbb2',path:'#d3ba90',edge:'#b1a17e'}];
  function grassBlade(x,y,pal,s=1){poly([[x-4*s,y-9*s],[x,y-5*s],[x+1*s,y-15*s],[x+4*s,y-6*s],[x+9*s,y-12*s],[x+6*s,y],[x-1*s,y]],pal.blade[0]);poly([[x-4*s,y-8*s],[x,y-4*s],[x+1*s,y-13*s],[x+2*s,y-2*s],[x-1*s,y-1*s]],pal.blade[2]);poly([[x+3*s,y-2*s],[x+8*s,y-11*s],[x+5*s,y-1*s]],pal.blade[3]);}
  function blossom(x,y,color){f(x,y+2,2,5,'#447b46');f(x-3,y,8,3,color);f(x,y-3,2,9,color);f(x,y+1,2,2,'#f0d05f')}
  function pebble(x,y,s=1){oval(x+1,y+2,5*s,2*s,'#5b765257');poly([[x-5*s,y],[x-3*s,y-4*s],[x+3*s,y-5*s],[x+6*s,y-1*s],[x+4*s,y+3*s],[x-3*s,y+3*s]],'#8a9691');poly([[x-3*s,y-3*s],[x+3*s,y-4*s],[x+4*s,y-1*s],[x-3*s,y]],'#c0c7ac')}
- function ground(a,x,y,m){if(GeographyArt24.tileDraw(c,a,x,y,m))return;if(RomArt14.draw(c,a,x,y))return;const P=palettes[m?1:0],X=x*T,Y=y*T,t=get(a,x,y),v=r(x,y),n=[[0,-1],[1,0],[0,1],[-1,0]];f(X,Y,T,T,P.soil);
+ function ground(a,x,y,m){const cell=get(a,x,y);if(cell==='grass'&&drawGrassWithoutFloor(c,a,x,y,m))return;if(cell==='grass'&&RomArt14.draw(c,a,x,y))return;if(HeartGold251.tileDraw(c,a,x,y,m))return;if(GeographyArt24.tileDraw(c,a,x,y,m))return;if(RomArt14.draw(c,a,x,y))return;const P=palettes[m?1:0],X=x*T,Y=y*T,t=get(a,x,y),v=r(x,y),n=[[0,-1],[1,0],[0,1],[-1,0]];f(X,Y,T,T,P.soil);
   for(let k=0;k<23;k++){let dx=Math.floor(r(x,y,k+10)*30),dy=Math.floor(r(y,x,k+50)*30);f(X+dx,Y+dy,1+(k%3===0?2:0),k%7===0?2:1,k%3?P.dark:P.light)}
   const atlas=m?'tiles_forest':'tiles_village';
   if(['plain','tree','house','path','grass'].includes(t)&&ExternalArt11.get(atlas)){
@@ -51,7 +95,7 @@ const WorldArt=(()=>{
  function forest(a,m){
   if(RomArt14.tree||WorldTextures10.oak&&WorldTextures10.pine || ExternalArt11.get('tree_oak')){
    // The art is not the collision map: large, irregular trees sit over the unchanged forest cells.
-   const drawTree=(x,y,v,edge)=>{let kind=v<.27?'pine':!m&&v>.89?'blossom':'oak',im=RomArt14.tree||ExternalArt11.get(kind==='pine'?'tree_pine':kind==='blossom'?'tree_cherry':m&&v>.78?'tree_autumn':m?'tree_big':'tree_oak')||WorldTextures10[kind]||WorldTextures10.oak;if(!im)return;const w=(kind==='blossom'?66:kind==='pine'?43:57)*(edge?.87:1.06),h=w*im.height/im.width;const X=x*T+16+(v-.5)*11,Y=y*T+26;oval(X,Y,Math.round(w*.34),5,'#294a354d');c.save();if(v>.5){c.translate(X,Y);c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h)}else c.drawImage(im,X-w/2,Y-h,w,h);c.restore()};
+   const drawTree=(x,y,v,edge)=>{if(HeartGold251.tree(c,x,y,v,edge,m))return;let kind=v<.27?'pine':!m&&v>.89?'blossom':'oak',im=RomArt14.tree||ExternalArt11.get(kind==='pine'?'tree_pine':kind==='blossom'?'tree_cherry':m&&v>.78?'tree_autumn':m?'tree_big':'tree_oak')||WorldTextures10[kind]||WorldTextures10.oak;if(!im)return;const w=(kind==='blossom'?66:kind==='pine'?43:57)*(edge?.87:1.06),h=w*im.height/im.width;const X=x*T+16+(v-.5)*11,Y=y*T+26;oval(X,Y,Math.round(w*.34),5,'#294a354d');c.save();if(v>.5){c.translate(X,Y);c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h)}else c.drawImage(im,X-w/2,Y-h,w,h);c.restore()};
    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
      const edge=[[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>get(a,x+dx,y+dy)!=='tree'),v=r(x,y,4);
      if(!edge&&(x+y)%2===1)continue;
@@ -84,7 +128,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
  function sign(x,y,dir){const X=x*T+16,Y=y*T+13;if(RomArt14.actor(c,103,X,Y+12,'down',false,1.5))return;if(WorldTextures10.woodsign){c.drawImage(WorldTextures10.woodsign,X-12,Y-12,24,29);return}f(X-2,Y+3,4,13,'#765034');f(X-10,Y-4,20,10,'#65452f');f(X-8,Y-3,16,7,'#d6ae67');f(X-6,Y,12,2,'#715033');f(X+(dir>0?4:-6),Y-2,2,6,'#715033')}
  function bridge(x,y){let X=x*T,Y=y*T;f(X+2,Y,28,32,'#704b32');for(let j=0;j<32;j+=6){f(X+5,Y+j,22,5,j%12?'#b57a4c':'#c8955d');f(X+5,Y+j,22,1,'#e4b27a')}f(X+1,Y,4,32,'#d2a26a');f(X+27,Y,4,32,'#d2a26a');f(X+1,Y+2,6,5,'#70492d');f(X+25,Y+2,6,5,'#70492d')}
  function cascade(x,y){const X=x*T,Y=y*T;stone(X-9,Y-6,25,35);stone(X+20,Y-7,24,37);f(X+4,Y-4,24,9,'#b6cab2');f(X+7,Y+1,20,31,'#5ebad0');f(X+10,Y+1,13,31,'#a4e0e4');f(X+13,Y+1,5,31,'#e6f7ed');oval(X+17,Y+32,19,6,'#7ed9da');oval(X+17,Y+34,13,3,'#e9f8e5');effects.push({kind:'falls',x:X+8,y:Y+1,phase:0})}
- function paint(target,a,m){H=a.length;W=a[0].length;if(p.width!==W*T||p.height!==H*T){p.width=W*T;p.height=H*T;}effects=[];c.imageSmoothingEnabled=false;for(let y=0;y<H;y++)for(let x=0;x<W;x++)ground(a,x,y,m);
+ function paint(target,a,m){H=a.length;W=a[0].length;prepareGrassUnderlays(a);if(p.width!==W*T||p.height!==H*T){p.width=W*T;p.height=H*T;}effects=[];c.imageSmoothingEnabled=false;for(let y=0;y<H;y++)for(let x=0;x<W;x++)ground(a,x,y,m);
   // Irregular transition details soften the tile grid, while leaving collision footprints untouched.
   const P=palettes[m?1:0];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
    const t=get(a,x,y),X=x*T,Y=y*T;

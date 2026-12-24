@@ -1,4 +1,6 @@
 {
-  "version": "0.25.0",
-  "summary": "Laços e Memórias: história individual de captura, evolução, amizade, vitórias, insígnias e treinamento."
+  "version": "0.26.1",
+  "name": "Hotfix composição HeartGold",
+  "summary": "Restaura a função grassBase exigida pelo renderizador de grama da versão 0.26.0; corrige a inicialização do mapa.",
+  "build": "0262"
 }

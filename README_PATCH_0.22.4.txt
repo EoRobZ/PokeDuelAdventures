@@ -1,6 +1,0 @@
-POKÉMON LAÇOS — Alpha 0.22.4 | Ficha individual, IVs e CP
-Base: Alpha 0.22.3 (XP compartilhada).
-Faça um backup e extraia o ZIP na pasta do jogo, substituindo os arquivos. Preserve sua biblioteca FireRed e seus sprites. No GitHub Pages publique os cinco arquivos de código/estilo e atualize a página.
-Clique em qualquer Pokémon da equipe para abrir a ficha. Na reserva, escolha um Pokémon e clique em Ver ficha do Pokémon. Para mudar o ativo, use Definir como ativo na ficha. Durante uma batalha a troca mantém o fluxo anterior.
-IVs: seis valores de 0–31. Potencial = soma dos IVs / 186 × 100. CP = 2 × soma dos seis atributos atuais (HP máximo, Ataque, Defesa, Ataque especial, Defesa especial e Velocidade). CP é um índice próprio informativo, não altera dano, captura ou XP. EVs e natureza continuam sendo calculados pelo motor existente. Nenhum IV válido é sorteado novamente; indivíduos de saves legados sem IVs conservam a regra de migração anterior (15 por atributo). IVs não são uma identificação única: dois Pokémon podem ter valores iguais por acaso.
-Testes: Chromium com armazenamento simulado; ficha de equipe, reserva e desmaiado, seleção de ativo, IVs extremos, persistência dos IVs, ausência de overflow horizontal em 390px, XP compartilhada. Não testado em celular físico ou GitHub Pages. Não inclui ROM nem imagens de terceiros.

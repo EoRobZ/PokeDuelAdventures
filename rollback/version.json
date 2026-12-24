@@ -1,0 +1,6 @@
+{
+  "version": "0.25.10",
+  "name": "Correção de inicialização da grama",
+  "summary": "Corrige ReferenceError: m is not defined no renderizador WorldArt; encaminha o modo HeartGold para a composição da grama.",
+  "build": "0260"
+}
