@@ -1,6 +1,6 @@
 {
-  "version": "1.9",
-  "name": "Ginásios com identidade e equipes ampliadas",
-  "base": "Patch 1.8 — auditoria de rotas e correção Porto dos Ecos",
-  "summary": "Amplia os times dos oito líderes para 4–6 Pokémon e diferencia visualmente as arenas de batalha por líder, preservando as correções de rotas do Patch 1.8."
+  "version": "2.0",
+  "name": "Laços Interrompidos — desaparecimento do companheiro",
+  "base": "Patch 1.9",
+  "summary": "Cutscene jogável do desaparecimento do companheiro inicial ao nível 20, após duas insígnias, com missão principal persistente e preservação do Pokémon."
 }

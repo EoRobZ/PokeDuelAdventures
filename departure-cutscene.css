@@ -1,0 +1,28 @@
+
+/* POKEMON LACOS 2.0 — cutscene "Laços Interrompidos" */
+#companion-departure-scene{position:fixed;inset:0;z-index:99999;background:rgba(3,12,17,.92);display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);font-family:Georgia,serif;color:#f7e9c5}
+#companion-departure-scene *{box-sizing:border-box}
+#companion-departure-scene .departure-backdrop{position:relative;width:min(1100px,100%);height:min(760px,94vh);min-height:420px;overflow:hidden;border:2px solid #b99a58;border-radius:16px;background:#153a3b;box-shadow:0 24px 80px #000b;background-size:cover;background-position:center;image-rendering:pixelated}
+#companion-departure-scene .departure-battle{background:linear-gradient(180deg,rgba(5,20,24,.28),rgba(5,20,24,.76))}
+#companion-departure-scene .departure-kicker{position:absolute;top:18px;left:22px;padding:8px 12px;border:1px solid #b99a5877;border-radius:8px;background:#0a2929c9;color:#e7ca85;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.16em}
+#companion-departure-scene .departure-dialogue{position:absolute;left:3%;right:3%;bottom:3%;padding:18px 20px 14px;border:2px solid #c6a867;border-radius:12px;background:linear-gradient(145deg,#123b3cF2,#071f27F5);box-shadow:0 10px 35px #0009}
+#companion-departure-scene .departure-speaker{margin-bottom:8px;color:#e8c77c;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.14em}
+#companion-departure-scene .departure-line{min-height:48px;color:#fff5df;font:500 clamp(16px,2vw,22px)/1.45 system-ui,sans-serif}
+#companion-departure-scene .departure-next{display:block;margin:12px 0 0 auto;padding:10px 18px;border:1px solid #d6b66e;border-radius:8px;background:linear-gradient(180deg,#8c7041,#59452b);color:#fff3d3;font:700 13px system-ui,sans-serif;cursor:pointer}
+#companion-departure-scene .departure-next:hover{filter:brightness(1.14)}
+#companion-departure-scene .departure-map{background-color:#254c3c;background-size:cover;background-position:center}
+#companion-departure-scene .departure-companion{position:absolute;left:48%;top:43%;width:70px;height:70px;display:grid;place-items:center;filter:drop-shadow(2px 4px 3px #071b1b99);transition:transform 1.45s cubic-bezier(.22,.61,.36,1),opacity .6s ease}
+#companion-departure-scene .departure-companion img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#companion-departure-scene .departure-companion.departure-walk{transform:translate(190px,-34px)}
+#companion-departure-scene .departure-companion.departure-fade{opacity:0;transform:translate(270px,-56px) scale(.72)}
+#companion-departure-scene .departure-quest{display:grid;place-items:center;background-size:cover;background-position:center}
+#companion-departure-scene .departure-quest-card{width:min(540px,90%);padding:28px 32px;border:1px solid #c5a765;border-radius:16px;background:linear-gradient(155deg,#103d3cF5,#071e27F7);box-shadow:0 18px 60px #0009;text-align:center}
+#companion-departure-scene .departure-quest-symbol{color:#e8ca82;font-size:30px}
+#companion-departure-scene .departure-quest-eyebrow{margin-top:8px;color:#e2c37e;font:800 11px system-ui,sans-serif;letter-spacing:.2em}
+#companion-departure-scene .departure-quest-card h2{margin:12px 0;color:#f3d38c;font:700 clamp(30px,5vw,46px)/.98 Georgia,serif;letter-spacing:.04em}
+#companion-departure-scene .departure-quest-card p{margin:8px auto;max-width:430px;color:#f7f0dc;font:15px/1.5 system-ui,sans-serif}
+#companion-departure-scene .departure-objectives{display:grid;gap:8px;margin:20px 0;padding:14px 16px;border:1px solid #c5a76566;border-radius:10px;background:#071d2588;text-align:left;font:13px/1.4 system-ui,sans-serif}
+#companion-departure-scene .departure-objectives strong{color:#e8ca82;font-size:11px;letter-spacing:.12em}
+#companion-departure-scene .departure-objectives span{color:#e9e2cf}
+#companion-departure-scene .departure-finish{margin:20px auto 0;padding:12px 22px}
+@media(max-width:640px){#companion-departure-scene .departure-backdrop{height:92vh;min-height:400px;border-radius:10px}#companion-departure-scene .departure-dialogue{padding:14px}.departure-companion{left:40%}#companion-departure-scene .departure-quest-card{padding:20px 16px}}
