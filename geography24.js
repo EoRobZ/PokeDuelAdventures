@@ -83,7 +83,7 @@ const Geography24=(()=>{
  case 10: // waterfront town, canals and plazas
   poly([[1,1],[4,1],[4,8],[2,13],[1,16]],'water');poly([[35,1],[43,1],[43,26],[32,26],[34,21],[36,16],[36,11]],'water');oval(20,5,6,3,'water');oval(11,20,3,4,'water');oval(35,3,3,2,'tree');
   rect(5,10,28,4,'paving');rect(18,15,8,6,'paving');rect(27,15,7,4,'paving');
-  trail([[13,27],[13,22],[16,22],[16,12],[30,12],[30,14]],'paving',1);trail([[7,10],[7,12],[26,12],[26,8]],'paving',0);trail([[22,12],[22,18],[22,22],[31,22],[31,20]],'paving',0);trail([[31,22],[39,22]],'paving',0);break;
+  trail([[13,27],[13,22],[16,22],[16,12],[30,12],[30,14]],'paving',1);trail([[7,10],[7,12],[26,12],[26,8]],'paving',0);trail([[22,12],[22,18],[22,22],[31,22],[31,20]],'paving',0);trail([[31,22],[39,22]],'paving',0);trail([[30,14],[43,14]],'paving',1);break;
  case 11: // Porto dos Ecos: docks, lighthouse district and electric gym.
   poly([[1,1],[8,1],[8,8],[5,12],[1,12]],'water');
   poly([[37,1],[45,1],[45,28],[39,28],[36,22],[38,16]],'water');
