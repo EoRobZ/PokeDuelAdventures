@@ -1,6 +1,6 @@
 {
-  "version": "0.26.1",
-  "name": "Hotfix composição HeartGold",
-  "summary": "Restaura a função grassBase exigida pelo renderizador de grama da versão 0.26.0; corrige a inicialização do mapa.",
-  "build": "0262"
+  "version": "0.26.3",
+  "name": "Piso natural sob cercas",
+  "summary": "Remove a base verde antiga sob os segmentos de cerca no modo HeartGold, usando o mesmo piso HeartGold empregado na composição da grama.",
+  "build": "0264"
 }

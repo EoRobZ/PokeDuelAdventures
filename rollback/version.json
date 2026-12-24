@@ -1,6 +1,6 @@
 {
-  "version": "0.25.10",
-  "name": "Correção de inicialização da grama",
-  "summary": "Corrige ReferenceError: m is not defined no renderizador WorldArt; encaminha o modo HeartGold para a composição da grama.",
-  "build": "0260"
+  "version": "0.26.1",
+  "name": "Hotfix composição HeartGold",
+  "summary": "Restaura a função grassBase exigida pelo renderizador de grama da versão 0.26.0; corrige a inicialização do mapa.",
+  "build": "0262"
 }

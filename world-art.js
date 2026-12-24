@@ -52,6 +52,21 @@ const WorldArt=(()=>{
   }
   target.drawImage(grassBaseBuffer,x*T,y*T);target.drawImage(grassTopBuffer,x*T,y*T);return true;
  }
+ function softenPathEdge(X,Y,dx,dy,P,strength=1){
+  for(let k=0;k<4;k++){
+   const d=1+Math.floor(r(X/T+dx,Y/T+dy,k+241)*3*strength),q=4+k*7,col=k%2?P.soil:P.light;
+   if(dx)f(X+(dx>0?T-d:0),Y+q,d,4,col);else f(X+q,Y+(dy>0?T-d:0),4,d,col);
+  }
+ }
+ function softenWaterEdge(X,Y,dx,dy,P){
+  for(let k=0;k<4;k++){
+   const d=2+Math.floor(r(X/T+dx,Y/T+dy,k+341)*3),q=3+k*7,hi=k%2?'#dff8ef':P.shallow,mid=k%2?'#8ed4d6':'#74c6c6';
+   if(dx){f(X+(dx>0?T-d-1:1),Y+q,d,4,mid);f(X+(dx>0?T-d-1:1),Y+q,Math.max(1,d-1),1,hi);}else{f(X+q,Y+(dy>0?T-d-1:1),4,d,mid);f(X+q,Y+(dy>0?T-d-1:1),1,Math.max(1,d-1),hi);}
+  }
+ }
+ function forestEdgeFringe(x,y,P){
+  const X=x*T,Y=y*T,v=r(x,y,481);oval(X+16,Y+29,12,4,'#26432f38');for(let i=0;i<3;i++){const px=X+6+i*8+Math.floor(r(x,y,482+i)*3),py=Y+26+Math.floor(r(x,y,491+i)*4);grassBlade(px,py+4,P,.75);}if(v>.55){oval(X+10,Y+18,7,4,P.grass);oval(X+22,Y+16,8,5,P.dark);if(v>.8)blossom(X+16,Y+18,P===palettes[1]?'#c6b9ee':'#f8b8ca');}
+ }
  const palettes=[{soil:'#9dca6c',light:'#b4d981',dark:'#88b35c',grass:'#559446',blade:['#36713a','#4c8e3c','#77b94a','#a4d966'],water:'#2388a8',shallow:'#4cb9bc',shore:'#b9d18e',path:'#e5bb83',edge:'#c19b64'}, {soil:'#8fba83',light:'#a9cda0',dark:'#7ba673',grass:'#4c875f',blade:['#32684a','#438553','#68ad6c','#a7cf83'],water:'#286e96',shallow:'#519fb2',shore:'#a9cbb2',path:'#d3ba90',edge:'#b1a17e'}];
  function grassBlade(x,y,pal,s=1){poly([[x-4*s,y-9*s],[x,y-5*s],[x+1*s,y-15*s],[x+4*s,y-6*s],[x+9*s,y-12*s],[x+6*s,y],[x-1*s,y]],pal.blade[0]);poly([[x-4*s,y-8*s],[x,y-4*s],[x+1*s,y-13*s],[x+2*s,y-2*s],[x-1*s,y-1*s]],pal.blade[2]);poly([[x+3*s,y-2*s],[x+8*s,y-11*s],[x+5*s,y-1*s]],pal.blade[3]);}
  function blossom(x,y,color){f(x,y+2,2,5,'#447b46');f(x-3,y,8,3,color);f(x,y-3,2,9,color);f(x,y+1,2,2,'#f0d05f')}
@@ -132,14 +147,17 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
   // Irregular transition details soften the tile grid, while leaving collision footprints untouched.
   const P=palettes[m?1:0];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
    const t=get(a,x,y),X=x*T,Y=y*T;
-   if(t==='path'&&!RomArt14.has('path')&&!ExternalArt11.get(m?'tiles_forest':'tiles_village'))for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
+   if(t==='path')for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
     const n=get(a,x+dx,y+dy);if(!['plain','grass'].includes(n))continue;
-    for(let k=0;k<8;k++){const d=Math.floor(r(x+dx,y+dy,k+201)*4),q=k*4;
-     if(!d)continue;const col=P.soil;
-     if(dx)f(X+(dx>0?T-d:0),Y+q,d,3,col);else f(X+q,Y+(dy>0?T-d:0),3,d,col);
+    if(!RomArt14.has('path')&&!ExternalArt11.get(m?'tiles_forest':'tiles_village')){
+     for(let k=0;k<8;k++){const d=Math.floor(r(x+dx,y+dy,k+201)*4),q=k*4;
+      if(!d)continue;const col=P.soil;
+      if(dx)f(X+(dx>0?T-d:0),Y+q,d,3,col);else f(X+q,Y+(dy>0?T-d:0),3,d,col);
+     }
     }
+    softenPathEdge(X,Y,dx,dy,P,HeartGold251.active(m)?.8:1);
    }
-   if(t==='water'&&!RomArt14.has('water'))for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){if(wet(get(a,x+dx,y+dy)))continue;for(let k=0;k<4;k++){const d=2+Math.floor(r(x+dx,y+dy,k+141)*3),q=k*8+1;const col=k%2?'#74c6c6':P.shallow;if(dx)f(X+(dx>0?T-d-2:2),Y+q,d,5,col);else f(X+q,Y+(dy>0?T-d-2:2),5,d,col)}}
+   if(t==='water')for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){if(wet(get(a,x+dx,y+dy)))continue;if(!RomArt14.has('water'))for(let k=0;k<4;k++){const d=2+Math.floor(r(x+dx,y+dy,k+141)*3),q=k*8+1;const col=k%2?'#74c6c6':P.shallow;if(dx)f(X+(dx>0?T-d-2:2),Y+q,d,5,col);else f(X+q,Y+(dy>0?T-d-2:2),5,d,col)}softenWaterEdge(X,Y,dx,dy,P)}
   }
   if(RomArt14.has('water'))for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(get(a,x,y)==='water'&&r(x,y,190)>.84)effects.push({kind:'ripple',x:x*T+7,y:y*T+12,phase:r(x,y,191)*8});
   const plants=RomArt14.has('grass')?[]:NaturalGrass12.paint(c,a,m);
@@ -156,6 +174,32 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)==='tree'&&get(a,x,y+1)==='plain'&&r(x,y,40)>.72)stone(x*T+3,y*T+11,25,17);if(get(a,x,y)==='bridge')GeographyArt24.bridge(c,a,x,y)}
   GeographyArt24.extras(c,a,m);
   forest(a,m);
+  // Forest-edge fringe softens the transition between tree walls and open paths/clearings.
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    if(get(a,x,y)!=='plain')continue;
+    const nearTree=[[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>get(a,x+dx,y+dy)==='tree');
+    if(!nearTree||r(x,y,471)<.38)continue;
+    forestEdgeFringe(x,y,P);
+  }
+  // Small shoreline accents: decorative only, restricted to plain cells beside water.
+  // They do not change map cells, collision, movement, or encounter logic.
+  if(typeof HeartGold251!=='undefined'&&HeartGold251.active(m)){
+   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    if(get(a,x,y)!=='plain')continue;
+    const waterDirs=[[0,-1],[1,0],[0,1],[-1,0]].filter(([dx,dy])=>get(a,x+dx,y+dy)==='water');
+    if(!waterDirs.length)continue;
+    const chance=r(x,y,526);if(chance<.76)continue;
+    const [dx,dy]=waterDirs[Math.floor(r(x,y,527)*waterDirs.length)];
+    const X=x*T+16,Y=y*T+16;
+    const sx=X-dx*10,sy=Y-dy*10;
+    if(chance>.91){pebble(sx+Math.round((r(x,y,528)-.5)*7),sy+Math.round((r(x,y,529)-.5)*5),.48);}
+    else{
+     grassBlade(sx-3,sy+3,P,.48);
+     grassBlade(sx+2,sy+4,P,.42);
+     if(r(x,y,530)>.55)blossom(sx+Math.round((r(x,y,531)-.5)*5),sy+2,m?'#c6b9ee':'#f2d18b');
+    }
+   }
+  }
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)!=='tree'||get(a,x,y+1)!=='plain'||r(x,y,83)<.83)continue;const prop=RomArt14.enabled()?null:ExternalArt11.get(m?'mushroom_giant':'lamp_post');if(prop)c.drawImage(prop,x*T+8,y*T-9,16,32);}
   Chapter20.paintBuildings(c,m);
   target.imageSmoothingEnabled=false;target.clearRect(0,0,W*T,H*T);target.drawImage(p,0,0);

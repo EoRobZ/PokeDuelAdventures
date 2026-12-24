@@ -17,7 +17,17 @@ const HeartGold251=(()=>{
   if(t==='path'){const linked=(dx,dy)=>['path','shorepath','bridge','paving','gravel','house'].includes(a[y+dy]?.[x+dx]);const mask=new Path2D();for(let j=0;j<16;j++)for(let i=0;i<16;i++){const l=linked(-1,0)?0:1+Math.floor(noise(x,y,301+Math.floor(j/4))*3),r=linked(1,0)?0:1+Math.floor(noise(x,y,401+Math.floor(j/4))*3),u=linked(0,-1)?0:1+Math.floor(noise(x,y,501+Math.floor(i/4))*3),d=linked(0,1)?0:1+Math.floor(noise(x,y,601+Math.floor(i/4))*3);if(i<l||i>=16-r||j<u||j>=16-d)continue;if((!linked(-1,0)&&!linked(0,-1)&&i+j<6)||(!linked(1,0)&&!linked(0,-1)&&15-i+j<6)||(!linked(-1,0)&&!linked(0,1)&&i+15-j<6)||(!linked(1,0)&&!linked(0,1)&&30-i-j<6))continue;mask.rect(X+i*2,Y+j*2,2,2);}c.clip(mask);c.drawImage(imgs.trail,X,Y,32,32);}
   c.restore();return true;
  }
- function tree(c,x,y,v,edge,m){if(!active(m))return false;const im=imgs[v>.5?'treeA':'treeB'];const w=edge?44:48,h=Math.round(w*im.height/im.width),X=x*32+16,Y=y*32+29;c.save();c.fillStyle='#24432c55';c.beginPath();c.ellipse(X,Y-2,17,5,0,0,Math.PI*2);c.fill();c.imageSmoothingEnabled=false;c.drawImage(im,Math.round(X-w/2),Y-h,w,h);c.restore();return true;}
+ // HeartGold ground tile used beneath transparent FireRed tall-grass foliage.
+ function grassBase(c,x,y,m){
+  if(!active(m))return false;
+  const X=x*32,Y=y*32;
+  c.save();
+  c.imageSmoothingEnabled=false;
+  c.drawImage(imgs.ground,X,Y,32,32);
+  c.restore();
+  return true;
+ }
+ function tree(c,x,y,v,edge,m){if(!active(m))return false;const sway=noise(x,y,29),im=imgs[v>.5?'treeA':'treeB'];const w=(edge?45:49)+(sway>.66?2:0)-(sway<.18?1:0),h=Math.round(w*im.height/im.width),X=x*32+16+Math.round((sway-.5)*2),Y=y*32+29+Math.round((noise(x,y,31)-.5)*2);c.save();c.fillStyle=edge?'#1f38264f':'#24432c5c';c.beginPath();c.ellipse(X,Y-2,edge?16:18,edge?5:6,0,0,Math.PI*2);c.fill();c.imageSmoothingEnabled=false;c.drawImage(im,Math.round(X-w/2),Y-h,w,h);if(edge&&noise(x,y,37)>.58){c.globalAlpha=.14;c.drawImage(imgs.detail,Math.round(X-w*.18),Math.round(Y-h*.1),Math.round(w*.32),Math.round(w*.32));}c.restore();return true;}
  function init(){const btn=by('hg251-toggle');if(btn)btn.onclick=toggle;const pack=typeof HeartGold251Data!=='undefined'?HeartGold251Data:null;if(!pack){note='Biblioteca visual não encontrada no pacote. O visual original continua disponível.';status();return;}loading=true;status();load(pack).catch(e=>{note='Não foi possível preparar o visual integrado: '+e.message;console.error(e);}).finally(()=>{loading=false;status();});}
- return {active,tileDraw,tree,load,toggle,init};
+ return {active,tileDraw,grassBase,tree,load,toggle,init};
 })();

@@ -48,9 +48,15 @@ const GeographyArt24=(()=>{
    const p=m===6?['#a6a6a0','#8b8d87','#c1c1b5','#747a77']:m===10?['#b5c9c9','#9baeb0','#d6e0d8','#7b979a']:['#cdbb91','#b5a27e','#e5d3aa','#a28d6a'];
    px(0,0,16,16,p[1]);for(let row=0;row<2;row++){const off=row===0?0:4;for(let xx=-8+off;xx<16;xx+=8){px(xx+1,row*8+1,7,7,p[0]);px(xx+1,row*8+1,7,1,p[2]);px(xx+7,row*8+2,1,6,p[3]);if(r(xx+80+row)>.6)px(xx+3,row*8+4,2,1,p[1]);}}
   }else if(t==='fence'){
-   // Native grass floor beneath a properly connected wooden fence.
-   const grid=a.map(row=>row); // shallow clone, substitute only the relevant tile
-   grid[y]=a[y].slice();grid[y][x]='plain';RomArt14.draw(target,grid,x,y);
+   // Use the HeartGold ground tile beneath the fence when the HeartGold world
+   // layer is active. This avoids the bright FireRed/legacy green patch around
+   // fence segments while keeping the original FireRed fallback untouched.
+   if(typeof HeartGold251!=='undefined'&&HeartGold251.active(m)&&typeof HeartGold251.grassBase==='function'){
+    HeartGold251.grassBase(target,x,y,m);
+   }else{
+    const grid=a.map(row=>row);
+    grid[y]=a[y].slice();grid[y][x]='plain';RomArt14.draw(target,grid,x,y);
+   }
    const horiz=get(a,x-1,y)==='fence'||get(a,x+1,y)==='fence'||get(a,x,y-1)!=='fence'&&get(a,x,y+1)!=='fence';
    if(horiz){px(0,10,16,2,'#487456');px(0,6,16,2,'#805a39');px(0,5,16,1,'#d8b47a');px(0,11,16,2,'#956b44');px(0,10,16,1,'#d1ab70');}else{px(7,0,4,16,'#805a39');px(8,0,2,16,'#c79b64');}
    px(6,3,5,12,'#65462f');px(7,3,3,11,'#b3834e');px(7,2,3,2,'#e1b679');px(8,6,1,7,'#cc9d63');
