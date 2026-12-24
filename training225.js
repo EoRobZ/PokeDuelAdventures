@@ -19,9 +19,9 @@ const Training225=(()=>{
  }
  function finish(now=Date.now(),cancel=false){const q=session();if(B||!q||(!cancel&&now<q.end))return '';
   const m=q.m,snapshot=JSON.stringify(m),oldCaught=[...S.caught],before=species[m.id].name;let result='Sessão encerrada antes da conclusão. Sem recompensa ou reembolso.';
-  if(!cancel){if(q.kind==='iv'||plans[q.kind]?.stat!==undefined){const i=q.ivIndex;if(Number.isInteger(i)&&i>=0&&i<6&&m.iv[i]<31){m.iv[i]++;syncHP(m);result=`${before}: +1 IV em ${labels[i]}!`;}else result='Treinamento concluído. Nenhum IV adicional disponível.';}
-   else{const a=m.lv<q.ceiling?Math.min(q.xp,xpNeeded(m.lv)-m.xp):0;const r=gainXP(m,a);prepareMonster08(m);const ev=evolveLevel(m);if(!S.caught.includes(m.id))S.caught.push(m.id);result=`${before}: +${r.earned} XP${r.levels?' · Nível '+m.lv:''}${ev.length?' · '+ev.join(' '):''}.`;}}
-  S.reserve.push(m);delete S.training225;if(!save()){S.reserve.pop();q.m=JSON.parse(snapshot);S.training225=q;S.caught=oldCaught;return '';}
+  if(!cancel){if(q.kind==='iv'||plans[q.kind]?.stat!==undefined){const i=q.ivIndex;if(Number.isInteger(i)&&i>=0&&i<6&&m.iv[i]<31){m.iv[i]++;syncHP(m);Memories25.iv(m,i,'Central de Treinamento');result=`${before}: +1 IV em ${labels[i]}!`;}else result='Treinamento concluído. Nenhum IV adicional disponível.';}
+   else{const a=m.lv<q.ceiling?Math.min(q.xp,xpNeeded(m.lv)-m.xp):0;const oldLv=m.lv,r=gainXP(m,a);Memories25.level(m,oldLv);prepareMonster08(m);const ev=evolveLevel(m);if(!S.caught.includes(m.id))S.caught.push(m.id);result=`${before}: +${r.earned} XP${r.levels?' · Nível '+m.lv:''}${ev.length?' · '+ev.join(' '):''}.`;}}
+  if(!cancel)Memories25.training(m,result);S.reserve.push(m);delete S.training225;if(!save()){S.reserve.pop();q.m=JSON.parse(snapshot);S.training225=q;S.caught=oldCaught;return '';}
   update();clock();msg(result+' Pokémon disponível na reserva.');return result;
  }
  let kind='xp',notice='';
