@@ -1,6 +1,6 @@
 {
-  "version": "1.7",
-  "name": "Correção da saída da Costa Celeste para Porto dos Ecos",
-  "base": "Patch 1.6 — Encontros com Memória",
-  "summary": "Conecta a praça da Costa Celeste à saída leste por uma ponte contínua de três tiles, ativando a transição para Porto dos Ecos e o terceiro ginásio de Lt. Surge."
+  "version": "1.9",
+  "name": "Ginásios com identidade e equipes ampliadas",
+  "base": "Patch 1.8 — auditoria de rotas e correção Porto dos Ecos",
+  "summary": "Amplia os times dos oito líderes para 4–6 Pokémon e diferencia visualmente as arenas de batalha por líder, preservando as correções de rotas do Patch 1.8."
 }

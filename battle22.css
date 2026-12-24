@@ -68,3 +68,23 @@
 #battle .hud-xp221 small,#battle .hud-xp221 .hud-label221{color:#b6ddff;font-size:9px}
 @media(max-width:760px){#battle #ownstats,#battle #enemystats{width:42%;max-width:170px;padding:5px 6px;top:2.5%;border-radius:6px}#battle .hud-title221 strong{font-size:12px}#battle .hud-level221,#battle .hud-type221{font-size:9px}#battle .hud-line221{grid-template-columns:15px minmax(0,1fr) auto;gap:3px}#battle .hud-line221 small,#battle .hud-label221{font-size:9px}#battle .hud-line221 .hp{height:5px}#battle .hud-xp221{margin-top:3px}}
 @media(orientation:landscape) and (max-height:550px){#battle #ownstats,#battle #enemystats{width:29%;max-width:190px}}
+
+
+
+/* POKEMON LACOS 1.9 — arenas de ginásio com identidade por líder */
+#battle[data-biome="gym-brock"] .fighters{--scene22:url('assets/battle22/rock.webp')}
+#battle[data-biome="gym-misty"] .fighters{--scene22:url('assets/battle22/lake.webp')}
+#battle[data-biome="gym-surge"] .fighters{--scene22:url('assets/battle22/night.webp')}
+#battle[data-biome="gym-erika"] .fighters{--scene22:url('assets/battle22/forest.webp')}
+#battle[data-biome="gym-koga"] .fighters{--scene22:url('assets/battle22/cave.webp')}
+#battle[data-biome="gym-sabrina"] .fighters{--scene22:url('assets/battle22/lab.webp')}
+#battle[data-biome="gym-blaine"] .fighters{--scene22:url('assets/battle22/rock.webp')}
+#battle[data-biome="gym-giovanni"] .fighters{--scene22:url('assets/battle22/cave.webp')}
+#battle[data-biome="gym-brock"] .fighters:before{background:linear-gradient(180deg,#2a211c88 0%,#7d674344 45%,#2b211c88 100%)}
+#battle[data-biome="gym-misty"] .fighters:before{background:linear-gradient(180deg,#123c5c88 0%,#56bde044 48%,#082b4c99 100%)}
+#battle[data-biome="gym-surge"] .fighters:before{background:linear-gradient(180deg,#4d3e1288 0%,#e5c34a44 48%,#1c254d99 100%)}
+#battle[data-biome="gym-erika"] .fighters:before{background:linear-gradient(180deg,#17472c88 0%,#7bc66a44 48%,#143b2788 100%)}
+#battle[data-biome="gym-koga"] .fighters:before{background:linear-gradient(180deg,#183b3988 0%,#64a88a44 48%,#172d3d99 100%)}
+#battle[data-biome="gym-sabrina"] .fighters:before{background:linear-gradient(180deg,#43265c99 0%,#c07bd044 48%,#201a4599 100%)}
+#battle[data-biome="gym-blaine"] .fighters:before{background:linear-gradient(180deg,#6a241688 0%,#f08a3b55 48%,#3b171599 100%)}
+#battle[data-biome="gym-giovanni"] .fighters:before{background:linear-gradient(180deg,#1a202788 0%,#858b8c33 48%,#10171fbb 100%)}

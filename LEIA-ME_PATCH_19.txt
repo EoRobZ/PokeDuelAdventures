@@ -1,0 +1,64 @@
+POKÉMON LAÇOS — PATCH 1.9
+GINÁSIOS COM IDENTIDADE E DESAFIO
+
+BASE
+Aplicar sobre a versão que já contém o Patch 1.8. Este pacote preserva a correção das rotas e inclui os arquivos necessários para atualizar o jogo.
+
+O QUE MUDA
+1. Equipes dos líderes ampliadas:
+- Brock: 4 Pokémon (níveis 12–15).
+- Misty: 5 Pokémon (níveis 18–23).
+- Lt. Surge: 5 Pokémon (níveis 22–27).
+- Erika: 5 Pokémon (níveis 28–33).
+- Koga: 5 Pokémon (níveis 31–37).
+- Sabrina: 5 Pokémon (níveis 40–46).
+- Blaine: 5 Pokémon (níveis 46–52).
+- Giovanni: 6 Pokémon (níveis 52–58).
+
+2. Identidade das arenas de batalha:
+- Brock: cenário rochoso.
+- Misty: cenário aquático.
+- Lt. Surge: cenário noturno com tratamento elétrico.
+- Erika: cenário de floresta.
+- Koga: cenário de caverna com tratamento de névoa.
+- Sabrina: cenário de laboratório com tratamento psíquico.
+- Blaine: cenário rochoso com tratamento vulcânico.
+- Giovanni: cenário de caverna com tratamento escuro.
+
+3. Preservação:
+- Não altera a troca de Pokémon do jogador.
+- Não altera o sistema de seleção de ataques do jogador.
+- Não altera os treinadores comuns nem a Equipe Rocket.
+- Preserva insígnias, progressão, história e correções de rotas do Patch 1.8.
+
+FILOSOFIA DE DIFICULDADE
+Os líderes agora têm equipes maiores, níveis escalonados e um Pokémon final de destaque. O aumento de dificuldade deve ser testado com equipes do jogador em níveis próximos aos esperados para cada ginásio; não se deve exigir grind excessivo ou uma composição única.
+
+IMPORTANTE — ESCOPO DESTA FASE
+Este patch fortalece as batalhas e diferencia os cenários de confronto. Ele ainda não cria interiores exploráveis completos para cada ginásio, com puzzles e treinadores próprios dentro dos prédios. Essa será uma segunda etapa de conteúdo, para não confundir mudança visual de arena com um ginásio inteiro já construído.
+
+ARQUIVOS
+- index.html
+- game.js
+- battle22.css
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça uma cópia de segurança da pasta atual.
+3. Extraia os três arquivos na raiz do jogo, substituindo os existentes.
+4. Abra index.html e pressione Ctrl+F5.
+5. Teste um ginásio e confira se o líder envia todos os Pokémon da equipe, inclusive o último.
+
+ROLLBACK
+A pasta rollback contém:
+- game.js anterior ao Patch 1.9.
+- index.html anterior ao Patch 1.9, mantendo o apontamento para os arquivos do Patch 1.8.
+Para desfazer, copie os dois arquivos de rollback para a raiz. O battle22.css pode permanecer, pois suas regras adicionais só são usadas pelos novos identificadores de arena.
+
+VALIDAÇÃO TÉCNICA
+- Sintaxe de game.js: aprovada com Node.js.
+- Sintaxe e estrutura do CSS: revisadas.
+- Todos os IDs de Pokémon utilizados nas equipes existem no registro de espécies.
+- Quantidade de Pokémon por líder conferida no fluxo de continuidade da batalha.
+- Cache atualizado: game.js?v=0368 e battle22.css?v=0222.
+- Não foi realizado playthrough gráfico completo; confirmar as batalhas no navegador.

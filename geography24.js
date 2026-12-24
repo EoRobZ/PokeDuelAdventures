@@ -92,6 +92,7 @@ const Geography24=(()=>{
   trail([[0,14],[8,14],[8,12],[20,12],[20,8],[34,8],[34,14],[40,14]],'paving',1);
   trail([[20,12],[20,20],[29,20],[29,25]],'paving',0);
   trail([[8,14],[8,23],[14,23]],'paving',0);
+  trail([[34,8],[42,8],[42,14],[45,14]],'paving',1);
   rect(4,20,5,2,'fence');rect(37,5,4,1,'fence');break;
  case 12: // Jardins de Celadon: botanical plazas, flower beds and greenhouse paths.
   rect(1,1,46,2,'tree');oval(8,8,5,4,'tree');oval(39,7,5,4,'tree');oval(8,25,5,4,'tree');oval(40,25,5,4,'tree');
