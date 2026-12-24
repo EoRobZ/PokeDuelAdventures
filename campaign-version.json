@@ -1,6 +1,6 @@
 {
-  "version": "1.1",
-  "name": "Rotas mais vivas e treinadores com equipes completas",
-  "base": "Campanha 1.0 — Ilha do Silêncio e Mewtwo",
-  "summary": "Amplia a presença de treinadores nas rotas, totalizando 40 treinadores com equipes de 2 a 3 Pokémon e batalhas sequenciais, mantendo XP e evoluções durante o combate."
+  "version": "1.2",
+  "name": "Equilíbrio de treinadores masculinos e femininos",
+  "base": "Campanha 1.1 — Treinadores, Rotas e Dificuldade",
+  "summary": "Audita os sprites de treinadores do pacote FireRed local, distribui 40 treinadores em 20 masculinos e 20 femininos, registra gênero no NPC e corrige a equipe duplicada de Téo."
 }

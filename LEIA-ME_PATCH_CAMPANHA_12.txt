@@ -1,0 +1,42 @@
+POKÉMON LAÇOS — PATCH CAMPANHA 1.2
+AUDITORIA DE TREINADORES MASCULINOS E FEMININOS
+Base obrigatória: Patch Campanha 1.1 — Treinadores, Rotas e Dificuldade
+
+ANÁLISE REALIZADA
+- Inspecionados os sprites de personagens da biblioteca FireRed já incluída no projeto.
+- Conferidos os IDs dos sprites usados pelos treinadores nas 19 áreas.
+- Ajustada a associação entre nome/personagem e apresentação visual do sprite.
+- Adicionado campo explícito gender aos 40 NPCs do tipo trainer/ranger.
+- Distribuição final: 20 treinadoras e 20 treinadores.
+- Jessie usa sprite feminino e James sprite masculino.
+- Recrutas e agentes Rocket alternam sprites masculinos e femininos; a Equipe Rocket deixa de parecer composta por um único modelo.
+- Treinadoras e treinadores comuns têm variação visual por área.
+- Preservados os sprites e a identidade dos líderes, do rival e de personagens narrativos já estabelecidos.
+- Corrigida a equipe de Téo para evitar dois Sandshrew repetidos: Sandshrew + Geodude.
+
+ARQUIVOS ALTERADOS
+- index.html (atualização do cache chapter20.js para v=0363)
+- chapter20.js (atores, metadados de gênero e ajuste de equipe)
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça backup da pasta com o Patch 1.1 aplicado.
+3. Extraia os arquivos na raiz do jogo e substitua os existentes.
+4. Abra index.html e pressione Ctrl+F5.
+
+ROLLBACK
+A pasta rollback contém as versões exatas de index.html e chapter20.js do Patch 1.1.
+Para reverter, copie esses dois arquivos para a raiz e confirme a substituição.
+
+VALIDAÇÃO
+- Sintaxe JavaScript dos módulos: aprovada.
+- 19 mapas preservados.
+- 40 treinadores/rangers com campo gender e equipe de 2+ Pokémon.
+- Distribuição: 20 female / 20 male.
+- Todos os IDs de sprite usados existem na biblioteca local.
+- Coordenadas dos NPCs dentro dos limites dos mapas.
+- ZIP íntegro.
+- Não foi executado playthrough no navegador real; conferir visualmente os personagens nas rotas após instalar.
+
+OBSERVAÇÃO
+A classificação masculino/feminino descreve a apresentação planejada dos NPCs e seus sprites, não uma limitação de quem o jogador pode escolher ou de quem pode batalhar.
