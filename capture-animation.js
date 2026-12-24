@@ -5,7 +5,7 @@ const Capture19=(()=>{
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  async function animate(el,frames,ms){if(reduced())ms= Math.min(ms,80); if(!el.animate){await pause(ms);return;}const a=el.animate(frames,{duration:ms,easing:'ease-in-out',fill:'none'});try{await a.finished}catch{}}
  function sound(kind){Audio222.play(({hit:'ball-hit',shake:'shake',success:'capture',escape:'escape',throw:'throw',land:'ball-land'})[kind]);}
- async function play(success,roll,chance,name){
+ async function play(success,roll,chance,name,ballType='ball'){
   const battle=document.getElementById('battle'),enemy=document.getElementById('enemyimg'),own=document.getElementById('ownimg'),log=document.getElementById('combatlog');
   if(!battle||!enemy||!own)return;
   const prevScroll=battle.scrollTop;let layer;
@@ -14,7 +14,7 @@ const Capture19=(()=>{
    const br=battle.getBoundingClientRect(),er=enemy.getBoundingClientRect(),or=own.getBoundingClientRect();
    const size=Math.max(28,Math.min(52,br.width*.085)),x0=or.left+or.width*.65-br.left,y0=or.top+or.height*.53-br.top,x1=er.left+er.width*.5-br.left,y1=er.top+er.height*.5-br.top,ground=Math.min(br.height-size*.55,er.bottom-br.top-size*.30);
    layer=document.createElement('div');layer.className='capture-layer19';layer.setAttribute('aria-hidden','true');
-   const ball=document.createElement('div');ball.className='capture-ball19';ball.style.width=ball.style.height=size+'px';ball.innerHTML='<span class="ball-glint19"></span><span class="ball-latch19"></span>';layer.append(ball);battle.append(layer);const original=typeof RomArt14!=='undefined'&&RomArt14.pack?.itemIcons?.ball;if(typeof original==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(original)&&original.length<30000){const native=document.createElement('img');native.className='capture-native22';native.src=original;native.alt='';ball.append(native);ball.classList.add('capture-native-ball22');}
+   const ball=document.createElement('div');ball.className='capture-ball19';ball.style.width=ball.style.height=size+'px';ball.innerHTML='<span class="ball-glint19"></span><span class="ball-latch19"></span>';layer.append(ball);battle.append(layer);const original=ballType==='ball'&&typeof RomArt14!=='undefined'&&RomArt14.pack?.itemIcons?.ball;if(ballType!=='ball'){const im=document.createElement('img');im.className='capture-native22';im.src=itemIcon18(ballType);im.alt='';ball.append(im);ball.classList.add('capture-native-ball22');}if(typeof original==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(original)&&original.length<30000){const native=document.createElement('img');native.className='capture-native22';native.src=original;native.alt='';ball.append(native);ball.classList.add('capture-native-ball22');}
    const at=(x,y)=>{ball.style.left=x+'px';ball.style.top=y+'px'};at(x0,y0);
    const t=(x,y,r=0,scale=1)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${scale})`;
    // The ball travels in an arc from the player's side to the wild Pokémon.

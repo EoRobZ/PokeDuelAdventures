@@ -1,7 +1,7 @@
 'use strict';
 // Pokémon Laços • Capítulo I. The world graph, map ecology and story checkpoints are data-driven.
 const Chapter20=(()=>{
- const names=['Vila Aurora','Rota 01 — Alvorada','Rota 02 — Bosque Verde','Rota 03 — Lago Sereno','Rota 04 — Vale Rochoso','Rota 05 — Pedra Alta','Cidade Granito'];
+ const names=['Vila Aurora','Rota 01 — Alvorada','Rota 02 — Bosque Verde','Rota 03 — Lago Sereno','Rota 04 — Vale Rochoso','Rota 05 — Pedra Alta','Cidade Granito','Rota 06 — Desfiladeiro','Rota 07 — Rio dos Ecos','Rota 08 — Costa Serena','Costa Celeste'];
  const buildings=[
  {map:0,x:7,y:10,id:'home',name:'Sua casa',service:'Entrar',art:'home',box:[6,5,5,5]},
  {map:0,x:21,y:10,id:'rivalHome',name:'Casa do rival',service:'Conversar',art:'home',box:[20,5,5,5]},
@@ -12,36 +12,47 @@ const Chapter20=(()=>{
  {map:6,x:22,y:18,id:'training',name:'Central de Treinamento',service:'Iniciar treinamento',art:'home',box:[20,14,5,4]},
  {map:6,x:7,y:10,id:'center',name:'Centro Pokémon de Granito',service:'Recuperar equipe',art:'heal',box:[5,5,5,5]},
  {map:6,x:15,y:10,id:'shop',name:'Mercado de Granito',service:'Abrir loja',art:'shop',box:[13,6,4,4]},
- {map:6,x:30,y:15,id:'gym',name:'Ginásio do Brock',service:'Desafiar Brock',art:'gym',box:[27,10,6,5]}
+ {map:6,x:30,y:15,id:'gym',name:'Ginásio do Brock',service:'Desafiar Brock',art:'gym',box:[27,10,6,5]},
+ {map:10,x:7,y:10,id:'center',name:'Centro Pokémon de Celeste',service:'Recuperar equipe',art:'heal',box:[5,5,5,5]},
+ {map:10,x:15,y:10,id:'shop',name:'Mercado de Celeste',service:'Abrir loja',art:'shop',box:[13,6,4,4]},
+ {map:10,x:22,y:18,id:'training',name:'Central de Treinamento',service:'Iniciar treinamento',art:'home',box:[20,14,5,4]},
+ {map:10,x:30,y:15,id:'gym',name:'Ginásio da Misty',service:'Desafiar Misty',art:'gym',box:[27,10,6,5]}
  ];
  const n=(x,y,name,kind,actor,extra={})=>({x,y,name,kind,actor,color:'#e4c18d',...extra});
  const people=[
  [n(9,11,'Moradora','talk',25,{text:'Dizem que Pokémon estão desaparecendo. Você ouviu o jornal?' }),n(29,18,'Pesquisador','talk',56,{text:'O Professor Carvalho está no laboratório.'})],
  [n(12,7,'Lia','trainer',22,{key:'lia',id:'p019',lv:4}),n(23,10,'Caminhante','talk',25,{text:'Se tiver dificuldades, volte à vila para recuperar seus Pokémon.'})],
  [n(10,10,'Caio','trainer',23,{key:'caio',id:'p013',lv:6}),n(19,7,'Ravi','ranger',56,{key:'ravi',id:'p021',lv:6})],
- [n(11,7,'Marina','trainer',25,{key:'marina',id:'p060',lv:8}),n(22,10,'Pescador','talk',56,{text:'Os Pokémon de água podem ser uma grande ajuda contra Brock.'}),n(5,10,'Enfermeira','heal',64)],
+ [n(11,7,'Marina','trainer',25,{key:'marina',id:'p060',lv:8}),n(22,9,'Pescador','talk',56,{text:'Os Pokémon de água podem ser uma grande ajuda contra Brock.'}),n(5,10,'Enfermeira','heal',64)],
  [n(11,8,'Davi','trainer',23,{key:'davi',id:'p074',lv:10}),n(23,10,'Viajante','talk',25,{text:'Vi sujeitos de uniforme preto perto das rochas. Tinham um R vermelho...'} )],
  [n(10,7,'Nina','trainer',22,{key:'nina',id:'p056',lv:11}),n(22,11,'Téo','trainer',23,{key:'teo',id:'sand',lv:12})],
- [n(11,10,'Morador','talk',25,{text:'Brock é especialista em Pedra. Água e Planta são ótimas opções!' })]
+ [n(11,10,'Morador','talk',25,{text:'Brock é especialista em Pedra. Água e Planta são ótimas opções!' })],
+ [n(12,7,'Rocket','trainer',23,{key:'rocket23',id:'p023',lv:15}),n(21,10,'Viajante','talk',25,{text:'Encontrei Pokébolas vazias perto da passagem. Será que a Rocket sabe de algo?'})],
+ [n(10,7,'Rival','trainer',72,{key:'rival23',id:'p019',lv:17}),n(21,10,'Pescador','talk',56,{text:'O rio leva até Costa Celeste. Tente pescar às margens!'})],
+ [n(10,7,'Nádia','trainer',22,{key:'nadia23',id:'p098',lv:18}),n(13,10,'Enfermeira','heal',64)],
+ [n(11,10,'Moradora','talk',25,{text:'Misty protege nossa cidade. Alguns Pokémon partiram em direção ao mar.'})]
  ];
- function dimensions(m){return m===0||m===6?[40,24]:[30,18]}
+ function dimensions(m){return m===0||m===6||m===10?[40,24]:[30,18]}
  function layout(m){const [w,h]=dimensions(m),a=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>x===0||y===0||x===w-1||y===h-1?'tree':'plain'));
   const r=(x,y,ww,hh,t)=>{for(let j=y;j<y+hh;j++)for(let i=x;i<x+ww;i++)if(a[j]?.[i]!==undefined)a[j][i]=t;};
   if(m===0){r(1,1,38,2,'tree');r(1,3,3,18,'tree');r(36,3,3,6,'tree');r(1,22,38,1,'tree');r(25,3,9,6,'water');r(26,2,7,1,'water');r(4,11,35,2,'path');r(7,10,1,2,'path');r(21,10,1,2,'path');r(9,13,2,8,'path');r(17,13,2,8,'path');r(31,10,2,3,'path');r(31,17,2,3,'path');r(9,20,23,1,'path');r(35,10,5,3,'path');}
-  else if(m===6){r(1,1,38,2,'tree');r(2,3,2,5,'tree');r(19,3,6,6,'water');r(35,4,4,15,'tree');r(3,20,32,3,'tree');r(0,8,5,2,'path');r(4,8,1,4,'path');r(4,11,30,2,'path');r(7,10,1,2,'path');r(15,10,1,2,'path');r(30,13,2,4,'path');}
+  else if(m===6||m===10){r(1,1,38,2,'tree');r(2,3,2,5,'tree');r(19,3,6,6,'water');r(35,4,4,15,'tree');r(3,20,32,3,'tree');r(0,8,5,2,'path');r(4,8,1,4,'path');r(4,11,30,2,'path');r(7,10,1,2,'path');r(15,10,1,2,'path');r(30,13,2,4,'path');if(m===6)r(32,11,8,2,'path');}
   else { // Five distinct route pilots with open, reversible east-west connections.
    if(m===1){r(2,1,8,3,'tree');r(19,1,10,3,'tree');r(2,13,8,4,'tree');r(23,13,6,4,'tree');r(4,4,7,3,'grass');r(17,4,9,3,'grass');r(10,11,9,5,'grass');}
    if(m===2){r(1,1,28,3,'tree');r(1,12,6,5,'tree');r(23,12,6,5,'tree');r(2,5,5,3,'tree');r(12,5,3,2,'tree');r(21,4,7,3,'grass');r(7,4,5,3,'grass');r(8,11,7,5,'grass');r(17,11,5,5,'grass');}
    if(m===3){r(1,1,9,3,'tree');r(15,2,12,5,'water');r(15,4,12,3,'water');r(15,10,12,5,'water');r(14,10,1,5,'grass');r(27,10,2,5,'grass');r(4,4,7,3,'grass');r(6,12,7,4,'grass');r(1,15,4,2,'tree');}
    if(m===4){r(1,1,28,3,'tree');r(1,12,9,5,'tree');r(19,13,10,4,'tree');r(8,4,5,3,'grass');r(19,4,8,3,'grass');r(12,11,6,5,'grass');r(2,5,3,2,'tree');r(25,10,3,2,'tree');}
    if(m===5){r(1,1,7,4,'tree');r(22,1,7,4,'tree');r(1,13,9,4,'tree');r(22,13,7,4,'tree');r(9,2,7,5,'grass');r(17,5,10,2,'grass');r(5,10,6,3,'grass');r(14,11,7,5,'grass');}
+   if(m===7){r(1,1,28,3,'tree');r(1,13,28,4,'tree');r(4,4,6,4,'grass');r(15,4,11,3,'grass');r(12,11,8,2,'grass');}
+   if(m===8){r(1,1,9,3,'tree');r(14,2,12,5,'water');r(14,10,12,6,'water');r(3,4,8,3,'grass');r(3,11,9,5,'grass');r(26,10,3,5,'grass');}
+   if(m===9){r(1,1,28,2,'tree');r(17,3,12,4,'water');r(15,10,14,6,'water');r(4,4,10,3,'grass');r(3,11,10,5,'grass');}
    r(0,8,30,2,'path');r(10,7,2,5,'path');r(20,7,2,5,'path');
   }
   for(const b of buildings.filter(b=>b.map===m)){r(...b.box,'house');r(b.x,b.y,1,1,'path');}
   return a;
  }
  function paintBuildings(c,m){for(const b of buildings.filter(b=>b.map===m)){const [x,y,w,h]=b.box,im=RomArt14.buildings[b.art];if(im){const k=Math.min(w*32/im.width,h*32/im.height),ww=im.width*k,hh=im.height*k;c.drawImage(im,x*32+(w*32-ww)/2,(y+h)*32-hh,ww,hh);if(b.id==='training'){c.fillStyle='#173c35';c.fillRect(x*32+10,y*32+7,w*32-20,20);c.fillStyle='#f4d58b';c.font='bold 12px system-ui';c.textAlign='center';c.fillText('TREINAMENTO',x*32+w*16,y*32+21);}}else{c.fillStyle='#745f47';c.fillRect(x*32+3,y*32+3,w*32-6,h*32-6);c.fillStyle='#ead8aa';c.font='bold 14px system-ui';c.textAlign='center';c.fillText(b.name,x*32+w*16,y*32+h*16);}}}
- function transition(m,x,y){if(m===0&&x===39&&[10,11,12].includes(y))return {map:1,x:1,y:8};if(m>=1&&m<=5&&x===0&&[8,9].includes(y))return m===1?{map:0,x:38,y:11}:{map:m-1,x:28,y:8};if(m>=1&&m<=5&&x===29&&[8,9].includes(y))return m===5?{map:6,x:1,y:8}:{map:m+1,x:1,y:8};if(m===6&&x===0&&[8,9].includes(y))return {map:5,x:28,y:8};return null;}
+ function transition(m,x,y){if(m===0&&x===39&&[10,11,12].includes(y))return {map:1,x:1,y:8};if(m>=1&&m<=5&&x===0&&[8,9].includes(y))return m===1?{map:0,x:38,y:11}:{map:m-1,x:28,y:8};if(m>=1&&m<=5&&x===29&&[8,9].includes(y))return m===5?{map:6,x:1,y:8}:{map:m+1,x:1,y:8};if(m===6&&x===0&&[8,9].includes(y))return {map:5,x:28,y:8};if(m===6&&x===39&&[11,12].includes(y))return {map:7,x:1,y:8};if(m>=7&&m<=9&&x===0&&[8,9].includes(y))return m===7?{map:6,x:38,y:11}:{map:m-1,x:28,y:8};if(m>=7&&m<=9&&x===29&&[8,9].includes(y))return {map:m+1,x:1,y:8};if(m===10&&x===0&&[8,9].includes(y))return {map:9,x:28,y:8};return null;}
  return {names,buildings,people,dimensions,layout,paintBuildings,transition};
 })();
 const Story20=(()=>{
@@ -86,7 +97,7 @@ const Story20=(()=>{
   const hint=({home:'Assista ao jornal e converse com sua mãe antes de partir.',lab:'Visite o laboratório do Professor Carvalho, no lado direito da vila.',choose:'Escolha seu primeiro Pokémon no laboratório.',rival:'Conclua o primeiro duelo com seu rival no laboratório.'})[S.story.stage]||'Receba seu primeiro Pokémon com Carvalho antes de partir.';
   dialogue([['Vila Aurora',hint]]);
  }
- function objective(){return ({home:'Assista ao jornal e fale com sua mãe',lab:'Vá ao laboratório do Professor Carvalho',choose:'Escolha seu primeiro Pokémon',rival:'Enfrente seu rival',depart:'Despeça-se de sua mãe em casa ou siga à saída leste',journey:S.leader?'Primeira insígnia conquistada!':S.map===6?'Desafie Brock no ginásio':'Explore as rotas até Cidade Granito'})[S.story.stage]||'Explore a região';}
+ function objective(){return ({home:'Assista ao jornal e fale com sua mãe',lab:'Vá ao laboratório do Professor Carvalho',choose:'Escolha seu primeiro Pokémon',rival:'Enfrente seu rival',depart:'Despeça-se de sua mãe em casa ou siga à saída leste',journey:S.misty23?'Segunda insígnia conquistada!':S.leader?(S.map===10?'Desafie Misty no ginásio':'Siga para Costa Celeste pela saída leste de Granito'):S.map===6?'Desafie Brock no ginásio':'Explore as rotas até Cidade Granito'})[S.story.stage]||'Explore a região';}
  function renderNative21(){const d=native21();if(!d)return false;const c=$('interior-canvas').getContext('2d'),r=d.room,cw=c.canvas.width,ch=c.canvas.height,k=Math.min(cw/r.w,ch/r.h),ox=(cw-r.w*k)/2,oy=(ch-r.h*k)/2;c.fillStyle='#172726';c.fillRect(0,0,cw,ch);c.imageSmoothingEnabled=false;c.drawImage(r.image,ox,oy,r.w*k,r.h*k);const actor=(id,x,y,dir,walk)=>RomArt14.actor(c,id,ox+(x+.5)*k,oy+(y+1)*k,dir,walk,k/16);const p=RoomMotion203.position(),actors=d.objects.filter(o=>o.actor!=null).map(o=>({...o,id:o.actor,dir:'down',walking:false}));actors.push({...p,id:S.avatar===7?7:0});actors.sort((a,b)=>a.y-b.y).forEach(o=>actor(o.id,o.x,o.y,o.dir,o.walking));const o=nearObject();$('interior-service').disabled=!o;$('interior-hint').textContent=o?(o.type==='tv'?'Interagir · assistir ao jornal':'Interagir · conversar'):room10.id==='bedroom'?'Caminhe até a escada para descer.':room10.id==='home'?'Aproxime-se da TV e da sua mãe.':'Aproxime-se de um personagem para conversar.';return true;}
  function render(){if(!room10||!isRoom(room10.id))return;if(renderNative21())return;const d=roomDefs[room10.id],c=$('interior-canvas').getContext('2d'),t=48;const f=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};c.imageSmoothingEnabled=false;f(0,0,576,336,'#162b30');f(24,12,528,88,'#9ca9a1');f(24,12,528,7,'#e9d6ae');for(let y=2;y<=6;y++)for(let x=1;x<=10;x++){f(x*t,y*t,t,t,(x+y)%2?'#c6b58f':'#dac9a3');f(x*t,y*t+46,t,2,'#ad9879');}
  const lab=room10.id==='lab';if(lab){f(48,99,480,235,'#b9d4c8');for(let y=2;y<=6;y++)for(let x=1;x<=10;x++)f(x*t,y*t+46,t,2,'#a2b9ab');}

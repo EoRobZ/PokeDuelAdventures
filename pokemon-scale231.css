@@ -1,0 +1,8 @@
+/* Same ground anchor for all sizes; do not touch transform (horizontal mirroring). */
+#battle #ownimg,#battle #enemyimg{--scale231:1;--base-w231:33%;--base-h231:40%;width:calc(var(--base-w231)*var(--scale231));height:min(calc(var(--base-h231)*var(--scale231)),54%);left:calc(26% - var(--base-w231)*var(--scale231)/2);bottom:19%;object-fit:contain;object-position:center bottom}
+#battle #enemyimg{--base-w231:30%;--base-h231:33%;left:calc(74.5% - var(--base-w231)*var(--scale231)/2);bottom:36%;height:min(calc(var(--base-h231)*var(--scale231)),42%)}
+#battle .battle-shadow22{--scale231:1;width:calc(20%*var(--scale231));left:calc(26% - 10%*var(--scale231))}
+#battle .battle-shadow22.enemy22{width:calc(19%*var(--scale231));left:calc(74.5% - 9.5%*var(--scale231))}
+.wild-pokemon{transform:translate(-50%,-100%)}
+.wild-pokemon img{object-position:center bottom}
+@media(max-width:760px){#battle #ownimg{--base-w231:33%;--base-h231:36%;height:min(calc(var(--base-h231)*var(--scale231)),46%)}#battle #enemyimg{--base-w231:30%;--base-h231:29%;height:min(calc(var(--base-h231)*var(--scale231)),37%)}}
