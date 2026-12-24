@@ -1,6 +1,6 @@
 'use strict';
 // Alpha 0.6 — encontros visíveis. O relógio corre apenas na exploração.
-const WILD_MAP={perHabitat:2,minLife:18000,maxLife:28000,respawnMin:2200,respawnMax:4500,fade:1500,moveMin:1800,moveMax:3900,moveDuration:360};
+const WILD_MAP={perHabitat:2,minLife:18000,maxLife:28000,shinyMinLife:65000,shinyMaxLife:95000,respawnMin:2200,respawnMax:4500,fade:1500,moveMin:1800,moveMax:3900,moveDuration:360};
 const wildSpawns=new Map(),wildSlots=[],wildTiles=new Map();
 let wildClock=0,wildLast=0;
 function wildRange(min,max){return min+Math.random()*(max-min)}
@@ -31,7 +31,7 @@ function createWild(slot){
  const name=document.createElement('span');name.className='wild-name';name.textContent=species[enc.id].name;
  el.append(image,name);$('wild-layer').append(el);facePokemon(image,x<S.x?'right':'left');setSprite(image,enc.id);
  const spawn={...enc,size23:PokemonScale231.randomSize(),shiny:Math.random()<shinyChance(S.mode),x,y,key,el,slot,expires:wildClock+wildRange(WILD_MAP.minLife,WILD_MAP.maxLife),nextMove:wildClock+wildRange(WILD_MAP.moveMin,WILD_MAP.moveMax),previous:null,movedAt:0};
- PokemonScale231.wild(el,spawn,W,H);if(spawn.shiny){el.classList.add('shiny-sprite');name.textContent='✦ '+name.textContent;setSprite(image,enc.id);}slot.spawn=spawn;wildSpawns.set(key,spawn);
+ PokemonScale231.wild(el,spawn,W,H);if(spawn.shiny){spawn.expires=wildClock+wildRange(WILD_MAP.shinyMinLife,WILD_MAP.shinyMaxLife);el.classList.add('shiny-sprite');name.textContent='✦ '+name.textContent;const mark=document.createElement('span');mark.className='shiny-mark246';mark.setAttribute('aria-hidden','true');mark.textContent='✦';const sparks=document.createElement('span');sparks.className='shiny-sparks246';sparks.setAttribute('aria-hidden','true');sparks.innerHTML='<i>✧</i><i>✦</i><i>✧</i>';el.append(mark,sparks);setSprite(image,enc.id);}slot.spawn=spawn;wildSpawns.set(key,spawn);
 }
 function removeWild(spawn){
  if(wildSpawns.get(spawn.key)!==spawn)return;
