@@ -10,7 +10,10 @@ const RomArt14=(()=>{
  // Repair older cached/exported libraries from the complete original city map.
  if(p.buildingLayout!==3){const city=(p.extraMaps||[]).find(q=>q.name==='Viridian City'&&q.w===48&&q.h===40);if(city){try{const source=await readImage(city.png);if(source.width===city.w*16&&source.height===city.h*16)p={...p,buildings:{...p.buildings,...FireRed14.buildingsFromCity(source)},buildingLayout:3};}catch{}}}
  for(const [id,src] of Object.entries(p.buildings||{})){try{bs[id]=await readImage(src,300000)}catch{}}
- for(const q of p.extraMaps||[]){if(!['Centro Pokémon','Loja Pokémon','Ginásio'].includes(q.name))continue;try{const i=await readImage(q.png);if(i.width!==q.w*16||i.height!==q.h*16)continue;rs[q.name]={...q,image:i};}catch{}}
+ // Crop entire native buildings from the already installed Pallet Town preview, locally.
+ const pallet=p.previews.find(q=>q.name==='Pallet Town'&&q.w===24&&q.h===20);if(pallet){try{const source=await readImage(pallet.png);for(const [id,x,y,w,h] of [['home',80,56,80,72],['lab',208,152,112,72]]){const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d');cx.drawImage(source,x,y,w,h,0,0,w,h);const d=cx.getImageData(0,0,w,h),seen=new Uint8Array(w*h),queue=[];const add=(X,Y)=>{if(X<0||Y<0||X>=w||Y>=h)return;const i=Y*w+X,k=i*4;if(seen[i])return;seen[i]=1;const r=d.data[k],g=d.data[k+1],b=d.data[k+2];if(g>r+12&&g>b+5&&g>90){d.data[k+3]=0;queue.push(i);}};for(let X=0;X<w;X++){add(X,0);add(X,h-1);}for(let Y=0;Y<h;Y++){add(0,Y);add(w-1,Y);}for(let i=0;i<queue.length;i++){const X=queue[i]%w,Y=Math.floor(queue[i]/w);add(X-1,Y);add(X+1,Y);add(X,Y-1);add(X,Y+1);}cx.putImageData(d,0,0);bs[id]=c;}}catch(e){console.warn('Casas de Aurora:',e.message);}}
+ 
+ for(const q of p.extraMaps||[]){if(!['Centro Pokémon','Loja Pokémon','Ginásio','Casa Aurora — térreo','Casa Aurora — quarto','Casa do rival','Laboratório Carvalho'].includes(q.name))continue;try{const i=await readImage(q.png);if(i.width!==q.w*16||i.height!==q.h*16)continue;rs[q.name]={...q,image:i};}catch{}}
  await Promise.all(Object.entries(p.monsters||{}).map(async ([id,src])=>{if(!/^[0-9]+$/.test(id)||+id<1||+id>151)return;try{const i=await readImage(src,100000);if(i.width!==256||i.height!==64)return;const frames=[];const c=document.createElement('canvas');c.width=c.height=64;const cx=c.getContext('2d');for(let j=0;j<4;j++){cx.clearRect(0,0,64,64);cx.drawImage(i,j*64,0,64,64,0,0,64,64);frames.push(c.toDataURL('image/png'));}ms[id]=frames;}catch{}}));
  pack=p;image=im;tree=tr;characters=cs;buildings=bs;rooms=rs;monsters=ms;on=true;return true;}
  function db15(){return new Promise((resolve,reject)=>{try{const req=indexedDB.open('vale-firered-library',1);req.onupgradeneeded=()=>req.result.createObjectStore('art');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Armazenamento bloqueado'));}catch(e){reject(e)}})}
@@ -19,7 +22,8 @@ const RomArt14=(()=>{
  // A bundled library can be used on a fresh browser, including file:// and GitHub Pages.
  const ready=(async()=>{const installed=window.VALE_FIRERED_LIBRARY;delete window.VALE_FIRERED_LIBRARY;let saved=null;try{saved=await Promise.race([cache15(),new Promise(resolve=>setTimeout(()=>resolve(null),installed?1200:6000))])}catch{}if(!saved){try{const old=getStore(STORE);if(old)saved=JSON.parse(old)}catch{}}
   const complete=p=>p&&Object.keys(p.monsters||{}).length>=151&&Object.keys(p.characters||{}).length>=80;
- const candidates=complete(saved)?[[saved,'cache'],[installed,'installed']]:[[installed,'installed'],[saved,'cache']];
+ const expanded=p=>p?.extraMaps?.some(q=>q.name==='Casa Aurora — quarto');
+ const candidates=expanded(installed)&&!expanded(saved)?[[installed,'installed'],[saved,'cache']]:complete(saved)?[[saved,'cache'],[installed,'installed']]:[[installed,'installed'],[saved,'cache']];
  for(const [p,from] of candidates){if(!p)continue;try{await load(p);origin=from;return;}catch(e){console.warn('Biblioteca FireRed indisponível:',from,e.message);}}
  pack=null;image=null;origin='none';})();
  function installationSource(){return origin;}

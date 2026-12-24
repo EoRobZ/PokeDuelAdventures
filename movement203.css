@@ -1,0 +1,9 @@
+/* 0.20.3 — gameplay controls, not browser gestures. Keep page scroll and zoom elsewhere. */
+.world,#interior,.world *:not(input):not(select):not(textarea),#interior *:not(input):not(select):not(textarea){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.dpad19,.dpad19 *,.action-side19,.action-side19 *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dpad19{position:relative;border-radius:50%;background:radial-gradient(circle,#263f42 0%,#20373c 48%,#162c30 70%,transparent 72%);overscroll-behavior:contain}
+.dpad19 .pad-center19{transform:translate(var(--stick-x203,0px),var(--stick-y203,0px));transition:transform .06s linear;z-index:1;background:#324c49;border:1px solid #82917c;box-shadow:0 2px 5px #0004}
+.dpad19 button{cursor:pointer;z-index:0}.dpad19 button.held19{background:#d4ad63;color:#172b30}
+@media (max-width:760px),(pointer:coarse){.controls19 .dpad19,.dpad19{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:3px}.controls19 .action-side19{min-width:90px}.action-primary19{min-height:76px!important}}
+@media(orientation:landscape) and (max-height:550px) and (pointer:coarse){body:not(:has(#battle:not([hidden]))) #world-dpad19{grid-template-columns:repeat(3,35px);grid-template-rows:repeat(3,39px);gap:2px}}
+@media(prefers-reduced-motion:no-preference){#companion-layer16{transition-duration:.115s}}

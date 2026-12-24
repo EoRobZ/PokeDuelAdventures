@@ -16,7 +16,7 @@ const FireRed14=(()=>{
  const cells=Array.from({length:w*h},(_,i)=>{const e=u16(grid+i*2),tile=metatile(e&1023);return {id:tile.id,collision:(e>>10)&3,elevation:e>>12};});return {name:spec.name,w,h,cells,cache};}
  const decoded=maps.map(readMap);decoded.source=REVISIONS[a[0xbc]].source;
  // Additional maps and interiors are enabled only for the verified BPRE revision 1.
- if(a[0xbc]===1){const interiorBank=ptr(0x352724+8);decoded.extra=[{name:'Viridian City',index:1},{name:'Pewter City',index:2},{name:'Route 2',index:20},{name:'Route 3',index:21},{name:'Centro Pokémon',bank:interiorBank,index:4},{name:'Loja Pokémon',bank:interiorBank,index:3},{name:'Ginásio',bank:ptr(0x352724+12),index:2}].map(readMap);
+ if(a[0xbc]===1){const interiorBank=ptr(0x352724+8);decoded.extra=[{name:'Viridian City',index:1},{name:'Pewter City',index:2},{name:'Route 2',index:20},{name:'Route 3',index:21},{name:'Centro Pokémon',bank:interiorBank,index:4},{name:'Loja Pokémon',bank:interiorBank,index:3},{name:'Ginásio',bank:ptr(0x352724+12),index:2},{name:'Casa Aurora — térreo',bank:ptr(0x352724+4),index:0},{name:'Casa Aurora — quarto',bank:ptr(0x352724+4),index:1},{name:'Casa do rival',bank:ptr(0x352724+4),index:2},{name:'Laboratório Carvalho',bank:ptr(0x352724+4),index:3}].map(readMap);
  const pal=new Map();for(let o=0x3a51c8;o<0x3a5258;o+=8)pal.set(u16(o+4),ptr(o));decoded.characters={};
  // Explicit IDs from the documented object-event table; frame pointers and sizes are verified.
  const ids=[0,7,16,17,18,19,20,22,23,25,29,32,35,39,40,41,42,49,50,54,55,56,57,60,61,64,68,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,91,92,95,96,97,102,103,104,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135];

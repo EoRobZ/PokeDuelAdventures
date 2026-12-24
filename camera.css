@@ -1,0 +1,21 @@
+/* 0.20.2 — camera only transforms world art and its matching sprite layers. */
+.world-tools202{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}
+#camera-tools202{display:flex;align-items:center;gap:3px;flex:none;border:1px solid #81927b;border-radius:9px;padding:3px;background:#142b2f}
+#camera-tools202 button{min-width:38px;min-height:36px;padding:3px 8px;border:1px solid #7f957b;border-radius:6px;background:#2b4747;color:#fff0cb;font-weight:800;font-size:21px;line-height:1;touch-action:manipulation}
+#camera-tools202 button:disabled{opacity:.35;cursor:default}
+#camera-tools202 #zoom-reset202{min-width:53px;font-size:12px;font-variant-numeric:tabular-nums;color:#f3d99e}
+.world:has(#battle:not([hidden])) #camera-tools202{display:none}
+#camera-window202{position:relative;width:100%;aspect-ratio:var(--map-ratio202,5/3);overflow:hidden;isolation:isolate;background:#234837}
+#camera-stage202{position:absolute;left:0;top:0;width:100%;aspect-ratio:var(--map-ratio202,5/3);transform-origin:0 0;will-change:transform}
+#camera-stage202 #map,.map-expanded #camera-stage202 #map{display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:fill;image-rendering:pixelated}
+@media(max-width:760px),(pointer:coarse){
+ .worldhead{gap:8px;flex-wrap:wrap}
+ .world-tools202{gap:6px;margin-left:auto}
+ #camera-tools202 button{min-width:44px;min-height:42px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .world:not(:has(#battle:not([hidden]))) #camera-window202[data-zoomed="true"]{aspect-ratio:4/3}
+}
+@media(orientation:landscape) and (max-height:550px) and (pointer:coarse){
+ #camera-tools202 button{min-height:32px;min-width:38px}
+}

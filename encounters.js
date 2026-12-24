@@ -3,22 +3,15 @@
 // As chaves 0 e 1 são os IDs internos dos mapas 01 e 02.
 const byNumber=Object.fromEntries(Object.entries(species).map(([id,d])=>[d.num,id]));
 const encounterAreas=Object.freeze({
- 0:{
-  'Vila Aurora':{common:[16,19,10],uncommon:[13,21],rare:[35,39],levels:[2,4]},
-  'Trilha Verde':{common:[10,13,16,19],uncommon:[23,29,32],rare:[25,56],levels:[3,5]},
-  'Bosque dos Ecos':{common:[10,13,43,69],uncommon:[46,48],rare:[25,29],levels:[4,6]},
-  'Trilha Rochosa':{common:[27,74],uncommon:[50,41],rare:[104],levels:[4,6]},
-  'Lago Sereno':{common:[54,60,129],uncommon:[118,98],rare:[79],levels:[3,6]}
- },
- 1:{
-  'Trilha Verde':{common:[21,23,29,32],uncommon:[52,56,58],rare:[37,63],levels:[6,9]},
-  'Bosque dos Ecos':{common:[43,46,48,69],uncommon:[102,114],rare:[11,14,25],levels:[7,10]},
-  'Trilha Rochosa':{common:[27,50,74],uncommon:[41,66,104],rare:[95,111],levels:[8,12]}
- }
+ 1:{'Rota 01 — Alvorada':{common:[16,19,10,13],uncommon:[21],rare:[29,32],levels:[2,4]}},
+ 2:{'Rota 02 — Bosque Verde':{common:[10,13,43],uncommon:[46,48],rare:[25],levels:[4,6]}},
+ 3:{'Rota 03 — Lago Sereno':{common:[129,60,21],uncommon:[54,69],rare:[98],levels:[5,8]}},
+ 4:{'Rota 04 — Vale Rochoso':{common:[74,41,27],uncommon:[50,66],rare:[104],levels:[7,10]}},
+ 5:{'Rota 05 — Pedra Alta':{common:[74,56,21],uncommon:[29,32,23],rare:[95],levels:[9,12]}}
 });
 // Pesos independentes de shiny. Evoluções intermediárias selecionadas apenas no mapa 02.
 const encounterWeights=[['common',75],['uncommon',22],['rare',3]];
-const reservedEncounterSpecies=new Set([144,145,146,150,151]);
+const reservedEncounterSpecies=new Set([144,145,146,149,150,151]);
 function encounterArea(map,habitat){return encounterAreas[map]?.[habitat]??null;}
 function validWildEncounter(map,habitat,id,lv){
  const a=encounterArea(map,habitat),n=species[id]?.num;
