@@ -26,6 +26,8 @@ const FireRed14=(()=>{
  // Header pointers are available in both supported English revisions.
  decoded.monsters={};const front=ptr(0x128),back=ptr(0x12c),normal=ptr(0x130),shiny=ptr(0x134);
  for(let id=1;id<=151;id++){const pixels=[lz(a,ptr(front+id*8)),lz(a,ptr(back+id*8))],pals=[lz(a,ptr(normal+id*8)),lz(a,ptr(shiny+id*8))];if(pixels.some(q=>q.length<2048)||pals.some(q=>q.length!==32))throw Error('Sprite Pokémon incompatível: '+id);const frames=[];for(let mode=0;mode<4;mode++){const pix=pixels[mode%2],pal=pals[mode>>1],rgba=new Uint8ClampedArray(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const tile=(y>>3)*8+(x>>3),b=pix[tile*32+(y&7)*4+((x&7)>>1)],i=(b>>((x&1)*4))&15;if(!i)continue;const rgb=pal[i*2]|pal[i*2+1]<<8,k=(y*64+x)*4;rgba[k]=Math.round((rgb&31)*255/31);rgba[k+1]=Math.round((rgb>>5&31)*255/31);rgba[k+2]=Math.round((rgb>>10&31)*255/31);rgba[k+3]=255;}frames.push(rgba);}decoded.monsters[id]=frames;}
+ decoded.itemIcons={};const itemTable=a[0xbc]===1?0x3d4304:0x3d4294;
+ for(const [key,id] of Object.entries({ball:4,potion:13,moon:94,fire:95,thunder:96,water:97,leaf:98})){try{const raw=lz(a,ptr(itemTable+id*8)),pal=lz(a,ptr(itemTable+id*8+4));if(raw.length!==288||pal.length!==32)continue;const pixels=new Uint8ClampedArray(24*24*4);for(let y=0;y<24;y++)for(let x=0;x<24;x++){const t=(y>>3)*3+(x>>3),b=raw[t*32+(y&7)*4+((x&7)>>1)],i=(b>>((x&1)*4))&15;if(!i)continue;const rgb=pal[i*2]|pal[i*2+1]<<8,k=(y*24+x)*4;pixels.set([Math.round((rgb&31)*255/31),Math.round((rgb>>5&31)*255/31),Math.round((rgb>>10&31)*255/31),255],k);}decoded.itemIcons[key]=pixels;}catch{}}
  return decoded;}
  function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c;}
  function tileCanvas(t){let c=canvas(16,16);c.getContext('2d').putImageData(new ImageData(t.pixels,16,16),0,0);return c;}
@@ -47,6 +49,7 @@ const FireRed14=(()=>{
  if(d.name==='Viridian City')Object.assign(buildings,buildingsFromCity(im));}
  for(const [id,s] of Object.entries(decoded.characters||{})){const c=canvas(s.w*s.frames.length,s.h),cx=c.getContext('2d');s.frames.forEach((f,i)=>cx.putImageData(new ImageData(f,s.w,s.h),i*s.w,0));characters[id]={w:s.w,h:s.h,count:s.frames.length,png:c.toDataURL('image/png')};}
  const monsters={};for(const [id,frames] of Object.entries(decoded.monsters||{})){const c=canvas(256,64),cx=c.getContext('2d');frames.forEach((f,i)=>cx.putImageData(new ImageData(f,64,64),i*64,0));monsters[id]=c.toDataURL('image/png');}
- return {version:1,buildingLayout:3,extraMaps,buildings,characters,monsters,source:decoded.source||'BPRE0 / DD88761C',atlas:atlas.toDataURL('image/png'),catalog,roles,variants,previews,nativeTree};}
+ const itemIcons={};for(const [k,rgba] of Object.entries(decoded.itemIcons||{})){const c=canvas(24,24);c.getContext("2d").putImageData(new ImageData(rgba,24,24),0,0);itemIcons[k]=c.toDataURL("image/png");}
+ return {version:1,itemIcons,buildingLayout:3,extraMaps,buildings,characters,monsters,source:decoded.source||'BPRE0 / DD88761C',atlas:atlas.toDataURL('image/png'),catalog,roles,variants,previews,nativeTree};}
  return {verify,decode,buildPack,buildingsFromCity,crc32,lz};
 })();

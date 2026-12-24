@@ -31,6 +31,6 @@ function renderRoom10(){if(!room10)return;if(drawNativeRoom15())return;const can
  sprite(5,1,false);sprite(roomPlayer10.x,roomPlayer10.y,true);
  $('interior-service').disabled=!nearCounter10();$('interior-hint').textContent=nearCounter10()?'Você está diante do balcão. Pressione E para interagir.':'Caminhe até o balcão. Para sair, use o botão ou o tapete da entrada.';
 }
-$('enter-building').onclick=openRoom10;$('interior-exit').onclick=closeRoom10;$('interior-service').onclick=serviceRoom10;document.querySelectorAll('[data-room-dir]').forEach(b=>b.onclick=()=>stepRoom10(...b.dataset.roomDir.split(',').map(Number)));
+$('enter-building').onclick=openRoom10;$('interior-exit').onclick=closeRoom10;$('interior-service').onclick=serviceRoom10;
 window.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;const k=e.key.toLowerCase();if(!$('interior').hidden){const d={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(d||k==='e'||k==='escape'){e.preventDefault();e.stopImmediatePropagation();if(d)stepRoom10(...d);else if(k==='e'&&!e.repeat)serviceRoom10();else if(k==='escape')closeRoom10();}}else if(k==='r'&&!e.repeat&&!$('enter-building').hidden){e.preventDefault();openRoom10()}},true);
 updateInteriorEntry();

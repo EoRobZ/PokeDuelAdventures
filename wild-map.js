@@ -7,7 +7,7 @@ function wildRange(min,max){return min+Math.random()*(max-min)}
 function wildExploring(){return S.mode==='free'&&!B&&$('starter').hidden&&$('evolution').hidden&&S.team.length>0&&$('rpg-overlay').hidden&&$('interior').hidden&&!document.hidden}
 function resetWildMap(){
  wildSpawns.clear();wildSlots.length=0;wildTiles.clear();$('wild-layer').replaceChildren();wildClock=0;
- for(const habitat of Object.keys(habitats)){
+ for(const habitat of Object.keys(encounterAreas[S.map]||{})){
   const cells=[];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(terrain[y][x]==='grass'&&pass(x,y)&&zone(x,y)===habitat)cells.push({x,y});
   wildTiles.set(habitat,cells);
@@ -24,7 +24,8 @@ function occupiedWild(x,y){return wildSpawns.has(`${x},${y}`)||[...wildSpawns.va
 function createWild(slot){
  const cells=(wildTiles.get(slot.habitat)||[]).filter(({x,y})=>!(x===S.x&&y===S.y)&&!occupiedWild(x,y));
  if(!cells.length){slot.readyAt=wildClock+1000;return}
- const {x,y}=cells[Math.floor(Math.random()*cells.length)],enc=rollWild(slot.habitat,active().lv),key=`${x},${y}`;
+ const {x,y}=cells[Math.floor(Math.random()*cells.length)],enc=rollWild(S.map,slot.habitat),key=`${x},${y}`;
+ if(!enc){slot.readyAt=wildClock+1000;return;}
  const el=document.createElement('div');el.className='wild-pokemon';el.style.left=`${(x+.5)/W*100}%`;el.style.top=`${(y+.5)/H*100}%`;el.dataset.id=enc.id;el.dataset.tile=key;
  const image=document.createElement('img');image.dataset.pokemon=enc.id;image.alt=species[enc.id].name;image.draggable=false;
  const name=document.createElement('span');name.className='wild-name';name.textContent=species[enc.id].name;
@@ -62,6 +63,7 @@ function tickWildMap(now){
 }
 function touchWild(x,y){
  const spawn=wildSpawns.get(`${x},${y}`)||[...wildSpawns.values()].find(s=>s.previous?.x===x&&s.previous?.y===y&&wildClock-s.movedAt<WILD_MAP.moveDuration);if(!spawn||spawn.expires<=wildClock)return false;
+ if(!validWildEncounter(S.map,zone(x,y),spawn.id,spawn.lv)){removeWild(spawn);return false;}
  start(spawn.id,spawn.lv,'wild',spawn.shiny);
  if(!B)return false;
  removeWild(spawn);$('wild-layer').hidden=true;return true;
