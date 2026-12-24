@@ -1,7 +1,7 @@
 'use strict';
 // Pokémon Laços • Capítulo I. The world graph, map ecology and story checkpoints are data-driven.
 const Chapter20=(()=>{
- const names=['Vila Aurora','Rota 01 — Alvorada','Rota 02 — Bosque Verde','Rota 03 — Lago Sereno','Rota 04 — Vale Rochoso','Rota 05 — Pedra Alta','Cidade Granito','Rota 06 — Desfiladeiro','Rota 07 — Rio dos Ecos','Rota 08 — Costa Serena','Costa Celeste'];
+ const names=['Vila Aurora','Rota 01 — Alvorada','Rota 02 — Bosque Verde','Rota 03 — Lago Sereno','Rota 04 — Vale Rochoso','Rota 05 — Pedra Alta','Cidade Granito','Rota 06 — Desfiladeiro','Rota 07 — Rio dos Ecos','Rota 08 — Costa Serena','Costa Celeste','Porto dos Ecos','Jardins de Celadon','Vila das Brumas','Cidade Âmbar','Ilha Vulcânica','Cidade Silenciosa'];
  const buildings=[
  {map:0,x:7,y:10,id:'home',name:'Sua casa',service:'Entrar',art:'home',box:[6,5,5,5]},
  {map:0,x:21,y:10,id:'rivalHome',name:'Casa do rival',service:'Conversar',art:'home',box:[20,5,5,5]},
@@ -16,7 +16,31 @@ const Chapter20=(()=>{
  {map:10,x:7,y:10,id:'center',name:'Centro Pokémon de Celeste',service:'Recuperar equipe',art:'heal',box:[5,5,5,5]},
  {map:10,x:26,y:8,id:'shop',name:'Mercado de Celeste',service:'Abrir loja',art:'shop',box:[24,4,4,4]},
  {map:10,x:22,y:18,id:'training',name:'Central de Treinamento',service:'Iniciar treinamento',art:'home',box:[20,14,5,4]},
- {map:10,x:31,y:20,id:'gym',name:'Ginásio da Misty',service:'Desafiar Misty',art:'gym',box:[28,15,6,5]}
+ {map:10,x:31,y:20,id:'gym',name:'Ginásio da Misty',service:'Desafiar Misty',art:'gym',box:[28,15,6,5]},
+ {map:11,x:7,y:7,id:'center',name:'Centro Pokémon do Porto',service:'Recuperar equipe',art:'heal',box:[4,3,6,5]},
+ {map:11,x:16,y:23,id:'shop',name:'Mercado do Porto',service:'Abrir loja',art:'shop',box:[13,19,5,4]},
+ {map:11,x:34,y:18,id:'gym',name:'Ginásio Elétrico',service:'Desafiar Lt. Surge',art:'gym',box:[31,12,7,6]},
+ {map:11,x:39,y:5,id:'lighthouse',name:'Farol dos Ecos',service:'Investigar o farol',art:'home',box:[36,1,6,5]},
+ {map:12,x:7,y:7,id:'center',name:'Centro Pokémon de Celadon',service:'Recuperar equipe',art:'heal',box:[4,3,6,5]},
+ {map:12,x:17,y:25,id:'shop',name:'Mercado de Celadon',service:'Abrir loja',art:'shop',box:[14,21,5,4]},
+ {map:12,x:39,y:20,id:'gym',name:'Ginásio de Erika',service:'Desafiar Erika',art:'gym',box:[35,14,7,6]},
+ {map:12,x:25,y:5,id:'greenhouse',name:'Estufa dos Jardins',service:'Investigar a estufa',art:'home',box:[21,1,8,5]},
+ {map:13,x:7,y:7,id:'center',name:'Centro Pokémon das Brumas',service:'Recuperar equipe',art:'heal',box:[4,3,6,5]},
+ {map:13,x:16,y:25,id:'shop',name:'Armazém das Brumas',service:'Abrir loja',art:'shop',box:[13,21,5,4]},
+ {map:13,x:25,y:5,id:'tower',name:'Torre dos Ecos',service:'Investigar a torre',art:'home',box:[21,1,8,5]},
+ {map:13,x:39,y:20,id:'gym',name:'Ginásio de Koga',service:'Desafiar Koga',art:'gym',box:[35,14,7,6]},
+ {map:14,x:7,y:7,id:'center',name:'Centro Pokémon Âmbar',service:'Recuperar equipe',art:'heal',box:[4,3,6,5]},
+ {map:14,x:16,y:27,id:'shop',name:'Mercado Âmbar',service:'Abrir loja',art:'shop',box:[13,23,5,4]},
+ {map:14,x:25,y:5,id:'institute',name:'Instituto Psíquico',service:'Investigar o instituto',art:'lab',box:[21,1,8,5]},
+ {map:14,x:40,y:20,id:'gym',name:'Ginásio de Sabrina',service:'Desafiar Sabrina',art:'gym',box:[36,14,7,6]},
+ {map:15,x:7,y:7,id:'center',name:'Centro Pokémon da Ilha',service:'Recuperar equipe',art:'heal',box:[4,3,6,5]},
+ {map:15,x:16,y:25,id:'shop',name:'Mercado Vulcânico',service:'Abrir loja',art:'shop',box:[13,21,5,4]},
+ {map:15,x:25,y:5,id:'mansion',name:'Mansão Vulcânica',service:'Investigar a mansão',art:'home',box:[21,1,8,5]},
+ {map:15,x:40,y:20,id:'gym',name:'Ginásio de Blaine',service:'Desafiar Blaine',art:'gym',box:[36,14,7,6]},
+ {map:16,x:7,y:7,id:'center',name:'Centro Pokémon Silencioso',service:'Recuperar equipe',art:'heal',box:[4,3,6,5]},
+ {map:16,x:16,y:27,id:'shop',name:'Mercado Central',service:'Abrir loja',art:'shop',box:[13,23,5,4]},
+ {map:16,x:25,y:5,id:'home',name:'Entrada do Quartel Rocket',service:'Investigar o quartel',art:'home',box:[21,1,8,5]},
+ {map:16,x:40,y:20,id:'gym',name:'Ginásio de Giovanni',service:'Desafiar Giovanni',art:'gym',box:[36,14,7,6]}
  ];
  const n=(x,y,name,kind,actor,extra={})=>({x,y,name,kind,actor,color:'#e4c18d',...extra});
  const people=[
@@ -30,7 +54,13 @@ const Chapter20=(()=>{
  [n(12,7,'Rocket','trainer',23,{key:'rocket23',id:'p023',lv:15}),n(21,10,'Viajante','talk',25,{text:'Encontrei Pokébolas vazias perto da passagem. Será que a Rocket sabe de algo?'})],
  [n(10,7,'Rival','trainer',72,{key:'rival23',id:'p019',lv:17}),n(21,10,'Pescador','talk',56,{text:'O rio leva até Costa Celeste. Tente pescar às margens!'})],
  [n(10,7,'Nádia','trainer',22,{key:'nadia23',id:'p098',lv:18}),n(13,10,'Enfermeira','heal',64)],
- [n(11,10,'Moradora','talk',25,{text:'Misty protege nossa cidade. Alguns Pokémon partiram em direção ao mar.'})]
+ [n(11,10,'Moradora','talk',25,{text:'Misty protege nossa cidade. Alguns Pokémon partiram em direção ao mar.'})],
+ [n(12,16,'Marinheiro','talk',56,{text:'O farol apagou duas vezes esta semana. Desde então, os Pokémon elétricos estão inquietos.'}),n(25,8,'Técnica','talk',56,{text:'A energia do porto está sendo desviada. Alguém está levando baterias para o farol.'}),n(28,20,'Recruta Rocket','trainer',23,{key:'rocket-port-01',id:'p023',lv:20}),n(36,12,'Lt. Surge','surge',72,{text:'Antes de enfrentar meu ginásio, prove que sabe proteger sua equipe.'})],
+ [n(11,10,'Jardineira','talk',25,{text:'As flores da estufa começaram a se inclinar todas para o mesmo ponto, mesmo sem vento.'}),n(24,9,'Pesquisadora','talk',56,{text:'Encontramos resíduos de energia psíquica nas raízes. Alguém está coletando amostras durante a noite.'}),n(32,22,'Recruta Rocket','trainer',23,{key:'rocket-garden-01',id:'p023',lv:29}),n(20,24,'Agente Rocket','trainer',23,{key:'rocket-garden-02',id:'p088',lv:30}),n(39,13,'Erika','erika',72,{text:'Meu jardim está inquieto. Antes de uma batalha, quero saber se você respeita os Pokémon e a natureza.'})],
+ [n(10,10,'Morador encapuzado','talk',25,{text:'A torre toca mesmo quando seus sinos estão imóveis. À noite, ouvimos vozes chamando Pokémon pelo nome.'}),n(18,18,'Pesquisadora','talk',56,{text:'A névoa contém partículas semelhantes às encontradas nas amostras de Celadon. A Rocket passou por aqui.'}),n(29,10,'Recruta Rocket','trainer',23,{key:'rocket-mist-01',id:'p109',lv:32}),n(32,22,'Agente Rocket','trainer',23,{key:'rocket-mist-02',id:'p088',lv:33}),n(39,13,'Koga','koga',72,{text:'A névoa revela aquilo que muitos preferem esconder. Mostre-me como você protege seus companheiros.'})],
+ [n(10,10,'Astrônoma','talk',25,{text:'Todas as noites, as estrelas parecem se alinhar sobre o instituto. Alguns dizem ouvir Pokémon chamando por seus antigos treinadores.'}),n(18,20,'Pesquisador Âmbar','talk',56,{text:'Os registros mostram um padrão psíquico recorrente. A origem não está nesta cidade.'}),n(29,9,'Jessie','trainer',22,{key:'rocket-jessie-amber',id:'p109',lv:38}),n(33,12,'James','trainer',23,{key:'rocket-james-amber',id:'p088',lv:38}),n(19,25,'Comandante Rocket','trainer',23,{key:'rocket-commander-amber',id:'p089',lv:40}),n(33,23,'Rival','trainer',72,{key:'rival-amber-01',id:'p026',lv:39}),n(40,13,'Sabrina','sabrina',72,{text:'Você percebe o chamado, não percebe? Antes de lutar, quero saber se consegue escutar sem tentar controlar.'})],
+ [n(10,10,'Guia da Ilha','talk',25,{text:'A Mansão Vulcânica foi fechada depois de um acidente. Luzes ainda aparecem nas janelas à noite.'}),n(18,20,'Pesquisador','talk',56,{text:'O calor subterrâneo está alimentando um transmissor escondido. A Rocket esteve aqui.'}),n(28,9,'Jessie','trainer',22,{key:'rocket-jessie-island',id:'p109',lv:43}),n(33,12,'James','trainer',23,{key:'rocket-james-island',id:'p088',lv:43}),n(19,25,'Cientista Rocket','trainer',23,{key:'rocket-scientist-island',id:'p126',lv:45}),n(33,23,'Rival','trainer',72,{key:'rival-island-01',id:'p026',lv:44}),n(40,13,'Blaine','blaine',72,{text:'O calor testa a resistência. Quero ver se seu vínculo com a equipe é forte o bastante para atravessar as chamas.'})],
+ [n(10,10,'Moradora','talk',25,{text:'A cidade é silenciosa demais. À noite, caminhões entram no antigo centro administrativo.'}),n(18,20,'Ex-funcionário','talk',56,{text:'Giovanni financiava pesquisas sobre ondas psíquicas. O quartel fica sob o prédio central.'}),n(28,9,'Jessie','trainer',22,{key:'rocket-jessie-silent',id:'p109',lv:48}),n(33,12,'James','trainer',23,{key:'rocket-james-silent',id:'p088',lv:48}),n(19,25,'Comandante Rocket','trainer',23,{key:'rocket-commander-silent',id:'p034',lv:50}),n(33,23,'Rival','trainer',72,{key:'rival-silent-01',id:'p026',lv:49}),n(40,13,'Giovanni','giovanni',72,{text:'Você chegou longe demais. A Rocket não será detida por alguém que ainda acredita que laços são mais fortes que poder.'})]
  ];
  for(const [m,coords] of Object.entries(Geography24.npcs))people[m].forEach((n,i)=>{if(coords[i])[n.x,n.y]=coords[i];});
  function dimensions(m){return Geography24.sizes[m];}
@@ -47,7 +77,7 @@ const Story20=(()=>{
  function valid21(d,x,y){return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<d.room.w&&y<d.room.h&&d.room.collision[y*d.room.w+x]===0&&!d.objects.some(o=>o.x===x&&o.y===y);}
  function stair21(id){if(id==='bedroom')room('home',native21('home')?[10,3]:[9,3]);else room('bedroom',native21('bedroom')?[10,3]:[9,3]);}
  let lines=[],after=null,line=0,typing=null,fullText='',typed=false;
- const portraitNames={'Mãe':'mother','Professor Carvalho':'professor','Rival':'rival','Enfermeira':'nurse','Mercador':'merchant','Pesquisador':'researcher','Lia':'lia','Caminhante':'walker','Caio':'caio','Ravi':'ravi','Marina':'marina','Davi':'davi','Nina':'nina','Téo':'teo','Morador':'granito-resident','Rocket':'rocket','Nádia':'nadia','Brock':'brock','Misty':'misty','Instrutor':'instructor','Repórter':'reporter'};
+ const portraitNames={'Mãe':'mother','Professor Carvalho':'professor','Rival':'rival','Enfermeira':'nurse','Mercador':'merchant','Pesquisador':'researcher','Lia':'lia','Caminhante':'walker','Caio':'caio','Ravi':'ravi','Marina':'marina','Davi':'davi','Nina':'nina','Téo':'teo','Morador':'granito-resident','Rocket':'rocket','Nádia':'nadia','Brock':'brock','Misty':'misty','Lt. Surge':'surge','Erika':'erika','Koga':'koga','Sabrina':'sabrina','Blaine':'blaine','Giovanni':'giovanni','Ex-funcionário':'researcher','Moradora':'old-woman','Guia da Ilha':'fisher-river','Astrônoma':'astronomer','Pesquisador Âmbar':'researcher','Comandante Rocket':'rocket','Jessie':'jessie','James':'james','Morador encapuzado':'old-man','Morador':'old-man','Recruta Rocket':'rocket','Agente Rocket':'rocket','Jardineira':'aurora-resident','Agente Rocket':'rocket','Marinheiro':'fisher-river','Técnica':'researcher','Instrutor':'instructor','Repórter':'reporter'};
  function portraitFor(who,explicit){if(explicit)return explicit;if(who.startsWith('Jornal Regional'))return 'anchor';if(who==='Moradora')return room10?.id==='rivalHome'?'neighbor':S.map===10?'celeste-resident':'aurora-resident';if(who==='Pescador')return S.map===8?'fisher-river':'fisher-lake';if(who==='Viajante')return S.map===7?'traveler-canyon':'traveler-rock';return portraitNames[who]||null;}
  function finishText(){clearInterval(typing);typing=null;$('story-text20').textContent=fullText;typed=true;}
 

@@ -1,0 +1,47 @@
+POKÉMON LAÇOS — PATCH CAMPANHA 06
+ILHA VULCÂNICA · BLAINE · TRANSMISSOR ROCKET
+Base obrigatória: Patch Campanha 05 — Cidade Âmbar e Sabrina
+
+CONTEÚDO IMPLEMENTADO
+- 16º mapa: Ilha Vulcânica (48 x 32 tiles), conectado a Cidade Âmbar.
+- A passagem Cidade Âmbar -> Ilha Vulcânica exige a Insígnia Pântano.
+- Centro Pokémon, mercado, Mansão Vulcânica como ponto de interesse e Ginásio de Blaine.
+- Jessie e James retornam com batalhas e diálogos próprios.
+- Cientista Rocket com batalha própria.
+- A operação "island-transmitter" só é registrada após derrotar Jessie, James e o cientista.
+- Encontro com rival, com registro persistente se vencido.
+- Blaine exige a Insígnia Pântano e a conclusão da operação Rocket.
+- Ginásio de Blaine com três etapas:
+  Ponyta Nv. 46, Rapidash Nv. 48 e Magmar Nv. 50.
+- Vitória registra a Insígnia Vulcão no Campaign35 e atualiza o Diário da Jornada.
+- Novo objetivo da campanha orienta o jogador para a oitava insígnia, em Cidade Silenciosa.
+- Saves anteriores preservados; nenhuma insígnia futura é concedida automaticamente.
+
+ARQUIVOS
+- index.html
+- game.js
+- campaign35.js
+- geography24.js
+- chapter20.js
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça backup da pasta com o Patch Campanha 05 aplicado.
+3. Extraia os cinco arquivos na raiz do jogo e substitua os existentes.
+4. Abra index.html e pressione Ctrl+F5.
+
+ROLLBACK
+A pasta rollback contém as versões exatas dos cinco arquivos anteriores ao Patch 06.
+Para reverter, copie os arquivos de rollback para a raiz e confirme a substituição.
+
+VALIDAÇÃO
+- node --check em game.js, campaign35.js, geography24.js e chapter20.js: aprovado.
+- Teste estrutural de 16 mapas e dimensões: aprovado.
+- Teste de conexão Cidade Âmbar -> Ilha Vulcânica: aprovado.
+- Teste de presença de Blaine, Jessie, James, cientista Rocket e rival: aprovado.
+- ZIP validado.
+- Não foi executado playthrough em navegador real; testar visual, colisões, interações, batalhas e salvamento no PC.
+
+LIMITES DESTA ENTREGA
+- Mansão Vulcânica é um ponto de interesse no mapa; interiores, puzzle e laboratório secreto explorável ainda serão implementados numa etapa própria.
+- O transmissor é representado pela cadeia de batalhas Rocket e registro da missão; a cena interna de desligamento ficará para a expansão da Mansão.

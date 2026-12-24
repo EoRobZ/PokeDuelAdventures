@@ -67,6 +67,70 @@ const WorldArt=(()=>{
  function forestEdgeFringe(x,y,P){
   const X=x*T,Y=y*T,v=r(x,y,481);oval(X+16,Y+29,12,4,'#26432f38');for(let i=0;i<3;i++){const px=X+6+i*8+Math.floor(r(x,y,482+i)*3),py=Y+26+Math.floor(r(x,y,491+i)*4);grassBlade(px,py+4,P,.75);}if(v>.55){oval(X+10,Y+18,7,4,P.grass);oval(X+22,Y+16,8,5,P.dark);if(v>.8)blossom(X+16,Y+18,P===palettes[1]?'#c6b9ee':'#f8b8ca');}
  }
+ function treeShadePatch(x,y,P){
+  const X=x*T,Y=y*T,v=r(x,y,571);if(v<.34)return;
+  oval(X+16,Y+22,11,5,'#17312614');
+  if(v>.56)oval(X+11,Y+17,8,4,'#2d533118');
+  if(v>.74){grassBlade(X+11,Y+25,P,.36);if(v>.88)grassBlade(X+20,Y+24,P,.32);}
+ }
+ function meadowDetail(x,y,P){
+  const X=x*T,Y=y*T,v=r(x,y,701);
+  if(v<.28)return;
+  const px=X+5+Math.floor(r(x,y,702)*22),py=Y+17+Math.floor(r(x,y,703)*11);
+  if(v>.94){pebble(px,py,.42);return;}
+  if(v>.86){blossom(px,py,mColor(P));return;}
+  const s=.30+r(x,y,704)*.20;
+  grassBlade(px,py,P,s);
+  if(r(x,y,705)>.58)grassBlade(px+4,py+1,P,s*.82);
+ }
+ function pathWear(x,y,P){
+  const X=x*T,Y=y*T,v=r(x,y,711);
+  for(let k=0;k<5;k++){
+   const px=X+3+Math.floor(r(x,y,712+k)*26),py=Y+3+Math.floor(r(x,y,722+k)*26);
+   const tone=r(x,y,732+k);
+   f(px,py,1+(tone>.72?2:0),1,tone>.84?'#f0d7ae':tone>.52?'#b99b76':'#8d795f');
+  }
+  if(v>.72){
+   const side=r(x,y,741)>.5?5:25,yy=Y+8+Math.floor(r(x,y,742)*16);
+   f(X+side,yy,2,1,P.edge);
+   if(v>.91)f(X+side+2,yy+2,2,1,P.light);
+  }
+ }
+ function mColor(P){return P===palettes[1]?'#e7d5f1':'#f8d18a';}
+ // Larger environmental clusters: composed from existing pixel primitives and
+ // placed deterministically so the scene stays stable between redraws.
+ function meadowCluster(x,y,P){
+  const X=x*T,Y=y*T,v=r(x,y,801);
+  if(v<.22)return;
+  const count=v>.78?3:2;
+  for(let i=0;i<count;i++){
+   const px=X+5+Math.floor(r(x,y,802+i)*22),py=Y+17+Math.floor(r(x,y,812+i)*10);
+   const s=.34+r(x,y,822+i)*.22;
+   grassBlade(px,py,P,s);
+   if(i===0&&v>.67)grassBlade(px+4,py+1,P,s*.82);
+  }
+  if(v>.89)blossom(X+10+Math.floor(r(x,y,833)*14),Y+20+Math.floor(r(x,y,834)*6),mColor(P));
+  else if(v>.82)pebble(X+8+Math.floor(r(x,y,835)*16),Y+25,.5);
+ }
+ function forestFloorShade(x,y,P){
+  const X=x*T,Y=y*T,v=r(x,y,841);
+  oval(X+16,Y+26,13,4,'#1c332b20');
+  if(v>.52)oval(X+9,Y+22,6,3,'#1b382a18');
+  if(v>.74)grassBlade(X+8+Math.floor(r(x,y,842)*15),Y+28,P,.30);
+ }
+ function pathTexture(x,y,P){
+  const X=x*T,Y=y*T,v=r(x,y,851);
+  // A few compressed, irregular soil marks create a worn trail surface.
+  for(let i=0;i<9;i++){
+   const px=X+3+Math.floor(r(x,y,852+i)*26),py=Y+4+Math.floor(r(x,y,862+i)*24);
+   const tone=r(x,y,872+i);
+   f(px,py,tone>.8?3:1,1,tone>.8?'#f2d5a5':tone>.45?'#b79a75':'#9b8264');
+  }
+  if(v>.78){
+   const side=r(x,y,883)>.5?3:27,yy=Y+8+Math.floor(r(x,y,884)*16);
+   f(X+side,yy,2,2,P.edge);
+  }
+ }
  const palettes=[{soil:'#9dca6c',light:'#b4d981',dark:'#88b35c',grass:'#559446',blade:['#36713a','#4c8e3c','#77b94a','#a4d966'],water:'#2388a8',shallow:'#4cb9bc',shore:'#b9d18e',path:'#e5bb83',edge:'#c19b64'}, {soil:'#8fba83',light:'#a9cda0',dark:'#7ba673',grass:'#4c875f',blade:['#32684a','#438553','#68ad6c','#a7cf83'],water:'#286e96',shallow:'#519fb2',shore:'#a9cbb2',path:'#d3ba90',edge:'#b1a17e'}];
  function grassBlade(x,y,pal,s=1){poly([[x-4*s,y-9*s],[x,y-5*s],[x+1*s,y-15*s],[x+4*s,y-6*s],[x+9*s,y-12*s],[x+6*s,y],[x-1*s,y]],pal.blade[0]);poly([[x-4*s,y-8*s],[x,y-4*s],[x+1*s,y-13*s],[x+2*s,y-2*s],[x-1*s,y-1*s]],pal.blade[2]);poly([[x+3*s,y-2*s],[x+8*s,y-11*s],[x+5*s,y-1*s]],pal.blade[3]);}
  function blossom(x,y,color){f(x,y+2,2,5,'#447b46');f(x-3,y,8,3,color);f(x,y-3,2,9,color);f(x,y+1,2,2,'#f0d05f')}
@@ -160,6 +224,27 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
    if(t==='water')for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){if(wet(get(a,x+dx,y+dy)))continue;if(!RomArt14.has('water'))for(let k=0;k<4;k++){const d=2+Math.floor(r(x+dx,y+dy,k+141)*3),q=k*8+1;const col=k%2?'#74c6c6':P.shallow;if(dx)f(X+(dx>0?T-d-2:2),Y+q,d,5,col);else f(X+q,Y+(dy>0?T-d-2:2),5,d,col)}softenWaterEdge(X,Y,dx,dy,P)}
   }
   if(RomArt14.has('water'))for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(get(a,x,y)==='water'&&r(x,y,190)>.84)effects.push({kind:'ripple',x:x*T+7,y:y*T+12,phase:r(x,y,191)*8});
+  // HeartGold water glints: sparse, slow highlights that animate over the existing
+  // water tiles without replacing their texture or changing map/gameplay data.
+  if(typeof HeartGold251!=='undefined'&&HeartGold251.active(m)){
+   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    if(get(a,x,y)!=='water')continue;
+    if(r(x,y,611)>.82){
+     effects.push({kind:'hgRipple',x:x*T+5+Math.floor(r(x,y,612)*18),y:y*T+7+Math.floor(r(x,y,613)*18),phase:r(x,y,614)*6});
+    }
+    if(r(x,y,618)>.94){
+     effects.push({kind:'waterGlint',x:x*T+4+Math.floor(r(x,y,619)*19),y:y*T+5+Math.floor(r(x,y,620)*20),phase:r(x,y,621)*7});
+    }
+    if(r(x,y,622)>.90){
+     effects.push({kind:'waterCurrent',x:x*T+3+Math.floor(r(x,y,623)*18),y:y*T+5+Math.floor(r(x,y,624)*20),phase:r(x,y,625)*7,wide:Math.floor(r(x,y,626)*4)+3});
+    }
+    const shores=[[0,-1],[1,0],[0,1],[-1,0]].filter(([dx,dy])=>['plain','path','grass'].includes(get(a,x+dx,y+dy)));
+    if(shores.length&&r(x,y,615)>.72){
+     const [dx,dy]=shores[Math.floor(r(x,y,616)*shores.length)];
+     effects.push({kind:'shoreFoam',x:x*T+16-dx*11,y:y*T+16-dy*11,phase:r(x,y,617)*8,dir:[dx,dy]});
+    }
+   }
+  }
   const plants=RomArt14.has('grass')?[]:NaturalGrass12.paint(c,a,m);
   for(let i=0;i<plants.length;i+=19){const p=plants[i];effects.push({kind:'grass',x:p.x,y:p.y,phase:r(p.x,p.y,99)*8,pal:P.blade});}
   // Non-blocking, small decoration on selected plain cells, also with imported floor art.
@@ -181,10 +266,105 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
     if(!nearTree||r(x,y,471)<.38)continue;
     forestEdgeFringe(x,y,P);
   }
+  // Small shoreline accents: decorative only, restricted to plain cells beside water.
+  // They do not change map cells, collision, movement, or encounter logic.
+  if(typeof HeartGold251!=='undefined'&&HeartGold251.active(m)){
+   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    if(get(a,x,y)!=='plain')continue;
+    const waterDirs=[[0,-1],[1,0],[0,1],[-1,0]].filter(([dx,dy])=>get(a,x+dx,y+dy)==='water');
+    if(!waterDirs.length)continue;
+    const chance=r(x,y,526);if(chance<.76)continue;
+    const [dx,dy]=waterDirs[Math.floor(r(x,y,527)*waterDirs.length)];
+    const X=x*T+16,Y=y*T+16;
+    const sx=X-dx*10,sy=Y-dy*10;
+    if(chance>.91){pebble(sx+Math.round((r(x,y,528)-.5)*7),sy+Math.round((r(x,y,529)-.5)*5),.48);}
+    else{
+     grassBlade(sx-3,sy+3,P,.48);
+     grassBlade(sx+2,sy+4,P,.42);
+     if(r(x,y,530)>.55)blossom(sx+Math.round((r(x,y,531)-.5)*5),sy+2,m?'#c6b9ee':'#f2d18b');
+    }
+   }
+  }
+  if(typeof HeartGold251!=='undefined'&&HeartGold251.active(m)){
+   // Full environmental composition pass: meadow clusters, woodland shade and worn trails.
+   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    const cell=get(a,x,y);
+    if(cell==='plain'){
+     const dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+     const nearTree=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='tree');
+     const nearPath=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='path');
+     const nearWater=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='water');
+     if(nearTree){if(r(x,y,573)>.22)forestFloorShade(x,y,P);}
+     else if(!nearPath&&!nearWater)meadowCluster(x,y,P);
+     else if(nearPath&&r(x,y,891)>.72)meadowDetail(x,y,P);
+    }else if(cell==='path'){
+     pathTexture(x,y,P);
+     if(r(x,y,892)>.78){
+      const edge=r(x,y,893)>.5?4:27,yy=y*T+8+Math.floor(r(x,y,894)*16);
+      grassBlade(x*T+edge,yy,P,.28);
+     }
+    }
+   }
+  }
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)!=='tree'||get(a,x,y+1)!=='plain'||r(x,y,83)<.83)continue;const prop=RomArt14.enabled()?null:ExternalArt11.get(m?'mushroom_giant':'lamp_post');if(prop)c.drawImage(prop,x*T+8,y*T-9,16,32);}
+  // Biome identity pass: distinctive environmental props are decorative only.
+  // Placement is deterministic and restricted to safe plain cells away from paths.
+  const biomeMap=(typeof S!=='undefined'&&Number.isInteger(S.map))?S.map:0;
+  for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){
+   if(get(a,x,y)!=='plain')continue;
+   const X=x*T,Y=y*T,v=r(x,y,941),dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+   const nearPath=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='path');
+   const nearWater=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='water');
+   const nearTree=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='tree');
+   if(biomeMap===2&&nearTree&&v>.72){
+    if(v>.9){f(X+7,Y+24,18,4,'#624d37');f(X+9,Y+22,14,2,'#9b8052');f(X+12,Y+21,7,2,'#668b50');}
+    else{oval(X+13,Y+26,4,2,'#658c55');f(X+12,Y+22,2,4,'#e7d9bd');oval(X+13,Y+21,4,2,'#c56c65');}
+   }else if([3,8,10].includes(biomeMap)&&nearWater&&v>.58){
+    for(let k=0;k<3;k++){const px=X+8+k*7+Math.floor(r(x,y,942+k)*3),py=Y+24+Math.floor(r(x,y,946+k)*3);f(px,py-7,1,7,'#527b4d');f(px-2,py-7,4,2,k===1?'#b9a16a':'#8e9d61');}
+    if(v>.86)pebble(X+25,Y+27,.62);
+   }else if([4,5,7].includes(biomeMap)&&!nearPath&&v>.76){
+    poly([[X+5,Y+27],[X+9,Y+18],[X+17,Y+15],[X+25,Y+21],[X+27,Y+28]],'#66756f');
+    poly([[X+8,Y+24],[X+11,Y+19],[X+17,Y+17],[X+23,Y+22]],'#aab4a5');f(X+13,Y+21,7,1,'#d1d0b7');
+   }else if(biomeMap===9&&!nearPath&&v>.66){
+    oval(X+14,Y+25,4,2,'#e5d5b4');f(X+12,Y+24,5,1,'#fff0d1');
+    if(v>.87){f(X+23,Y+27,5,1,'#b98b62');f(X+24,Y+25,3,1,'#d4b18a');}
+   }else if([0,6,10].includes(biomeMap)&&!nearPath&&!nearWater&&v>.91){
+    oval(X+16,Y+26,9,3,'#5d7949');blossom(X+12,Y+22,biomeMap===6?'#e8c77e':'#dca6b8');blossom(X+22,Y+23,'#e9d18b');
+   }
+  }
+  // Biome composition pass II: larger readable landmark clusters on safe plain cells.
+  for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){
+   if(get(a,x,y)!=='plain')continue;
+   const X=x*T,Y=y*T,v=r(x,y,1001),dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+   const nearPath=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='path');
+   const nearWater=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='water');
+   const nearTree=dirs.some(([dx,dy])=>get(a,x+dx,y+dy)==='tree');
+   const crowded=dirs.some(([dx,dy])=>!['plain','grass'].includes(get(a,x+dx,y+dy)));
+   if(crowded||nearPath&&nearWater)continue;
+   if(biomeMap===2&&nearTree&&v>.80){
+    oval(X+15,Y+27,11,3,'#253a2a35');
+    f(X+5,Y+24,17,3,'#654b35');f(X+7,Y+23,13,1,'#a17a4e');
+    f(X+10,Y+22,5,2,'#65884e');f(X+18,Y+21,4,2,'#76985a');
+    if(v>.92){f(X+24,Y+22,2,5,'#54794c');f(X+22,Y+23,6,1,'#7f9e5c');}
+   }else if([3,8].includes(biomeMap)&&nearWater&&v>.76){
+    for(let k=0;k<4;k++){const px=X+5+k*7+Math.floor(r(x,y,1002+k)*3),py=Y+28;f(px,py-9-Math.floor(r(x,y,1010+k)*5),1,10,'#456f4d');f(px-2,py-10-Math.floor(r(x,y,1010+k)*5),4,2,k%2?'#b9a36c':'#8a9a5d');}
+    if(v>.9){oval(X+24,Y+27,5,2,'#718079');f(X+21,Y+25,4,1,'#aeb8a9');}
+   }else if([4,5,7].includes(biomeMap)&&!nearPath&&v>.78){
+    poly([[X+3,Y+28],[X+7,Y+18],[X+15,Y+13],[X+25,Y+17],[X+29,Y+28]],'#4f625d');
+    poly([[X+7,Y+25],[X+10,Y+19],[X+16,Y+16],[X+24,Y+19],[X+27,Y+26]],'#7f9086');
+    poly([[X+11,Y+21],[X+16,Y+17],[X+22,Y+19],[X+18,Y+21]],'#c2c9b5');f(X+8,Y+26,15,1,'#43564f');
+   }else if(biomeMap===9&&!nearPath&&v>.72){
+    f(X+5,Y+25,17,2,'#98704f');f(X+8,Y+23,12,1,'#c49a6b');
+    f(X+10,Y+22,2,2,'#e7d6b2');f(X+20,Y+24,3,2,'#f4e7c9');
+    if(v>.9)oval(X+25,Y+27,3,1,'#d5b78f');
+   }else if([0,6,10].includes(biomeMap)&&!nearPath&&!nearWater&&v>.86){
+    f(X+5,Y+27,22,3,'#6d8050');f(X+7,Y+26,18,1,'#9aa66a');
+    blossom(X+10,Y+23,biomeMap===6?'#e8c77e':'#dca6b8');blossom(X+17,Y+22,'#e9d18b');blossom(X+23,Y+24,'#f1d7df');
+   }
+  }
   Chapter20.paintBuildings(c,m);
   target.imageSmoothingEnabled=false;target.clearRect(0,0,W*T,H*T);target.drawImage(p,0,0);
  }
- function animate(ctx,time,map){const t=time/1000;ctx.save();for(const e of effects){if(e.kind==='ripple'){const k=t*1.5+e.phase;ctx.globalAlpha=.22+.18*Math.sin(k);ctx.fillStyle='#d9f8ed';ctx.fillRect(Math.round(e.x+Math.sin(k)*3),Math.round(e.y),5+Math.round(3*Math.abs(Math.sin(k))),1)}else if(e.kind==='grass'){ctx.globalAlpha=.32;ctx.fillStyle=e.pal[3];ctx.fillRect(Math.round(e.x+Math.sin(t*2+e.phase)*2),e.y-9,1,5)}else if(e.kind==='falls'){ctx.globalAlpha=.8;ctx.fillStyle='#f2fff5';for(let i=0;i<5;i++)ctx.fillRect(e.x+i*3,e.y+(t*34+i*8)%26,2,6)}else if(e.kind==='petal'){ctx.globalAlpha=.55;ctx.fillStyle=map?'#e9e2ff':'#fff1cc';ctx.fillRect(e.x+Math.sin(t*.7+e.phase)*9,e.y+Math.sin(t+e.phase)*5,2,2)}}ctx.restore()}
+ function animate(ctx,time,map){const t=time/1000;ctx.save();for(const e of effects){if(e.kind==='ripple'){const k=t*1.5+e.phase;ctx.globalAlpha=.22+.18*Math.sin(k);ctx.fillStyle='#d9f8ed';ctx.fillRect(Math.round(e.x+Math.sin(k)*3),Math.round(e.y),5+Math.round(3*Math.abs(Math.sin(k))),1)}else if(e.kind==='grass'){ctx.globalAlpha=.32;ctx.fillStyle=e.pal[3];ctx.fillRect(Math.round(e.x+Math.sin(t*2+e.phase)*2),e.y-9,1,5)}else if(e.kind==='hgRipple'){const k=t*.72+e.phase;ctx.globalAlpha=.16+.13*Math.sin(k);ctx.fillStyle='#e6fff8';const xx=Math.round(e.x+Math.sin(k)*2);ctx.fillRect(xx,e.y,4,1);ctx.fillRect(xx+1,e.y+1,2,1)}else if(e.kind==='waterCurrent'){const k=t*.36+e.phase;ctx.globalAlpha=.10+.08*Math.sin(k);ctx.fillStyle='#c5f3e8';const xx=Math.round(e.x+Math.sin(k)*3),yy=Math.round(e.y+Math.cos(k*.7));ctx.fillRect(xx,yy,e.wide,1)}else if(e.kind==='waterGlint'){const k=t*.48+e.phase;ctx.globalAlpha=.12+.10*Math.sin(k);ctx.fillStyle='#f1fffb';const xx=Math.round(e.x+Math.sin(k)*2);ctx.fillRect(xx,e.y,7,1);ctx.fillRect(xx+2,e.y+1,4,1)}else if(e.kind==='shoreFoam'){const k=t*1.3+e.phase;ctx.globalAlpha=.22+.15*Math.sin(k);ctx.fillStyle='#f7fffd';const dx=e.dir[0],dy=e.dir[1];const sx=Math.round(e.x+Math.sin(k)*1.5),sy=Math.round(e.y+Math.cos(k)*1.2);if(dx!==0){ctx.fillRect(sx,sy-3,1,7);ctx.fillRect(sx-dx,sy-2,1,5);}else{ctx.fillRect(sx-3,sy,7,1);ctx.fillRect(sx-2,sy-dy,5,1);}}else if(e.kind==='falls'){ctx.globalAlpha=.8;ctx.fillStyle='#f2fff5';for(let i=0;i<5;i++)ctx.fillRect(e.x+i*3,e.y+(t*34+i*8)%26,2,6)}else if(e.kind==='petal'){ctx.globalAlpha=.55;ctx.fillStyle=map?'#e9e2ff':'#fff1cc';ctx.fillRect(e.x+Math.sin(t*.7+e.phase)*9,e.y+Math.sin(t+e.phase)*5,2,2)}}ctx.restore()}
  return {paint,animate};
 })();

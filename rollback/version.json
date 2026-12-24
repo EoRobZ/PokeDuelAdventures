@@ -1,6 +1,6 @@
 {
-  "version": "0.26.1",
-  "name": "Hotfix composição HeartGold",
-  "summary": "Restaura a função grassBase exigida pelo renderizador de grama da versão 0.26.0; corrige a inicialização do mapa.",
-  "build": "0262"
+  "version": "0.38.0",
+  "name": "Composição avançada dos biomas",
+  "summary": "Amplia a identidade dos biomas com agrupamentos maiores de cenário: sub-bosque e galhos na floresta, juncos e pedras nos lagos, rochas em camadas nas montanhas, madeira e conchas no litoral e canteiros nos vilarejos.",
+  "build": "0380"
 }

@@ -1,7 +1,7 @@
 'use strict';
 /* Current version belongs to this build; update it AND version.json in every release. */
 (()=>{
- const CURRENT='0.25.3', by=id=>document.getElementById(id);
+ const CURRENT='0.50.0', by=id=>document.getElementById(id);
  const panel=by('version-panel245'), status=by('version-status245'), detail=by('version-detail245'), message=by('version-message245'), checkBtn=by('version-check245'), reload=by('version-reload245');
  if(!panel||!status||!detail||!message||!checkBtn||!reload)return;
  by('version-current245').textContent=CURRENT;

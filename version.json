@@ -1,6 +1,6 @@
 {
-  "version": "0.26.3",
-  "name": "Piso natural sob cercas",
-  "summary": "Remove a base verde antiga sob os segmentos de cerca no modo HeartGold, usando o mesmo piso HeartGold empregado na composição da grama.",
-  "build": "0264"
+  "version": "0.50.0",
+  "name": "Transformação ambiental dos biomas",
+  "summary": "Grande passe visual por todos os 11 mapas: composições específicas de floresta, pradarias, lagos e rios, cânions, montanhas, litoral, vilarejos e porto, com agrupamentos de cenário maiores e variações de chão. Sem alterar geografia lógica, colisões ou encontros.",
+  "build": "0500"
 }
