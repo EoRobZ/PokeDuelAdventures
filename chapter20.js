@@ -8,6 +8,8 @@ const Chapter20=(()=>{
  {map:0,x:31,y:17,id:'lab',name:'Laboratório Carvalho',service:'Falar com Carvalho',art:'lab',box:[28,12,7,5]},
  {map:0,x:9,y:20,id:'shop',name:'Mercado da Vila',service:'Abrir loja',art:'shop',box:[7,16,4,4]},
  {map:0,x:17,y:20,id:'center',name:'Centro Pokémon',service:'Recuperar equipe',art:'heal',box:[15,15,5,5]},
+ {map:0,x:23,y:20,id:'training',name:'Central de Treinamento',service:'Iniciar treinamento',art:'home',box:[21,15,5,5]},
+ {map:6,x:22,y:18,id:'training',name:'Central de Treinamento',service:'Iniciar treinamento',art:'home',box:[20,14,5,4]},
  {map:6,x:7,y:10,id:'center',name:'Centro Pokémon de Granito',service:'Recuperar equipe',art:'heal',box:[5,5,5,5]},
  {map:6,x:15,y:10,id:'shop',name:'Mercado de Granito',service:'Abrir loja',art:'shop',box:[13,6,4,4]},
  {map:6,x:30,y:15,id:'gym',name:'Ginásio do Brock',service:'Desafiar Brock',art:'gym',box:[27,10,6,5]}
@@ -38,7 +40,7 @@ const Chapter20=(()=>{
   for(const b of buildings.filter(b=>b.map===m)){r(...b.box,'house');r(b.x,b.y,1,1,'path');}
   return a;
  }
- function paintBuildings(c,m){for(const b of buildings.filter(b=>b.map===m)){const [x,y,w,h]=b.box,im=RomArt14.buildings[b.art];if(im){const k=Math.min(w*32/im.width,h*32/im.height),ww=im.width*k,hh=im.height*k;c.drawImage(im,x*32+(w*32-ww)/2,(y+h)*32-hh,ww,hh);}else{c.fillStyle='#745f47';c.fillRect(x*32+3,y*32+3,w*32-6,h*32-6);c.fillStyle='#ead8aa';c.font='bold 14px system-ui';c.textAlign='center';c.fillText(b.name,x*32+w*16,y*32+h*16);}}}
+ function paintBuildings(c,m){for(const b of buildings.filter(b=>b.map===m)){const [x,y,w,h]=b.box,im=RomArt14.buildings[b.art];if(im){const k=Math.min(w*32/im.width,h*32/im.height),ww=im.width*k,hh=im.height*k;c.drawImage(im,x*32+(w*32-ww)/2,(y+h)*32-hh,ww,hh);if(b.id==='training'){c.fillStyle='#173c35';c.fillRect(x*32+10,y*32+7,w*32-20,20);c.fillStyle='#f4d58b';c.font='bold 12px system-ui';c.textAlign='center';c.fillText('TREINAMENTO',x*32+w*16,y*32+21);}}else{c.fillStyle='#745f47';c.fillRect(x*32+3,y*32+3,w*32-6,h*32-6);c.fillStyle='#ead8aa';c.font='bold 14px system-ui';c.textAlign='center';c.fillText(b.name,x*32+w*16,y*32+h*16);}}}
  function transition(m,x,y){if(m===0&&x===39&&[10,11,12].includes(y))return {map:1,x:1,y:8};if(m>=1&&m<=5&&x===0&&[8,9].includes(y))return m===1?{map:0,x:38,y:11}:{map:m-1,x:28,y:8};if(m>=1&&m<=5&&x===29&&[8,9].includes(y))return m===5?{map:6,x:1,y:8}:{map:m+1,x:1,y:8};if(m===6&&x===0&&[8,9].includes(y))return {map:5,x:28,y:8};return null;}
  return {names,buildings,people,dimensions,layout,paintBuildings,transition};
 })();
@@ -74,7 +76,7 @@ const Story20=(()=>{
  }
  function choose(id){if(S.story.stage!=='choose'||S.team.length)return;S.team=[make(id,5)];S.caught=[id];S.active=0;delete S.companionUid;S.story.starter=id;S.story.rivalId=({p001:'p004',p004:'p007',p007:'p001'})[id]||'p001';S.story.stage='rival';$('starter').hidden=true;update();save();dialogue([['Professor Carvalho',`${species[id].name} será seu companheiro. Cuide bem dele!`],['Rival',`Eu escolho ${species[S.story.rivalId].name}! Vamos testar nossos Pokémon?`]],beginRival);}
  function beginRival(){if(B||S.story.stage!=='rival'||!S.team.length)return;$('interior').hidden=true;room10=null;S.story.room='lab';S.story.pos=native21('lab')?[6,11]:[5,5];S.team.forEach(restore08);save();start(S.story.rivalId||'p001',5,'rival');}
- function finishRival(won){Audio222.play(won?'victory':'faint');S.story.rivalResult=won?'win':'loss';S.story.stage='depart';S.team.forEach(restore08);S.balls+=5;S.potions+=2;S.story.room='lab';S.story.pos=[5,3];end(won?'Você venceu o primeiro duelo!':'Seu rival venceu o primeiro duelo.');room('lab',native21('lab')?[6,5]:[5,3]);dialogue([['Rival',won?'Nada mal! Mas na próxima eu vou vencer.':'Viu só? Na próxima, quero uma revanche!'],['Professor Carvalho','Muito bem! O importante é aprender com cada batalha. Aqui estão a Pokédex, cinco Pokébolas e duas poções.'],['Professor Carvalho','Talvez você tenha ouvido as notícias sobre os desaparecimentos. Se perceber algo estranho na sua jornada, venha falar comigo.'],['Professor Carvalho','Seu vínculo cresce quando vocês caminham juntos. Despeça-se de sua mãe e siga para a Rota 01. Boa sorte!']],()=>{render()});}
+ function finishRival(won,reward=""){Audio222.play(won?'victory':'faint');S.story.rivalResult=won?'win':'loss';S.story.stage='depart';S.team.forEach(restore08);S.balls+=5;S.potions+=2;S.story.room='lab';S.story.pos=[5,3];end(won?'Você venceu o primeiro duelo! '+reward:'Seu rival venceu o primeiro duelo.');room('lab',native21('lab')?[6,5]:[5,3]);dialogue([['Rival',won?'Nada mal! Mas na próxima eu vou vencer.':'Viu só? Na próxima, quero uma revanche!'],['Professor Carvalho','Muito bem! O importante é aprender com cada batalha. Aqui estão a Pokédex, cinco Pokébolas e duas poções.'],['Professor Carvalho','Talvez você tenha ouvido as notícias sobre os desaparecimentos. Se perceber algo estranho na sua jornada, venha falar comigo.'],['Professor Carvalho','Seu vínculo cresce quando vocês caminham juntos. Despeça-se de sua mãe e siga para a Rota 01. Boa sorte!']],()=>{render()});}
  // A despedida pode acontecer na saída, evitando um retorno obrigatório à casa.
  function leaveTown(dest){
   if(S.story.stage==='journey'&&S.team.length){changeMap(dest);return;}

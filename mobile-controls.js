@@ -4,7 +4,7 @@
  const vectors={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
  const keys=new Map();let touch=null,nextAt=0,scene=null;
  const editable=e=>e.target instanceof Element&&!!e.target.closest('input,select,textarea,[contenteditable="true"]');
- function allowed(){if(document.hidden||document.documentElement.classList.contains('boot192')||Story20.blocked()||B||!S.mode||!$('starter').hidden||!$('rpg-overlay').hidden||!$('evolution').hidden)return null;return $('interior').hidden?'world':room10?'room':null;}
+ function allowed(){if(TeamChoice227.visible()||document.hidden||document.documentElement.classList.contains('boot192')||Story20.blocked()||B||!S.mode||!$('starter').hidden||!$('rpg-overlay').hidden||!$('evolution').hidden)return null;return $('interior').hidden?'world':room10?'room':null;}
  function highlight(pad,dir){if(!pad)return;for(const b of pad.querySelectorAll('button'))b.classList.toggle('held19',!!dir&&(b.dataset.dir||b.dataset.roomDir)===dir.join(','));pad.style.setProperty('--stick-x203',dir?`${dir[0]*11}px`:'0px');pad.style.setProperty('--stick-y203',dir?`${dir[1]*11}px`:'0px');}
  function releaseTouch(){if(touch){const {pad,id}=touch;touch=null;highlight(pad,null);try{if(pad.hasPointerCapture(id))pad.releasePointerCapture(id)}catch{}}}
  function clear(){keys.clear();releaseTouch();scene=null;nextAt=0;}

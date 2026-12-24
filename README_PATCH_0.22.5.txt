@@ -1,0 +1,8 @@
+POKÉMON LAÇOS — Alpha 0.22.5 | Vínculos e Treinamento
+Instalação: extraia por cima da Alpha 0.22.4. Não substitui sprites, biblioteca FireRed nem saves. Faça backup da pasta e do save antes de atualizar.
+
+AMIZADE: 1 ponto por 20 passos válidos com o companheiro consciente. Sem o antigo teto de 100. O primeiro marco individual é sorteado entre 800 e 1200 pontos; os próximos requerem mais caminhada e variam. Ao alcançar um marco, um IV elegível sobe em 1, até 31. O medidor mostra a aproximação do próximo marco, o total não reinicia. Os valores já salvos são mantidos (passos antes descartados pelo teto antigo não são recuperáveis).
+
+CENTRAL: em Vila Aurora, ao leste do Centro Pokémon, e Cidade Granito, na parte inferior central. Entre e vá ao balcão. Uma vaga compartilhada entre as duas Centrais. Disponível após concluir a introdução. 30 min por 40 moedas = até metade da XP necessária para um nível, sem ultrapassar o nível da equipe; 2 h por 180 moedas = +1 IV aleatório disponível. Sessão única, sem repetição automática; tempo real, inclusive com jogo fechado, conforme relógio local. Retirada manual em qualquer Central; Pokémon volta à reserva. Não é possível deixar o último Pokémon consciente da equipe. Encerrar antes do fim devolve o Pokémon sem bônus ou reembolso. A sessão integra o save local. Não limpe dados do navegador durante a sessão. O interior reutiliza a planta do Centro Pokémon, com atendente de treinamento.
+
+Testes Chromium com scripts incorporados, biblioteca existente e relógio simulado: amizade, limites, XP, IV, exclusão da equipe, registro no save, retirada, bloqueio de segunda sessão, retorno à sala, layout mobile. Não testado em aparelho físico ou GitHub Pages; tempos reais e economia ainda sujeitos a balanceamento.
