@@ -1,0 +1,54 @@
+POKÉMON LAÇOS — PATCH CAMPANHA 1.1
+ROTAS MAIS VIVAS · TREINADORES COM EQUIPES COMPLETAS
+Base obrigatória: Patch Campanha 1.0 — Ilha do Silêncio e Mewtwo
+
+O QUE MUDA
+- Expansão da presença de treinadores nas rotas iniciais e intermediárias.
+- 40 treinadores/rangers no mundo passam a ter equipes com 2 ou 3 Pokémon.
+- Rotas 01 a 08 receberam novos treinadores e/ou reforço de elencos:
+  Rota 01: 2 treinadores.
+  Rota 02: 4 treinadores.
+  Rota 03: 2 treinadores.
+  Rota 04: 2 treinadores.
+  Rota 05: 3 treinadores.
+  Rota 06: 2 treinadores.
+  Rota 07: 2 treinadores.
+  Rota 08: 2 treinadores.
+- Rivais e integrantes da Equipe Rocket também receberam equipes maiores nas etapas avançadas.
+- Níveis acompanham a progressão da campanha: começo em torno do nível 4–8, rotas intermediárias 9–21 e adversários avançados conforme o capítulo.
+- Treinadores enviam o próximo Pokémon automaticamente após cada derrota, sem encerrar a batalha.
+- O HP e o estado da equipe do jogador continuam entre os Pokémon do mesmo treinador: não há cura gratuita entre adversários.
+- XP é concedido por cada Pokémon derrotado.
+- Evoluções obtidas durante a sequência são acumuladas e processadas ao final do confronto.
+- O treinador só é marcado como derrotado depois que toda a equipe é vencida.
+- Oponentes mantêm suas posições no mapa; os novos personagens foram colocados dentro dos limites das áreas existentes.
+
+ARQUIVOS
+- index.html
+- game.js
+- campaign35.js
+- geography24.js
+- chapter20.js
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça backup da pasta com o Patch Campanha 1.0 aplicado.
+3. Extraia os cinco arquivos na raiz do jogo e substitua os existentes.
+4. Abra index.html e pressione Ctrl+F5.
+
+ROLLBACK
+A pasta rollback contém as versões exatas dos cinco arquivos da Campanha 1.0.
+Para reverter, copie os arquivos de rollback para a raiz e confirme a substituição.
+
+VALIDAÇÃO
+- Sintaxe JavaScript dos quatro módulos alterados: aprovada.
+- 19 mapas e dimensões: verificados.
+- 40 treinadores/rangers identificados.
+- 40 de 40 treinadores com equipes de pelo menos dois Pokémon.
+- IDs dos Pokémon das novas equipes conferidos contra a Pokédex Kanto incluída no projeto.
+- Coordenadas de NPCs dentro dos limites dos mapas.
+- ZIP íntegro.
+- Não foi executado playthrough no navegador real; testar batalhas sequenciais, troca após desmaio, XP, evolução, vitória persistente e equilíbrio com o time atual.
+
+NOTA DE BALANCEAMENTO
+O objetivo é aumentar a dificuldade sem transformar cada rota em uma sequência punitiva. Os treinadores iniciais têm dois Pokémon de nível baixo; as rotas intermediárias introduzem equipes de três; a Rocket e os rivais avançados recebem elencos maiores e níveis coerentes com a campanha.

@@ -92,6 +92,8 @@ const Campaign35 = (() => {
       return 'Você entrou no Hall da Fama! O sinal psíquico ainda está ativo. A próxima etapa é investigar a origem do chamado.';
     }
     if(!s.campaign35.hallOfFame)return 'Conclua o registro no Hall da Fama.';
+    if(!s.campaign35.flags?.mewtwoEncountered)return s.map===18?'Proteja o refúgio: derrote os três invasores da Equipe Rocket e converse com Mewtwo.':'Após a Liga, siga para a Ilha do Silêncio e descubra a origem do chamado psíquico.';
+    return 'Você descobriu a verdade sobre o chamado. A jornada continua: fortaleça os laços e respeite a liberdade dos Pokémon.';
     return 'Investigue o Refúgio do Silêncio e o chamado de Mewtwo.';
   }
   function summary(s){const c=ensure(s);return {badges:badgeCount(s),totalBadges:8,leagueUnlocked:leagueUnlocked(s),leagueComplete:!!c.league.completed,chapter:c.currentChapter,objective:nextObjective(s)};}

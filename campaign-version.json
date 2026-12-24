@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "name": "Ilha do Silêncio, Refúgio Pokémon e Mewtwo",
-  "base": "Campanha 0.9 — Campeão e Hall da Fama",
-  "summary": "Adiciona o 19º mapa, Ilha do Silêncio, acesso pós-Liga, investigação da Rocket, encontro com rival e confronto narrativo com Mewtwo sem captura forçada."
+  "version": "1.1",
+  "name": "Rotas mais vivas e treinadores com equipes completas",
+  "base": "Campanha 1.0 — Ilha do Silêncio e Mewtwo",
+  "summary": "Amplia a presença de treinadores nas rotas, totalizando 40 treinadores com equipes de 2 a 3 Pokémon e batalhas sequenciais, mantendo XP e evoluções durante o combate."
 }
