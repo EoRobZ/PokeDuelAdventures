@@ -14,6 +14,7 @@ function openRpg08(view){
  rpgRoom211=!indoor.hidden&&room10?room10:null;
  if(rpgRoom211){indoor.classList.add('service-suspended211');indoor.inert=true;}
  rpgView08=view;shopCategory18='all';shopNotice18='';overlay.classList.toggle('shop-theme18',view==='shop');overlay.classList.toggle('profile-theme224',view==='profile');overlay.hidden=false;
+ $('rpg-kicker').textContent='POKÉMON LAÇOS · VALE DOS ECOS';
  $('rpg-title').textContent={dex:'Pokédex de Kanto',bag:'Mochila do treinador',shop:'Loja Pokémon',profile:'Ficha do Pokémon',training:'Central de Treinamento',atlas:'Mapa regional',achievements:'Conquistas'}[view];
  $('rpg-close').textContent=view==='shop'?'Fechar loja ×':'Fechar ×';
  renderRpg08();overlay.scrollTop=0;overlay.querySelector('.rpg-modal').scrollTop=0;$('rpg-close').focus({preventScroll:true});return true;
