@@ -58,7 +58,7 @@ const Campaign35 = (() => {
   function markClue(s,id){const c=ensure(s);if(!id||c.rocket.clues[id])return false;c.rocket.clues[id]={found:true,at:Date.now()};return true;}
   function leagueUnlocked(s){return badgeCount(s)===8;}
   function recordElite(s,id){if(!['lorelei','bruno','agatha','lance'].includes(id)||!leagueUnlocked(s))return false;const c=ensure(s);if(c.league.elite[id])return false;c.league.started=true;c.league.elite[id]={defeated:true,at:Date.now()};return true;}
-  function recordChampion(s,team) {const c=ensure(s);if(!leagueUnlocked(s)||!['lorelei','bruno','agatha','lance'].every(k=>c.league.elite[k]?.defeated)||c.league.championDefeated)return false;c.league.championDefeated=true;c.league.completed=true;c.hallOfFame={at:Date.now(),team:(team||[]).map(m=>({id:m.id,lv:m.lv,shiny:!!m.shiny}))};return true;}
+  function recordChampion(s,team) {if(!leagueUnlocked(s))return false;const c=ensure(s);if(!['lorelei','bruno','agatha','lance'].every(k=>c.league.elite[k]?.defeated)||c.league.championDefeated)return false;c.league.championDefeated=true;c.league.completed=true;c.hallOfFame={at:Date.now(),team:(team||[]).map(m=>({id:m.id,lv:m.lv,shiny:!!m.shiny}))};return true;}
   function nextObjective(s) {
     const n=badgeCount(s);
     if(!s.team?.length)return 'Conclua o encontro com o Professor Carvalho e escolha seu primeiro Pokémon.';
@@ -77,9 +77,20 @@ const Campaign35 = (() => {
     if(n===5&&s.map!==14)return 'Siga para Cidade Âmbar e investigue os registros do Instituto Psíquico.';
     if(n===5&&s.map===14&&!c.rocket.chapters['amber-investigation'])return 'Encontre Jessie, James e o comandante Rocket para interromper o Projeto Mew.';
     if(n===5&&s.map===14&&c.rocket.chapters['amber-investigation']&&!hasBadge(s,'pantano'))return 'Desafie Sabrina no Ginásio Psíquico e conquiste a Insígnia Pântano.';
-    if(n===6)return 'A investigação revelou que a Rocket está tentando estabilizar o sinal. A próxima pista leva à Ilha Vulcânica.';
+    if(n===6&&s.map!==15)return 'Siga para a Ilha Vulcânica e investigue o transmissor escondido na Mansão Vulcânica.';
+    if(n===6&&s.map===15&&!c.rocket.chapters['island-transmitter'])return 'Interrompa a operação Rocket: encontre Jessie, James e o cientista na ilha.';
+    if(n===6&&s.map===15&&c.rocket.chapters['island-transmitter']&&!hasBadge(s,'vulcao'))return 'Desafie Blaine no Ginásio Vulcânico e conquiste a Insígnia Vulcão.';
+    if(n===7&&s.map!==16)return 'Siga para Cidade Silenciosa. A oitava insígnia está ligada ao quartel da Equipe Rocket.';
+    if(n===7&&s.map===16&&!c.rocket.chapters['silent-command'])return 'Encontre Jessie, James e o comandante Rocket no quartel antes de chegar a Giovanni.';
+    if(n===7&&s.map===16&&c.rocket.chapters['silent-command']&&!hasBadge(s,'terra'))return 'Enfrente Giovanni no Ginásio e conquiste a Insígnia Terra.';
     if(n<8)return `Continue a jornada: ${n}/8 insígnias conquistadas.`;
-    if(!s.campaign35.league.completed)return 'As oito insígnias foram reunidas. A Liga Índigo será o próximo grande desafio quando estiver disponível.';
+    if(!s.campaign35.league.completed){
+      if(s.map!==17)return 'Viaje ao Planalto Índigo. Com as oito insígnias, você pode desafiar a Elite Four.';
+      const order=['lorelei','bruno','agatha','lance'],next=order.find(k=>!s.campaign35.league.elite[k]?.defeated);
+      if(next)return `Desafie ${({lorelei:'Lorelei',bruno:'Bruno',agatha:'Agatha',lance:'Lance'})[next]} na sequência da Elite Four.`;
+      if(!s.campaign35.league.championDefeated)return 'Você venceu a Elite Four! Enfrente o Campeão da Liga para entrar no Hall da Fama.';
+      return 'Você entrou no Hall da Fama! O sinal psíquico ainda está ativo. A próxima etapa é investigar a origem do chamado.';
+    }
     if(!s.campaign35.hallOfFame)return 'Conclua o registro no Hall da Fama.';
     return 'Investigue o Refúgio do Silêncio e o chamado de Mewtwo.';
   }
