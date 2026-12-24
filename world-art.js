@@ -12,7 +12,7 @@ const WorldArt=(()=>{
  function grassBlade(x,y,pal,s=1){poly([[x-4*s,y-9*s],[x,y-5*s],[x+1*s,y-15*s],[x+4*s,y-6*s],[x+9*s,y-12*s],[x+6*s,y],[x-1*s,y]],pal.blade[0]);poly([[x-4*s,y-8*s],[x,y-4*s],[x+1*s,y-13*s],[x+2*s,y-2*s],[x-1*s,y-1*s]],pal.blade[2]);poly([[x+3*s,y-2*s],[x+8*s,y-11*s],[x+5*s,y-1*s]],pal.blade[3]);}
  function blossom(x,y,color){f(x,y+2,2,5,'#447b46');f(x-3,y,8,3,color);f(x,y-3,2,9,color);f(x,y+1,2,2,'#f0d05f')}
  function pebble(x,y,s=1){oval(x+1,y+2,5*s,2*s,'#5b765257');poly([[x-5*s,y],[x-3*s,y-4*s],[x+3*s,y-5*s],[x+6*s,y-1*s],[x+4*s,y+3*s],[x-3*s,y+3*s]],'#8a9691');poly([[x-3*s,y-3*s],[x+3*s,y-4*s],[x+4*s,y-1*s],[x-3*s,y]],'#c0c7ac')}
- function ground(a,x,y,m){if(RomArt14.draw(c,a,x,y))return;const P=palettes[m?1:0],X=x*T,Y=y*T,t=get(a,x,y),v=r(x,y),n=[[0,-1],[1,0],[0,1],[-1,0]];f(X,Y,T,T,P.soil);
+ function ground(a,x,y,m){if(GeographyArt24.tileDraw(c,a,x,y,m))return;if(RomArt14.draw(c,a,x,y))return;const P=palettes[m?1:0],X=x*T,Y=y*T,t=get(a,x,y),v=r(x,y),n=[[0,-1],[1,0],[0,1],[-1,0]];f(X,Y,T,T,P.soil);
   for(let k=0;k<23;k++){let dx=Math.floor(r(x,y,k+10)*30),dy=Math.floor(r(y,x,k+50)*30);f(X+dx,Y+dy,1+(k%3===0?2:0),k%7===0?2:1,k%3?P.dark:P.light)}
   const atlas=m?'tiles_forest':'tiles_village';
   if(['plain','tree','house','path','grass'].includes(t)&&ExternalArt11.get(atlas)){
@@ -97,6 +97,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
    }
    if(t==='water'&&!RomArt14.has('water'))for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){if(wet(get(a,x+dx,y+dy)))continue;for(let k=0;k<4;k++){const d=2+Math.floor(r(x+dx,y+dy,k+141)*3),q=k*8+1;const col=k%2?'#74c6c6':P.shallow;if(dx)f(X+(dx>0?T-d-2:2),Y+q,d,5,col);else f(X+q,Y+(dy>0?T-d-2:2),5,d,col)}}
   }
+  if(RomArt14.has('water'))for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(get(a,x,y)==='water'&&r(x,y,190)>.84)effects.push({kind:'ripple',x:x*T+7,y:y*T+12,phase:r(x,y,191)*8});
   const plants=RomArt14.has('grass')?[]:NaturalGrass12.paint(c,a,m);
   for(let i=0;i<plants.length;i+=19){const p=plants[i];effects.push({kind:'grass',x:p.x,y:p.y,phase:r(p.x,p.y,99)*8,pal:P.blade});}
   // Non-blocking, small decoration on selected plain cells, also with imported floor art.
@@ -108,7 +109,8 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
     else if(!RomArt14.enabled()&&ExternalArt11.get(m?'tiles_forest':'tiles_village')){if(role==='flower')blossom(X,Y,m?'#c6b9ee':'#f8b8ca');else if(role==='rock')pebble(X,Y,.7);else{oval(X,Y,7,3,'#326448');oval(X-2,Y-3,5,4,'#6ba153');f(X-4,Y-5,3,1,'#a8c97d')}}
   }
   // Rocks remain within impassable cells. The top-left woodland is a natural wall.
-  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)==='tree'&&get(a,x,y+1)==='plain'&&r(x,y,40)>.72)stone(x*T+3,y*T+11,25,17);if(get(a,x,y)==='bridge')bridge(x,y)}
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)==='tree'&&get(a,x,y+1)==='plain'&&r(x,y,40)>.72)stone(x*T+3,y*T+11,25,17);if(get(a,x,y)==='bridge')GeographyArt24.bridge(c,a,x,y)}
+  GeographyArt24.extras(c,a,m);
   forest(a,m);
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(get(a,x,y)!=='tree'||get(a,x,y+1)!=='plain'||r(x,y,83)<.83)continue;const prop=RomArt14.enabled()?null:ExternalArt11.get(m?'mushroom_giant':'lamp_post');if(prop)c.drawImage(prop,x*T+8,y*T-9,16,32);}
   Chapter20.paintBuildings(c,m);

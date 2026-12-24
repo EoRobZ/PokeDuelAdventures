@@ -9,7 +9,7 @@ function resetWildMap(){
  wildSpawns.clear();wildSlots.length=0;wildTiles.clear();$('wild-layer').replaceChildren();wildClock=0;
  for(const habitat of Object.keys(encounterAreas[S.map]||{})){
   const cells=[];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(terrain[y][x]==='grass'&&pass(x,y)&&zone(x,y)===habitat)cells.push({x,y});
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Geography24.habitat(S.map,terrain[y][x])&&pass(x,y)&&!Geography24.transition(S.map,x,y)&&zone(x,y)===habitat)cells.push({x,y});
   wildTiles.set(habitat,cells);
   for(let i=0;i<WILD_MAP.perHabitat;i++)wildSlots.push({habitat,readyAt:i===0?0:900+Math.random()*1000,spawn:null});
  }
@@ -42,7 +42,7 @@ function wanderWild(spawn){
  spawn.nextMove=wildClock+wildRange(WILD_MAP.moveMin,WILD_MAP.moveMax);
  if(spawn.expires-wildClock<=WILD_MAP.fade+WILD_MAP.moveDuration)return;
  if(Math.random()<.20)return; // pausa natural
- const options=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>({x:spawn.x+dx,y:spawn.y+dy})).filter(({x,y})=>pass(x,y)&&terrain[y][x]==='grass'&&zone(x,y)===spawn.slot.habitat&&!(x===S.x&&y===S.y)&&!occupiedWild(x,y));
+ const options=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>({x:spawn.x+dx,y:spawn.y+dy})).filter(({x,y})=>pass(x,y)&&!Geography24.transition(S.map,x,y)&&Geography24.habitat(S.map,terrain[y][x])&&zone(x,y)===spawn.slot.habitat&&!(x===S.x&&y===S.y)&&!occupiedWild(x,y));
  if(!options.length)return;
  const {x,y}=options[Math.floor(Math.random()*options.length)];
  wildSpawns.delete(spawn.key);spawn.previous={x:spawn.x,y:spawn.y};spawn.movedAt=wildClock;
