@@ -4,7 +4,7 @@ const WILD_MAP={perHabitat:2,minLife:18000,maxLife:28000,respawnMin:2200,respawn
 const wildSpawns=new Map(),wildSlots=[],wildTiles=new Map();
 let wildClock=0,wildLast=0;
 function wildRange(min,max){return min+Math.random()*(max-min)}
-function wildExploring(){return S.mode==='free'&&!B&&$('starter').hidden&&$('evolution').hidden&&S.team.length>0&&$('rpg-overlay').hidden&&$('interior').hidden&&!document.hidden}
+function wildExploring(){return !document.documentElement.classList.contains('boot192')&&S.mode==='free'&&!B&&$('starter').hidden&&$('evolution').hidden&&S.team.length>0&&$('rpg-overlay').hidden&&$('interior').hidden&&!document.hidden}
 function resetWildMap(){
  wildSpawns.clear();wildSlots.length=0;wildTiles.clear();$('wild-layer').replaceChildren();wildClock=0;
  for(const habitat of Object.keys(encounterAreas[S.map]||{})){

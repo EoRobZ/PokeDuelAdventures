@@ -49,7 +49,7 @@ const WorldArt=(()=>{
  }
  function pine(X,Y,s,seed,m){oval(X,Y+s*.6,s*.72,s*.2,'#294c3a66');f(X-3,Y-2,6,s*.72,'#735037');f(X-1,Y,2,s*.6,'#a77b4f');for(let k=0;k<4;k++){const top=Y-s*1.32+k*s*.40,w=s*(.28+k*.17);poly([[X,top],[X-w-3,top+s*.65],[X-w+2,top+s*.72],[X+w+3,top+s*.72],[X+w,top+s*.61]],'#1d5044');poly([[X-1,top+2],[X-w,top+s*.59],[X-2,top+s*.47],[X+2,top+s*.60],[X+2,top+5]],m?'#518c6b':'#4b9761');for(let j=0;j<5;j++)f(X-w+3+r(seed,k,j)*w,top+s*.4+r(k,seed,j+8)*s*.13,3,2,'#83bd7c')}}
  function forest(a,m){
-  if(WorldTextures10.oak&&WorldTextures10.pine || ExternalArt11.get('tree_oak')){
+  if(RomArt14.tree||WorldTextures10.oak&&WorldTextures10.pine || ExternalArt11.get('tree_oak')){
    // The art is not the collision map: large, irregular trees sit over the unchanged forest cells.
    const drawTree=(x,y,v,edge)=>{let kind=v<.27?'pine':!m&&v>.89?'blossom':'oak',im=RomArt14.tree||ExternalArt11.get(kind==='pine'?'tree_pine':kind==='blossom'?'tree_cherry':m&&v>.78?'tree_autumn':m?'tree_big':'tree_oak')||WorldTextures10[kind]||WorldTextures10.oak;if(!im)return;const w=(kind==='blossom'?66:kind==='pine'?43:57)*(edge?.87:1.06),h=w*im.height/im.width;const X=x*T+16+(v-.5)*11,Y=y*T+26;oval(X,Y,Math.round(w*.34),5,'#294a354d');c.save();if(v>.5){c.translate(X,Y);c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h)}else c.drawImage(im,X-w/2,Y-h,w,h);c.restore()};
    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
