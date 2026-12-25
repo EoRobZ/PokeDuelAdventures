@@ -85,11 +85,32 @@ const Story20=(()=>{
  let lines=[],after=null,line=0,typing=null,fullText='',typed=false;
  const portraitNames={'Mãe':'mother','Professor Carvalho':'professor','Rival':'rival','Enfermeira':'nurse','Mercador':'merchant','Pesquisador':'researcher','Lia':'lia','Caminhante':'walker','Caio':'caio','Ravi':'ravi','Marina':'marina','Davi':'davi','Nina':'nina','Téo':'teo','Morador':'granito-resident','Rocket':'rocket','Nádia':'nadia','Brock':'brock','Misty':'misty','Lt. Surge':'surge','Erika':'erika','Koga':'koga','Sabrina':'sabrina','Blaine':'blaine','Giovanni':'giovanni','Lorelei':'elite','Bruno':'elite','Agatha':'elite','Lance':'elite','Campeão':'champion','Mewtwo':'mewtwo','Pesquisadora Helena':'researcher','Pesquisador dissidente':'researcher','Recruta Rocket':'rocket','Cientista Rocket':'rocket','Guardiã da Liga':'old-woman','Ex-funcionário':'researcher','Moradora':'old-woman','Guia da Ilha':'fisher-river','Astrônoma':'astronomer','Pesquisador Âmbar':'researcher','Comandante Rocket':'rocket','Jessie':'jessie','James':'james','Morador encapuzado':'old-man','Morador':'old-man','Recruta Rocket':'rocket','Agente Rocket':'rocket','Jardineira':'aurora-resident','Agente Rocket':'rocket','Marinheiro':'fisher-river','Técnica':'researcher','Instrutor':'instructor','Repórter':'reporter'};
  function portraitFor(who,explicit){if(explicit)return explicit;if(who.startsWith('Jornal Regional'))return 'anchor';if(who==='Moradora')return room10?.id==='rivalHome'?'neighbor':S.map===10?'celeste-resident':'aurora-resident';if(who==='Pescador')return S.map===8?'fisher-river':'fisher-lake';if(who==='Viajante')return S.map===7?'traveler-canyon':'traveler-rock';return portraitNames[who]||null;}
+ function dialogueActor38(who){
+  const candidates=(Chapter20.people[S.map]||[]).filter(n=>n.name===who);
+  return candidates.sort((a,b)=>(Math.abs(a.x-S.x)+Math.abs(a.y-S.y))-(Math.abs(b.x-S.x)+Math.abs(b.y-S.y)))[0];
+ }
+ function actorPortrait38(n){
+  if(!n||n.actor==null)return null;
+  const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;
+  try{return RomArt14.actor(canvas.getContext('2d'),n.actor,64,115,'down',false,3)?canvas.toDataURL('image/png'):null;}catch(error){return null;}
+ }
+ function setPortrait38(pic,who,explicit){
+  const actor=dialogueActor38(who),portrait=portraitFor(who,explicit);
+  // Generic names can represent different people; use the exact map actor.
+  const generic=actor&&!explicit&&(/Rocket|Morador|Pesquisador|Cientista|Agente|Treinador|Treinadora|Jardineira/i.test(who));
+  const fallback=()=>{const src=actorPortrait38(actor);pic.onerror=null;if(src){pic.src=src;pic.parentElement.hidden=false;}else{pic.removeAttribute('src');pic.parentElement.hidden=true;}};
+  pic.onerror=null;pic.alt='Retrato de '+who;
+  if(generic){fallback();return;}
+  if(!portrait){fallback();return;}
+  const src='assets/portraits/'+portrait+'.png';
+  pic.parentElement.hidden=false;pic.onerror=fallback;
+  if(pic.getAttribute('src')!==src||!pic.complete||!pic.naturalWidth)pic.src=src;
+ }
  function finishText(){clearInterval(typing);typing=null;$('story-text20').textContent=fullText;typed=true;}
 
  function blocked(){return !$('story-dialog20').hidden}
  function dialogue(items,done){lines=items;after=done;line=0;$('story-dialog20').hidden=false;showLine();}
- function showLine(){clearInterval(typing);const [who,text,explicit]=lines[line];$('story-who20').textContent=who;const news=who.startsWith('Jornal Regional')||who==='Repórter';$('story-dialog20').classList.toggle('news21',news);$('story-dialog20').querySelector('.story-content21 small').textContent=news?'JORNAL REGIONAL DOS ECOS · AO VIVO':'POKÉMON LAÇOS · VALE DOS ECOS';const pic=$('story-portrait21'),portrait=portraitFor(who,explicit);pic.parentElement.hidden=!portrait;if(portrait){const src='assets/portraits/'+portrait+'.png';if(pic.getAttribute('src')!==src)pic.src=src;pic.alt='Retrato de '+who;}else{pic.removeAttribute('src');pic.alt='';}fullText=text;typed=false;$('story-text20').textContent='';$('story-next20').textContent=line===lines.length-1?'Continuar':'Próximo';$('story-count20').textContent='';if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishText();return;}let n=0;typing=setInterval(()=>{n+=3;$('story-text20').textContent=fullText.slice(0,n);if(n>=fullText.length)finishText();},24);}
+ function showLine(){clearInterval(typing);const [who,text,explicit]=lines[line];$('story-who20').textContent=who;const news=who.startsWith('Jornal Regional')||who==='Repórter';$('story-dialog20').classList.toggle('news21',news);$('story-dialog20').querySelector('.story-content21 small').textContent=news?'JORNAL REGIONAL DOS ECOS · AO VIVO':'POKÉMON LAÇOS · VALE DOS ECOS';const pic=$('story-portrait21');setPortrait38(pic,who,explicit);fullText=text;typed=false;$('story-text20').textContent='';$('story-next20').textContent=line===lines.length-1?'Continuar':'Próximo';$('story-count20').textContent='';if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishText();return;}let n=0;typing=setInterval(()=>{n+=3;$('story-text20').textContent=fullText.slice(0,n);if(n>=fullText.length)finishText();},24);}
  function next(){if(!blocked())return;Audio222.play('ui');if(!typed){finishText();return;}if(++line<lines.length){showLine();return}clearInterval(typing);$('story-dialog20').hidden=true;const cb=after;after=null;if(cb)cb();update();save();}
  function initial(){return {stage:'home',room:'bedroom',pos:[3,3],news:false,mother:false,trainers:{},rivalResult:null};}
  function normalize(v){if(!v||!['home','lab','choose','rival','depart','journey'].includes(v.stage))return null;return {...initial(),...v,trainers:v.trainers&&typeof v.trainers==='object'?v.trainers:{}};}
