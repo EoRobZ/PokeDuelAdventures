@@ -11,7 +11,35 @@ const RoomMotion203=(()=>{let motion=null,dir='down',raf=0;
 // Original 16x9 training interior; independent of the ROM and existing save.
 const TrainingRoom227=(()=>{const w=16,h=9,image=new Image(),collision=Array.from({length:w*h},(_,i)=>{const x=i%w,y=Math.floor(i/w);return x===0||x===15||y<4||y===8||y===6&&(x===1||x===14)||y===7&&(x<=3||x>=12)?1:0;});image.onload=()=>{if(room10?.id==='training')renderRoom10();};image.src='assets/training/central.png?v=0227';return {w,h,image,collision};})();
 function nativeRoom15(){if(!room10||Story20.isRoom(room10.id))return null;if(room10.id==='training')return TrainingRoom227;return RomArt14.rooms[room10.id==='gym'?'Ginásio':room10.id==='shop'?'Loja Pokémon':'Centro Pokémon']||null;}
-function roomConfig15(){return room10.id==='training'?{start:[8,7],exit:[7,8,9],exitY:8,npc:[8,2,56],service:[8,4]}:room10.id==='gym'?{start:[6,13],exit:[5,6,7],exitY:14,npc:[6,5,S.map===10?81:80],service:[6,6]}:room10.id==='shop'?{start:[4,6],exit:[3,4,5],exitY:7,npc:[2,3,68],service:[4,3],npcDir:'right'}:{start:[7,7],exit:[6,7,8],exitY:8,npc:[7,2,64],service:[7,4]};}
+function roomConfig15(){
+ if(room10.id==='training')return {start:[8,7],exit:[7,8,9],exitY:8,npc:[8,2,56],service:[8,4]};
+ if(room10.id==='gym'){
+  const r=nativeRoom15(),fallback={start:[6,13],exit:[5,6,7],exitY:14,npc:[6,5,S.map===10?81:80],service:[6,6]};
+  if(!r||!Array.isArray(r.collision)||r.collision.length!==r.w*r.h)return fallback;
+  const walkable=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<r.w&&y<r.h&&r.collision[y*r.w+x]===0;
+  const cells=[];
+  for(let y=0;y<r.h;y++)for(let x=0;x<r.w;x++)if(walkable(x,y))cells.push([x,y]);
+  const nearest=(target,used=[],pool=cells)=>{
+   const candidates=pool.filter(([x,y])=>!used.some(([ux,uy])=>ux===x&&uy===y));
+   candidates.sort((a,b)=>(Math.abs(a[0]-target[0])+Math.abs(a[1]-target[1]))-(Math.abs(b[0]-target[0])+Math.abs(b[1]-target[1])));
+   return candidates[0]||target;
+  };
+  const start=nearest([6,Math.min(13,r.h-2)]);
+  const reachable=[],queue=[start],seen=new Set([start.join(',')]);
+  for(let i=0;i<queue.length;i++){
+   const [x,y]=queue[i];reachable.push([x,y]);
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const nx=x+dx,ny=y+dy,key=nx+','+ny;
+    if(walkable(nx,ny)&&!seen.has(key)){seen.add(key);queue.push([nx,ny]);}
+   }
+  }
+  const npc=nearest([6,5],[start],reachable);
+  const service=nearest([6,6],[start,npc],reachable);
+  return {start,exit:fallback.exit,exitY:fallback.exitY,npc:[npc[0],npc[1],S.map===10?81:80],service};
+ }
+ if(room10.id==='shop')return {start:[4,6],exit:[3,4,5],exitY:7,npc:[2,3,68],service:[4,3],npcDir:'right'};
+ return {start:[7,7],exit:[6,7,8],exitY:8,npc:[7,2,64],service:[7,4]};
+}
 function nativeService15(){const q=roomConfig15(),p=roomPlayer10;return p.x===q.service[0]&&p.y===q.service[1];}
 function drawNativeRoom15(){const room=nativeRoom15();if(!room)return false;const q=roomConfig15(),c=$('interior-canvas').getContext('2d'),cw=c.canvas.width,ch=c.canvas.height,k=Math.min(cw/room.w,ch/room.h),ox=(cw-room.w*k)/2,oy=(ch-room.h*k)/2;c.fillStyle='#172726';c.fillRect(0,0,cw,ch);c.imageSmoothingEnabled=false;if(!(room.image instanceof HTMLImageElement)||room.image.complete&&room.image.naturalWidth)c.drawImage(room.image,ox,oy,room.w*k,room.h*k);else{c.fillStyle='#c8a778';c.fillRect(ox,oy,room.w*k,room.h*k);}RomArt14.actor(c,room10.id==='training'?56:q.npc[2],ox+(q.npc[0]+.5)*k,oy+(q.npc[1]+1)*k,q.npcDir||'down',false,k/16);const p=RoomMotion203.position();RomArt14.actor(c,S.avatar===7?7:0,ox+(p.x+.5)*k,oy+(p.y+1)*k,p.dir,p.walking,k/16);c.fillStyle='#ffdb85';c.fillRect(ox+q.service[0]*k+2,oy+q.service[1]*k+k-3,k-4,2);$('interior-service').disabled=!nativeService15();$('interior-hint').textContent=nativeService15()?(room10.id==='shop'?'Abra a loja para comprar.':room10.id==='training'?'Abra a Central para gerenciar o treinamento.':'Pressione E para interagir.'):'Siga até a marca dourada para falar com o atendente. Saída pelo tapete.';return true;}
 

@@ -1,0 +1,81 @@
+POKÉMON LAÇOS — PATCH 2.9
+JOYSTICK ANALÓGICO NO CÍRCULO CENTRAL — RETORNO AO MODELO FLUIDO
+
+BASE
+Preparado sobre o Patch 2.8 — Restauração do Joystick Legado.
+Mantém a versão de jogo, mapas, campanha, sprites, batalhas, treinadores e
+colisões existentes.
+
+OBJETIVO
+Restaurar a experiência que o usuário descreveu do início do projeto:
+o círculo central do direcional funciona como uma alavanca virtual. O jogador
+pressiona o centro e conduz o personagem arrastando o dedo, em vez de depender
+de toques repetidos nas quatro setas.
+
+COMPORTAMENTO DO JOYSTICK
+- O círculo central passa a receber toque/ponteiro.
+- Ao pressionar e arrastar, a direção é calculada pelo deslocamento do dedo
+  em relação ao centro do controle.
+- A alavanca visual acompanha o dedo dentro de um limite curto.
+- Existe uma zona morta pequena para evitar movimentos involuntários.
+- A direção é quantizada para os quatro eixos do mapa, respeitando a lógica
+  de movimentação em tiles e as colisões já existentes.
+- A troca de direção durante o arrasto não exige soltar e pressionar novamente.
+- A direção é atualizada sem reiniciar o relógio de caminhada, evitando
+  aceleração ou pausas artificiais ao mudar de eixo.
+- Ao soltar, cancelar o toque, perder foco ou ocultar a página, o joystick
+  retorna ao centro e o movimento para.
+
+CONTROLE COMPLEMENTAR
+- As quatro setas externas continuam disponíveis como alternativa de toque.
+- WASD e setas do teclado continuam disponíveis.
+- Um único agendador requestAnimationFrame controla a cadência de todos os
+  dispositivos; não há timers setInterval concorrentes.
+- Cadência de caminhada: 150 ms por tile.
+- A proteção interna WALK203 do jogo permanece em 115 ms.
+- A mesma lógica é usada no mapa externo e nos interiores.
+
+VISUAL
+- O círculo central agora tem uma alavanca interna móvel.
+- A alavanca muda discretamente de cor enquanto está ativa.
+- O desenho original do direcional e as setas externas foram preservados.
+
+ARQUIVOS DO PATCH
+- mobile-controls.js
+- index.html (marcações dos dois joysticks e cache-busting)
+- style.css (visual e movimento da alavanca)
+- LEIA-ME_PATCH_29.txt
+
+CACHE
+- style.css?v=0201
+- mobile-controls.js?v=0232
+- game.js permanece em v0375, sem alteração.
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça uma cópia de segurança da pasta atual.
+3. Extraia os três arquivos do ZIP na raiz de PokeDuelAdventures, substituindo
+   os existentes.
+4. Abra index.html e pressione Ctrl+F5.
+5. Toque no círculo central e arraste para cima, baixo, esquerda e direita.
+6. Sem soltar, faça mudanças de direção (por exemplo: direita → cima → esquerda).
+7. Teste no mapa externo, na rota do Ginásio Elétrico e dentro do ginásio.
+8. Solte o dedo e confirme que a alavanca retorna ao centro e o personagem para.
+
+ROLLBACK
+A pasta rollback contém os arquivos do Patch 2.8:
+- mobile-controls.js
+- index.html
+- style.css
+Para desfazer, copie os três arquivos de rollback para a raiz do projeto.
+
+VALIDAÇÃO TÉCNICA
+- mobile-controls.js passou em node --check.
+- game.js do Patch 2.8 permaneceu inalterado e passou em node --check.
+- O ZIP passou no teste de integridade.
+- Foram confirmadas duas instâncias do joystick (mapa e interior).
+- Um único loop de requestAnimationFrame agenda o movimento; não existem
+  setInterval no controlador.
+- O teste de navegador real e de toque físico ainda precisa ser feito no
+  dispositivo do usuário. A validação estática não é apresentada como prova
+  de funcionamento final.

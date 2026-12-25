@@ -1,0 +1,65 @@
+POKÉMON LAÇOS — PATCH 3.1
+RESTAURAÇÃO EXATA DO CONTROLE ORIGINAL (BASE PRÉ-PATCH 2.5)
+
+OBJETIVO
+Este patch desfaz as alterações experimentais de controle introduzidas nos patches
+2.5 a 3.0 e restaura a implementação de movimentação presente no ZIP completo
+do projeto enviado antes dessas alterações.
+
+O QUE ESTÁ SENDO RESTAURADO
+1. mobile-controls.js original da base enviada:
+- Direção calculada a partir do centro do direcional inteiro.
+- O jogador pode pressionar e arrastar dentro do direcional para mudar de direção.
+- A posição da estrela/círculo central acompanha a direção usando --stick-x203
+  e --stick-y203.
+- Movimento contínuo no loop de frames, usando WALK203 como cadência.
+- WASD e setas continuam integrados ao mesmo controlador.
+- A lógica original de colisões continua em game.js; game.js não é alterado.
+
+2. CSS original:
+- style.css restaurado à versão da base enviada.
+- movement203.css restaurado à versão da base enviada.
+- Removidas as regras experimentais do knob interno móvel e do centro fixo do Patch 3.0.
+
+3. Interface:
+- O centro volta a ser o elemento original <span class="pad-center19">✦</span>.
+- O joystick volta a usar a área inteira do direcional como superfície de controle,
+  calculando a direção em relação ao centro.
+- O visual e o comportamento deixam de depender de .joystick-knob29.
+
+PRESERVAÇÃO
+- O index.html parte do Patch 3.0 e altera somente a marcação do centro do direcional
+  e os parâmetros de cache de style.css, movement203.css e mobile-controls.js.
+- As referências de campanha, mapas, ginásios, NPCs e demais módulos são preservadas.
+- game.js, chapter20.js, interiors.js e dados de campanha não são alterados.
+
+ARQUIVOS
+- mobile-controls.js
+- style.css
+- movement203.css
+- index.html
+- rollback/ (arquivos equivalentes do Patch 3.0)
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça uma cópia da pasta atual.
+3. Extraia os quatro arquivos do patch na raiz de PokeDuelAdventures, substituindo os existentes.
+4. Abra index.html e pressione Ctrl+F5.
+5. Teste a movimentação segurando o dedo no direcional e arrastando ao redor do centro.
+6. Teste em Vila Aurora, na rota e no Porto dos Ecos, incluindo a transição após o Ginásio da Misty.
+
+IMPORTANTE
+Este patch não é um novo controlador experimental: ele restaura os bytes do controlador,
+style.css e movement203.css da base completa que o usuário havia enviado antes da
+sequência de patches de movimentação. A cadência volta a ser a definida por WALK203
+no game.js original da base.
+
+VALIDAÇÃO TÉCNICA
+- mobile-controls.js passou em node --check.
+- Foram confirmadas as referências de cache únicas:
+  style.css?v=0202, movement203.css?v=0205, mobile-controls.js?v=0234.
+- A marcação experimental .joystick-knob29 foi removida das duas instâncias do direcional.
+- Os arquivos restaurados vieram diretamente do ZIP original completo enviado pelo usuário.
+- O ZIP foi validado.
+- Não foi executado um playthrough real em navegador nesta sessão; a validação de campo
+  é necessária para confirmar a experiência em todas as rotas.

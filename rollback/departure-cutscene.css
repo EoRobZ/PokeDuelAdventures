@@ -1,0 +1,52 @@
+
+/* POKEMON LAÇOS 2.1 — cutscene ilustrada "Laços Interrompidos" */
+#companion-departure-scene{position:fixed;inset:0;z-index:99999;background:rgba(3,12,17,.92);display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);font-family:Georgia,serif;color:#f7e9c5}
+#companion-departure-scene *{box-sizing:border-box}
+#companion-departure-scene .departure-backdrop{--route-shot:none;position:relative;width:min(1100px,100%);height:min(760px,94vh);min-height:460px;overflow:hidden;border:2px solid #b99a58;border-radius:16px;background:#153a3b;box-shadow:0 24px 80px #000b}
+#companion-departure-scene .departure-kicker{position:absolute;top:18px;left:22px;z-index:4;padding:8px 12px;border:1px solid #b99a5877;border-radius:8px;background:#0a2929c9;color:#e7ca85;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.16em}
+#companion-departure-scene .departure-stage{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
+#companion-departure-scene .departure-artbox{position:relative;margin:64px 22px 10px 22px;border:2px solid #c9ab69;border-radius:16px;overflow:hidden;box-shadow:0 18px 42px #0008;background:#102b30}
+#companion-departure-scene .departure-scene-image{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:auto;transform:scale(1.02)}
+#companion-departure-scene .departure-scene-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,21,.18),rgba(4,18,21,.46))}
+#companion-departure-scene .departure-scene-caption{position:absolute;left:18px;right:18px;top:16px;z-index:3;color:#f4e5c0;text-shadow:0 2px 5px rgba(0,0,0,.7);font:600 clamp(14px,1.6vw,18px)/1.4 system-ui,sans-serif}
+#companion-departure-scene .departure-scene-partner{position:absolute;right:22px;bottom:24px;z-index:3;width:112px;height:112px;padding:10px;border:1px solid #d6b66e88;border-radius:18px;background:linear-gradient(180deg,rgba(11,38,46,.62),rgba(8,22,27,.72));box-shadow:0 10px 28px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform 1.45s cubic-bezier(.22,.61,.36,1),opacity .6s ease,filter .35s ease}
+#companion-departure-scene .departure-scene-partner img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(2px 4px 5px rgba(0,0,0,.4))}
+#companion-departure-scene .departure-scene-partner.departure-walk{transform:translate(140px,-18px) scale(.93)}
+#companion-departure-scene .departure-scene-partner.departure-fade{opacity:0;filter:blur(2px);transform:translate(240px,-40px) scale(.72)}
+#companion-departure-scene .departure-dialogue{position:relative;margin:0 22px 22px 22px;padding:18px 20px 14px;border:2px solid #c6a867;border-radius:12px;background:linear-gradient(145deg,#123b3cf2,#071f27f5);box-shadow:0 10px 35px #0009}
+#companion-departure-scene .departure-speaker{margin-bottom:8px;color:#e8c77c;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.14em}
+#companion-departure-scene .departure-line{min-height:56px;color:#fff5df;font:500 clamp(16px,2vw,22px)/1.45 system-ui,sans-serif}
+#companion-departure-scene .departure-next{display:block;margin:12px 0 0 auto;padding:10px 18px;border:1px solid #d6b66e;border-radius:8px;background:linear-gradient(180deg,#8c7041,#59452b);color:#fff3d3;font:700 13px system-ui,sans-serif;cursor:pointer}
+#companion-departure-scene .departure-next:hover{filter:brightness(1.14)}
+
+#companion-departure-scene .departure-illustrated[data-scene="battle1"] .departure-scene-image{background-image:linear-gradient(180deg,rgba(7,25,31,.10),rgba(7,25,31,.28)),url('storyboard_scene1.png')}
+#companion-departure-scene .departure-illustrated[data-scene="battle2"] .departure-scene-image{background-image:linear-gradient(180deg,rgba(8,17,33,.08),rgba(8,17,33,.34)),url('storyboard_scene2.png')}
+#companion-departure-scene .departure-illustrated[data-scene="route1"] .departure-scene-image{background-image:linear-gradient(180deg,rgba(7,23,24,.20),rgba(7,23,24,.36)),var(--route-shot),url('storyboard_scene3.png');background-position:center,center,center;filter:saturate(1.02)}
+#companion-departure-scene .departure-illustrated[data-scene="route2"] .departure-scene-image{background-image:linear-gradient(180deg,rgba(7,23,24,.26),rgba(7,23,24,.48)),var(--route-shot),url('storyboard_scene3.png');background-position:center,center,center}
+#companion-departure-scene .departure-illustrated[data-scene="promise"] .departure-scene-image{background-image:linear-gradient(180deg,rgba(6,20,25,.24),rgba(6,20,25,.52)),url('storyboard_scene4.png')}
+#companion-departure-scene .departure-illustrated[data-scene="battle2"] .departure-scene-partner{left:26px;right:auto;bottom:24px}
+#companion-departure-scene .departure-illustrated[data-scene="route1"] .departure-scene-partner,
+#companion-departure-scene .departure-illustrated[data-scene="route2"] .departure-scene-partner{right:86px;bottom:52px}
+#companion-departure-scene .departure-illustrated[data-scene="promise"] .departure-scene-partner{opacity:.24;right:24px;bottom:30px}
+
+#companion-departure-scene .departure-quest{display:grid;place-items:center;background:linear-gradient(180deg,rgba(4,24,29,.64),rgba(4,24,29,.95))}
+#companion-departure-scene .departure-quest-hero{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(4,24,29,.18),rgba(4,24,29,.54)),url('storyboard_scene4.png');background-size:cover;background-position:center;opacity:.52}
+#companion-departure-scene .departure-quest-card{position:relative;z-index:2;width:min(560px,90%);padding:28px 32px;border:1px solid #c5a765;border-radius:16px;background:linear-gradient(155deg,#103d3cf5,#071e27f7);box-shadow:0 18px 60px #0009;text-align:center}
+#companion-departure-scene .departure-quest-symbol{color:#e8ca82;font-size:30px}
+#companion-departure-scene .departure-quest-eyebrow{margin-top:8px;color:#e2c37e;font:800 11px system-ui,sans-serif;letter-spacing:.2em}
+#companion-departure-scene .departure-quest-card h2{margin:12px 0;color:#f3d38c;font:700 clamp(30px,5vw,46px)/.98 Georgia,serif;letter-spacing:.04em}
+#companion-departure-scene .departure-quest-card p{margin:8px auto;max-width:430px;color:#f7f0dc;font:15px/1.5 system-ui,sans-serif}
+#companion-departure-scene .departure-objectives{display:grid;gap:8px;margin:20px 0;padding:14px 16px;border:1px solid #c5a76566;border-radius:10px;background:#071d2588;text-align:left;font:13px/1.4 system-ui,sans-serif}
+#companion-departure-scene .departure-objectives strong{color:#e8ca82;font-size:11px;letter-spacing:.12em}
+#companion-departure-scene .departure-objectives span{color:#e9e2cf}
+#companion-departure-scene .departure-finish{margin:20px auto 0;padding:12px 22px}
+
+@media(max-width:760px){
+ #companion-departure-scene .departure-backdrop{height:94vh;min-height:440px;border-radius:10px}
+ #companion-departure-scene .departure-artbox{margin:56px 12px 10px 12px}
+ #companion-departure-scene .departure-dialogue{margin:0 12px 12px 12px;padding:14px}
+ #companion-departure-scene .departure-scene-partner{width:84px;height:84px;right:14px;bottom:14px}
+ #companion-departure-scene .departure-illustrated[data-scene="route1"] .departure-scene-partner,
+ #companion-departure-scene .departure-illustrated[data-scene="route2"] .departure-scene-partner{right:32px;bottom:32px}
+ #companion-departure-scene .departure-illustrated[data-scene="battle2"] .departure-scene-partner{left:14px}
+}

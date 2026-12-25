@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "name": "Laços Interrompidos — desaparecimento do companheiro",
-  "base": "Patch 1.9",
-  "summary": "Cutscene jogável do desaparecimento do companheiro inicial ao nível 20, após duas insígnias, com missão principal persistente e preservação do Pokémon."
+  "version": "2.3",
+  "name": "Laços Interrompidos — frentes investigativas jogáveis",
+  "base": "Patch 2.2",
+  "summary": "Adiciona pistas jogáveis da missão principal em Costa Celeste, Porto dos Ecos e Equipe Rocket, com progresso salvo e objetivos atualizados."
 }

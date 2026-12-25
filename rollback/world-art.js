@@ -362,6 +362,55 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(get(a,x,y)==='tree'){
     blossom(X+10,Y+23,biomeMap===6?'#e8c77e':'#dca6b8');blossom(X+17,Y+22,'#e9d18b');blossom(X+23,Y+24,'#f1d7df');
    }
   }
+  // ALPHA 0.50 — world-wide biome art pass.
+  // Larger multi-tile-feeling clusters are composed from native pixel primitives.
+  // All placements are deterministic and decorative: logical map cells stay untouched.
+  const edgeDirs=[[0,-1],[1,0],[0,1],[-1,0]];
+  for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){
+   if(get(a,x,y)!=='plain')continue;
+   const X=x*T,Y=y*T,v=r(x,y,1201),near=(type)=>edgeDirs.some(([dx,dy])=>get(a,x+dx,y+dy)===type);
+   const np=near('path'),nw=near('water'),nt=near('tree'),nr=near('rock'),nf=near('fence');
+   const open=![np,nw,nt,nr,nf].filter(Boolean).length;
+   // Meadow routes: flower/grass clumps with varied silhouettes.
+   if([0,1,6,10].includes(biomeMap)&&!np&&!nw&&v>.70){
+    const bx=X+6+Math.floor(r(x,y,1202)*17),by=Y+20+Math.floor(r(x,y,1203)*7);
+    for(let q=0;q<3;q++){const ox=bx+q*4-3,oy=by+Math.floor(r(x,y,1204+q)*3);grassBlade(ox,oy,P,.34+r(x,y,1208+q)*.14);}
+    if(v>.86){blossom(bx-3,by-2,biomeMap===6?'#e8c77e':'#dca6b8');blossom(bx+5,by-1,'#ead18b');}
+    if(v>.95)pebble(bx+10,by+4,.42);
+   }
+   // Forest: substantial fallen timber, moss caps and small mushroom groups.
+   if(biomeMap===2&&nt&&v>.62){
+    oval(X+16,Y+28,12,3,'#1c30272c');
+    f(X+4,Y+22,22,5,'#59412f');f(X+6,Y+22,18,2,'#936b45');f(X+7,Y+21,15,1,'#b08a5b');
+    f(X+9,Y+20,6,2,'#64854d');f(X+19,Y+20,5,2,'#78985b');
+    if(v>.82){f(X+24,Y+19,2,3,'#e5d7bd');oval(X+25,Y+18,4,2,'#c66f68');}
+   }
+   // Lake/river: reeds, layered pebbles and a subtle wet shoreline.
+   if([3,8,10].includes(biomeMap)&&nw&&v>.58){
+    for(let q=0;q<4;q++){const rx=X+5+q*6+Math.floor(r(x,y,1210+q)*3),rh=7+Math.floor(r(x,y,1220+q)*6);f(rx,Y+27-rh,1,rh,'#456d4b');f(rx-2,Y+26-rh,4,2,q%2?'#b9a36c':'#899b61');}
+    if(v>.76){oval(X+23,Y+27,6,3,'#687b79');oval(X+22,Y+26,3,1,'#b2c0b4');}
+   }
+   // Rock biomes: layered outcrops with mineral seams and gravel at the base.
+   if([4,5,7].includes(biomeMap)&&!np&&v>.60){
+    poly([[X+3,Y+29],[X+6,Y+20],[X+13,Y+15],[X+22,Y+17],[X+29,Y+27]],'#4d5d58');
+    poly([[X+7,Y+26],[X+10,Y+20],[X+15,Y+17],[X+23,Y+20],[X+27,Y+26]],'#7d8b80');
+    poly([[X+12,Y+21],[X+16,Y+17],[X+21,Y+19],[X+18,Y+21]],'#c5c9b3');
+    f(X+8,Y+27,17,1,'#384a45');if(v>.84){pebble(X+5,Y+29,.5);pebble(X+27,Y+29,.42);}
+   }
+   // Coastal sand: driftwood, shells and scattered pale stones.
+   if(biomeMap===9&&!np&&v>.56){
+    f(X+4,Y+25,19,2,'#8c684b');f(X+7,Y+23,13,1,'#c09a6b');f(X+9,Y+22,2,2,'#e8d8b8');
+    oval(X+24,Y+26,3,2,'#ead9b9');f(X+23,Y+24,2,1,'#fff0d3');
+    if(v>.82){pebble(X+5,Y+28,.42);pebble(X+28,Y+27,.38);}
+   }
+   // Town/harbor: low planters, flower beds and small paving accents.
+   if([0,6,10].includes(biomeMap)&&np&&v>.82){
+    f(X+7,Y+26,18,3,'#71523a');f(X+8,Y+25,16,2,'#78935b');
+    blossom(X+11,Y+23,'#d99eaf');blossom(X+18,Y+22,'#e8cb7b');blossom(X+24,Y+23,'#f0d9dc');
+   }
+   // Open spaces get subtle ground variation, not a green wash.
+   if(open>=3&&v>.88){f(X+8,Y+28,2,1,'#9a886f');f(X+21,Y+25,1,1,'#c2ad8b');}
+  }
   Chapter20.paintBuildings(c,m);
   target.imageSmoothingEnabled=false;target.clearRect(0,0,W*T,H*T);target.drawImage(p,0,0);
  }

@@ -38,10 +38,104 @@ function draw(){if(!RomArt14.enabled()){requestAnimationFrame(draw);return;}cons
  for(const n of npcs){if(Math.abs(n.x-S.x)+Math.abs(n.y-S.y)>4)continue;ctx.font='bold 11px system-ui';ctx.textAlign='center';const label=n.name,w=ctx.measureText(label).width;round(ctx,n.x*T+16-w/2-6,n.y*T-17,w+12,16,5,'#142f32ef');ctx.fillStyle='#fff5dd';ctx.fillText(label,n.x*T+16,n.y*T-5)}
  requestAnimationFrame(draw);
 }requestAnimationFrame(draw);
-function save(){if(B)return false;try{Campaign35.ensure(S);localStorage.setItem(key,JSON.stringify(S));return true}catch{return false}}function msg(t){$('message').textContent=t}function zone(x=S.x,y=S.y){return Chapter20.names[S.map]} function near(){return npcs.find(n=>Math.abs(n.x-S.x)+Math.abs(n.y-S.y)<=1)}function hp(m){return `<div class="hp"><span style="width:${Math.max(0,m.hp/m.max*100)}%"></span></div><small>${m.hp} / ${m.max} HP</small>`}function xpBar(m){let need=xpNeeded(m.lv),pct=need?100*m.xp/need:100;return `<div class="xp-label"><span>XP</span><span>${need?`${m.xp} / ${need}`:'Nível máximo'}</span></div><div class="xp-bar" role="progressbar" aria-label="Experiência" aria-valuemin="0" aria-valuemax="${need||100}" aria-valuenow="${need?m.xp:100}"><span style="width:${pct}%"></span></div>`}function updateReserve(){const sel=$('reserve-select'),previous=sel.value;const markup=S.reserve.map((m,i)=>`<option value="${i}">${m.shiny?"✦ ":""}${species[m.id].name} · Nv. ${m.lv}</option>`).join('');if(sel.dataset.markup!==markup){sel.innerHTML=markup;sel.dataset.markup=markup;if([...sel.options].some(o=>o.value===previous))sel.value=previous}$('reserve-count').textContent=S.reserve.length;$('reserve-inspect224').disabled=!!B||!S.reserve.length;$('reserve-swap').disabled=!!B||!S.reserve.length||!S.team.length;$('reserve-swap').textContent=S.team.length<TEAM_LIMIT?'Adicionar à equipe':'Escolher Pokémon para substituir';sel.disabled=!!B||!S.reserve.length}let miniTerrain203=null;const miniBase203=document.createElement('canvas');function updateMini(){const mini=$('map-mini');if(!mini)return;if(mini.width!==W*5||mini.height!==H*5){mini.width=W*5;mini.height=H*5;}if(miniTerrain203!==terrain){miniTerrain203=terrain;miniBase203.width=W*5;miniBase203.height=H*5;const m=miniBase203.getContext('2d'),colors={tree:'#285a43',plain:'#9bc46e',grass:'#59963f',water:'#4299c3',path:'#d7b77f',bridge:'#ac7b49',house:'#d36d59',rock:'#8e8275',fence:'#9d7447',paving:'#b6b5a7',sand:'#e8cc8d',gravel:'#c5aa8d',earth:'#9e947d',mineral:'#867b70',shorepath:'#cfb58a'};for(let y=0;y<H;y++)for(let x=0;x<W;x++){m.fillStyle=colors[terrain[y][x]]||'#9bc46e';m.fillRect(x*5,y*5,5,5)}for(const n of npcs){m.fillStyle='#f4d89a';m.fillRect(n.x*5+1,n.y*5+1,3,3)}for(const p of Geography24.portals(S.map)){const [x,y]=Geography24.edge(S.map,p.side,p.p);m.fillStyle='#fff0b0';m.fillRect(x*5-1,y*5-1,7,7);}}const m=mini.getContext('2d');m.drawImage(miniBase203,0,0);m.fillStyle='#fff8e5';m.fillRect(S.x*5-1,S.y*5-1,7,7);m.fillStyle='#d8454b';m.fillRect(S.x*5,S.y*5,5,5)}function update(){Companion16.update();updateMini();if(typeof updateInteriorEntry==='function')updateInteriorEntry();for(const k of ['balls','potions','coins'])$(k).textContent=S[k];$('zone').textContent=zone();$('region').textContent='VALE DOS ECOS · CAPÍTULO '+(S.map>=7?'II':'I');if(!B)$('mode').textContent=S.mode==='classic'?'CLÁSSICO':'EXPLORAÇÃO LIVRE';$('guide-grass').textContent=S.map===0||S.map===6||S.map===10||S.map===11||S.map===12||S.map===13||S.map===14||S.map===15||S.map===16||S.map===17||S.map===18?'Cidade segura · sem encontros selvagens':[4,5,7].includes(S.map)?(S.mode==='classic'?'Terreno rochoso · encontros surpresa':'Terreno rochoso · encoste nos Pokémon visíveis'):S.mode==='classic'?'Grama alta · encontros surpresa':'Grama alta · encoste nos Pokémon visíveis';const legend242=$('guide-grass').previousElementSibling;if(legend242)legend242.style.background=[4,5,7].includes(S.map)?'#a99a84':'#a4c975';const area17=encounterArea(S.map,zone());$('encounter-levels17').textContent=area17?`Encontros da área · Nv. ${area17.levels[0]}–${area17.levels[1]}`:'Área sem encontros configurados';$('map-destination').textContent=S.map===18?'Ilha do Silêncio · Refúgio Pokémon e laboratório abandonado.':S.map===17?'Planalto Índigo · Liga Pokémon e Elite Four.':S.map===16?'Cidade Silenciosa · Quartel Rocket e Ginásio de Giovanni.':S.map===15?'Ilha Vulcânica · Mansão e Ginásio de Blaine.':S.map===14?'Cidade Âmbar · Instituto Psíquico e Ginásio de Sabrina.':S.map===13?'Vila das Brumas · Torre dos Ecos e Ginásio de Koga.':S.map===12?'Jardins de Celadon · Estufa e Ginásio de Erika.':S.map===11?'Porto dos Ecos · Ginásio de Lt. Surge e Farol dos Ecos.':S.map===10?'Costa Celeste · Ginásio da Misty.':S.map===6?(S.leader?'Saída leste → Rota 06.':'Derrote Brock para liberar a Rota 06.'):S.map===0?(S.story.stage==='journey'?'Saída leste → Rota 01 (caminho central).':S.story.stage==='depart'?'Siga à saída leste → sua mãe se despedirá lá.':'Saída leste → conclua o objetivo antes de partir.'):Geography24.hint(S.map);$('count').textContent=S.team.length+' / '+TEAM_LIMIT;const teamMarkup=S.team.map((m,i)=>`<button class="member ${i===S.active?'active':''}" data-member="${i}" ${B?'disabled':''} aria-label="Ver ficha de ${species[m.id].name}, nível ${m.lv}"><img class="${m.shiny?'shiny-sprite':''}" data-pokemon="${m.id}" alt="${species[m.id].name}"><div class="info"><strong>${m.shiny?"✦ ":""}${species[m.id].name} · Nv. ${m.lv}</strong><small style="color:${species[m.id].color}">${species[m.id].type}</small>${hp(m)}${xpBar(m)}<small class="friend-team16">${Companion16.isPartner(m)?"♥ Parceiro · ":"Amizade · "}${Companion16.points(m).toLocaleString('pt-BR')} pts</small><small class="profile-team-link224">Ver ficha · CP ${Profile224.values(m).cp}</small></div></button>`).join('');if($('team').dataset.markup!==teamMarkup){$('team').innerHTML=teamMarkup;$('team').dataset.markup=teamMarkup;refreshSprites()}updateReserve();const quests203=[['Assistir ao jornal',S.story.news],['Receber o primeiro Pokémon',S.team.length],['Primeiro duelo com o rival',S.story.rivalResult||S.story.stage==='journey'],['Capturar um Pokémon',S.captures>0],['Conquistar a primeira insígnia',S.leader],['Conquistar a segunda insígnia',S.misty23]].map(([t,d])=>`<div class="quest ${d?'done':''}">${d?'✓':'○'} ${t}</div>`).join('');if($('quests').dataset.markup!==quests203){$('quests').innerHTML=quests203;$('quests').dataset.markup=quests203;}const cp=$('campaign35-panel');if(cp)cp.innerHTML=Campaign35.render(S);$('objective').textContent=Story20.objective();$('tip').textContent=near()?`E · Falar com ${near().name}`:'WASD ou setas para andar · E para interagir';document.querySelectorAll('[data-member]').forEach(b=>b.onclick=()=>{if(B)return;Profile224.open(S.team[+b.dataset.member])})}function pass(x,y){return x>=0&&x<W&&y>=0&&y<H&&!Geography24.blocked.has(terrain[y][x])&&!npcs.some(n=>n.x===x&&n.y===y)}function encounterTerrainAt(map,x,y){return Geography24.habitat(map,terrain[y]?.[x])}function changeMap(dest){if(dest.map===11)Campaign35.ensure(S).currentChapter='power';if(dest.map===12)Campaign35.ensure(S).currentChapter='garden';if(dest.map===13)Campaign35.ensure(S).currentChapter='tower';if(dest.map===14)Campaign35.ensure(S).currentChapter='psychic';if(dest.map===15)Campaign35.ensure(S).currentChapter='flame';if(dest.map===16)Campaign35.ensure(S).currentChapter='silence';if(dest.map===17)Campaign35.ensure(S).currentChapter='league';if(dest.map===18)Campaign35.ensure(S).currentChapter='silence-island';Audio222.play('route');Companion16.cross();visualMove=null;S.map=dest.map;S.visited23=[...new Set([...(S.visited23||[]),S.map])];S.x=dest.x;S.y=dest.y;buildTerrain();paintMap();resetWildMap();lastMove=performance.now();update();save();msg('Você chegou a '+zone()+'.');}
-function move(dx,dy){if(TeamChoice227.visible())return;if(document.documentElement.classList.contains('boot192')||Story20.blocked()||B||!$('interior').hidden||!$('rpg-overlay').hidden||!$('evolution').hidden||!$('starter').hidden||!S.mode||performance.now()-lastMove<WALK203)return;let x=S.x+dx,y=S.y+dy;const dest=Chapter20.transition(S.map,x,y);if(dest){if(S.map===6&&dest.map===7&&!S.leader){msg('Conquiste a Insígnia da Rocha para seguir.');return;}if(S.map===10&&dest.map===11&&!S.misty23){msg('Conquiste a Insígnia da Cascata para seguir até Porto dos Ecos.');return;}if(S.map===11&&dest.map===12&&!Campaign35.hasBadge(S,'trovao')){msg('Conquiste a Insígnia Trovão para seguir até Jardins de Celadon.');return;}if(S.map===12&&dest.map===13&&!Campaign35.hasBadge(S,'arcoiris')){msg('Conquiste a Insígnia Arco-íris para seguir até Vila das Brumas.');return;}if(S.map===13&&dest.map===14&&!Campaign35.hasBadge(S,'alma')){msg('Conquiste a Insígnia Alma para seguir até Cidade Âmbar.');return;}if(S.map===14&&dest.map===15&&!Campaign35.hasBadge(S,'pantano')){msg('Conquiste a Insígnia Pântano para seguir até a Ilha Vulcânica.');return;}if(S.map===15&&dest.map===16&&!Campaign35.hasBadge(S,'vulcao')){msg('Conquiste a Insígnia Vulcão para seguir até Cidade Silenciosa.');return;}if(S.map===16&&dest.map===17&&!Campaign35.leagueUnlocked(S)){msg('Conquiste as oito insígnias para entrar no Planalto Índigo.');return;}if(S.map===17&&dest.map===18&&!Campaign35.ensure(S).league.completed){msg('Conquiste o título da Liga e entre no Hall da Fama antes de seguir para a ilha.');return;}if(S.map===0){Story20.leaveTown(dest);return;}changeMap(dest);return;}facing=dx<0?'left':dx>0?'right':dy<0?'up':'down';S.facing=facing;if(!pass(x,y))return;visualMove={x:S.x,y:S.y,time:performance.now()};S.x=x;S.y=y;lastMove=performance.now();S.steps++;const encounterTile241=encounterTerrainAt(S.map,x,y);if(terrain[y][x]==='grass')Environment232.rustle(x,y,dx,dy,S.map,T);Audio222.play(terrain[y][x]==='grass'?'grass':'step');Companion16.step(visualMove.x,visualMove.y);update();if(encounterTile241){const encounterChance241=S.map===4?.09:.12;if(S.mode==='classic'&&Math.random()<encounterChance241){const e=rollWild(S.map,zone(),Math.random,typeof World23!=='undefined'&&World23.night());if(e)start(e.id,e.lv,'wild',Math.random()<shinyChance(S.mode));}else if(S.mode==='free')touchWild(x,y);}if(!B)save()}
+function save(){if(B)return false;try{Campaign35.ensure(S);localStorage.setItem(key,JSON.stringify(S));return true}catch{return false}}function msg(t){$('message').textContent=t}function zone(x=S.x,y=S.y){return Chapter20.names[S.map]} function near(){return npcs.find(n=>Math.abs(n.x-S.x)+Math.abs(n.y-S.y)<=1)}function hp(m){return `<div class="hp"><span style="width:${Math.max(0,m.hp/m.max*100)}%"></span></div><small>${m.hp} / ${m.max} HP</small>`}function xpBar(m){let need=xpNeeded(m.lv),pct=need?100*m.xp/need:100;return `<div class="xp-label"><span>XP</span><span>${need?`${m.xp} / ${need}`:'Nível máximo'}</span></div><div class="xp-bar" role="progressbar" aria-label="Experiência" aria-valuemin="0" aria-valuemax="${need||100}" aria-valuenow="${need?m.xp:100}"><span style="width:${pct}%"></span></div>`}function updateReserve(){const sel=$('reserve-select'),previous=sel.value;const markup=S.reserve.map((m,i)=>`<option value="${i}">${m.shiny?"✦ ":""}${species[m.id].name} · Nv. ${m.lv}</option>`).join('');if(sel.dataset.markup!==markup){sel.innerHTML=markup;sel.dataset.markup=markup;if([...sel.options].some(o=>o.value===previous))sel.value=previous}$('reserve-count').textContent=S.reserve.length;$('reserve-inspect224').disabled=!!B||!S.reserve.length;$('reserve-swap').disabled=!!B||!S.reserve.length||!S.team.length;$('reserve-swap').textContent=S.team.length<TEAM_LIMIT?'Adicionar à equipe':'Escolher Pokémon para substituir';sel.disabled=!!B||!S.reserve.length}let miniTerrain203=null;const miniBase203=document.createElement('canvas');function updateMini(){const mini=$('map-mini');if(!mini)return;if(mini.width!==W*5||mini.height!==H*5){mini.width=W*5;mini.height=H*5;}if(miniTerrain203!==terrain){miniTerrain203=terrain;miniBase203.width=W*5;miniBase203.height=H*5;const m=miniBase203.getContext('2d'),colors={tree:'#285a43',plain:'#9bc46e',grass:'#59963f',water:'#4299c3',path:'#d7b77f',bridge:'#ac7b49',house:'#d36d59',rock:'#8e8275',fence:'#9d7447',paving:'#b6b5a7',sand:'#e8cc8d',gravel:'#c5aa8d',earth:'#9e947d',mineral:'#867b70',shorepath:'#cfb58a'};for(let y=0;y<H;y++)for(let x=0;x<W;x++){m.fillStyle=colors[terrain[y][x]]||'#9bc46e';m.fillRect(x*5,y*5,5,5)}for(const n of npcs){m.fillStyle='#f4d89a';m.fillRect(n.x*5+1,n.y*5+1,3,3)}for(const p of Geography24.portals(S.map)){const [x,y]=Geography24.edge(S.map,p.side,p.p);m.fillStyle='#fff0b0';m.fillRect(x*5-1,y*5-1,7,7);}}const m=mini.getContext('2d');m.drawImage(miniBase203,0,0);m.fillStyle='#fff8e5';m.fillRect(S.x*5-1,S.y*5-1,7,7);m.fillStyle='#d8454b';m.fillRect(S.x*5,S.y*5,5,5)}function update(){if(brokenBondsInvestigationActive())updateBrokenBondsObjectives();Companion16.update();updateMini();if(typeof updateInteriorEntry==='function')updateInteriorEntry();for(const k of ['balls','potions','coins'])$(k).textContent=S[k];$('zone').textContent=zone();$('region').textContent='VALE DOS ECOS · CAPÍTULO '+(S.map>=7?'II':'I');if(!B)$('mode').textContent=S.mode==='classic'?'CLÁSSICO':'EXPLORAÇÃO LIVRE';$('guide-grass').textContent=S.map===0||S.map===6||S.map===10||S.map===11||S.map===12||S.map===13||S.map===14||S.map===15||S.map===16||S.map===17||S.map===18?'Cidade segura · sem encontros selvagens':[4,5,7].includes(S.map)?(S.mode==='classic'?'Terreno rochoso · encontros surpresa':'Terreno rochoso · encoste nos Pokémon visíveis'):S.mode==='classic'?'Grama alta · encontros surpresa':'Grama alta · encoste nos Pokémon visíveis';const legend242=$('guide-grass').previousElementSibling;if(legend242)legend242.style.background=[4,5,7].includes(S.map)?'#a99a84':'#a4c975';const area17=encounterArea(S.map,zone());$('encounter-levels17').textContent=area17?`Encontros da área · Nv. ${area17.levels[0]}–${area17.levels[1]}`:'Área sem encontros configurados';$('map-destination').textContent=S.map===18?'Ilha do Silêncio · Refúgio Pokémon e laboratório abandonado.':S.map===17?'Planalto Índigo · Liga Pokémon e Elite Four.':S.map===16?'Cidade Silenciosa · Quartel Rocket e Ginásio de Giovanni.':S.map===15?'Ilha Vulcânica · Mansão e Ginásio de Blaine.':S.map===14?'Cidade Âmbar · Instituto Psíquico e Ginásio de Sabrina.':S.map===13?'Vila das Brumas · Torre dos Ecos e Ginásio de Koga.':S.map===12?'Jardins de Celadon · Estufa e Ginásio de Erika.':S.map===11?'Porto dos Ecos · Ginásio de Lt. Surge e Farol dos Ecos.':S.map===10?'Costa Celeste · Ginásio da Misty.':S.map===6?(S.leader?'Saída leste → Rota 06.':'Derrote Brock para liberar a Rota 06.'):S.map===0?(S.story.stage==='journey'?'Saída leste → Rota 01 (caminho central).':S.story.stage==='depart'?'Siga à saída leste → sua mãe se despedirá lá.':'Saída leste → conclua o objetivo antes de partir.'):Geography24.hint(S.map);$('count').textContent=S.team.length+' / '+TEAM_LIMIT;const teamMarkup=S.team.map((m,i)=>`<button class="member ${i===S.active?'active':''}" data-member="${i}" ${B?'disabled':''} aria-label="Ver ficha de ${species[m.id].name}, nível ${m.lv}"><img class="${m.shiny?'shiny-sprite':''}" data-pokemon="${m.id}" alt="${species[m.id].name}"><div class="info"><strong>${m.shiny?"✦ ":""}${species[m.id].name} · Nv. ${m.lv}</strong><small style="color:${species[m.id].color}">${species[m.id].type}</small>${hp(m)}${xpBar(m)}<small class="friend-team16">${Companion16.isPartner(m)?"♥ Parceiro · ":"Amizade · "}${Companion16.points(m).toLocaleString('pt-BR')} pts</small><small class="profile-team-link224">Ver ficha · CP ${Profile224.values(m).cp}</small></div></button>`).join('');if($('team').dataset.markup!==teamMarkup){$('team').innerHTML=teamMarkup;$('team').dataset.markup=teamMarkup;refreshSprites()}updateReserve();const quests203=[['Assistir ao jornal',S.story.news],['Receber o primeiro Pokémon',S.team.length],['Primeiro duelo com o rival',S.story.rivalResult||S.story.stage==='journey'],['Capturar um Pokémon',S.captures>0],['Conquistar a primeira insígnia',S.leader],['Conquistar a segunda insígnia',S.misty23]].map(([t,d])=>`<div class="quest ${d?'done':''}">${d?'✓':'○'} ${t}</div>`).join('');if($('quests').dataset.markup!==quests203){$('quests').innerHTML=quests203;$('quests').dataset.markup=quests203;}const cp=$('campaign35-panel');if(cp)cp.innerHTML=Campaign35.render(S);$('objective').textContent=Story20.objective();$('tip').textContent=near()?`E · Falar com ${near().name}`:'WASD ou setas para andar · E para interagir';document.querySelectorAll('[data-member]').forEach(b=>b.onclick=()=>{if(B)return;Profile224.open(S.team[+b.dataset.member])})}function pass(x,y){return x>=0&&x<W&&y>=0&&y<H&&!Geography24.blocked.has(terrain[y][x])&&!npcs.some(n=>n.x===x&&n.y===y)}function encounterTerrainAt(map,x,y){return Geography24.habitat(map,terrain[y]?.[x])}function changeMap(dest){if(dest.map===11)Campaign35.ensure(S).currentChapter='power';if(dest.map===12)Campaign35.ensure(S).currentChapter='garden';if(dest.map===13)Campaign35.ensure(S).currentChapter='tower';if(dest.map===14)Campaign35.ensure(S).currentChapter='psychic';if(dest.map===15)Campaign35.ensure(S).currentChapter='flame';if(dest.map===16)Campaign35.ensure(S).currentChapter='silence';if(dest.map===17)Campaign35.ensure(S).currentChapter='league';if(dest.map===18)Campaign35.ensure(S).currentChapter='silence-island';Audio222.play('route');Companion16.cross();visualMove=null;S.map=dest.map;S.visited23=[...new Set([...(S.visited23||[]),S.map])];S.x=dest.x;S.y=dest.y;buildTerrain();paintMap();resetWildMap();lastMove=performance.now();update();save();msg('Você chegou a '+zone()+'.');}
+function move(dx,dy){if(TeamChoice227.visible())return;if(document.documentElement.classList.contains('boot192')||Story20.blocked()||B||!$('interior').hidden||!$('rpg-overlay').hidden||!$('evolution').hidden||!$('starter').hidden||!S.mode||performance.now()-lastMove<WALK203)return;let x=S.x+dx,y=S.y+dy;const dest=Chapter20.transition(S.map,x,y);if(dest){if(S.map===6&&dest.map===7&&!S.leader){msg('Conquiste a Insígnia da Rocha para seguir.');return;}if(S.map===10&&dest.map===11&&!Campaign35.hasBadge(S,'cascata')){msg('Conquiste a Insígnia da Cascata para seguir até Porto dos Ecos.');return;}if(S.map===11&&dest.map===12&&!Campaign35.hasBadge(S,'trovao')){msg('Conquiste a Insígnia Trovão para seguir até Jardins de Celadon.');return;}if(S.map===12&&dest.map===13&&!Campaign35.hasBadge(S,'arcoiris')){msg('Conquiste a Insígnia Arco-íris para seguir até Vila das Brumas.');return;}if(S.map===13&&dest.map===14&&!Campaign35.hasBadge(S,'alma')){msg('Conquiste a Insígnia Alma para seguir até Cidade Âmbar.');return;}if(S.map===14&&dest.map===15&&!Campaign35.hasBadge(S,'pantano')){msg('Conquiste a Insígnia Pântano para seguir até a Ilha Vulcânica.');return;}if(S.map===15&&dest.map===16&&!Campaign35.hasBadge(S,'vulcao')){msg('Conquiste a Insígnia Vulcão para seguir até Cidade Silenciosa.');return;}if(S.map===16&&dest.map===17&&!Campaign35.leagueUnlocked(S)){msg('Conquiste as oito insígnias para entrar no Planalto Índigo.');return;}if(S.map===17&&dest.map===18&&!Campaign35.ensure(S).league.completed){msg('Conquiste o título da Liga e entre no Hall da Fama antes de seguir para a ilha.');return;}if(S.map===0){Story20.leaveTown(dest);return;}changeMap(dest);return;}facing=dx<0?'left':dx>0?'right':dy<0?'up':'down';S.facing=facing;if(!pass(x,y))return;visualMove={x:S.x,y:S.y,time:performance.now()};S.x=x;S.y=y;lastMove=performance.now();S.steps++;const encounterTile241=encounterTerrainAt(S.map,x,y);if(terrain[y][x]==='grass')Environment232.rustle(x,y,dx,dy,S.map,T);Audio222.play(terrain[y][x]==='grass'?'grass':'step');Companion16.step(visualMove.x,visualMove.y);update();if(encounterTile241){const encounterChance241=S.map===4?.09:.12;if(S.mode==='classic'&&Math.random()<encounterChance241){const e=rollWild(S.map,zone(),Math.random,typeof World23!=='undefined'&&World23.night());if(e)start(e.id,e.lv,'wild',Math.random()<shinyChance(S.mode));}else if(S.mode==='free')touchWild(x,y);}if(!B)save()}
+
+function ensureBrokenBondsInvestigation(){
+ S.brokenBondsInvestigation=S.brokenBondsInvestigation||{porto:false,costa:false,rocket:false,reportReady:false,reported:false};
+ return S.brokenBondsInvestigation;
+}
+function brokenBondsInvestigationActive(){
+ return !!S.professorInvestigationBriefing&&S.mainQuest&&S.mainQuest.id==='broken-bonds'&&['investigation','report'].includes(S.mainQuest.stage||'investigation');
+}
+function updateBrokenBondsObjectives(){
+ if(!S.mainQuest||S.mainQuest.id!=='broken-bonds')return;
+ const inv=ensureBrokenBondsInvestigation();
+ if(inv.porto&&inv.costa&&inv.rocket){
+  S.mainQuest.stage='report';
+  S.mainQuest.objectives=[
+   '✓ Investigar relatos no Porto dos Ecos',
+   '✓ Investigar relatos na Costa Celeste',
+   '✓ Procurar movimentos suspeitos da Equipe Rocket',
+   '◇ Voltar ao Professor Carvalho com as pistas encontradas'
+  ];
+  return;
+ }
+ S.mainQuest.stage='investigation';
+ S.mainQuest.objectives=[
+  `${inv.porto?'✓':'◇'} Investigar relatos no Porto dos Ecos`,
+  `${inv.costa?'✓':'◇'} Investigar relatos na Costa Celeste`,
+  `${inv.rocket?'✓':'◇'} Procurar movimentos suspeitos da Equipe Rocket`,
+  '◇ Voltar a Carvalho quando encontrar novas pistas'
+ ];
+}
+function registerBrokenBondsClue(key,label){
+ const inv=ensureBrokenBondsInvestigation();
+ if(inv[key])return false;
+ inv[key]=true;
+ updateBrokenBondsObjectives();
+ save();update();
+ msg(`Pista registrada: ${label}.`);
+ if(inv.porto&&inv.costa&&inv.rocket&&!inv.reportReady){
+  inv.reportReady=true;
+  updateBrokenBondsObjectives();
+  save();update();
+  msg('Todas as frentes foram investigadas. Volte ao Professor Carvalho.');
+ }
+ return true;
+}
+function handleBrokenBondsInvestigation(n){
+ if(!brokenBondsInvestigationActive())return false;
+ const inv=ensureBrokenBondsInvestigation();
+ // Costa Celeste
+ if(S.map===10&&n.kind==='talk'&&n.name==='Moradora'){
+  if(!inv.costa){
+   Story20.dialogue([
+    ['Moradora','Você está investigando os desaparecimentos, não está? Eu vi uma cena estranha perto da costa.'],
+    ['Moradora','Ao amanhecer, um Pokémon caminhou sozinho em direção ao mar. Ele não parecia assustado... parecia estar seguindo alguma coisa.'],
+    ['Moradora','Por alguns segundos, uma luz azulada apareceu sobre as ondas. Logo depois, tudo ficou silencioso de novo.']
+   ],()=>{registerBrokenBondsClue('costa','movimento estranho na Costa Celeste');});
+  }else{
+   Story20.dialogue([
+    ['Moradora','Foi naquela direção, perto do mar. Se outros Pokémon também estiverem ouvindo esse chamado, a costa pode esconder novas pistas.']
+   ]);
+  }
+  return true;
+ }
+ // Porto dos Ecos
+ if(S.map===11&&n.kind==='talk'&&n.name==='Técnica'){
+  if(!inv.porto){
+   Story20.dialogue([
+    ['Técnica','Fiquei revisando o sistema do porto e encontrei algo errado. A energia não está sumindo por falha técnica.'],
+    ['Técnica','Alguém desviou baterias e peças do cais para o Farol dos Ecos. O registro foi alterado à força durante a madrugada.'],
+    ['Técnica','Se você estiver investigando os desaparecimentos, comece pelo farol e por quem circula com caixas fechadas à noite.']
+   ],()=>{registerBrokenBondsClue('porto','desvio de energia no Porto dos Ecos');});
+  }else{
+   Story20.dialogue([
+    ['Técnica','O rastro continua o mesmo: baterias, cabos e caixas indo para o farol. Alguém está alimentando alguma coisa por lá.']
+   ]);
+  }
+  return true;
+ }
+ // Rocket activity - after defeating suspicious grunts
+ if(n.key&&['rocket-port-01','rocket-garden-01','rocket-garden-02'].includes(n.key)&&S.story&&S.story.trainers&&S.story.trainers[n.key]){
+  if(!inv.rocket){
+   Story20.dialogue([
+    [n.name,'Droga... eu falei demais naquela luta.'],
+    [n.name,'Só vou dizer uma coisa: não somos os únicos procurando por Pokémon que andam sozinhos. Há gente coletando energia e amostras para um projeto maior.'],
+    [n.name,'Se quer respostas, siga as movimentações da Equipe Rocket. Sempre que aparecerem caixas, baterias ou pesquisadores escondidos, existe algo pior por trás.']
+   ],()=>{registerBrokenBondsClue('rocket','atividade suspeita da Equipe Rocket');});
+  }else{
+   Story20.dialogue([
+    [n.name,'Já falei o suficiente. Se continuar mexendo nos planos da Rocket, vai acabar encontrando algo que talvez preferisse não ver.']
+   ]);
+  }
+  return true;
+ }
+ return false;
+}
 // Dialogues now precede trainer battles; rewards and trainer keys are unchanged.
-function interact(){if(document.documentElement.classList.contains('boot192')||Story20.blocked()||B||!$('interior').hidden||!$('rpg-overlay').hidden||!S.mode||!$('starter').hidden||!$('evolution').hidden)return;let n=near();if(!n){if(buildingNear10())openRoom10();else msg('Aproxime-se de um personagem ou de uma entrada.');return;}if(n.kind==='talk'){Story20.dialogue([[n.name,n.text]]);return;}if(n.kind==='heal'){if(!S.team.length){Story20.dialogue([[n.name,'Visite o Professor Carvalho para receber seu primeiro Pokémon.']]);return;}S.team.forEach(restore08);Audio222.play('heal');update();save();Story20.dialogue([[n.name,'Pronto! Seus Pokémon estão recuperados. Boa jornada!']]);return;}if(n.kind==='shop'){Story20.dialogue([['Mercador','Bem-vindo! Veja os itens disponíveis para sua jornada.']],()=>openRpg08('shop'));return;}if(n.kind==='trainer'||n.kind==='ranger'){if(S.story.trainers[n.key]){Story20.dialogue([[n.name,trainerReturnLine16(n.key,n.name)]]);return;}const introductions={lia:'Vamos testar a força dos nossos companheiros?',caio:'Os Pokémon do bosque são incríveis! Vamos batalhar?',ravi:'Conhecer a natureza também exige aprender a batalhar. Pronto?',marina:'Vamos ver como sua equipe se sai contra meus Pokémon de água!',davi:'Neste vale, até as pedras guardam surpresas. Que tal uma batalha?',nina:'Treino todos os dias nesta montanha. Vamos testar nossas forças!',teo:'Chegar ao topo exige determinação. Aceita meu desafio?',rocket23:'Você não devia estar bisbilhotando por aqui. Prepare-se!','rocket-garden-01':'A Rocket não vai deixar você atrapalhar a coleta!','rocket-garden-02':'Essas amostras vão direto para nosso laboratório. Saia do caminho!','rocket-mist-01':'A torre está emitindo um sinal. A Rocket vai descobrir de onde vem!','rocket-mist-02':'Você não vai encontrar os registros que escondemos aqui!','rocket-jessie-amber':'Jessie: A equipe Rocket nunca desiste!','rocket-james-amber':'James: Este plano é infalível... provavelmente!','rocket-commander-amber':'O Projeto Mew será concluído. Você não vai interferir!','rocket-jessie-island':'Jessie: O transmissor será nosso, custe o que custar!','rocket-james-island':'James: Este calor vai deixar nosso plano ainda mais brilhante!','rocket-scientist-island':'O sinal precisa de energia térmica estável. Não vou deixar você destruir os dados!','rocket-jessie-silent':'Jessie: O chefe Giovanni não será interrompido!','rocket-james-silent':'James: Você terá que passar por nós antes de chegar ao chefe!','rocket-commander-silent':'Giovanni ordenou que o quartel permaneça protegido. Você não sairá daqui com esses dados!','rival-silent-01':'Chegamos ao fim da estrada. Quero enfrentar Giovanni ao seu lado, mas primeiro preciso saber que você está pronto.','rival-island-01':'Estamos cada vez mais perto da verdade. Não vou deixar você enfrentar tudo isso sozinho.','rival-amber-01':'Você está mudando, mas ainda preciso saber se está pronto para o que vem pela frente.',rival23:'Nos encontramos de novo! Vamos descobrir quem ficou mais forte.',nadia23:'A brisa do mar me dá energia! Vamos batalhar?'};const map=S.map;const rocket=n.key&&n.key.toLowerCase().includes('rocket');
+function interact(){if(document.documentElement.classList.contains('boot192')||Story20.blocked()||B||!$('interior').hidden||!$('rpg-overlay').hidden||!S.mode||!$('starter').hidden||!$('evolution').hidden)return;let n=near();if(!n){if(buildingNear10())openRoom10();else msg('Aproxime-se de um personagem ou de uma entrada.');return;}if(handleBrokenBondsInvestigation(n))return;if(n.kind==='talk'){Story20.dialogue([[n.name,n.text]]);return;}if(n.kind==='heal'){if(!S.team.length){Story20.dialogue([[n.name,'Visite o Professor Carvalho para receber seu primeiro Pokémon.']]);return;}S.team.forEach(restore08);Audio222.play('heal');update();save();Story20.dialogue([[n.name,'Pronto! Seus Pokémon estão recuperados. Boa jornada!']]);return;}if(n.kind==='shop'){Story20.dialogue([['Mercador','Bem-vindo! Veja os itens disponíveis para sua jornada.']],()=>openRpg08('shop'));return;}if(n.kind==='trainer'||n.kind==='ranger'){if(S.story.trainers[n.key]){Story20.dialogue([[n.name,trainerReturnLine16(n.key,n.name)]]);return;}const introductions={lia:'Vamos testar a força dos nossos companheiros?',caio:'Os Pokémon do bosque são incríveis! Vamos batalhar?',ravi:'Conhecer a natureza também exige aprender a batalhar. Pronto?',marina:'Vamos ver como sua equipe se sai contra meus Pokémon de água!',davi:'Neste vale, até as pedras guardam surpresas. Que tal uma batalha?',nina:'Treino todos os dias nesta montanha. Vamos testar nossas forças!',teo:'Chegar ao topo exige determinação. Aceita meu desafio?',rocket23:'Você não devia estar bisbilhotando por aqui. Prepare-se!','rocket-garden-01':'A Rocket não vai deixar você atrapalhar a coleta!','rocket-garden-02':'Essas amostras vão direto para nosso laboratório. Saia do caminho!','rocket-mist-01':'A torre está emitindo um sinal. A Rocket vai descobrir de onde vem!','rocket-mist-02':'Você não vai encontrar os registros que escondemos aqui!','rocket-jessie-amber':'Jessie: A equipe Rocket nunca desiste!','rocket-james-amber':'James: Este plano é infalível... provavelmente!','rocket-commander-amber':'O Projeto Mew será concluído. Você não vai interferir!','rocket-jessie-island':'Jessie: O transmissor será nosso, custe o que custar!','rocket-james-island':'James: Este calor vai deixar nosso plano ainda mais brilhante!','rocket-scientist-island':'O sinal precisa de energia térmica estável. Não vou deixar você destruir os dados!','rocket-jessie-silent':'Jessie: O chefe Giovanni não será interrompido!','rocket-james-silent':'James: Você terá que passar por nós antes de chegar ao chefe!','rocket-commander-silent':'Giovanni ordenou que o quartel permaneça protegido. Você não sairá daqui com esses dados!','rival-silent-01':'Chegamos ao fim da estrada. Quero enfrentar Giovanni ao seu lado, mas primeiro preciso saber que você está pronto.','rival-island-01':'Estamos cada vez mais perto da verdade. Não vou deixar você enfrentar tudo isso sozinho.','rival-amber-01':'Você está mudando, mas ainda preciso saber se está pronto para o que vem pela frente.',rival23:'Nos encontramos de novo! Vamos descobrir quem ficou mais forte.',nadia23:'A brisa do mar me dá energia! Vamos batalhar?'};const map=S.map;const rocket=n.key&&n.key.toLowerCase().includes('rocket');
  const extraIntroductions={
   'bia-route01':'Sou rápida e meus Pokémon também! Vamos ver se você consegue acompanhar!',
   'leo-route01':'Acabei de chegar à rota, mas já estou pronto para uma batalha!',
@@ -173,6 +267,15 @@ function challengeSurge35(){
  });
 }
 function challengeBrock20(){const map=S.map;if(![6,10].includes(map)||!S.team.length||B||Story20.blocked())return;const misty=map===10,name=misty?'Misty':'Brock',won=misty?S.misty23:S.leader;if(won){Story20.dialogue([[name,'Parabéns pela insígnia! Continue fortalecendo os laços com sua equipe.']]);return;}Story20.dialogue([[name,misty?'Bem-vindo ao meu ginásio! A água exige equilíbrio, força e estratégia. Está pronto?':'Bem-vindo ao meu ginásio! A força de um treinador é tão firme quanto seus laços. Mostre o que aprendeu!']],()=>{if(B||S.map!==map||(misty?S.misty23:S.leader))return;start(misty?'p120':'p074',misty?18:12,misty?'misty':'leader');if(B)B.gymIndex=0;});}
+function markMainCompanion(){
+ if(S.companionDepartureDone||S.companionMissing)return;
+ if(S.team.some(m=>m.companionMain))return;
+ const starterMemory=S.team.find(m=>m.memories25?.events?.some(e=>e.kind==='origin'&&e.title==='O início de um laço'));
+ const starterMatch=S.team.find(m=>m.id===S.story?.starter);
+ const candidate=starterMemory||starterMatch||S.team[0];
+ if(candidate)candidate.companionMain=true;
+}
+markMainCompanion();
 function active(){return S.team[S.active]}function start(id,lv,kind,shiny=false,individualSize=null){if(!species[id]||!S.mode)return;if(kind==='wild'&&!validWildEncounter(S.map,zone(),id,lv))return;if(!active()||active().hp<=0){let i=S.team.findIndex(m=>m.hp>0);if(i<0){msg('Recupere sua equipe em um Centro Pokémon.');return}S.active=i}B={enemy:make(id,lv),kind,turn:1,guard:false,participants:new Set([active()])};B.enemy.shiny=shiny;if(['Pequeno','Normal','Grande'].includes(individualSize))B.enemy.size23=individualSize;for(const m of S.team){clearStages23(m);m.acc=0;m.evasion=0;m.confusion=0;}if(!S.seen.includes(id))S.seen.push(id);$('battle').dataset.biome=(kind==='leader'?'gym-brock':kind==='misty'?'gym-misty':kind==='surge'?'gym-surge':kind==='erika'?'gym-erika':kind==='koga'?'gym-koga':kind==='sabrina'?'gym-sabrina':kind==='blaine'?'gym-blaine':kind==='giovanni'?'gym-giovanni':(kind==='elite'||kind==='champion')?'arena':kind==='rival'?'lab':kind==='trainer'||kind==='ranger'?(S.map===3||S.map===8||S.map===9?'lake':S.map===4||S.map===5||S.map===7?'rock':S.map===2?'forest':'field'):S.map===3||S.map===8||S.map===9?'lake':S.map===4||S.map===5||S.map===7?'rock':S.map===2?'forest':(typeof World23!=='undefined'&&World23.night()?'night':'field'));$('battle').hidden=false;Audio222.play('battle');$('mode').textContent='BATALHA';$('tip').hidden=true;$('encounter').textContent=kind==='wild'?'ENCONTRO SELVAGEM':kind==='trainer'?'TREINADOR':kind==='ranger'?'TREINADOR RANGER':kind==='rival'?'RIVAL · PRIMEIRO DUELO':kind==='misty'?'LÍDER MISTY':kind==='surge'?'LÍDER LT. SURGE':kind==='erika'?'LÍDER ERIKA':kind==='koga'?'LÍDER KOGA':kind==='sabrina'?'LÍDER SABRINA':kind==='blaine'?'LÍDER BLAINE':kind==='giovanni'?'LÍDER GIOVANNI':kind==='elite'?'ELITE FOUR':kind==='champion'?'CAMPEÃO DA LIGA':'LÍDER BROCK';renderBattle(`${shiny?'✦ SHINY! ':''}${species[id].name} ${kind==='wild'?'selvagem apareceu!':'entrou na arena!'}`);update()}
 function stats(m,own=false){const d=species[m.id],pct=Math.max(0,Math.min(100,m.hp/m.max*100)),need=own?xpNeeded(m.lv):0,xp=need?Math.max(0,Math.min(100,100*m.xp/need)):100;return `<div class="hud-title221"><strong>${m.shiny?'✦ ':''}${d.name}</strong><span class="hud-level221">Nv. ${m.lv}</span></div><div class="types hud-type221" style="color:${d.color}">${d.type}${m.shiny?' · SHINY':''}${m.status?' · '+statusLabel[m.status]:''}</div><div class="hud-line221"><span class="hud-label221">HP</span><div class="hp" role="progressbar" aria-label="Pontos de vida" aria-valuemin="0" aria-valuemax="${m.max}" aria-valuenow="${m.hp}"><span style="width:${pct}%"></span></div><small>${m.hp}/${m.max}</small></div>${own?`<div class="hud-line221 hud-xp221"><span class="hud-label221">XP</span><div class="xp-bar" role="progressbar" aria-label="Experiência" aria-valuemin="0" aria-valuemax="${need||100}" aria-valuenow="${need?m.xp:100}"><span style="width:${xp}%"></span></div><small>${need?`${m.xp}/${need}`:'Máx.'}</small></div>`:''}`}function renderBattle(log){if(!B)return;$('ownstats').innerHTML=stats(active(),true);$('enemystats').innerHTML=stats(B.enemy);$('ownimg').dataset.pokemon=active().id;$('enemyimg').dataset.pokemon=B.enemy.id;PokemonScale231.battle($('ownimg'),active());PokemonScale231.battle($('enemyimg'),B.enemy);$('ownimg').classList.toggle('shiny-sprite',!!active().shiny);$('enemyimg').classList.toggle('shiny-sprite',!!B.enemy.shiny);refreshSprites();$('turn').textContent='TURNO '+B.turn;$('combatlog').textContent=log;const m=active(),known=knownMoves08(m),usable=known.filter(q=>m.pp[q.id]>0);let list=(usable.length?known:[moves08.struggle]).map(q=>['move:'+q.id,q.name,q]);list.push(['guard','Defender'],['dodge','Evasão'],['potion',`Poção (${S.potions})`],['capture',`Capturar (${S.balls})`],...(S.items.greatball?[['capture:greatball',`Great Ball (${S.items.greatball})`]]:[]),...(S.items.ultraball?[['capture:ultraball',`Ultra Ball (${S.items.ultraball})`]]:[]),['run','Fugir'],['switch','Trocar Pokémon']);const actionMarkup22=([a,t,q])=>`<button class="${q?'move08':''}" data-action="${a}" ${q?`style="--move-color:${colors[q.type]}"`:''} ${busy||(q&&q.id!=='struggle'&&!m.pp[q.id])||(a.startsWith('capture')&&(B.kind!=='wild'||!(a==='capture'?S.balls:S.items[a.slice(8)])))||(a==='potion'&&!S.potions)||(a==='run'&&B.kind!=='wild')||(a==='switch'&&!S.team.some((p,i)=>i!==S.active&&p.hp>0))?'disabled':''}>${a.startsWith('capture')||a==='potion'?`<img class="action-icon22" src="${itemIcon18(a==='capture'?'ball':a==='potion'?'potion':a.slice(8))}" alt="">`:""}<strong>${t}</strong>${q?`<small>${types[q.type]} · ${q.power?'Poder '+q.power:'Status'} · ${q.accuracy}%</small><small>${q.id==='struggle'?'Sem PP disponíveis':`PP ${m.pp[q.id]}/${q.pp}`}${q.priority?' · Prioridade +'+q.priority:''}</small>`:''}</button>`;const group22=(title,arr,extra='')=>`<div class="action-section22 ${extra}" role="group" aria-label="${title}"><div class="action-label22">${title}</div>${arr.map(actionMarkup22).join('')}</div>`;$('actions').innerHTML=group22('Golpes',list.filter(x=>x[2]))+group22('Comandos',list.filter(x=>!x[2]),'commands22');BattleFX22.colorHP();document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>action(b.dataset.action));update()}
 function damage(a,b){let A=species[a.id],D=species[b.id],mult=effectiveness(a.id,b.id);return mult===0?0:Math.max(1,Math.round((A.atk+a.lv*2-D.def*.65)*(0.85+Math.random()*.3)*mult))}function effectText(a,b){let mult=effectiveness(a.id,b.id);return mult===0?' Sem efeito!':mult>1?' Super eficaz!':mult<1?' Pouco eficaz.':''}function fx(id,amount,type,crit){let e=$(id);e.animate([{filter:'brightness(1)'},{filter:'brightness(2.1)',translate:'8px 0'},{filter:'brightness(1)'}],{duration:320});if(!amount)return;let hit=document.createElement('span');hit.className='damage-float';hit.textContent=(crit?'✦ ':'')+'−'+amount;hit.style.setProperty('--hit-color',colors[type]||'#fff4ce');e.parentElement.append(hit);setTimeout(()=>hit.remove(),720)}const delay=ms=>new Promise(r=>setTimeout(r,ms));function end(text){S.team.forEach(clearStages23);BattleFX22.clear();B=null;busy=false;$('battle').hidden=true;$('mode').textContent=S.mode==='classic'?'CLÁSSICO':'EXPLORAÇÃO LIVRE';$('tip').hidden=false;msg(text);update();save()}// XP shared per defeated opponent, not per team or species. Object identity distinguishes duplicates.
@@ -375,5 +478,219 @@ async function faintCheck(log){let m=active();if(!m.hp){Audio222.play('faint');c
  end('Sua equipe desmaiou. O Centro Pokémon recuperou sua equipe.');
  if(defeatedBy)Story20.dialogue([[defeatedBy.name,defeatedBy.text]]);
  return true;}renderBattle(log+` ${species[m.id].name} desmaiou.`);const i=await TeamChoice227.open('faint');clearStages23(m);S.active=i;clearStages23(active());active().acc=0;active().evasion=0;active().confusion=0;if(B.enemy.hp>0)B.participants.add(active());return log+` ${species[m.id].name} desmaiou. ${species[active().id].name} entrou!`;}return log;}
-async function action(a){if(!B||busy)return;busy=true;let m=active(),e=B.enemy,log='',enemyAct=true;const logs=[];let chosenEnemy=null;if(a.startsWith('move:')||a==='attack'||a==='basic'){const move=a.startsWith('move:')?moves08[a.slice(5)]:knownMoves08(m)[a==='basic'?0:knownMoves08(m).length-1],em=enemyMove(e,m);if(!move||move.id!=='struggle'&&(!knownMoves08(m).includes(move)||!m.pp[move.id])){busy=false;return}chosenEnemy=em;const pd=(move.priority||0)-(em.priority||0),first=pd>0||pd===0&&(speed(m)>speed(e)||speed(m)===speed(e)&&Math.random()<.5);if(!first){logs.push(strike(e,m,em,'ownimg'));enemyAct=false;renderBattle(logs.join(' '));await delay(540);}if(m.hp&&e.hp){logs.push(strike(m,e,move,'enemyimg'));renderBattle(logs.join(' '));await delay(540);}}else if(a==='guard'){B.guard=true;Audio222.play('guard');logs.push('Seu Pokémon está em posição defensiva.');}else if(a==='dodge'){m.evasion=Math.min(6,(m.evasion||0)+1);logs.push('Evasão aumentada!');}else if(a==='potion'){if(!S.potions){busy=false;return}S.potions--;m.hp=Math.min(m.max,m.hp+25);Audio222.play('heal');logs.push('Poção: até 25 HP recuperados.');}else if(a==='capture'||a==='capture:greatball'||a==='capture:ultraball'){const ballType=a==='capture'?'ball':a.slice(8);if(B.kind!=='wild'||!(ballType==='ball'?S.balls:S.items[ballType])){busy=false;return}if(ballType==='ball')S.balls--;else S.items[ballType]--;let chance=Math.min(1,captureChance08(e)*(ballType==='greatball'?1.5:ballType==='ultraball'?2:1)),roll=Math.random(),capturedOk=roll<chance;renderBattle('Pokébola lançada...');await Capture19.play(capturedOk,roll,chance, species[e.id].name,ballType);if(capturedOk){const captured={...e,captureInfo23:{map:S.map,date:new Date().toISOString()},hp:Math.max(1,e.hp),acc:0,evasion:0,confusion:0};Memories25.origin(captured);clearStages23(captured);const toReserve=S.team.length>=TEAM_LIMIT;(toReserve?S.reserve:S.team).push(captured);S.captures++;if(captured.shiny)S.shinyCaptures23=(S.shinyCaptures23||0)+1;if(!S.caught.includes(e.id))S.caught.push(e.id);win(true,toReserve);Profile224.open(captured,{capture:true});return}logs.push('O Pokémon escapou da Pokébola!');}else if(a==='run'){if(B.kind!=='wild'){busy=false;return}if(Math.random()<Math.min(.95,.45+speed(m)/Math.max(1,speed(e))*.35)){end('Você voltou à exploração.');return}logs.push('Não conseguiu fugir!');}else if(a==='switch'){const battle=B;renderBattle('Escolha o Pokémon que entrará em combate.');const i=await TeamChoice227.open('battle');if(B!==battle)return;if(i===null||i===S.active||!S.team[i]||S.team[i].hp<=0){busy=false;renderBattle('Troca cancelada. Escolha sua ação.');return;}clearStages23(m);S.active=i;m=active();clearStages23(m);B.participants.add(m);m.acc=0;m.evasion=0;m.confusion=0;logs.push(`${species[m.id].name} entrou na arena.`);}if(!e.hp){if(!m.hp){const check=await faintCheck(logs.join(' '));if(check===true)return;}win();return;}if(enemyAct&&m.hp){renderBattle(logs.join(' '));await delay(300);logs.push(strike(e,m,chosenEnemy||enemyMove(e,m),'ownimg'));renderBattle(logs.join(' '));await delay(540);}logs.push(residual(m),residual(e),residualPair23(m,e));if(!m.hp){const check=await faintCheck(logs.join(' '));if(check===true)return;log=check;}else log=logs.join(' ');if(!e.hp){win();return;}B.guard=false;B.turn++;busy=false;renderBattle(log);}
+
+function companionDepartureReady(){
+ if(!B||!['trainer','wild','ranger'].includes(B.kind))return false;
+ if(S.companionDepartureDone||S.companionMissing)return false;
+ if(!S.leader||!S.misty23||S.team.length<2)return false;
+ const companion=S.team.find(m=>m.companionMain);
+ return !!companion&&companion.lv>=20&&active()===companion&&companion.hp>0;
+}
+async function companionDepartureCutscene(){
+ const companion=active(), companionName=species[companion.id]?.name||'seu companheiro';
+ let mapShot='';
+ try{mapShot=C.toDataURL('image/png')}catch(e){}
+ const overlay=document.createElement('div');
+ overlay.id='companion-departure-scene';
+ overlay.innerHTML=`<div class="departure-backdrop departure-illustrated" data-scene="battle1">
+   <div class="departure-kicker">POKÉMON LAÇOS · EVENTO DA HISTÓRIA</div>
+   <div class="departure-stage">
+     <div class="departure-artbox">
+       <div class="departure-scene-image"></div>
+       <div class="departure-scene-tint"></div>
+       <div class="departure-scene-caption">Seu companheiro hesita no momento da batalha.</div>
+       <div class="departure-scene-partner"><img data-pokemon="${companion.id}" alt="${companionName}"></div>
+     </div>
+     <div class="departure-dialogue">
+       <div class="departure-speaker">PROTAGONISTA</div>
+       <div class="departure-line"></div>
+       <button class="departure-next">Continuar <span>▶</span></button>
+     </div>
+   </div>
+ </div>`;
+ document.body.appendChild(overlay);
+ refreshSprites();
+ const backdrop=overlay.querySelector('.departure-backdrop');
+ const caption=overlay.querySelector('.departure-scene-caption');
+ const partner=overlay.querySelector('.departure-scene-partner');
+ const line=overlay.querySelector('.departure-line');
+ const speaker=overlay.querySelector('.departure-speaker');
+ const next=overlay.querySelector('.departure-next');
+
+ const setScene=(scene, text='')=>{
+  backdrop.dataset.scene=scene;
+  caption.textContent=text;
+  if(mapShot)backdrop.style.setProperty('--route-shot', `url("${mapShot}")`);
+ };
+ const setLine=(who,txt)=>{speaker.textContent=who.toUpperCase();line.textContent=txt;};
+ const waitButton=btn=>new Promise(resolve=>{
+   let done=false;
+   const finish=()=>{if(done)return;done=true;btn.removeEventListener('click',finish);document.removeEventListener('keydown',key);resolve();};
+   const key=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finish();}};
+   btn.addEventListener('click',finish);document.addEventListener('keydown',key);
+ });
+
+ setScene('battle1', 'Seu companheiro hesita no momento da batalha.');
+ setLine('Protagonista',`Vamos lá, ${companionName}! Mostre o que aprendemos juntos!`);
+ next.textContent='...';
+ await waitButton(next);
+
+ setScene('battle2', 'O silêncio toma conta da arena.');
+ setLine('Protagonista',`${companionName}? Por que você não está atacando?`);
+ next.textContent='Continuar ▶';
+ await waitButton(next);
+
+ setScene('battle2', 'Algo está errado, mas ninguém entende o motivo.');
+ setLine('Protagonista','Ei... você está me ouvindo? O que está acontecendo?');
+ await waitButton(next);
+
+ setScene('battle2', 'Sem responder, ele apenas permanece ali.');
+ setLine(companionName,'...');
+ await waitButton(next);
+
+ setScene('battle2', 'A distância entre vocês começa a nascer.');
+ setLine('Protagonista',`${companionName}... fale comigo, por favor.`);
+ await waitButton(next);
+
+ end('');
+
+ setScene('route1', 'Em silêncio, ele começa a se afastar pela rota.');
+ setLine('Protagonista',`${companionName}?`);
+ await waitButton(next);
+
+ setScene('route1', 'Você tenta alcançá-lo, mas algo o puxa para longe.');
+ setLine('Protagonista',`Espera! ${companionName}, pra onde você está indo?`);
+ partner.classList.add('departure-walk');
+ await waitButton(next);
+
+ setScene('route2', 'Sem conseguir segurá-lo, resta apenas a dor da separação.');
+ setLine('Protagonista','Por que você está me deixando? O que está acontecendo?');
+ await waitButton(next);
+
+ setScene('route2', 'Uma última resposta baixa... e então a despedida.');
+ setLine(companionName,`${companionName}...`);
+ await waitButton(next);
+
+ partner.classList.add('departure-fade');
+ await new Promise(resolve=>setTimeout(resolve,650));
+
+ setScene('route2', 'O vazio da rota agora se torna uma promessa.');
+ setLine('Protagonista',`${companionName}! Volta aqui!`);
+ await waitButton(next);
+
+ setScene('promise', 'A dor se transforma em determinação.');
+ setLine('Protagonista','... Eu não vou desistir de você, meu amigo.');
+ await waitButton(next);
+
+ setScene('promise', 'Nasce um novo objetivo para a aventura.');
+ setLine('Protagonista','Eu vou encontrar você novamente. E vou descobrir o que aconteceu. Eu prometo.');
+ await waitButton(next);
+
+ const idx=S.team.indexOf(companion);
+ if(idx>=0)S.team.splice(idx,1);
+ S.missingCompanion={...companion};
+ S.companionMissing=true;
+ S.companionDepartureDone=true;
+ S.mainQuest={id:'broken-bonds',title:'Laços Interrompidos',description:'Encontre seu companheiro desaparecido e descubra o que aconteceu.',status:'active',objectives:['Investigue os relatos de Pokémon desaparecidos','Procure pistas sobre o paradeiro do seu companheiro','Descubra a origem do chamado misterioso']};
+ S.active=Math.max(0,Math.min(S.active,S.team.length-1));
+ save();update();
+
+ backdrop.dataset.scene='quest';
+ backdrop.className='departure-backdrop departure-quest';
+ backdrop.innerHTML=`<div class="departure-kicker">POKÉMON LAÇOS · MISSÃO PRINCIPAL</div>
+   <div class="departure-quest-hero"></div>
+   <div class="departure-quest-card">
+     <div class="departure-quest-symbol">✦</div>
+     <div class="departure-quest-eyebrow">NOVA MISSÃO PRINCIPAL</div>
+     <h2>LAÇOS<br>INTERROMPIDOS</h2>
+     <p>Seu companheiro desapareceu sem explicação.</p>
+     <p>Encontre seu amigo e descubra o que está acontecendo com os Pokémon do Vale dos Ecos.</p>
+     <div class="departure-objectives">
+       <strong>PRIMEIROS OBJETIVOS</strong>
+       <span>◇ Investigue os relatos de Pokémon desaparecidos</span>
+       <span>◇ Procure pistas sobre o paradeiro do seu companheiro</span>
+       <span>◇ Descubra a origem do chamado misterioso</span>
+     </div>
+     <button class="departure-next departure-finish">Começar investigação ▶</button>
+   </div>`;
+ overlay.querySelector('.departure-finish').onclick=async()=>{
+  backdrop.className='departure-backdrop departure-investigation';
+  backdrop.dataset.scene='lab1';
+  backdrop.innerHTML=`<div class="departure-kicker">LABORATÓRIO CARVALHO · INVESTIGAÇÃO</div>
+    <div class="departure-stage">
+      <div class="departure-artbox departure-lab-artbox">
+        <div class="departure-scene-image"></div>
+        <div class="departure-scene-tint"></div>
+        <div class="departure-scene-caption">De volta ao laboratório, você finalmente conta a verdade a Carvalho.</div>
+      </div>
+      <div class="departure-dialogue">
+        <div class="departure-speaker">PROFESSOR CARVALHO</div>
+        <div class="departure-line"></div>
+        <button class="departure-next">Continuar <span>▶</span></button>
+      </div>
+    </div>`;
+  const iLine=backdrop.querySelector('.departure-line');
+  const iSpeaker=backdrop.querySelector('.departure-speaker');
+  const iNext=backdrop.querySelector('.departure-next');
+  const iCaption=backdrop.querySelector('.departure-scene-caption');
+  const setInvestigation=(scene,who,txt,cap)=>{
+    backdrop.dataset.scene=scene;
+    iSpeaker.textContent=who.toUpperCase();
+    iLine.textContent=txt;
+    iCaption.textContent=cap;
+  };
+
+  setInvestigation('lab1','Professor Carvalho','Então é verdade... seu companheiro também desapareceu.','De volta ao laboratório, você finalmente conta a verdade a Carvalho.');
+  await waitButton(iNext);
+
+  setInvestigation('lab1','Protagonista','Ele simplesmente me ignorou... e foi embora. Eu tentei chamar, mas ele não me ouviu.','A dor ainda está fresca, mas agora ela vira relato.');
+  await waitButton(iNext);
+
+  setInvestigation('lab2','Professor Carvalho','Você não é o único. Outros treinadores do Vale dos Ecos relataram desaparecimentos parecidos.','Carvalho revela que o seu caso faz parte de algo maior.');
+  await waitButton(iNext);
+
+  setInvestigation('lab2','Professor Carvalho','Há padrões estranhos surgindo no Porto dos Ecos, na Costa Celeste e em movimentos suspeitos da Equipe Rocket.','As primeiras pistas da investigação começam a se conectar.');
+  await waitButton(iNext);
+
+  setInvestigation('lab2','Professor Carvalho','Quero que você investigue essas três frentes. Se encontrar qualquer sinal do seu amigo, registre tudo e volte para mim.','Agora a busca ganha direção e propósito.');
+  await waitButton(iNext);
+
+  setInvestigation('lab3','Protagonista','Eu vou encontrá-lo. Não importa onde ele esteja. E vou descobrir o que está fazendo os Pokémon partirem.','A promessa se transforma em missão.');
+  await waitButton(iNext);
+
+  if(!S.items)S.items={};
+  S.items.potions=(S.items.potions||0)+3;
+  S.items.balls=(S.items.balls||0)+2;
+  S.professorInvestigationBriefing=true;
+  S.mainQuest={id:'broken-bonds',title:'Laços Interrompidos',description:'Encontre seu companheiro desaparecido e descubra a origem do chamado misterioso.',status:'active',stage:'investigation',objectives:['Volte ao Professor Carvalho quando encontrar novas pistas','Investigue relatos no Porto dos Ecos','Investigue relatos na Costa Celeste','Procure atividades suspeitas da Equipe Rocket']};
+  save();
+
+  backdrop.className='departure-backdrop departure-investigation-complete';
+  backdrop.innerHTML=`<div class="departure-kicker">INVESTIGAÇÃO INICIADA</div>
+    <div class="departure-quest-hero"></div>
+    <div class="departure-quest-card">
+      <div class="departure-quest-symbol">✦</div>
+      <div class="departure-quest-eyebrow">MISSÃO ATUALIZADA</div>
+      <h2>LAÇOS<br>INTERROMPIDOS</h2>
+      <p>Professor Carvalho confirmou que outros desaparecimentos estão ocorrendo pelo Vale dos Ecos.</p>
+      <p>Agora sua busca tem três frentes principais de investigação.</p>
+      <div class="departure-objectives">
+        <strong>NOVOS OBJETIVOS</strong>
+        <span>◇ Investigar relatos no Porto dos Ecos</span>
+        <span>◇ Investigar relatos na Costa Celeste</span>
+        <span>◇ Procurar movimentos suspeitos da Equipe Rocket</span>
+        <span>◇ Retornar a Carvalho com qualquer pista importante</span>
+      </div>
+      <div class="departure-objectives">
+        <strong>APOIO DE CARVALHO</strong>
+        <span>◇ +3 Poções</span>
+        <span>◇ +2 Poké Bolas</span>
+      </div>
+      <button class="departure-next departure-finish">Continuar jornada ▶</button>
+    </div>`;
+  overlay.querySelector('.departure-finish').onclick=()=>{overlay.remove();busy=false;msg('Investigação iniciada: procure pistas no Porto dos Ecos, na Costa Celeste e em atividades da Equipe Rocket.');update();save();};
+};
+}
+
+async function action(a){if(!B||busy)return;if((a.startsWith('move:')||a==='attack'||a==='basic')&&companionDepartureReady()){busy=true;await companionDepartureCutscene();return;}busy=true;let m=active(),e=B.enemy,log='',enemyAct=true;const logs=[];let chosenEnemy=null;if(a.startsWith('move:')||a==='attack'||a==='basic'){const move=a.startsWith('move:')?moves08[a.slice(5)]:knownMoves08(m)[a==='basic'?0:knownMoves08(m).length-1],em=enemyMove(e,m);if(!move||move.id!=='struggle'&&(!knownMoves08(m).includes(move)||!m.pp[move.id])){busy=false;return}chosenEnemy=em;const pd=(move.priority||0)-(em.priority||0),first=pd>0||pd===0&&(speed(m)>speed(e)||speed(m)===speed(e)&&Math.random()<.5);if(!first){logs.push(strike(e,m,em,'ownimg'));enemyAct=false;renderBattle(logs.join(' '));await delay(540);}if(m.hp&&e.hp){logs.push(strike(m,e,move,'enemyimg'));renderBattle(logs.join(' '));await delay(540);}}else if(a==='guard'){B.guard=true;Audio222.play('guard');logs.push('Seu Pokémon está em posição defensiva.');}else if(a==='dodge'){m.evasion=Math.min(6,(m.evasion||0)+1);logs.push('Evasão aumentada!');}else if(a==='potion'){if(!S.potions){busy=false;return}S.potions--;m.hp=Math.min(m.max,m.hp+25);Audio222.play('heal');logs.push('Poção: até 25 HP recuperados.');}else if(a==='capture'||a==='capture:greatball'||a==='capture:ultraball'){const ballType=a==='capture'?'ball':a.slice(8);if(B.kind!=='wild'||!(ballType==='ball'?S.balls:S.items[ballType])){busy=false;return}if(ballType==='ball')S.balls--;else S.items[ballType]--;let chance=Math.min(1,captureChance08(e)*(ballType==='greatball'?1.5:ballType==='ultraball'?2:1)),roll=Math.random(),capturedOk=roll<chance;renderBattle('Pokébola lançada...');await Capture19.play(capturedOk,roll,chance, species[e.id].name,ballType);if(capturedOk){const captured={...e,captureInfo23:{map:S.map,date:new Date().toISOString()},hp:Math.max(1,e.hp),acc:0,evasion:0,confusion:0};Memories25.origin(captured);clearStages23(captured);const toReserve=S.team.length>=TEAM_LIMIT;(toReserve?S.reserve:S.team).push(captured);S.captures++;if(captured.shiny)S.shinyCaptures23=(S.shinyCaptures23||0)+1;if(!S.caught.includes(e.id))S.caught.push(e.id);win(true,toReserve);Profile224.open(captured,{capture:true});return}logs.push('O Pokémon escapou da Pokébola!');}else if(a==='run'){if(B.kind!=='wild'){busy=false;return}if(Math.random()<Math.min(.95,.45+speed(m)/Math.max(1,speed(e))*.35)){end('Você voltou à exploração.');return}logs.push('Não conseguiu fugir!');}else if(a==='switch'){const battle=B;renderBattle('Escolha o Pokémon que entrará em combate.');const i=await TeamChoice227.open('battle');if(B!==battle)return;if(i===null||i===S.active||!S.team[i]||S.team[i].hp<=0){busy=false;renderBattle('Troca cancelada. Escolha sua ação.');return;}clearStages23(m);S.active=i;m=active();clearStages23(m);B.participants.add(m);m.acc=0;m.evasion=0;m.confusion=0;logs.push(`${species[m.id].name} entrou na arena.`);}if(!e.hp){if(!m.hp){const check=await faintCheck(logs.join(' '));if(check===true)return;}win();return;}if(enemyAct&&m.hp){renderBattle(logs.join(' '));await delay(300);logs.push(strike(e,m,chosenEnemy||enemyMove(e,m),'ownimg'));renderBattle(logs.join(' '));await delay(540);}logs.push(residual(m),residual(e),residualPair23(m,e));if(!m.hp){const check=await faintCheck(logs.join(' '));if(check===true)return;log=check;}else log=logs.join(' ');if(!e.hp){win();return;}B.guard=false;B.turn++;busy=false;renderBattle(log);}
 $('choices').innerHTML=['p001','p004','p007'].map(id=>`<button class="starter-choice" style="--element:${species[id].color}" data-starter="${id}"><span class="starter-art"><img data-pokemon="${id}" alt="${species[id].name}"></span><strong>${species[id].name}</strong><span class="element-label">${species[id].type}</span><small>${species[id].move}</small><span class="choose-label">Escolher</span></button>`).join('');refreshSprites();spriteStatus();document.querySelectorAll('.link-sprites').forEach(b=>b.onclick=()=>$('sprite-folder').click());$('sprite-folder').onchange=e=>{const ok=importSprites(e.target.files);e.target.value='';if(ok&&S.team.length)msg('Biblioteca atualizada. Os Pokémon visíveis usam os sprites da biblioteca.')};document.querySelectorAll('[data-starter]').forEach(b=>b.onclick=()=>Story20.choose(b.dataset.starter));function showSetup(){const needs=!S.mode;$('mode-select').hidden=!needs;$('starter-select').hidden=true;$('starter').hidden=!needs;}showSetup();document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(S.mode)return;const mode=b.dataset.mode;if(!confirm('Esta escolha será permanente durante toda a campanha. Confirmar '+(mode==='classic'?'Modo Clássico':'Exploração Livre')+'?'))return;S.mode=mode;showSetup();save();update();resetWildMap();Story20.resume();});$('evolution-close').onclick=()=>$('evolution').hidden=true;$('reserve-swap').onclick=async()=>{if(B||!S.reserve.length||TeamChoice227.visible())return;const i=Number($('reserve-select').value),p=S.reserve[i];if(!p)return;const slot=S.team.length<TEAM_LIMIT?null:await TeamChoice227.open('reserve');if(slot===null&&S.team.length>=TEAM_LIMIT)return;if(B||!S.reserve.includes(p))return;if(slot!==null&&(!S.team[slot]||S.team[slot]===p))return;S.reserve.splice(S.reserve.indexOf(p),1);if(slot===null){S.team.push(p);S.active=S.team.length-1}else{S.reserve.push(S.team[slot]);S.team[slot]=p;if(S.team[S.active]?.hp<=0){const living=S.team.findIndex(m=>m.hp>0);if(living>=0)S.active=living;}}msg(`${species[p.id].name} agora está na equipe.`);update();save()};$('interact').onclick=interact;$('save').onclick=()=>msg(B?'Finalize a batalha antes de salvar.':save()?'Jornada salva neste navegador.':'Não foi possível salvar neste navegador.');function resetJourney(){if(!confirm('Reiniciar a jornada? Todo o progresso da partida será apagado. A pasta de sprites será preservada.'))return;try{localStorage.removeItem(key);if(!pilot20)localStorage.removeItem('vale-dos-ecos-v01')}catch{}location.reload()}$('reset').onclick=resetJourney;$('reset-top').onclick=resetJourney;const pilotButton20=$('pilot20');pilotButton20.textContent=pilot20?'Voltar à campanha':'Testar início';pilotButton20.onclick=()=>{if(B||Story20.blocked()){msg('Finalize a cena ou batalha antes de trocar de campanha.');return;}save();const u=new URL(location.href);if(pilot20)u.searchParams.delete('inicio');else u.searchParams.set('inicio','1');location.href=u.href;};update();initWildMap();if(S.team.length)msg('Bem-vindo de volta a Pokémon Laços!');

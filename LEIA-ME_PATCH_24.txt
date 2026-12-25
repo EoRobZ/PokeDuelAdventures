@@ -1,0 +1,47 @@
+POKÉMON LAÇOS — PATCH 2.4
+CORREÇÃO DO GINÁSIO ELÉTRICO — MOVIMENTAÇÃO E POSICIONAMENTO
+
+BASE
+Preparado sobre o projeto enviado pelo usuário (campanha 2.3 / build ambiental 0.50.0). É um patch incremental: não substitui mapas, sprites, assets ou demais sistemas.
+
+CORREÇÕES
+1. EXTERIOR DO GINÁSIO DO LT. SURGE
+- O NPC do Lt. Surge estava em (36,12), dentro da área ocupada pelo prédio do ginásio (box [31,12,7,6]).
+- Reposicionado para (34,19), na área de aproximação em frente ao prédio.
+- O ator visual foi ajustado para o personagem 80, evitando reutilizar o ator 72 associado ao rival em outras cenas.
+
+2. INTERIOR DO GINÁSIO
+- A configuração anterior usava coordenadas fixas para início, NPC e atendimento.
+- Agora o posicionamento é calculado a partir da colisão real do interior carregado.
+- O algoritmo procura tiles caminháveis e prioriza tiles conectados ao ponto de entrada.
+- O jogador, o atendente e o ponto de interação não são posicionados em tiles bloqueados ou sobrepostos.
+- A saída é alinhada à largura real do mapa interno.
+
+ARQUIVOS
+- chapter20.js
+- interiors.js
+- index.html (somente atualização dos parâmetros de cache)
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça uma cópia de segurança da pasta atual.
+3. Extraia os três arquivos na raiz de PokeDuelAdventures, substituindo os existentes.
+4. Abra index.html e pressione Ctrl+F5.
+5. Entre em Porto dos Ecos e teste a aproximação ao ginásio.
+6. Entre no ginásio, caminhe até o atendente e retorne pela saída.
+
+VALIDAÇÃO TÉCNICA
+- chapter20.js: sintaxe validada com Node.js.
+- interiors.js: sintaxe validada com Node.js.
+- ZIP: integridade validada.
+- A posição antiga do Lt. Surge estava comprovadamente dentro do retângulo do prédio.
+- O novo posicionamento interno é calculado em runtime conforme a colisão real do asset do ginásio.
+- Não foi possível executar o navegador e validar visualmente a movimentação real nesta sessão; o teste no jogo continua necessário.
+
+ROLLBACK
+A pasta rollback contém os três arquivos originais extraídos do ZIP enviado:
+- chapter20.js
+- interiors.js
+- index.html
+
+Para desfazer, copie esses três arquivos da pasta rollback para a raiz do projeto.

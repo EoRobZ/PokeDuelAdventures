@@ -12,7 +12,7 @@ const PokemonScale231=(()=>{
  function scale(m){const n=species[m?.id]?.num;const ratio=(extent[n]??height(m?.id))/1.1;return (ratio<=1?Math.pow(ratio,.68):1+.48*Math.log(ratio))*individual(m);}
  function battle(img,m){if(!img||!m)return;const v=clamp(scale(m),.36,1.5);img.style.setProperty('--scale231',v.toFixed(4));const own=img.id==='ownimg';
  const ground=img.closest('.fighters')?.querySelector(own?'.battle-shadow22:not(.enemy22)':'.battle-shadow22.enemy22');if(ground)ground.style.setProperty('--scale231',v.toFixed(4));}
- function map(el,m,w,h){if(!el||!m||!w||!h)return;const v=clamp(scale(m),.52,1.45);el.style.width=(100*1.08*v/w)+'%';el.style.height=(100*1.18*v/h)+'%';}
+ function map(el,m,w,h){if(!el||!m||!w||!h)return;const v=clamp(individual(m),.92,1.08);el.style.width=(100*1.26*v/w)+'%';el.style.height=(100*1.22*v/h)+'%';}
  // Free exploration has its own compressed, legible scale. Ground anchor is unchanged.
  function wild(el,m,w,h){if(!el||!m||!w||!h)return;const v=clamp((.88+.42*scale({...m,size23:'Normal'}))*individual(m),1.02,1.68);el.style.width=(100*1.15*v/w)+'%';el.style.height=(100*1.28*v/h)+'%';}
  function randomSize(){return ['Pequeno','Normal','Normal','Normal','Grande'][Math.floor(Math.random()*5)];}
