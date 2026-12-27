@@ -1,0 +1,23 @@
+POKÉMON LAÇOS 0.50.4 — MOVIMENTAÇÃO LIVRE
+
+BASE: Pokémon Laços 0.50.3
+BRIDGE: World Creator 2.9.26 (incluída neste patch)
+
+INSTALAÇÃO
+1. Feche o jogo e o World Creator.
+2. Copie a pasta completa do Pokémon Laços como backup.
+3. Extraia os arquivos deste ZIP sobre a pasta principal do jogo.
+4. Abra o jogo normalmente.
+5. Se necessário, pressione Ctrl + F5.
+
+IMPORTANTE
+- Não apague nem substitua seus saves.
+- Não reinstale o patch 0.50.3 depois do 0.50.4.
+- Não é necessário reinstalar o World Creator 2.9.25.
+- Os mapas continuam editáveis em tiles; apenas o movimento do personagem deixa de ser preso à grade.
+- Os saves antigos são migrados automaticamente para coordenadas contínuas.
+
+CONTROLES
+WASD/setas = andar livremente.
+Analógico na tela = direção 360° e velocidade variável.
+E / botão A = interagir.

@@ -1,0 +1,10 @@
+POKEMON LACOS 0.50.2 — PATCH INCREMENTAL
+Base obrigatória: Pokémon Laços 0.50.1
+
+1. Feche o jogo.
+2. Faça backup de game.js e worldcreator-bridge.js.
+3. Extraia os dois arquivos deste ZIP sobre a pasta do Pokémon Laços.
+4. Abra o World Creator 2.9.24 e clique em “Aplicar ao Pokémon Laços” uma vez.
+5. Abra o jogo com Ctrl+F5.
+
+Este patch NÃO substitui index.html, mapas-interiores45.js, assets ou saves. Isso é intencional para preservar os interiores personalizados já salvos.

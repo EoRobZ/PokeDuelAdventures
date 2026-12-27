@@ -1,0 +1,14 @@
+POKÉMON WORLD CREATOR 2.9.23 — INTERAÇÃO E NAVEGAÇÃO DE INTERIORES
+
+INSTALAÇÃO
+1. Feche o Pokémon World Creator e o Pokémon Laços.
+2. Faça uma cópia da pasta principal do World Creator.
+3. Extraia este ZIP sobre a pasta principal do World Creator, substituindo os arquivos solicitados.
+4. Abra o Creator e selecione a pasta habitual do Pokémon Laços.
+5. Abra o interior da casa de Vila Aurora e use Ponto de ação (E).
+
+IMPORTANTE
+- Este ZIP atualiza somente o World Creator. Não o extraia sobre a pasta do jogo.
+- O ajuste da TV no sidecar do jogo está em um segundo ZIP separado.
+- Saves, mapas, geografia, sprites e ROMs são preservados.
+- A integração desacoplada continua sem regravar chapter20.js, geography24.js ou interiors.js.

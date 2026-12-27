@@ -1,0 +1,70 @@
+{
+  "name": "Pokemon Lacos Patch 0.50.3 - Hybrid Movement and Independent Action Points",
+  "version": "0.50.3",
+  "base_version": "0.50.2",
+  "required_creator_version": "2.9.25",
+  "type": "incremental_overlay",
+  "preserves": [
+    "index.html",
+    "mapas-interiores45.js",
+    "chapter20.js",
+    "geography24.js",
+    "mapas",
+    "assets",
+    "saves"
+  ],
+  "files": [
+    {
+      "path": "game.js",
+      "sha256": "ef9741b0251bb190a2966c9cb90a433ab9d9a28a2e0f32057d8f86c37fb97e37",
+      "size_bytes": 87796
+    },
+    {
+      "path": "interiors.js",
+      "sha256": "a64583f64e5aa151f66a36017d335229c8abb596b5c069623ccf11c5f14da702",
+      "size_bytes": 24025
+    },
+    {
+      "path": "mobile-controls.js",
+      "sha256": "0b20008aa2a83df0324c105fa8f4a69db482517e9ea477d4978bcc307d31b806",
+      "size_bytes": 5891
+    },
+    {
+      "path": "companion.js",
+      "sha256": "6ab6ef963eae78b762f25b1f754303d9bd727ebf9680132c0cfb9721d6c2bc0e",
+      "size_bytes": 6820
+    },
+    {
+      "path": "movement203.css",
+      "sha256": "57ef3bd9adbfcc1d33df3b6fc715ec0daf2a50dbffdde8263cb9d7b869053600",
+      "size_bytes": 1447
+    },
+    {
+      "path": "worldcreator-bridge.js",
+      "sha256": "be5a9eb30aba0f666acd356ddaa57aa91ef7f153ec1521d9cceb3bb0c98e663a",
+      "size_bytes": 26469
+    },
+    {
+      "path": "README_0.50.3.md",
+      "sha256": "3674842a3e4afc4be267029e39e3319b3a6c692d5d5d656e7df54905dc3594a3",
+      "size_bytes": 3945
+    },
+    {
+      "path": "CHANGELOG_0.50.3.md",
+      "sha256": "78f490fdc157ac17b733c06fd6e8f64e054ca9c501d6bb6511c80f96924ff657",
+      "size_bytes": 1297
+    },
+    {
+      "path": "PATCH_0.50.3_INSTALACAO.txt",
+      "sha256": "fc398af765af1e00ed6171eb538288333d29a62f65acf001ded5ce88ffa4be15",
+      "size_bytes": 957
+    }
+  ],
+  "validation": [
+    "node --check: game.js, interiors.js, mobile-controls.js, companion.js, worldcreator-bridge.js",
+    "hybrid movement tests: diagonal steps, corner blocking, tween chaining",
+    "interior smooth-motion and corner-blocking tests",
+    "action point runtime tests: story rooms, common interiors, legacy TV event inference",
+    "Creator save tests: legacy migration, blocked-tile marker, collision preservation"
+  ]
+}

@@ -1,0 +1,57 @@
+POKÉMON LAÇOS — PATCH 4.3
+BIBLIOTECA DE MAPAS + INSERÇÃO DE ROTAS
+
+O QUE ESTA ATUALIZAÇÃO ADICIONA
+- Nova página MAPAS_BIBLIOTECA.html, integrada por link ao Map Builder 4.2 (MAPAS_DEV.html).
+- Biblioteca com 7 mapas de referência FireRed que já existem na biblioteca local do projeto:
+  Viridian City, Pewter City, Route 2, Route 3, Centro Pokémon, Loja Pokémon e Ginásio.
+- Cinco modelos autorais com o kit visual HeartGold pessoal já presente no projeto:
+  Bosque, Rota, Costa, Montanha e Cidade.
+- Conversão dos mapas externos FireRed para uma grade editável do Pokémon Laços.
+- Editor de terreno, NPCs conversacionais/de cura e construções.
+- Inserção de um novo mapa entre dois destinos que já estejam conectados.
+- Auditoria de acessos, salvamento local, exportação JSON e aplicação à campanha.
+- IDs dos 19 mapas atuais preservados; mapas novos são anexados ao final.
+- As conexões com requisitos de insígnias/Liga são preservadas quando um mapa é inserido no caminho.
+
+IMPORTANTE SOBRE FIRE RED E HEARTGOLD
+Os mapas FireRed usados como referência vêm da biblioteca pessoal já incluída na pasta do projeto.
+A conversão transforma a imagem e a matriz de colisão em blocos editáveis do Pokémon Laços.
+O resultado é uma base aproximada para edição, não uma cópia pixel a pixel do mapa original.
+As imagens originais de referência não são copiadas para o arquivo de mapas da campanha.
+
+A biblioteca HeartGold disponível neste projeto contém texturas/elementos visuais pessoais, não layouts completos de mapas.
+Por isso, esta versão oferece cinco modelos autorais com o visual HeartGold, e não afirma importar mapas originais completos de HeartGold.
+Interiores FireRed aparecem como referência nesta versão; a inserção automática está habilitada para mapas externos.
+
+INSTALAÇÃO
+1. Feche o jogo e o Map Builder.
+2. Extraia o conteúdo deste ZIP diretamente na pasta principal do Pokémon Laços,
+   a mesma pasta onde ficam index.html e game.js.
+3. Dê dois cliques em INSTALAR_PATCH_43.bat.
+   NÃO execute o arquivo .ps1 diretamente.
+4. Aguarde a mensagem verde PATCH 4.3 INSTALADO COM SUCESSO.
+5. Abra MAPAS_BIBLIOTECA.html no navegador.
+
+O instalador usa ExecutionPolicy Bypass apenas para aquela execução do PowerShell.
+Não altera a política permanente do Windows e não exige executar como administrador.
+Ele cria backups de index.html e game.js e preserva mapas-ativos42.js e mapas-personalizados43.js se já existirem.
+Se os arquivos de dados ainda não existirem, cria arquivos vazios sem apagar os dados anteriores.
+
+COMO CRIAR UMA NOVA ROTA
+1. Escolha um modelo FireRed ou HeartGold.
+2. Clique em Criar cópia editável.
+3. Escolha a conexão entre dois mapas já conectados (por exemplo, Rota 01 → Rota 02).
+4. Edite o nome, pinte o terreno, adicione NPCs e construções.
+5. Clique em Verificar caminhos.
+6. Clique em Aplicar ao jogo e selecione a pasta principal do jogo quando o navegador pedir.
+   Se o navegador não permitir gravar diretamente, ele baixa mapas-personalizados43.js;
+   copie esse arquivo para a pasta principal do jogo.
+7. Recarregue MAPAS_BIBLIOTECA.html para que o novo mapa apareça como conexão disponível; depois feche e reabra a campanha.
+
+PRESERVAÇÃO E LIMITES
+- Não apague, renomeie ou reordene mapas personalizados já aplicados: o índice numérico deles fica gravado no salvamento.
+- Os mapas personalizados desta primeira versão não têm tabelas próprias de encontros selvagens; a interface informa isso no jogo.
+- Os NPCs criados nesta versão são de diálogo ou cura. Treinadores, eventos de missão e encontros selvagens serão uma etapa posterior.
+- Não modifica os arquivos de salvamento do jogador.
+- Se o instalador apontar erro, envie uma captura da janela antes de tentar editar arquivos manualmente.

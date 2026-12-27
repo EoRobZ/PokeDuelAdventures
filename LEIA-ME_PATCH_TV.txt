@@ -1,0 +1,22 @@
+POKÉMON LAÇOS 0.50.1 — CORREÇÃO DA INTERAÇÃO DA TV
+
+O QUE ESTE PATCH CORRIGE
+- A TV da sala da casa em Vila Aurora passa a ter o evento Jornal da TV.
+- O ponto de ação fica no tile livre imediatamente à direita da televisão: (2,2).
+- O tile de ação é confirmado como caminhável.
+- O index.html recebe um novo identificador de cache para carregar o sidecar atualizado.
+
+INSTALAÇÃO
+1. Feche o Pokémon Laços e o World Creator.
+2. Faça uma cópia dos arquivos mapas-interiores45.js e index.html da pasta do jogo.
+3. Extraia este ZIP diretamente na pasta principal do Pokémon Laços, mantendo a estrutura e substituindo os dois arquivos.
+4. Abra o jogo novamente e entre na sala da casa em Vila Aurora.
+5. Fique sobre o marcador A, ao lado da TV, e pressione E (ou use o botão Interagir).
+
+PRESERVAÇÃO
+- Não altera chapter20.js, geography24.js, interiors.js ou o motor de batalha.
+- Não altera saves, progresso, mapas, rotas, colisões gerais ou assets.
+- Mantém os demais cômodos e registros do sidecar.
+
+OBSERVAÇÃO
+Este patch corrige os dados do jogo. Para facilitar também a seleção do objeto e a navegação/rolagem do painel, instale separadamente o Pokémon World Creator 2.9.23.

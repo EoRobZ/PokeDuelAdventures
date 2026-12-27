@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon Laços · Editor de Mapas</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1c18;--panel:#17342c;--panel2:#102821;--line:#806b45;--gold:#e8c783;--cream:#f3e7ca;--muted:#b9ad91;--green:#9fc58c;--danger:#e59b8e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c4638 0,#0c1c18 55%);color:var(--cream);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+header{padding:22px clamp(16px,3vw,42px);border-bottom:1px solid #8c744c;background:linear-gradient(110deg,#173d32ee,#102820ee);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kicker{color:#d1b87f;letter-spacing:2px;font-size:11px;font-weight:700}h1,h2,h3{font-family:Georgia,serif;color:#f0d69e;margin:3px 0 8px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:22px}h3{font-size:17px}p{margin:5px 0 12px;color:#d5c9ad}.muted,small{color:var(--muted)}button,input,select,textarea{font:inherit}button,select,input,textarea{border:1px solid var(--line);border-radius:8px;background:#203f34;color:var(--cream);padding:9px 11px}button{cursor:pointer;transition:background .15s,border-color .15s}button:hover,button:focus-visible{background:#315a48;border-color:#d6b779;outline:2px solid #d6b77955}button.primary{background:#dfc17f;color:#192e25;font-weight:800;border-color:#f2d99f}button.primary:hover{background:#f0d69e}button.subtle{background:#142c25}button.danger{border-color:#a7685d;color:#f2c1b4}button:disabled{opacity:.4;cursor:not-allowed}a{color:#f0d69e}
+main{max-width:1800px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(250px,330px) minmax(420px,1fr) minmax(260px,330px);gap:14px;align-items:start}
+.panel{background:linear-gradient(160deg,#17382f,#112a23);border:1px solid #695a3d;border-radius:14px;padding:14px;min-width:0;box-shadow:0 12px 35px #0002}.panel+.panel{margin-top:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.bar label{display:flex;gap:6px;align-items:center}.bar select,.bar input{max-width:100%}
+#filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#filters button{font-size:12px;padding:7px 9px}#filters button[aria-pressed=true]{background:#e2c27e;color:#1a3026}
+#gallery{display:grid;gap:9px;max-height:74vh;overflow:auto;padding-right:3px}.template{display:grid;grid-template-columns:94px 1fr;gap:10px;text-align:left;padding:8px;background:#10271f;border:1px solid #5f573e;border-radius:10px;align-items:center}.template[aria-pressed=true]{border-color:#e4c17d;box-shadow:0 0 0 1px #e4c17d55}.template img,.template canvas{width:94px;height:72px;object-fit:cover;image-rendering:pixelated;border-radius:6px;background:#0b1c17}.template strong{display:block;color:#f2dfb6}.template small{display:block;font-size:11px;line-height:1.3;margin-top:3px}.tag{display:inline-block;padding:2px 6px;border-radius:20px;background:#3b4d3b;color:#e8d7ac;font-size:10px;margin:2px 3px 0 0}
+#workspace{min-height:600px}.empty{min-height:420px;display:grid;place-items:center;text-align:center;padding:28px;border:1px dashed #806b45;border-radius:12px;background:#10271e}.empty .symbol{font-size:44px;color:#d8bb7b}.preview{width:100%;max-height:420px;object-fit:contain;image-rendering:pixelated;background:#0a1b16;border:1px solid #66583d;border-radius:9px}.editor-top{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}.viewport{overflow:auto;max-height:66vh;border:1px solid #806b45;border-radius:10px;background:#081812;padding:8px}#mapCanvas{display:block;image-rendering:pixelated;max-width:none;touch-action:pan-x pan-y}.tools{display:flex;gap:6px;flex-wrap:wrap}.tools button[aria-pressed=true]{background:#e1c17e;color:#182c24}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fields label{display:grid;gap:4px;color:#d7c8a4;font-size:12px}.fields input,.fields select,.fields textarea{width:100%;min-width:0}.fields textarea{resize:vertical;min-height:66px}.stat{padding:9px 10px;border-radius:8px;background:#10261f;border:1px solid #4f5a40;margin:7px 0;color:#d6c7a4}.stat strong{color:#f0d69e}.note{font-size:12px;color:#c4b797}.warn{color:#f0b5a7}.good{color:#b5d8a6}.mapitem{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 8px;background:#10261f;border:1px solid #4d573f;border-radius:7px;margin:5px 0}.mapitem button{padding:5px 8px;font-size:11px}.footer-actions{display:grid;gap:8px}.footer-actions button{width:100%}.hidden{display:none!important}
+@media(max-width:1150px){main{grid-template-columns:260px minmax(0,1fr)}#right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#right .panel{margin:0}}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:10px}#gallery{max-height:360px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}#right{grid-column:auto;display:block}#right .panel{margin-top:12px}.editor-top{grid-template-columns:1fr}.fields{grid-template-columns:1fr}header{align-items:flex-start}}
+
+/* Patch 4.4 — interface simplificada para quem não programa */
+.steps44{max-width:1500px;margin:16px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps44>div{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(145deg,#17382f,#112a23);border:1px solid #695a3d;border-radius:12px}
+.steps44>div>b{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#dfc17f;color:#192e25;font-size:17px}
+.steps44 strong,.steps44 small{display:block}.steps44 strong{color:#f0d69e}.steps44 small{font-size:11px;margin-top:2px}
+main{display:block;max-width:1500px}
+main>aside:first-child{margin-bottom:14px}
+#gallery{max-height:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#workspace{min-height:0;margin-bottom:14px}
+#right{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:14px}
+#right>.panel{margin:0}
+#right>.panel:nth-child(3){display:none}
+.advanced44{margin-top:12px;border-top:1px solid #5d563d;padding-top:10px}
+.advanced44 summary{cursor:pointer;color:#d8c69e;font-size:12px}
+.advanced44 .footer-actions{margin-top:10px}
+.apply-help44{margin-top:8px}
+header a{display:inline-flex;align-items:center;padding:9px 11px;border:1px solid #806b45;border-radius:8px;background:#203f34;color:#f3e7ca;text-decoration:none}
+header a:hover{background:#315a48}
+@media(max-width:760px){.steps44{grid-template-columns:1fr;padding:0 10px}.steps44>div{padding:9px 11px}#right{display:block}#right>.panel{margin-top:12px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div><div class="kicker">POKÉMON LAÇOS · VALE DOS ECOS · FERRAMENTAS DE CRIAÇÃO</div><h1>Editor de Mapas</h1><p>Escolha um mapa pronto, personalize e adicione ao mundo. Você não precisa mexer em arquivos.</p></div>
+ <div class="row"><a href="index.html">← Voltar ao jogo</a><a href="MAPAS_DEV.html">Editor avançado</a><button id="importPack">Importar backup</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+</header>
+<nav class="steps44" aria-label="Etapas para criar um mapa">
+ <div><b>1</b><span><strong>Escolha</strong><small>Selecione um modelo pronto.</small></span></div>
+ <div><b>2</b><span><strong>Personalize</strong><small>Edite terreno, NPCs e construções.</small></span></div>
+ <div><b>3</b><span><strong>Adicione ao jogo</strong><small>O editor grava na pasta da campanha.</small></span></div>
+</nav>
+<main>
+ <aside class="panel">
+  <h2>1. Escolha um mapa</h2>
+  <p class="note">FireRed: mapas extraídos da sua biblioteca local. HeartGold: modelos autorais com o kit visual pessoal já integrado ao projeto.</p>
+  <div id="filters"><button data-filter="all" aria-pressed="true">Todos</button><button data-filter="firered">FireRed</button><button data-filter="heartgold">HeartGold</button><button data-filter="interior">Interiores</button></div>
+  <div id="gallery"><div class="stat">Carregando biblioteca local…</div></div>
+  <div class="stat"><strong id="libraryCount">—</strong><br><span class="note">modelos reconhecidos no projeto</span></div>
+ </aside>
+ <section id="workspace" class="panel">
+  <div id="welcome" class="empty"><div><div class="symbol">✧</div><h2>Comece escolhendo um mapa</h2><p>Você pode usar um cenário FireRed como ponto de partida ou criar um modelo com a vegetação e o terreno do visual HeartGold.</p><p class="note">Os mapas importados viram uma base editável. O resultado não é uma cópia pixel a pixel do jogo de origem.</p></div></div>
+  <div id="templatePreview" class="hidden">
+   <div class="editor-top"><div><div class="kicker" id="sourceTag"></div><h2 id="templateName"></h2><p id="templateDesc"></p><div class="bar"><span class="tag" id="templateSize"></span><span class="tag" id="templateType"></span></div></div><button id="createMap" class="primary">Usar este mapa</button></div>
+   <img id="templateImage" class="preview" alt="Prévia do mapa selecionado">
+   <p class="note" id="templateNote"></p>
+  </div>
+  <div id="editor" class="hidden">
+   <div class="editor-top"><div><div class="kicker">MAPA PERSONALIZADO · RASCUNHO</div><h2 id="editorHeading">Novo mapa</h2><p id="editorMeta" class="note"></p></div><div class="row"><button id="saveDraft">Salvar alterações</button><button id="closeEditor" class="subtle">Fechar editor</button></div></div>
+   <div class="fields">
+    <label>Nome do mapa<input id="mapName" maxlength="64" placeholder="Ex.: Rota das Pedras Antigas"></label>
+    <label>Onde colocar este mapa?<select id="connection"></select></label>
+   </div>
+   <div class="bar tools" id="tools"><button data-tool="paint" aria-pressed="true">Pintar terreno</button><button data-tool="npc" aria-pressed="false">Adicionar NPC</button><button data-tool="building" aria-pressed="false">Adicionar construção</button><button data-tool="erase" aria-pressed="false">Apagar objeto</button><label>Bloco<select id="tileSelect"></select></label><label>Zoom<select id="zoom"><option value="24">75%</option><option value="32" selected>100%</option><option value="40">125%</option></select></label></div>
+   <div class="viewport"><canvas id="mapCanvas" width="640" height="480" tabindex="0" aria-label="Editor de mapa"></canvas></div>
+   <div class="bar"><button id="auditMap">Verificar caminhos</button><button id="exportJson">Fazer cópia de segurança</button><button id="applyGame" class="primary">Adicionar ao jogo</button></div>
+   <div id="editorStatus" class="stat" role="status">Edite o mapa e clique em “Adicionar ao jogo” quando estiver pronto.</div><p class="note apply-help44">Ao adicionar, uma janela pedirá que você selecione a pasta do Pokémon Laços (a pasta que contém index.html). O editor salva uma cópia de segurança antes de atualizar seus mapas.</p>
+  </div>
+ </section>
+ <aside id="right">
+  <section class="panel">
+   <h2>3. Personalize os elementos</h2>
+   <div id="objectForm" class="fields">
+    <label>Nome do NPC<input id="npcName" maxlength="48" value="Morador"></label>
+    <label>Tipo<select id="npcKind"><option value="talk">Personagem / diálogo</option><option value="heal">Enfermeiro(a) / cura</option></select></label>
+    <label>Sprite do NPC<input id="npcActor" type="number" min="0" max="200" value="25"></label>
+    <label>Fala<textarea id="npcText">Olá! Bem-vindo a esta região.</textarea></label>
+    <label>Construção<select id="buildingType"><option value="center">Centro Pokémon</option><option value="shop">Loja</option><option value="gym">Ginásio</option><option value="training">Central de Treinamento</option><option value="home">Casa</option></select></label>
+   </div>
+   <p class="note">Selecione “Adicionar NPC” ou “Adicionar construção” e clique em uma célula livre do mapa.</p>
+   <div id="objectList"></div>
+  </section>
+  <section class="panel">
+   <h2>Meus mapas</h2>
+   <p class="note">Mapas criados ficam salvos neste navegador e podem ser exportados para reutilização.</p>
+   <div id="customList"></div>
+   <details class="advanced44"><summary>Opções extras (backup e exportação)</summary><div class="footer-actions"><button id="exportLibrary">Exportar biblioteca completa</button><button id="downloadJs">Baixar arquivo para a campanha (alternativa)</button></div></details>
+   <div id="libraryStatus" class="stat" role="status">Aguardando seleção.</div>
+  </section>
+  <section class="panel">
+   <h3>Como funciona</h3>
+   <p class="note">1. Escolha um modelo. 2. Crie uma cópia editável. 3. Selecione entre quais mapas conectados ela entrará. 4. Pinte, adicione NPCs e construções. 5. Aplique à campanha.</p>
+   <p class="note">Os mapas personalizados recebem IDs novos no final da lista. Os IDs atuais e os salvamentos existentes são preservados.</p>
+  </section>
+ </aside>
+</main>
+<script src="firered-library.js"></script>
+<script src="heartgold251-data.js"></script>
+<script src="geography24.js"></script>
+<script src="chapter20.js"></script>
+<script src="map-builder42.js"></script>
+<script src="mapas-ativos42.js"></script>
+<script src="map-runtime42.js"></script>
+<script src="mapas-personalizados43.js"></script>
+<script src="map-runtime43.js"></script>
+<script src="map-library43.js"></script>
+</body></html>

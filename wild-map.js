@@ -7,7 +7,7 @@ function wildRange(min,max){return min+Math.random()*(max-min)}
 function wildExploring(){return !document.documentElement.classList.contains('boot192')&&!Story20.blocked()&&S.mode==='free'&&!B&&$('starter').hidden&&$('evolution').hidden&&S.team.length>0&&$('rpg-overlay').hidden&&$('interior').hidden&&!document.hidden}
 function resetWildMap(){
  wildSpawns.clear();wildSlots.length=0;wildTiles.clear();$('wild-layer').replaceChildren();wildClock=0;
- const habitats=Object.keys(encounterAreas[S.map]||{});
+ const habitats=(globalThis.LacosWorldCreatorRuntime44&&typeof globalThis.LacosWorldCreatorRuntime44.getEncounterHabitats==='function')?globalThis.LacosWorldCreatorRuntime44.getEncounterHabitats(S.map):Object.keys(encounterAreas[S.map]||{});/* LACOS_WORLD_CREATOR_ENCOUNTER_HABITATS44 */
  for(const habitat of habitats){
   const cells=[];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Geography24.habitat(S.map,terrain[y][x])&&pass(x,y)&&!Geography24.transition(S.map,x,y)&&zone(x,y)===habitat)cells.push({x,y});

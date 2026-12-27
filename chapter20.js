@@ -1,3 +1,4 @@
+/* WORLD_CREATOR_INTERIORS_45 */
 'use strict';
 // Pokémon Laços • Capítulo I. The world graph, map ecology and story checkpoints are data-driven.
 const Chapter20=(()=>{
@@ -79,9 +80,65 @@ const Story20=(()=>{
  const introRooms=['bedroom','home','lab','rivalHome'];
  const roomDefs={bedroom:{name:'Seu quarto',start:[3,3],objects:[{x:2,y:2,type:'bed'},{x:9,y:2,type:'stairs'}],exit:[9,2]},home:{name:'Sua casa — Sala',start:[9,3],objects:[{x:3,y:2,type:'tv'},{x:7,y:3,type:'mother',actor:88},{x:9,y:2,type:'stairs'}],exit:[5,6]},lab:{name:'Laboratório do Professor Carvalho',start:[5,5],objects:[{x:5,y:2,type:'professor',actor:71},{x:8,y:3,type:'rival',actor:72},{x:3,y:2,type:'balls'}],exit:[5,6]},rivalHome:{name:'Casa do rival',start:[5,5],objects:[{x:6,y:3,type:'neighbor',actor:25}],exit:[5,6]}};
  const nativeDefs21={bedroom:{name:'Casa Aurora — quarto',start:[5,7],stairs:[10,2],objects:[]},home:{name:'Casa Aurora — térreo',start:[10,3],stairs:[10,2],exit:[[4,8],[5,8]],objects:[{x:6,y:1,type:'tv'},{x:8,y:4,type:'mother',actor:88}]},lab:{name:'Laboratório Carvalho',start:[6,11],exit:[[5,12],[6,12],[7,12]],objects:[{x:6,y:3,type:'professor',actor:71},{x:5,y:4,type:'rival',actor:72},{x:9,y:4,type:'balls'}]},rivalHome:{name:'Casa do rival',start:[4,7],exit:[[3,8],[4,8],[5,8]],objects:[{x:10,y:6,type:'neighbor',actor:25}]}};
- function native21(id=room10?.id){const d=nativeDefs21[id],r=d&&RomArt14.rooms[d.name];return r&&Array.isArray(r.collision)&&r.collision.length===r.w*r.h?{...d,room:r}:null;}
- function valid21(d,x,y){return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<d.room.w&&y<d.room.h&&d.room.collision[y*d.room.w+x]===0&&!d.objects.some(o=>o.x===x&&o.y===y);}
- function stair21(id){if(id==='bedroom')room('home',native21('home')?[10,3]:[9,3]);else room('bedroom',native21('bedroom')?[10,3]:[9,3]);}
+ const fallbackRoomImages21=new Map();
+ function fallbackRoomImage21(id,w,h){
+  const key=id+':'+w+'x'+h;if(fallbackRoomImages21.has(key))return fallbackRoomImages21.get(key);
+  const tile=16,canvas=document.createElement('canvas');canvas.width=w*tile;canvas.height=h*tile;
+  const c=canvas.getContext('2d'),wallH=Math.min(32,Math.max(24,canvas.height-48));
+  c.imageSmoothingEnabled=false;
+  c.fillStyle='#9aa79e';c.fillRect(0,0,canvas.width,canvas.height);
+  c.fillStyle='#e9d6ae';c.fillRect(0,0,canvas.width,4);
+  c.fillStyle='#87958c';c.fillRect(0,4,canvas.width,wallH-7);
+  c.fillStyle='#59402f';c.fillRect(0,wallH-3,canvas.width,3);
+  c.fillStyle='#80583f';c.fillRect(0,wallH,canvas.width,canvas.height-wallH);
+  for(let y=wallH;y<canvas.height;y+=8){
+   c.fillStyle=((y-wallH)/8)%2?'#765039':'#855d42';c.fillRect(0,y,canvas.width,7);
+   c.fillStyle='#4f382b';c.fillRect(0,y+7,canvas.width,1);
+   const offset=(((y-wallH)/8)%2)*16;
+   for(let x=offset;x<canvas.width;x+=48){c.fillStyle='#573c2c';c.fillRect(x,y,1,7);}
+  }
+  c.fillStyle='#d2ad79';c.fillRect(0,wallH-2,canvas.width,2);
+  fallbackRoomImages21.set(key,canvas);return canvas;
+ }
+ function native21(id=room10?.id){
+  const d=nativeDefs21[id];if(!d)return null;
+  const key=(room10?.map??S.map)+':'+id,custom=globalThis.LACOS_INTERIORES_WORLD_CREATOR45?.[key]||null;
+  const r=RomArt14.rooms?.[d.name]||null;
+  const defaultSize=({bedroom:[12,7],home:[12,10],lab:[12,14],rivalHome:[12,10]})[id]||[12,10];
+  const w=Math.max(1,Number(custom?.w)||Number(r?.w)||defaultSize[0]);
+  const h=Math.max(1,Number(custom?.h)||Number(r?.h)||defaultSize[1]);
+  const validGrid=a=>Array.isArray(a)&&a.length===w*h;
+  const collision=validGrid(custom?.collision)?custom.collision.slice():validGrid(r?.collision)?r.collision.slice():Array.from({length:w*h},(_,i)=>{const x=i%w,y=Math.floor(i/w);return x===0||y===0||x===w-1||y===h-1?1:0;});
+  const imageReady=!!(r?.image&&(r.image.complete===undefined||r.image.complete)&&(r.image.naturalWidth||r.image.width||0)>0);
+  const image=(r&&r.w===w&&r.h===h&&imageReady)?r.image:fallbackRoomImage21(id,w,h);
+  const room={...(r&&r.w===w&&r.h===h?r:{}),w,h,image,collision};
+  const requested=Array.isArray(custom?.start)?custom.start:(d.start||[Math.floor(w/2),Math.floor(h/2)]);
+  const clamp=(v,max)=>Math.max(1,Math.min(max-2,Number.isFinite(Number(v))?Math.trunc(Number(v)):1));
+  let start=[clamp(requested[0],w),clamp(requested[1],h)];
+  const isOpen=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&collision[y*w+x]===0&&!((custom?.manualBlocks||[]).includes(y*w+x));
+  if(!isOpen(start[0],start[1])){let best=null;for(let radius=0;radius<Math.max(w,h)&&!best;radius++)for(let y=1;y<h-1&&!best;y++)for(let x=1;x<w-1;x++)if(isOpen(x,y)&&Math.abs(x-start[0])+Math.abs(y-start[1])<=radius){best=[x,y];break;}if(best)start=best;}
+  return {...d,...(custom||{}),w,h,start,collision,room,custom:!!custom};
+ }
+ function valid21(d,x,y){
+  const r=d.room,w=r?.w||d.w||12,h=r?.h||d.h||7;
+  if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=w||y>=h)return false;
+  const index=y*w+x,collision=r?.collision||d.collision;
+  const hasIndex=(a)=>Array.isArray(a)&&a.some(v=>Number.isInteger(v)?v===index:Array.isArray(v)&&v[0]===x&&v[1]===y);
+  let blocked=Array.isArray(collision)&&Number(collision[index])!==0;
+  if(hasIndex(d.manualWalks))blocked=false;
+  if(hasIndex(d.manualBlocks))blocked=true;
+  if(blocked)return false;
+  return !(d.objects||[]).some(o=>{
+   if(o.x!==x||o.y!==y)return false;
+   if(o.actor!=null)return true;
+   const asset=o.type==='asset'||!!o.asset_id||!!o.asset_category||!!o.sprite_ref;
+   if(asset){if(o.collision_mode==='none'||o.collision_mode==='passable')return false;if(o.collision_mode==='base'||o.collision_mode==='solid')return true;return false;}
+   if(['tile','floor','background','rug','carpet','decoration'].includes(o.type))return false;
+   if(o.passable===true||o.blocks_movement===false||o.collision_mode==='none')return false;
+   return true;
+  });
+ }
+ function stair21(id){if(id==='bedroom')room('home',native21('home')?.start||[9,3]);else room('bedroom',native21('bedroom')?.start||[3,3]);}
  let lines=[],after=null,line=0,typing=null,fullText='',typed=false;
  const portraitNames={'Mãe':'mother','Professor Carvalho':'professor','Rival':'rival','Enfermeira':'nurse','Mercador':'merchant','Pesquisador':'researcher','Lia':'lia','Caminhante':'walker','Caio':'caio','Ravi':'ravi','Marina':'marina','Davi':'davi','Nina':'nina','Téo':'teo','Morador':'granito-resident','Rocket':'rocket','Nádia':'nadia','Brock':'brock','Misty':'misty','Lt. Surge':'surge','Erika':'erika','Koga':'koga','Sabrina':'sabrina','Blaine':'blaine','Giovanni':'giovanni','Lorelei':'elite','Bruno':'elite','Agatha':'elite','Lance':'elite','Campeão':'champion','Mewtwo':'mewtwo','Pesquisadora Helena':'researcher','Pesquisador dissidente':'researcher','Recruta Rocket':'rocket','Cientista Rocket':'rocket','Guardiã da Liga':'old-woman','Ex-funcionário':'researcher','Moradora':'old-woman','Guia da Ilha':'fisher-river','Astrônoma':'astronomer','Pesquisador Âmbar':'researcher','Comandante Rocket':'rocket','Jessie':'jessie','James':'james','Morador encapuzado':'old-man','Morador':'old-man','Recruta Rocket':'rocket','Agente Rocket':'rocket','Jardineira':'aurora-resident','Agente Rocket':'rocket','Marinheiro':'fisher-river','Técnica':'researcher','Instrutor':'instructor','Repórter':'reporter'};
  function portraitFor(who,explicit){if(explicit)return explicit;if(who.startsWith('Jornal Regional'))return 'anchor';if(who==='Moradora')return room10?.id==='rivalHome'?'neighbor':S.map===10?'celeste-resident':'aurora-resident';if(who==='Pescador')return S.map===8?'fisher-river':'fisher-lake';if(who==='Viajante')return S.map===7?'traveler-canyon':'traveler-rock';return portraitNames[who]||null;}
@@ -115,17 +172,37 @@ const Story20=(()=>{
  function initial(){return {stage:'home',room:'bedroom',pos:[3,3],news:false,mother:false,trainers:{},rivalResult:null};}
  function normalize(v){if(!v||!['home','lab','choose','rival','depart','journey'].includes(v.stage))return null;return {...initial(),...v,trainers:v.trainers&&typeof v.trainers==='object'?v.trainers:{}};}
  function isRoom(id){return introRooms.includes(id)}
- function room(id,pos){const def=roomDefs[id];if(!def)return;Audio222.play('door');room10={id,name:def.name,service:'Interagir'};const native=native21(id);let q=pos||native?.start||def.start;if(native&&(!valid21(native,q[0],q[1])||(!S.story.nativeRooms21&&id===S.story.room)))q=native.start;S.story.nativeRooms21=!!native;roomPlayer10={x:q[0],y:q[1]};S.story.room=id;S.story.pos=[...q];$('interior-title').textContent=def.name;$('interior').hidden=false;$('interior-service').innerHTML='<span aria-hidden="true">A</span>Interagir';render();update();save();}
- function resume(){if(!S.mode)return;if(S.story.stage==='choose'&&!S.team.length){S.story.stage='lab';S.story.room='lab';}if(S.story.room&&isRoom(S.story.room)){room(S.story.room,S.story.pos);return;}if(S.story.stage==='home')room('bedroom');else if(S.story.stage==='rival')room('lab');}
- function nearObject(){const d=native21()||roomDefs[room10?.id];if(!d)return null;return d.objects.find(o=>!['bed','stairs'].includes(o.type)&&Math.abs(o.x-roomPlayer10.x)+Math.abs(o.y-roomPlayer10.y)===1);}
- function exit(){if(blocked())return;const id=room10.id;if(id==='bedroom'){stair21(id);return}if(id==='home'&&S.story.stage==='home'){dialogue([['Mãe','Antes de sair, veja o jornal na televisão e converse comigo.']]);return}if(id==='lab'&&['lab','choose','rival'].includes(S.story.stage)){dialogue([['Professor Carvalho','Espere um pouco! Ainda temos algo a fazer aqui.']]);return}Audio222.play('door');$('interior').hidden=true;room10=null;S.story.room=null;S.story.pos=null;update();save();}
- function step(dx,dy){if(blocked()||!room10)return;const n=native21(),d=n||roomDefs[room10.id],x=roomPlayer10.x+dx,y=roomPlayer10.y+dy;const stairs=n?.stairs||(d.objects.find(o=>o.type==='stairs')?[d.objects.find(o=>o.type==='stairs').x,d.objects.find(o=>o.type==='stairs').y]:null);if(stairs&&x===stairs[0]&&y===stairs[1]){stair21(room10.id);return;}const exits=n?(n.exit||[]):room10.id==='bedroom'?[]:[d.exit];if(exits.some(q=>x===q[0]&&y===q[1])){exit();return;}if(n?!valid21(n,x,y):x<1||x>10||y<2||y>5||d.objects.some(o=>o.x===x&&o.y===y))return;roomPlayer10={x,y};Audio222.play('step');S.story.pos=[x,y];render();save();}
+ function room(id,pos){const def=roomDefs[id];if(!def)return;Audio222.play('door');room10={id,map:S.map,name:def.name,service:'Interagir'};const native=native21(id);let q=pos||native?.start||def.start;if(native&&(!valid21(native,q[0],q[1])||(!S.story.nativeRooms21&&id===S.story.room)))q=native.start;const saved=!pos&&S.story.freeRoomId===id&&Array.isArray(S.story.freePos)&&S.story.freePos.length===2&&Number.isFinite(Number(S.story.freePos[0]))&&Number.isFinite(Number(S.story.freePos[1]));const wx=saved?Number(S.story.freePos[0]):q[0]+.5,wy=saved?Number(S.story.freePos[1]):q[1]+.5;if(native&&!valid21(native,Math.floor(wx),Math.floor(wy))){S.story.freeRoomId=null;S.story.freePos=null;}S.story.nativeRooms21=!!native;roomPlayer10={x:Math.floor(wx),y:Math.floor(wy),wx:native&& !valid21(native,Math.floor(wx),Math.floor(wy))?q[0]+.5:wx,wy:native&&!valid21(native,Math.floor(wx),Math.floor(wy))?q[1]+.5:wy};S.story.room=id;S.story.freeRoomId=id;S.story.freePos=[roomPlayer10.wx,roomPlayer10.wy];S.story.pos=[roomPlayer10.x,roomPlayer10.y];$('interior-title').textContent=def.name;$('interior').hidden=false;$('interior-service').innerHTML='<span aria-hidden="true">A</span>Interagir';if(typeof RoomMotion203!=='undefined')RoomMotion203.face('down');render();update();save();}
+ function resume(){if(!S.mode)return;if(S.story.stage==='choose'&&!S.team.length){S.story.stage='lab';S.story.room='lab';}if(S.story.room&&isRoom(S.story.room)){room(S.story.room,null);return;}if(S.story.stage==='home')room('bedroom');else if(S.story.stage==='rival')room('lab');}
+ function nearObject(){const d=native21()||roomDefs[room10?.id];if(!d)return null;const known=new Set(['tv','mother','professor','balls','rival','neighbor']),px=roomPlayer10.wx??roomPlayer10.x+.5,py=roomPlayer10.wy??roomPlayer10.y+.5;return (d.objects||[]).map(o=>({o,d:Math.hypot(px-(o.x+.5),py-(o.y+.5))})).filter(v=>(v.o.interactable===true||v.o.interaction_type||known.has(v.o.type))&&v.d<=1.18).sort((a,b)=>a.d-b.d)[0]?.o||null;}
+ function exit(){if(blocked())return;const id=room10.id;if(id==='bedroom'){stair21(id);return}if(id==='home'&&S.story.stage==='home'){dialogue([['Mãe','Antes de sair, veja o jornal na televisão e converse comigo.']]);return}if(id==='lab'&&['lab','choose','rival'].includes(S.story.stage)){dialogue([['Professor Carvalho','Espere um pouco! Ainda temos algo a fazer aqui.']]);return}Audio222.play('door');$('interior').hidden=true;room10=null;S.story.room=null;S.story.pos=null;S.story.freeRoomId=null;S.story.freePos=null;update();save();}
+ function step(dx,dy){if(blocked()||!room10)return;const n=native21(),d=n||roomDefs[room10.id],x=roomPlayer10.x+dx,y=roomPlayer10.y+dy,objects=d.objects||[];const stairs=n?.stairs||(objects.find(o=>o.type==='stairs')?[objects.find(o=>o.type==='stairs').x,objects.find(o=>o.type==='stairs').y]:null);if(stairs&&x===stairs[0]&&y===stairs[1]){stair21(room10.id);return;}const exits=n?(n.exit||[]):room10.id==='bedroom'?[]:[d.exit];if(exits.some(q=>Array.isArray(q)&&x===q[0]&&y===q[1])){exit();return;}if(n?!valid21(n,x,y):x<1||x>10||y<2||y>5||objects.some(o=>o.x===x&&o.y===y))return;roomPlayer10={x,y,wx:x+.5,wy:y+.5};Audio222.play('step');S.story.pos=[x,y];S.story.freeRoomId=room10.id;S.story.freePos=[x+.5,y+.5];render();save();}
+ let storyRoomFootstep0504=0,storyRoomRender0504=0;
+ function moveFree(dx,dy,dt){
+  if(blocked()||!room10||!isRoom(room10.id))return false;
+  let vx=Number(dx)||0,vy=Number(dy)||0,mag=Math.hypot(vx,vy);if(mag<.015){if(typeof RoomMotion203!=='undefined')RoomMotion203.drive(0,0,false);return false;}if(mag>1){vx/=mag;vy/=mag;mag=1;}
+  const seconds=Math.max(0,Math.min(.25,Number(dt)||0)),distance=3.35*seconds*mag;if(!distance)return false;
+  const native=native21(),d=native||roomDefs[room10.id],objects=d.objects||[],wx0=roomPlayer10.wx??roomPlayer10.x+.5,wy0=roomPlayer10.wy??roomPlayer10.y+.5,r=.21,parts=Math.max(1,Math.ceil(distance/.055)),sx=vx*distance/parts,sy=vy*distance/parts;let wx=wx0,wy=wy0,moved=false;
+  const validCell=(x,y)=>native?valid21(d,x,y):x>=1&&x<=10&&y>=2&&y<=5&&!objects.some(o=>o.x===x&&o.y===y&&(o.actor!=null||!['tile','floor','background','rug','carpet','decoration'].includes(o.type)&&o.passable!==true&&o.blocks_movement!==false));
+  const can=(x,y)=>{if(x<r||y<r||x>(d.w||12)-r||y>(d.h||7)-r)return false;for(let ty=Math.floor(y-r);ty<=Math.floor(y+r);ty++)for(let tx=Math.floor(x-r);tx<=Math.floor(x+r);tx++)if(!validCell(tx,ty)){const cx=Math.max(tx,Math.min(tx+1,x)),cy=Math.max(ty,Math.min(ty+1,y)),ox=x-cx,oy=y-cy;if(ox*ox+oy*oy<r*r-1e-8)return false;}return true;};
+  const stairObject=objects.find(o=>o.type==='stairs'),stairs=native?.stairs||(stairObject?[stairObject.x,stairObject.y]:null),exits=native?(native.exit||[]):room10.id==='bedroom'?[]:[d.exit];
+  const trigger=(x,y)=>{if(stairs&&x===stairs[0]&&y===stairs[1]){stair21(room10.id);return true;}if(exits.some(q=>Array.isArray(q)&&x===q[0]&&y===q[1])){exit();return true;}return false;};
+  for(let i=0;i<parts;i++){
+   const tryAt=(nx,ny)=>{const cx=Math.floor(wx),cy=Math.floor(wy),tx=Math.floor(nx),ty=Math.floor(ny);if((tx!==cx||ty!==cy)&&trigger(tx,ty))return 'trigger';if(!can(nx,ny))return false;wx=nx;wy=ny;return true;};
+   let result=tryAt(wx+sx,wy+sy);if(result==='trigger')return true;if(!result){result=tryAt(wx+sx,wy);if(result==='trigger')return true;if(!result){result=tryAt(wx,wy+sy);if(result==='trigger')return true;}}
+   if(result)moved=true;
+  }
+  if(moved){roomPlayer10.wx=wx;roomPlayer10.wy=wy;roomPlayer10.x=Math.floor(wx);roomPlayer10.y=Math.floor(wy);S.story.pos=[roomPlayer10.x,roomPlayer10.y];S.story.freeRoomId=room10.id;S.story.freePos=[wx,wy];if(typeof RoomMotion203!=='undefined')RoomMotion203.drive(vx,vy,true);if(performance.now()-storyRoomFootstep0504>260){Audio222.play('step');storyRoomFootstep0504=performance.now();}if(performance.now()-storyRoomRender0504>25){storyRoomRender0504=performance.now();if(typeof Story20!=='undefined'&&typeof Story20.render==='function')Story20.render();else render();}if(typeof scheduleMovementSave34==='function')scheduleMovementSave34();}else if(typeof RoomMotion203!=='undefined')RoomMotion203.drive(0,0,false);
+  return moved;
+ }
  function service(){if(blocked())return;const o=nearObject();if(!o)return;if(o.type==='stairs'){room(room10.id==='bedroom'?'home':'bedroom',room10.id==='bedroom'?[9,3]:[9,3]);return}
  if(o.type==='tv'){dialogue([['Jornal Regional dos Ecos · AO VIVO','Autoridades investigam relatos de Pokémon que abandonaram seus treinadores sem motivo aparente.'],['Repórter','Testemunhas afirmam que alguns interromperam batalhas e fugiram. Pesquisadores ainda não encontraram uma explicação.'],['Repórter','A investigação continua. Voltaremos com novas informações.']],()=>{S.story.news=true;render()});return;}
  if(o.type==='mother'){if(!S.story.news){dialogue([['Mãe','Bom dia! Você viu o noticiário? A televisão está ligada ali.']]);return;}if(S.story.stage==='home'){dialogue([['Mãe','Que notícias estranhas... Espero que descubram logo o que está acontecendo.'],['Mãe','Ah, quase esqueci! O Professor Carvalho pediu para você passar no laboratório hoje.'],['Mãe','Chegou o grande dia. Você vai receber seu primeiro Pokémon! O laboratório fica a leste da vila.']],()=>{S.story.mother=true;S.story.stage='lab';render()});return;}if(S.story.stage==='depart'){dialogue([['Mãe','Cuide bem do seu novo companheiro. Volte sempre que precisar!'] ],()=>{S.story.stage='journey';render()});return;}dialogue([['Mãe','Boa sorte na jornada!']]);return;}
  if(o.type==='professor'||o.type==='balls'){if(S.story.stage==='lab'){dialogue([['Professor Carvalho','Ah, finalmente você chegou! Estávamos esperando por você.'],['Rival','Demorou! Quero ver qual Pokémon você vai escolher.'],['Professor Carvalho','O mundo dos Pokémon guarda maravilhas e mistérios. Um Pokémon não é apenas um companheiro de batalha: é um ser que sente, aprende e confia em você.'],['Professor Carvalho','Escolha aquele que caminhará ao seu lado.']],()=>{S.story.stage='choose';$('starter-select').hidden=false;$('mode-select').hidden=true;$('starter').hidden=false;save();});return;}if(S.story.stage==='rival'){beginRival();return;}dialogue([['Professor Carvalho','Investigue qualquer comportamento estranho e cuide do seu companheiro.']]);return;}
  if(o.type==='rival'){if(S.story.stage==='rival'){beginRival();return;}dialogue([['Rival','Vamos descobrir quem será o melhor treinador do Vale!']]);return;}
- dialogue([['Moradora','O rival foi ao laboratório do Professor Carvalho.','neighbor']]);
+ if(o.type==='neighbor'||o.type==='npc'||o.interactable===true){const who=o.name||'Moradora',text=o.text||'Olá! Seja bem-vindo.';dialogue([[who,text,o.portrait||'neighbor']]);return;}
+  // Decorative assets and unknown object types are never dialogue targets.
+  return;
  }
  function choose(id){if(S.story.stage!=='choose'||S.team.length)return;S.team=[make(id,5)];Memories25.origin(S.team[0],true);S.team[0].companionMain=true;S.caught=[id];S.active=0;delete S.companionUid;S.story.starter=id;S.story.rivalId=({p001:'p004',p004:'p007',p007:'p001'})[id]||'p001';S.story.stage='rival';$('starter').hidden=true;update();save();dialogue([['Professor Carvalho',`${species[id].name} será seu companheiro. Cuide bem dele!`],['Rival',`Eu escolho ${species[S.story.rivalId].name}! Vamos testar nossos Pokémon?`]],beginRival);}
  function beginRival(){if(B||S.story.stage!=='rival'||!S.team.length)return;$('interior').hidden=true;room10=null;S.story.room='lab';S.story.pos=native21('lab')?[6,11]:[5,5];S.team.forEach(restore08);save();start(S.story.rivalId||'p001',5,'rival');}
@@ -140,8 +217,26 @@ const Story20=(()=>{
   dialogue([['Vila Aurora',hint]]);
  }
  function objective(){return ({home:'Assista ao jornal e fale com sua mãe',lab:'Vá ao laboratório do Professor Carvalho',choose:'Escolha seu primeiro Pokémon',rival:'Enfrente seu rival',depart:'Despeça-se de sua mãe em casa ou siga à saída leste',journey:S.misty23?'Segunda insígnia conquistada!':S.leader?(S.map===10?'Desafie Misty no ginásio':'Siga as rotas até Costa Celeste'):S.map===6?'Desafie Brock no ginásio':'Explore as rotas até Cidade Granito'})[S.story.stage]||'Explore a região';}
- function renderNative21(){const d=native21();if(!d)return false;const c=$('interior-canvas').getContext('2d'),r=d.room,cw=c.canvas.width,ch=c.canvas.height,k=Math.min(cw/r.w,ch/r.h),ox=(cw-r.w*k)/2,oy=(ch-r.h*k)/2;c.fillStyle='#172726';c.fillRect(0,0,cw,ch);c.imageSmoothingEnabled=false;c.drawImage(r.image,ox,oy,r.w*k,r.h*k);const actor=(id,x,y,dir,walk)=>RomArt14.actor(c,id,ox+(x+.5)*k,oy+(y+1)*k,dir,walk,k/16);const p=RoomMotion203.position(),actors=d.objects.filter(o=>o.actor!=null).map(o=>({...o,id:o.actor,dir:'down',walking:false}));actors.push({...p,id:S.avatar===7?7:0});actors.sort((a,b)=>a.y-b.y).forEach(o=>actor(o.id,o.x,o.y,o.dir,o.walking));const o=nearObject();$('interior-service').disabled=!o;$('interior-hint').textContent=o?(o.type==='tv'?'Interagir · assistir ao jornal':'Interagir · conversar'):room10.id==='bedroom'?'Caminhe até a escada para descer.':room10.id==='home'?'Aproxime-se da TV e da sua mãe.':'Aproxime-se de um personagem para conversar.';return true;}
- function render(){if(!room10||!isRoom(room10.id))return;if(renderNative21())return;const d=roomDefs[room10.id],c=$('interior-canvas').getContext('2d'),t=48;const f=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};c.imageSmoothingEnabled=false;f(0,0,576,336,'#162b30');f(24,12,528,88,'#9ca9a1');f(24,12,528,7,'#e9d6ae');for(let y=2;y<=6;y++)for(let x=1;x<=10;x++){f(x*t,y*t,t,t,(x+y)%2?'#c6b58f':'#dac9a3');f(x*t,y*t+46,t,2,'#ad9879');}
+ function renderNative21(){const d=native21();if(!d||!d.room)return false;const c=$('interior-canvas').getContext('2d'),r=d.room,cw=c.canvas.width,ch=c.canvas.height,k=Math.min(cw/r.w,ch/r.h),ox=(cw-r.w*k)/2,oy=(ch-r.h*k)/2;c.fillStyle='#172726';c.fillRect(0,0,cw,ch);c.imageSmoothingEnabled=false;c.drawImage(r.image,ox,oy,r.w*k,r.h*k);const o=nearObject();$('interior-service').disabled=!o;$('interior-hint').textContent=o?(o.type==='tv'?'Interagir · assistir ao jornal':'Interagir · conversar'):room10.id==='bedroom'?'Caminhe até a escada para descer.':room10.id==='home'?'Aproxime-se da TV e da sua mãe.':'Aproxime-se de um personagem para conversar.';return true;}
+
+// WORLD_CREATOR_INTERIOR_ASSETS_295 — original furniture, painted tiles and full-room backgrounds.
+const __wcInteriorImages295=new Map();
+function __wcInteriorImage295(ref){if(!ref)return null;let im=__wcInteriorImages295.get(ref);if(im)return im;im=new Image();__wcInteriorImages295.set(ref,im);im.onload=()=>{if(room10&&Story20.isRoom(room10.id))render()};im.src=new URL(ref+'?v=2.9.5',document.baseURI).href;return im;}
+function __wcDrawInteriorObjects295(c,objects,ox,oy,k,fullW,fullH){
+ const list=objects||[];
+ for(const o of list){if(o.type!=='background'||!o.sprite_ref)continue;const im=__wcInteriorImage295(o.sprite_ref);if(im&&im.complete&&im.naturalWidth){c.imageSmoothingEnabled=false;c.drawImage(im,ox+(Number(o.x)||0)*k,oy+(Number(o.y)||0)*k,fullW,fullH)}}
+ for(const o of list){if(o.type==='background')continue;if(o.sprite_ref){const im=__wcInteriorImage295(o.sprite_ref);if(im&&im.complete&&im.naturalWidth){const w=Number(o.w_px)||32,h=Number(o.h_px)||32;c.imageSmoothingEnabled=false;c.drawImage(im,ox+(o.x+.5)*k-w*k/64,oy+(o.y+1)*k-h*k/32,w*k/32,h*k/32)}}else if(o.actor==null&&o.type!=='tile'){const x=ox+o.x*k,y=oy+o.y*k,t=k;c.save();c.fillStyle='#725b43';c.strokeStyle='#332c24';c.lineWidth=Math.max(1,t/16);if(o.type==='plant'){c.fillStyle='#386d48';c.beginPath();c.arc(x+t/2,y+t*.42,t*.31,0,Math.PI*2);c.fill();c.fillStyle='#8a6847';c.fillRect(x+t*.42,y+t*.62,t*.16,t*.28)}else if(o.type==='table'||o.type==='counter'){c.fillRect(x+t*.1,y+t*.3,t*.8,t*.45);c.fillStyle='#c79b62';c.fillRect(x+t*.06,y+t*.2,t*.88,t*.2)}else if(o.type==='chair'){c.fillRect(x+t*.25,y+t*.2,t*.5,t*.18);c.fillRect(x+t*.25,y+t*.38,t*.15,t*.5);c.fillRect(x+t*.6,y+t*.38,t*.15,t*.5)}else{c.fillRect(x+t*.18,y+t*.18,t*.64,t*.64)}c.restore()}}
+}
+function __wcDrawInteriorActors295(c,d,ox,oy,k){const p=RoomMotion203.position(),actors=(d.objects||[]).filter(o=>o.actor!=null).map(o=>({...o,id:o.actor,dir:o.dir||'down',walking:!!o.walking}));if(d.npc)actors.push({x:d.npc[0],y:d.npc[1],id:d.npc[2],dir:'down',walking:false});actors.push({...p,id:S.avatar===7?7:0,dir:p.dir||'down',walking:!!p.walking});actors.sort((a,b)=>a.y-b.y).forEach(o=>RomArt14.actor(c,o.id,ox+(o.x+.5)*k,oy+(o.y+1)*k,o.dir||'down',!!o.walking,k/16))}
+const __wcRenderNative21Base295=renderNative21;
+renderNative21=function(){const ok=__wcRenderNative21Base295();if(!ok)return ok;const d=native21(),r=d?.room;if(!d||!r)return ok;const c=$('interior-canvas').getContext('2d'),cw=c.canvas.width,ch=c.canvas.height,k=Math.min(cw/r.w,ch/r.h),ox=(cw-r.w*k)/2,oy=(ch-r.h*k)/2;__wcDrawInteriorObjects295(c,d.objects,ox,oy,k,r.w*k,r.h*k);__wcDrawInteriorActors295(c,d,ox,oy,k);return ok};
+const __wcRenderStoryRoomBase295=render;
+render=function(){__wcRenderStoryRoomBase295();if(!room10||!Story20.isRoom(room10.id))return;const d=native21(),r=d?.room;if(r)return;const q=d||roomDefs[room10.id];if(!q)return;const c=$('interior-canvas').getContext('2d'),tile=48;__wcDrawInteriorObjects295(c,q.objects,0,0,tile,c.canvas.width,c.canvas.height);__wcDrawInteriorActors295(c,q,0,0,tile)};
+/* END_WORLD_CREATOR_INTERIOR_ASSETS_295 */
+
+
+
+ function render(){if(!room10||!isRoom(room10.id))return;if(renderNative21())return;const d={...roomDefs[room10.id],...(native21()||{})},c=$('interior-canvas').getContext('2d'),t=48;const f=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};c.imageSmoothingEnabled=false;f(0,0,576,336,'#162b30');f(24,12,528,88,'#9ca9a1');f(24,12,528,7,'#e9d6ae');for(let y=2;y<=6;y++)for(let x=1;x<=10;x++){f(x*t,y*t,t,t,(x+y)%2?'#c6b58f':'#dac9a3');f(x*t,y*t+46,t,2,'#ad9879');}
  const lab=room10.id==='lab';if(lab){f(48,99,480,235,'#b9d4c8');for(let y=2;y<=6;y++)for(let x=1;x<=10;x++)f(x*t,y*t+46,t,2,'#a2b9ab');}
  function label(s,x,y){c.fillStyle='#18343a';c.fillRect(x-37,y-14,74,18);c.fillStyle='#fff0cc';c.textAlign='center';c.font='bold 11px system-ui';c.fillText(s,x,y-1)}
  for(const o of d.objects){let X=o.x*t,Y=o.y*t;if(o.actor!=null){RomArt14.actor(c,o.actor,X+24,Y+44,'down',false,2.4);label(({mother:'Mãe',professor:'Carvalho',rival:'Rival',neighbor:'Moradora'})[o.type],X+24,Y-3);continue;}if(o.type==='tv'){f(X+4,Y+3,40,32,'#34434a');f(X+8,Y+7,32,21,'#6697a7');f(X+10,Y+9,27,5,'#bedee1');f(X+12,Y+21,23,3,'#e0c272');f(X+13,Y+35,22,5,'#785d44');label('TV',X+24,Y-2);}else if(o.type==='stairs'){f(X+3,Y+1,42,45,'#715f49');for(let i=0;i<5;i++)f(X+5,Y+4+i*8,38,5,'#cfad7b');label('Escada',X+24,Y-2);}else if(o.type==='bed'){f(X+3,Y+2,40,46,'#6c5342');f(X+6,Y+5,34,13,'#fff1d4');f(X+6,Y+21,34,23,'#ba7371');}else{f(X,Y+6,48,32,'#7b8e83');f(X+2,Y+3,44,26,'#f0e6d2');for(let i=0;i<3;i++){c.fillStyle='#bd554d';c.beginPath();c.arc(X+10+14*i,Y+16,5,0,Math.PI*2);c.fill();}label('Iniciais',X+24,Y-2);}}
@@ -149,5 +244,5 @@ const Story20=(()=>{
  const p=RoomMotion203.position();RomArt14.actor(c,S.avatar===7?7:0,p.x*t+24,p.y*t+44,p.dir,p.walking,2.4);const o=nearObject();$('interior-service').disabled=!o;$('interior-hint').textContent=o?'Pressione E ou Interagir.':room10.id==='bedroom'?'Caminhe até a escada para descer.':room10.id==='home'?'Aproxime-se da TV e da sua mãe.':'Aproxime-se de um personagem para conversar.';
  }
  function init(){ $('story-next20').onclick=next;window.addEventListener('keydown',e=>{if(blocked()){e.stopImmediatePropagation();if(['e','enter',' '].includes(e.key.toLowerCase())&&!e.repeat){e.preventDefault();next();}}},true);RomArt14.ready.then(()=>{if(S.mode&&!S.story.room&&S.story.stage==='choose')S.story.stage='lab';if(S.mode&&(S.story.room||S.story.stage==='home'||S.story.stage==='rival'))resume();}); }
- return {initial,normalize,isRoom,room,resume,exit,step,service,render,choose,finishRival,leaveTown,objective,dialogue,blocked,init,portraitFor};
+ return {initial,normalize,isRoom,room,resume,exit,step,moveFree,service,render,choose,finishRival,leaveTown,objective,dialogue,blocked,init,portraitFor};
 })();

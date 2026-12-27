@@ -1,0 +1,23 @@
+VALIDAÇÃO TÉCNICA — PATCH 4.3
+
+BASE ANALISADA
+- PokeDuelAdventures Alpha 0.50.0 (base PokeDuelAdventures(1).zip enviada na conversa).
+- Geography24 / Chapter20 atuais: 19 mapas originais.
+- Biblioteca FireRed local: 7 mapas com imagens e matrizes de colisão.
+- Biblioteca HeartGold pessoal: 7 texturas/elementos visuais; sem layouts completos de mapas no arquivo disponível.
+
+TESTES EXECUTADOS
+1. Conferência de dimensões: os 7 mapas FireRed têm PNGs com dimensão w*16 × h*16 e matriz de colisão com w*h células.
+2. Conversão e caminho principal: os 4 mapas FireRed externos foram convertidos em grade e receberam caminho entre entrada e saída; a busca de acessibilidade alcançou as duas saídas nos 4 casos.
+3. Registro dinâmico: módulo 4.3 testado contra os arquivos reais geography24.js e chapter20.js da base; um mapa novo foi anexado como ID 19 sem deslocar os 19 mapas originais.
+4. Conexões em cadeia: teste automatizado com dois mapas personalizados encadeados.
+5. Progressão: teste automatizado confirmou a preservação do requisito de Brock em um mapa inserido entre os mapas 6 e 7.
+6. Sintaxe JavaScript: map-library43.js, map-runtime43.js e game.js com as inserções do instalador passaram no node --check.
+7. Integridade do ZIP: conferida após a montagem.
+
+LIMITES CONHECIDOS DA PRIMEIRA VERSÃO
+- A conversão FireRed gera uma base editável aproximada a partir da imagem e colisão; não reconstrói cada metatile e evento original.
+- Os dados HeartGold presentes são texturas, não mapas completos; os cinco modelos HeartGold são composições autorais com esse kit visual.
+- Mapas personalizados ainda não têm tabelas próprias de encontros selvagens.
+- NPCs criados nesta versão são de diálogo ou cura; treinadores/eventos de missão serão adicionados em etapa posterior.
+- O instalador PowerShell não foi executado no Windows do usuário; é necessário validar o .BAT no computador pessoal.

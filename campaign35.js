@@ -60,7 +60,7 @@ const Campaign35 = (() => {
   function recordElite(s,id){if(!['lorelei','bruno','agatha','lance'].includes(id)||!leagueUnlocked(s))return false;const c=ensure(s);if(c.league.elite[id])return false;c.league.started=true;c.league.elite[id]={defeated:true,at:Date.now()};return true;}
   function recordChampion(s,team) {if(!leagueUnlocked(s))return false;const c=ensure(s);if(!['lorelei','bruno','agatha','lance'].every(k=>c.league.elite[k]?.defeated)||c.league.championDefeated)return false;c.league.championDefeated=true;c.league.completed=true;c.hallOfFame={at:Date.now(),team:(team||[]).map(m=>({id:m.id,lv:m.lv,shiny:!!m.shiny}))};return true;}
   function nextObjective(s) {
-    const n=badgeCount(s);
+    const c=ensure(s),n=badgeCount(s);
     if(!s.team?.length)return 'Conclua o encontro com o Professor Carvalho e escolha seu primeiro Pokémon.';
     if(!s.story?.rivalResult && s.story?.stage!=='journey')return 'Continue a introdução em Vila Aurora e conheça seu rival.';
     if(n===0)return 'Viaje até Cidade Granito e conquiste a Insígnia Rocha.';

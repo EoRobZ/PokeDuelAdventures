@@ -1,0 +1,23 @@
+POKÉMON LAÇOS — PATCH 0.50.1
+ESTABILIZAÇÃO DO MOTOR DE INTERIORES
+
+Arquivos incluídos:
+- chapter20.js
+- index.html
+- version.json
+
+Correções:
+1. A matriz de colisão e as listas manualWalks/manualBlocks passam a controlar a passagem. Assets decorativos não bloqueiam por simplesmente ocuparem uma célula. Assets com collision_mode none deixam de ser bloqueios. NPCs e objetos de cenário nativos continuam respeitando colisão.
+2. nearObject reconhece somente alvos de interação explícitos (TV, mãe, professor, rival, bolas, vizinho ou objeto marcado como interactable). Objetos do tipo asset/tile/piso/tapete não abrem diálogos. O diálogo genérico da Moradora deixa de ser fallback para objetos desconhecidos.
+3. Quando a biblioteca ROM não contém a imagem nativa de um cômodo, o jogo cria uma base visual procedural compatível com as dimensões do interior e continua renderizando os assets personalizados. Isso evita o renderizador provisório antigo, o fundo cinza/quadriculado e os rótulos indevidos.
+4. A camada de personagens preserva direção e estado de caminhada do protagonista.
+
+Instalação:
+1. Feche o jogo e o Editor Visual GBA.
+2. Faça uma cópia de segurança da pasta do Pokémon Laços.
+3. Extraia este ZIP sobre a pasta do jogo, mantendo a estrutura.
+4. Abra o index.html normalmente e use Ctrl+F5.
+5. Abra Vila Aurora > Seu quarto.
+6. Teste caminhar sobre o tapete e pisos, contornar cama/mesa e pressionar E perto de objetos decorativos.
+
+Este patch não inclui nem substitui sprites, imagens, saves, mapas externos ou a biblioteca ROM.
