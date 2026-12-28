@@ -1,0 +1,9 @@
+ASSETS INDIVIDUAIS — VILA AURORA 2.0
+
+Cada PNG desta pasta e um elemento separado com fundo transparente.
+Nao sao partes de um unico mapa chapado. Podem ser posicionados separadamente
+pelo prototipo e servem como base para avaliar a biblioteca modular.
+
+Os sprites externos foram gerados especificamente para o prototipo.
+Os arquivos trainer_*.png e pikachu_*.png sao recortes de demonstracao da
+biblioteca FireRed que ja acompanha o projeto.

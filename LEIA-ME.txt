@@ -1,0 +1,77 @@
+POKEMON LACOS — VILA AURORA 2.0
+PROTOTIPO MODULAR 0.1
+
+IMPORTANTE
+Este e um prototipo independente para avaliar a direcao visual e a arquitetura de construcao.
+Ele NAO altera o Pokemon Lacos, a campanha, os mapas existentes ou os saves.
+NAO copie o JSON experimental para a campanha atual.
+
+COMO ABRIR
+1. Extraia a pasta completa para um local do computador.
+2. Abra index.html no Chrome ou Edge.
+3. Aguarde os sprites carregarem.
+Nao precisa instalar nada e nao precisa de internet.
+
+O QUE ESTA DEMONSTRADO
+- A praca e os caminhos sao desenhados em uma camada de terreno independente.
+- Rio, caminhos de pedra, grama e plaza nao sao uma imagem unica.
+- Casas, laboratorio, Centro Pokemon, mercado, arvores, bancos, cercas,
+  postes, ponte, fonte e canteiros sao PNGs individuais com transparencia.
+- Os objetos usam coordenadas livres em pixels, sem encaixe obrigatorio em tiles.
+- Cada objeto pode ser selecionado, arrastado, redimensionado, espelhado,
+  girado e colocado em uma camada visual.
+- As formas de colisao ficam vinculadas ao objeto e acompanham sua posicao,
+  tamanho, rotacao e espelhamento.
+- A profundidade do personagem e ordenada pela posicao vertical, com camadas
+  para forcar objetos atras ou a frente do personagem.
+- O personagem caminha continuamente com WASD ou setas.
+- A agua e os objetos solidos bloqueiam a passagem; a ponte e atravessavel.
+- A opcao Colisoes mostra as areas bloqueadas.
+- A opcao Caminhos destaca as trilhas principais e a praca. O gramado tambem
+  e caminhavel; as trilhas nao sao a unica superficie permitida.
+- A grade auxiliar e opcional e pode ficar desligada.
+- Exportar cena JSON e Importar JSON guardam/restauram a composicao experimental.
+
+COMO EDITAR
+- Clique em uma peca na Biblioteca para adiciona-la.
+- Clique em um objeto do mapa e arraste para reposicionar.
+- Arraste o puxador dourado do canto inferior direito para redimensionar.
+- Use o Inspector para editar X, Y, largura, altura, rotacao e camada.
+- Use Espelhar, Duplicar ou Excluir conforme necessario.
+- Ative Colisoes para visualizar os bloqueios associados aos objetos.
+- Ative Testar caminhada para experimentar o mapa com o personagem.
+
+CAMADAS
+1. Atras de tudo
+2. Profundidade automatica (ordem por Y)
+3. A frente do personagem
+4. Sobreposicao superior
+
+CONTEUDO DA CENA
+- Mundo experimental: 1800 x 1200 pixels.
+- 32 objetos inicialmente posicionados.
+- 16 tipos de assets na biblioteca.
+- Arquivo Vila_Aurora_2.0_cena.json com a composicao inicial.
+
+LIMITACOES DO PROTOTIPO 0.1
+- Ainda nao esta integrado ao World Creator nem a campanha.
+- As formas de colisao sao predefinidas por objeto. O editor visual para
+  desenhar e mover vertices individuais ainda nao foi implementado aqui.
+- Portas, interiores, NPCs com dialogos, encontros e transicoes de mapa ainda
+  nao estao ligados; esta fatia testa principalmente construcao, caminhada e colisao.
+- A cidade completa ainda nao foi montada; esta e uma primeira fatia focada
+  na praca central e nos acessos aos pontos principais.
+- Os sprites externos sao assets de conceito gerados para este prototipo.
+  Precisam de revisao de escala, perspectiva e acabamento antes de se tornarem
+  a biblioteca definitiva do jogo.
+- O personagem e o companheiro usam sprites demonstrativos da biblioteca
+  FireRed ja existente no pacote do projeto.
+
+VALIDACAO REALIZADA
+- 16 assets carregados.
+- 32 objetos iniciais listados.
+- Selecao, arrasto e redimensionamento testados.
+- Duplicacao, exclusao e exportacao JSON testadas.
+- Caminhada continua testada.
+- Teste de colisao: o personagem para ao chegar na base da fonte da praca.
+- Sem erros JavaScript no teste automatizado de navegador.
