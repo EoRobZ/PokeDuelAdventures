@@ -13,7 +13,7 @@ const Environment232=(()=>{
  function refresh(time,night,kind){
   weather=kind;const label=time+' · '+(night?'Noite':'Dia')+' · '+kind;
   if(label!==lastLabel){lastLabel=label;clockTime.textContent=time;clockText.textContent=(night?'Noite':'Dia')+' · '+kind;phaseIcon.textContent=night?'☾':'☀';clock.dataset.night=String(night);clock.setAttribute('aria-label','Horário do mundo: '+label);clock.title='Horário da aventura · o tempo avança ao caminhar';}
-  const guide=document.getElementById('encounter-period232');if(guide){const a=encounterArea(S.map,zone());const all=a?[...a.common,...a.uncommon,...a.rare]:[];const names=p=>all.filter(n=>encounterPeriod232(n)===p).map(n=>species[byNumber[n]].name).join(', ');const day=names('day'),noct=names('night');const text=a?(day?'Só de dia: '+day+'. ':'')+(noct?'Só à noite: '+noct+'.':'')||'Espécies desta rota aparecem em ambos os períodos.':'';if(guide.textContent!==text)guide.textContent=text;guide.hidden=!a;}
+  const guide=document.getElementById('encounter-period232');if(guide){const a=encounterArea(S.map,encounterHabitatName(S.map));const all=a?[...a.common,...a.uncommon,...a.rare]:[];const names=p=>all.filter(n=>encounterPeriod232(n)===p).map(n=>species[byNumber[n]].name).join(', ');const day=names('day'),noct=names('night');const text=a?(day?'Só de dia: '+day+'. ':'')+(noct?'Só à noite: '+noct+'.':'')||'Espécies desta rota aparecem em ambos os períodos.':'';if(guide.textContent!==text)guide.textContent=text;guide.hidden=!a;}
  }
  function rustle(x,y,dx,dy,map,tile){
   if(reduced.matches)return;if(map!==lastMap){leaves=[];lastMap=map;}

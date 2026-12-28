@@ -1,6 +1,6 @@
 {
-  "version": "0.50.4",
-  "name": "Movimentação livre contínua",
-  "summary": "Substitui o deslocamento obrigatório por tiles por movimento contínuo em mapas externos e interiores, com colisão geométrica, controle analógico, companheiro seguidor e pontos de ação preservados.",
-  "build": "0504"
+  "version": "0.50.5",
+  "name": "Movimento livre · encontros restaurados",
+  "summary": "Ajusta a velocidade em 8% e restaura os Pokémon visíveis e encontros usando identificadores estáveis de habitat, sem depender dos nomes exibidos das rotas.",
+  "build": "0505"
 }

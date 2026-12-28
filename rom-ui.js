@@ -3,11 +3,36 @@
  const open=$('rom-open'),overlay=$('rpg-overlay'),body=$('rpg-content');
  const root=document.documentElement,boot=$('boot192'),bootStatus=$('boot-status192'),bootConfig=$('boot-config192'),bootRetry=$('boot-retry192');
  function enter21(){if(!RomArt14.enabled())return;overlay.hidden=true;overlay.classList.remove('boot-config192');root.classList.remove('boot192');boot.hidden=true;}
- function reveal(){if(!RomArt14.enabled()||!root.classList.contains('boot192'))return;ctx.drawImage(bg,0,0);if(overlay.classList.contains('boot-config192')){overlay.hidden=true;overlay.classList.remove('boot-config192');}boot.dataset.state='ready';bootStatus.textContent=S.mode?'Sua aventura espera por você.':'Toda grande amizade começa com um primeiro passo.';$('title-menu21').hidden=false;$('title-continue21').textContent=S.mode?'Continuar jornada':'Começar jornada';$('title-new21').hidden=!S.mode;const progress=$('title-progress235');progress.hidden=!S.mode;progress.textContent=S.mode?`${Chapter20.names[S.map]||'Vila Aurora'} · ${Number(!!S.leader)+Number(!!S.misty23)}/8 insígnias · ${S.team.length} na equipe`:'';$('title-pilot21').textContent=pilot20?'Voltar à campanha':'Testar início';bootConfig.hidden=true;bootRetry.hidden=true;}
+ function reveal(){
+  if(!RomArt14.enabled()||!root.classList.contains('boot192'))return false;
+  // The title menu must not depend on the optional map repaint completing successfully.
+  try{if(bg&&ctx)ctx.drawImage(bg,0,0);}catch(e){console.warn('Prévia do mapa ainda não disponível:',e);}
+  if(overlay.classList.contains('boot-config192')){overlay.hidden=true;overlay.classList.remove('boot-config192');}
+  boot.hidden=false;boot.dataset.state='ready';
+  bootStatus.textContent=S.mode?'Sua aventura espera por você.':'Toda grande amizade começa com um primeiro passo.';
+  $('title-menu21').hidden=false;
+  $('title-continue21').textContent=S.mode?'Continuar jornada':'Começar jornada';
+  $('title-new21').hidden=false;$('title-new21').textContent='Novo jogo';
+  const progress=$('title-progress235');progress.hidden=!S.mode;
+  progress.textContent=S.mode?`${Chapter20.names[S.map]||'Vila Aurora'} · ${Number(!!S.leader)+Number(!!S.misty23)}/8 insígnias · ${S.team.length} na equipe`:'';
+  $('title-pilot21').textContent=pilot20?'Voltar à campanha':'Testar início';
+  bootConfig.hidden=true;bootRetry.hidden=true;return true;
+ }
  function missing(){boot.dataset.state='missing';bootStatus.textContent='Configure os recursos necessários para começar sua aventura.';bootConfig.hidden=false;bootRetry.hidden=false;}
  bootConfig.onclick=()=>{overlay.classList.add('boot-config192');screen();};bootRetry.onclick=()=>location.reload();
- $('title-continue21').onclick=()=>JourneyGuide237.open(enter21);$('title-new21').onclick=()=>resetJourney();$('title-settings21').onclick=()=>{overlay.classList.add('boot-config192');screen();};$('title-pilot21').onclick=()=>$('pilot20').click();
- function repaint(){if(!RomArt14.enabled()){missing();return;}paintMap();if(typeof room10!=='undefined'&&room10&&Story20.isRoom(room10.id)){if(!S.story.nativeRooms21&&RomArt14.rooms['Casa Aurora — quarto'])Story20.resume();else Story20.render();}refreshSprites();spriteStatus();open.textContent=RomArt14.enabled()?'Biblioteca FireRed':'Importar FireRed';for(const el of document.querySelectorAll('.mode-scene'))el.style.backgroundImage=`linear-gradient(#17342d44,#13272266),url(${bg.toDataURL('image/png')})`;reveal();}
+ $('title-continue21').onclick=()=>JourneyGuide237.open(enter21);$('title-new21').onclick=()=>{if(typeof window.resetJourney==='function')window.resetJourney();else{bootStatus.textContent='Não foi possível iniciar um novo jogo. Recarregue a página e tente novamente.';}};$('title-settings21').onclick=()=>{overlay.classList.add('boot-config192');screen();};$('title-pilot21').onclick=()=>$('pilot20').click();
+ function repaint(){
+  if(!RomArt14.enabled()){missing();return;}
+  // Optional rendering tasks are isolated: a map/sprite refresh error must not
+  // incorrectly send a valid installed library back to the resource setup screen.
+  try{paintMap();}catch(e){console.error('Falha ao redesenhar o mapa:',e);}
+  try{if(typeof room10!=='undefined'&&room10&&Story20.isRoom(room10.id)){if(!S.story.nativeRooms21&&RomArt14.rooms['Casa Aurora — quarto'])Story20.resume();else Story20.render();}}catch(e){console.error('Falha ao atualizar interior:',e);}
+  try{refreshSprites();}catch(e){console.error('Falha ao atualizar sprites:',e);}
+  try{spriteStatus();}catch(e){console.error('Falha ao atualizar status dos sprites:',e);}
+  open.textContent='Biblioteca FireRed';
+  try{for(const el of document.querySelectorAll('.mode-scene'))el.style.backgroundImage=`linear-gradient(#17342d44,#13272266),url(${bg.toDataURL('image/png')})`;}catch(e){console.warn('Prévia de estilo indisponível:',e);}
+  reveal();
+ }
  function screen(note=''){
  $('rpg-title').textContent='Biblioteca FireRed';$('rpg-kicker').textContent='VALE DOS ECOS · FIRE RED NATIVE';overlay.classList.remove('shop-theme18');overlay.hidden=false;body.replaceChildren();
  const panel=document.createElement('div');panel.className='rom14-panel';panel.innerHTML=`<p>FireRed é a identidade gráfica do Vale dos Ecos. A biblioteca instalada é carregada automaticamente. Para habilitar os novos interiores da casa e do laboratório, importe a ROM novamente uma única vez. Se ela estiver ausente, selecione sua ROM própria em inglês ou restaure um backup. A extração é local, sem envio e sem alterar o arquivo original.</p><div class="rom14-toolbar"><label class="rom14-file">Importar ROM .gba<input id="rom14-file" type="file" accept=".gba,application/octet-stream"></label><label class="rom14-file">Restaurar biblioteca<input id="rom15-library" type="file" accept=".json,application/json"></label><button id="rom15-export" type="button">Salvar biblioteca em arquivo</button><button id="rom162-install" type="button">Exportar biblioteca para instalação</button></div><p id="rom14-status" role="status" aria-live="polite"></p><div id="rom14-results"></div>`;body.append(panel);
@@ -23,5 +48,9 @@
  }
  open.onclick=()=>{if(!B&&!Story20.blocked()&&$('starter').hidden&&$('interior').hidden&&$('evolution').hidden)screen();};
  for(const el of [$('mode-select'),$('starter-select')]){const b=document.createElement('button');b.type='button';b.className='quiet';b.textContent='Configurar biblioteca FireRed';b.onclick=()=>screen();el.append(b);}
- RomArt14.ready.then(repaint).catch(e=>{console.error(e);missing();});
+ // Closing the FireRed settings opened from the boot screen must reveal the title menu.
+ // rpg-ui.js owns the close button; defer until its close handler has hidden the overlay.
+ $('rpg-close').addEventListener('click',()=>{if(root.classList.contains('boot192'))setTimeout(()=>{if(RomArt14.enabled())reveal();else missing();},0);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('boot192'))setTimeout(()=>{if(RomArt14.enabled())reveal();else missing();},0);});
+ RomArt14.ready.then(repaint).catch(e=>{console.error('Falha ao preparar a biblioteca FireRed:',e);if(RomArt14.enabled())reveal();else missing();});
 })();

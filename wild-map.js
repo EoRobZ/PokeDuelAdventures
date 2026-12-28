@@ -7,12 +7,14 @@ function wildRange(min,max){return min+Math.random()*(max-min)}
 function wildExploring(){return !document.documentElement.classList.contains('boot192')&&!Story20.blocked()&&S.mode==='free'&&!B&&$('starter').hidden&&$('evolution').hidden&&S.team.length>0&&$('rpg-overlay').hidden&&$('interior').hidden&&!document.hidden}
 function resetWildMap(){
  wildSpawns.clear();wildSlots.length=0;wildTiles.clear();$('wild-layer').replaceChildren();wildClock=0;
- const habitats=(globalThis.LacosWorldCreatorRuntime44&&typeof globalThis.LacosWorldCreatorRuntime44.getEncounterHabitats==='function')?globalThis.LacosWorldCreatorRuntime44.getEncounterHabitats(S.map):Object.keys(encounterAreas[S.map]||{});/* LACOS_WORLD_CREATOR_ENCOUNTER_HABITATS44 */
+ const runtimeHabitats=(globalThis.LacosWorldCreatorRuntime44&&typeof globalThis.LacosWorldCreatorRuntime44.getEncounterHabitats==='function')?globalThis.LacosWorldCreatorRuntime44.getEncounterHabitats(S.map):[];
+ // Base maps are not returned by the custom-map runtime. Keep their stable encounter IDs;
+ // route labels may be renumbered when a user inserts a custom map between campaign routes.
+ const habitats=Array.isArray(runtimeHabitats)&&runtimeHabitats.length?runtimeHabitats:Object.keys(encounterAreas[S.map]||{});/* LACOS_WORLD_CREATOR_ENCOUNTER_HABITATS44 */
  for(const habitat of habitats){
   const cells=[];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Geography24.habitat(S.map,terrain[y][x])&&pass(x,y)&&!Geography24.transition(S.map,x,y)&&zone(x,y)===habitat)cells.push({x,y});
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Geography24.habitat(S.map,terrain[y][x])&&pass(x,y)&&!Geography24.transition(S.map,x,y)&&(habitats.length===1||zone(x,y)===habitat))cells.push({x,y});
   wildTiles.set(habitat,cells);
-
  }
  // Um orçamento por rota, não por habitat. Distribui vagas somente em habitats válidos.
  const available=habitats.filter(h=>wildTiles.get(h).length>0);
@@ -75,7 +77,7 @@ function tickWildMap(now){
 }
 function touchWild(x,y){
  const spawn=wildSpawns.get(`${x},${y}`)||[...wildSpawns.values()].find(s=>s.previous?.x===x&&s.previous?.y===y&&wildClock-s.movedAt<WILD_MAP.moveDuration);if(!spawn||spawn.expires<=wildClock)return false;
- if(!validWildEncounter(S.map,zone(x,y),spawn.id,spawn.lv)){removeWild(spawn);return false;}
+ if(!validWildEncounter(S.map,spawn.slot.habitat,spawn.id,spawn.lv)){removeWild(spawn);return false;}
  start(spawn.id,spawn.lv,'wild',spawn.shiny,spawn.size23);
  if(!B)return false;
  removeWild(spawn);$('wild-layer').hidden=true;return true;

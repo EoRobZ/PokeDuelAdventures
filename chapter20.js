@@ -181,7 +181,7 @@ const Story20=(()=>{
  function moveFree(dx,dy,dt){
   if(blocked()||!room10||!isRoom(room10.id))return false;
   let vx=Number(dx)||0,vy=Number(dy)||0,mag=Math.hypot(vx,vy);if(mag<.015){if(typeof RoomMotion203!=='undefined')RoomMotion203.drive(0,0,false);return false;}if(mag>1){vx/=mag;vy/=mag;mag=1;}
-  const seconds=Math.max(0,Math.min(.25,Number(dt)||0)),distance=3.35*seconds*mag;if(!distance)return false;
+  const seconds=Math.max(0,Math.min(.25,Number(dt)||0)),distance=3.62*seconds*mag;if(!distance)return false;
   const native=native21(),d=native||roomDefs[room10.id],objects=d.objects||[],wx0=roomPlayer10.wx??roomPlayer10.x+.5,wy0=roomPlayer10.wy??roomPlayer10.y+.5,r=.21,parts=Math.max(1,Math.ceil(distance/.055)),sx=vx*distance/parts,sy=vy*distance/parts;let wx=wx0,wy=wy0,moved=false;
   const validCell=(x,y)=>native?valid21(d,x,y):x>=1&&x<=10&&y>=2&&y<=5&&!objects.some(o=>o.x===x&&o.y===y&&(o.actor!=null||!['tile','floor','background','rug','carpet','decoration'].includes(o.type)&&o.passable!==true&&o.blocks_movement!==false));
   const can=(x,y)=>{if(x<r||y<r||x>(d.w||12)-r||y>(d.h||7)-r)return false;for(let ty=Math.floor(y-r);ty<=Math.floor(y+r);ty++)for(let tx=Math.floor(x-r);tx<=Math.floor(x+r);tx++)if(!validCell(tx,ty)){const cx=Math.max(tx,Math.min(tx+1,x)),cy=Math.max(ty,Math.min(ty+1,y)),ox=x-cx,oy=y-cy;if(ox*ox+oy*oy<r*r-1e-8)return false;}return true;};

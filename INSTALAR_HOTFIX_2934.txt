@@ -1,0 +1,22 @@
+POKEMON LACOS — HOTFIX 0.50.5 / 2.9.34 — BIBLIOTECA DE INICIALIZACAO
+
+OBJETIVO
+Corrigir o bloqueio do menu inicial quando a biblioteca grafica FireRed nao e encontrada ao abrir index.html diretamente. O status "Modo local" da Central de atualizacoes e normal; o bloqueio era a biblioteca nao reconhecida.
+
+INSTALACAO
+1. Feche o jogo e faca backup da pasta atual.
+2. Extraia este ZIP diretamente na mesma pasta onde esta o index.html do Pokemon Lacos.
+3. Autorize substituir os arquivos.
+4. Confirme que firered-library.js ficou ao lado do index.html.
+5. Abra index.html novamente e use Ctrl+F5 se o navegador mantiver a tela antiga.
+
+ARQUIVOS
+- index.html, game.js, worldcreator-bridge.js e rom-ui.js: hotfix 2.9.33 ja aplicado, com referencias de cache renovadas.
+- firered-library.js: biblioteca grafica completa da base 0.50.5 enviada pelo usuario.
+- rom-art.js e firered-rom.js: carregador e leitor correspondentes a essa biblioteca.
+
+SEGURANCA
+Nao apaga nem reinicia saves, mapas, interiores ou progresso. Nao altera os dados da campanha.
+
+VALIDACAO LOCAL
+Os scripts JavaScript foram verificados sintaticamente; a biblioteca JSON embutida foi validada e suas dimensoes de atlas conferidas (256 x 160). A abertura final deve ser confirmada no navegador do usuario.

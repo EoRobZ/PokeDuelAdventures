@@ -1,0 +1,65 @@
+{
+  "release": "Pokémon Laços 0.50.5",
+  "base": "Pokémon Laços 0.50.4",
+  "world_creator_bridge": "2.9.26 (mantida)",
+  "changes": [
+    "Velocidade do protagonista +8% em mapas e interiores.",
+    "Restauração dos Pokémon visíveis em rotas configuradas no modo Exploração Livre.",
+    "Resolução de habitats por identificador estável, independente dos nomes de rota renumerados pelo World Creator.",
+    "Correção aplicada também a encontros clássicos, guia de habitats e pesca."
+  ],
+  "files": [
+    {
+      "path": "chapter20.js",
+      "size_bytes": 44366,
+      "sha256": "f80a47673aa24c2fd6f01eef931888b1a8829d9d124874b7582934b5746e8092"
+    },
+    {
+      "path": "environment232.js",
+      "size_bytes": 4694,
+      "sha256": "4c1f019871e809611d723047ce6ed2240853ac17336bbe83c69a5d5bc19ff6e4"
+    },
+    {
+      "path": "game.js",
+      "size_bytes": 91124,
+      "sha256": "1d794c5265131fdcefc7df9ee6e0d4b3d80779ca0de556400a2d693617354835"
+    },
+    {
+      "path": "index.html",
+      "size_bytes": 68450,
+      "sha256": "f02129d68fb7ac402e0ed47bc6c91b7bbe84ee8c30b952062fee9d0652d38b7b"
+    },
+    {
+      "path": "interiors.js",
+      "size_bytes": 26570,
+      "sha256": "7f0ffbd844735f2f0f2713e8e578d39aa1b326c4cd7d7e64edaf390f4f021c68"
+    },
+    {
+      "path": "journey23.js",
+      "size_bytes": 14419,
+      "sha256": "2e5eb8dfcbaef38beb77241071ddb24b9ca5ee2c4c070f169f532f41a3106fc9"
+    },
+    {
+      "path": "version.json",
+      "size_bytes": 274,
+      "sha256": "3f78e986532278cf20dba3a6bae37ff2dfa4d1aae8a8e14236c3d70d2ce48b0f"
+    },
+    {
+      "path": "version245.js",
+      "size_bytes": 3157,
+      "sha256": "f298dbac4899820c9f6edcfea46dde1e66a9501294f1f2fc58cd3d88b8e4d078"
+    },
+    {
+      "path": "wild-map.js",
+      "size_bytes": 7075,
+      "sha256": "5848bfdf1e01b53dfd7eaa9cc246732f48c0d2063b3fc4155c569210f4550849"
+    }
+  ],
+  "notes": [
+    "Patch incremental cumulativo sobre 0.50.4.",
+    "Não altera mapas, tilesets, colisões, transições, campanha, assets ou saves.",
+    "Não requer reinstalar o World Creator 2.9.25.",
+    "Em Modo Clássico os Pokémon não ficam visíveis por definição; os encontros continuam surpresa.",
+    "Vila Aurora e cidades seguras permanecem sem encontros selvagens."
+  ]
+}
