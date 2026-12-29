@@ -1,4 +1,4 @@
-# Pokémon Laços Alpha 1.0.22
+# Pokémon Laços Alpha 1.0.23
 Abra index.html. Backup completo com fonte, assets disponíveis e testes. Exporte seu save em Configurações antes de atualizar. Preserve sprites e áudios locais.
-Novidade: polimento mobile e Arena dos Guardiões em Treinamento, piloto de raids 6 × 1 sem alterações no progresso.
-Leia LEIA-ME_1.0.22.txt e VALIDACAO_1.0.22.txt. Teste de dimensões opcional qa-mobile120.html.
+Novidade: travessia até cada guardião no treino, cinco dossiês temáticos nos Segredos do Vale, raids significativamente mais difíceis.
+Leia LEIA-ME_1.0.23.txt, VALIDACAO_1.0.23.txt e AUDITORIA_RAIDS_1.0.23.md.
