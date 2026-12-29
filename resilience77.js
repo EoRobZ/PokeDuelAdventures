@@ -81,6 +81,7 @@ render=function(){
 };
 const scheduleBefore77=schedule;
 schedule=function(){
+ if(window.PokemonLacosEntry111?.pending())return;
  try{
   if(resumeAllowed77())resumeJourney66();
   return scheduleBefore77();
@@ -91,6 +92,7 @@ schedule=function(){
  }
 };
 function watchRuntime77(){
+ if(window.PokemonLacosEntry111?.pending())return;
  if(!state?.team?.length||document.hidden)return;
  if(state.captureRules16?.awaitingStock&&!readyStock66())return;
  if(postgameStop66())return;
@@ -114,7 +116,7 @@ function watchRuntime77(){
 }
 setInterval(watchRuntime77,1800);
 const actionBefore77=action;action=function(el){if(el.dataset.act==='retryView77'){const m=$('main');if(m)panelCache30.delete(m);runtime77.lastPaint='';render();schedule();return;}return actionBefore77(el);};
-const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.10 · Combates legíveis.');};
+const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.11 · Portal do treinador e atmosferas vivas.');};
 window.PokemonLacosRuntime77={status:()=>({tab,busy,turn:state?.battle?.turn,protectedCapture:!!state.captureRules16?.awaitingStock,pending:timer!=null||battleActionTimer12!=null||captureTimer15!=null,recoveries:runtime77.recoveries,errors:runtime77.errors.slice()}),check:watchRuntime77};
 bootComplete77=true;
 render();if(state.team.length)schedule();

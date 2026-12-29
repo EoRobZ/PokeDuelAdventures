@@ -1,0 +1,41 @@
+/* A painted, animated entry portal, independent of the simulation. */
+#login111{box-sizing:border-box;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#f6f4f0;background:#0b1524;overflow:auto;z-index:10000;font-family:system-ui,sans-serif}
+#login111:not([open]){display:none!important}
+#login111::backdrop{background:#0b1524}
+#login111 .login-world111{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#122b48}
+#login111 .login-world111::before{content:"";position:absolute;inset:-3%;background:url('assets/scenery/ecos64_planicie_noite.webp') center 55%/cover no-repeat;animation:worldDrift111 30s ease-in-out infinite alternate}
+#login111 .login-world111::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07172738 0%,#07172768 51%,#081321f2 100%),linear-gradient(0deg,#06101cbb,transparent 35%,#0a182c47)}
+#login111 .login-fireflies111{position:absolute;inset:0;z-index:1}
+#login111 .login-fireflies111 i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#fff4c4;box-shadow:0 0 14px 4px #f9dc7d85;animation:firefly111 var(--d) ease-in-out infinite alternate;animation-delay:var(--delay);opacity:.56}
+#login111 .login-layout111{position:relative;z-index:2;min-height:100dvh;padding:clamp(25px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);align-items:center;gap:clamp(24px,6vw,110px);max-width:1600px;margin:auto}
+#login111 .login-hero111{max-width:650px;align-self:end;padding:0 0 clamp(25px,5vh,76px);text-shadow:0 4px 30px #05101c}
+#login111 .login-emblem111{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 6px 20px #020b1c);animation:emblemDrift111 5.5s ease-in-out infinite}
+#login111 .login-hero111 p{color:#e2edf6;font-size:clamp(15px,1.5vw,22px);max-width:440px;line-height:1.6}
+#login111 .login-hero111 h1{font-family:Georgia,serif;font-size:clamp(44px,6vw,90px);color:#fff5da;line-height:.98;margin:16px 0;text-shadow:0 5px 22px #080e17}
+#login111 .login-hero111 h1 b{display:block;font-weight:normal;color:#efcb85;font-style:italic}
+#login111 .login-kicker111{display:block;font-size:11px;font-weight:800;letter-spacing:.23em;color:#f4d899;text-transform:uppercase}
+#login111 .login-card111{position:relative;background:linear-gradient(155deg,#172c42f9,#0e192bef);border:1px solid #bba37588;box-shadow:0 28px 90px #0009,inset 0 1px 0 #ffffff14;border-radius:22px;padding:clamp(25px,3vw,42px);backdrop-filter:blur(8px);animation:loginIn111 .55s ease-out both}
+#login111 .login-card111::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#e9ce97,transparent)}
+#login111 .login-card111 h2{font-family:Georgia,serif;color:#fff4da;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:13px 0 10px}
+#login111 .login-card111 p{color:#c0ccdc;line-height:1.55;margin:0 0 24px;font-size:14px}
+#login111 label{display:block;color:#e9e5db;font-size:13px;font-weight:700;margin:17px 0 7px}
+#login111 input{box-sizing:border-box;width:100%;background:#0b1729;border:1px solid #617086;color:#f5f7fa;border-radius:10px;padding:14px 13px;font:inherit;min-width:0}
+#login111 input:focus-visible,#login111 button:focus-visible{outline:2px solid #f6d990;outline-offset:3px}
+#login111 .login-pass-row111{display:flex;align-items:center;gap:6px}
+#login111 .login-pass-row111 input{flex:1}
+#login111 .login-pass-row111 button{background:transparent;border:0;color:#cbd8e9;padding:8px;font-size:12px}
+#login111 .login-cta111{display:block;width:100%;border:1px solid #f6dfae;background:linear-gradient(120deg,#f3d497,#be9657);border-radius:11px;color:#122238;font-weight:800;font-size:15px;min-height:49px;cursor:pointer;margin:10px 0;box-shadow:0 10px 22px #0005}
+#login111 .login-cta111:hover{filter:brightness(1.12)}
+#login111 .login-guest111{display:block;width:100%;background:transparent;border:1px solid #667a9170;border-radius:11px;color:#e1e8f2;padding:12px;cursor:pointer;font-weight:650}
+#login111 .login-guest111:hover{background:#ffffff0b}
+#login111 .login-note111{font-size:11px;color:#c2cedc;line-height:1.5;margin-top:19px;padding-top:15px;border-top:1px solid #76889c50}
+#login111 .login-error111{font-size:12px;color:#ffbca9;min-height:16px;display:block;margin-top:9px}
+.login-settings111{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:15px}.login-settings111 button{flex-shrink:0}
+@keyframes worldDrift111{from{transform:scale(1)}to{transform:scale(1.07) translate(1%,.5%)}}
+@keyframes firefly111{from{transform:translate(-10px,8px);opacity:.13}to{transform:translate(28px,-45px);opacity:.82}}
+@keyframes emblemDrift111{50%{transform:translateY(-6px)}}
+@keyframes loginIn111{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:760px){#login111 .login-layout111{grid-template-columns:1fr;gap:12px;padding:24px min(5vw,24px) 30px;align-content:center}#login111 .login-hero111{padding:0;text-align:center;justify-self:center}#login111 .login-hero111 h1{font-size:44px;margin:8px 0}#login111 .login-hero111 h1 b{display:inline}#login111 .login-hero111 p{display:none}#login111 .login-emblem111{width:72px;height:72px}#login111 .login-card111{width:100%;max-width:445px;justify-self:center}#login111 .login-world111::after{background:linear-gradient(0deg,#071727cb,#07172766)}.login-settings111{flex-direction:column;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){#login111 *,#login111 .login-world111::before,#login111 .login-world111::after{animation:none!important;transition:none!important}}
+
+body.motion-disabled110 #login111 *,body.motion-disabled110 #login111 .login-world111::before{animation:none!important;transition:none!important}

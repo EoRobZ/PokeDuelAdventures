@@ -1,0 +1,10 @@
+POKÉMON LAÇOS · ALPHA 1.0.11 — PORTAL DO TREINADOR
+Atualização cumulativa. Inclui integralmente a correção 1.0.10: NÃO há espera de minutos entre etapas; o jogo continua automático e somente os golpes têm cadência confortável.
+NOVO:
+- Tela de entrada ilustrada com paisagem viva, movimento de luz e partículas.
+- Nome de usuário integra cartão, cabeçalho e registro de origem das próximas capturas. O ID de treinador e o progresso permanecem.
+- Senha fictícia: não há segurança real, cadastro, autenticação, armazenamento ou transmissão de senha. Não use senha verdadeira.
+- Pode continuar sem login; perfil antigo vem preenchido e continua intacto se você optar por não editar. Configurações > Editar identificação.
+- A entrada aparece em nova sessão de navegador; uma atualização/recarregamento na mesma aba não exige novo login. Um save importado mantém seu próprio nome.
+- Atmosfera animada de acordo com bioma e clima; luz em cenários ilustrados, transições suaves de tela, menu e diálogos. Respeita redução de movimento.
+Instalação: de preferência exporte backup JSON antes. Feche o jogo, extraia todo o ZIP por cima da instalação atual, substitua os arquivos e reabra index.html. Não limpe os dados do navegador. Ctrl+F5 se necessário.

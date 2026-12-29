@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Correção imediata da travessia automática",
+  "focus": "Login fictício e animações ambientais",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -135,7 +135,8 @@
     "1.0.6",
     "1.0.7",
     "1.0.8",
-    "1.0.9"
+    "1.0.9",
+    "1.0.10"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -213,5 +214,7 @@
   "bonds108": "Laços e EXP vitalícios em inteiro seguro, bônus de EXP permanece limitado a 10%; origem do treinador em inicial, captura e hatch; migração histórica conservadora.",
   "postgame108": "Exploração automática interminável após Liga 5/5, migração de campeão parado, recompensa fixa única; fila do confronto narrativo no limite seguro de um encontro.",
   "capture109": "Captura automática ON já no primeiro boot, preferência explícita OFF preservada. Indicador de captura e regra de inéditos com ativação explícita na Aventura; captura segue PV, estoque, chances e limites.",
-  "tempo109": "Golpes 1800/900/600ms e segunda ação 1200/600/400ms; intervalo entre etapas de 250/130/130ms. Esperas artificiais da 1.0.9 removidas; progresso preservado."
+  "tempo109": "Golpes 1800/900/600ms e segunda ação 1200/600/400ms; intervalo entre etapas de 250/130/130ms. Esperas artificiais da 1.0.9 removidas; progresso preservado.",
+  "login111": "Entrada local sem autenticação; nome sincronizado com cartão e perfil, sem alterar ID/saves e sem armazenar/transmitir senha; opção convidado.",
+  "motion110": "Camada visual leve: partículas e luz por bioma, cenários, transições de página/modal; redução de movimento respeitada; nenhum timer de gameplay alterado."
 }

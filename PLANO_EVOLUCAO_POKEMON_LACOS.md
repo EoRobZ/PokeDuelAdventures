@@ -223,3 +223,7 @@ até a Liga; testar a experiência real e ajustar com jogadores.
 
 ## 1.0.10 — Correção do ritmo
 Feedback dos jogadores: desacelerar golpes, não inserir travessias temporizadas. Contagem regressiva retirada; 250 ms entre etapas em 1×, mantendo as janelas de leitura dos ataques. O balanceamento futuro deve usar dificuldade/XP e não espera passiva.
+
+## 1.0.11 — Portal do treinador e atmosferas vivas
+- Entrada local com nome e senha fictícia, sem autenticação ou armazenamento de senha. Nome integrado ao cartão, nome editável, perfil/ID e save existente preservados.
+- Cenários com movimento de luz, partículas contextuais e transições suaves, redução de movimento respeitada. Sem novos timers de simulação, sem travessia artificial.

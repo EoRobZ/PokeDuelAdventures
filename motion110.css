@@ -1,0 +1,82 @@
+/* Pokémon Laços 1.0.10 · Atmosferas vivas. Movimento de luz, ar e pequenas partículas.
+   Nenhum filtro, canvas, shader, ou animação de layout; apenas transformação e opacidade. */
+.ambient110{
+ position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;border-radius:inherit;
+ --ambient-a110:#acf0d7;--ambient-b110:#f8d89a;
+ --mist110:#c5eacc2b;--beam110:#ffe4ad26;
+}
+.ambient110[data-motion-mood110="fireflies"]{--ambient-a110:#aaf4b0;--ambient-b110:#ffe8a0;--mist110:#75cedd35;--beam110:#b9d9ff18}
+.ambient110[data-motion-mood110="water"]{--ambient-a110:#c2f5ff;--ambient-b110:#a5d2e0;--mist110:#b4dcf238;--beam110:#b3e9ff2b}
+.ambient110[data-motion-mood110="crystal"]{--ambient-a110:#f6d29e;--ambient-b110:#95d5ff;--mist110:#80bfdc2b;--beam110:#82d8ff33}
+.ambient110[data-motion-mood110="dust"]{--ambient-a110:#e8d1a5;--ambient-b110:#ffedbb;--mist110:#d9bd8932;--beam110:#ffd8a327}
+.ambient110[data-motion-mood110="embers"]{--ambient-a110:#ffba6a;--ambient-b110:#ff824b;--mist110:#db794323;--beam110:#fdac5a32}
+.ambient110[data-motion-mood110="energy"]{--ambient-a110:#acd9ff;--ambient-b110:#e8e9b2;--mist110:#669ff322;--beam110:#8ddfff35}
+.ambient110[data-motion-mood110="echoes"]{--ambient-a110:#dfc2ff;--ambient-b110:#c4a5ff;--mist110:#b59de83a;--beam110:#c09bf62b}
+.ambient110[data-motion-mood110="rain"]{--ambient-a110:transparent;--ambient-b110:transparent;--mist110:#c7e3ed3b;--beam110:#95b2dc15}
+.ambient110::before{
+ content:"";position:absolute;inset:-12%;
+ background:radial-gradient(ellipse at 24% 54%,var(--mist110),transparent 42%),radial-gradient(ellipse at 74% 39%,var(--beam110),transparent 48%);
+ animation:mist110 18.5s ease-in-out infinite;
+ animation-delay:var(--mist-clock110,0s);
+}
+.ambient110::after{
+ content:"";position:absolute;inset:-10%;
+ background:
+  radial-gradient(circle at 14% 57%,var(--ambient-a110) 0 1.5px,transparent 3px),
+  radial-gradient(circle at 32% 77%,var(--ambient-b110) 0 1px,transparent 3px),
+  radial-gradient(circle at 38% 38%,var(--ambient-a110) 0 1px,transparent 2.5px),
+  radial-gradient(circle at 48% 68%,var(--ambient-b110) 0 1.7px,transparent 4px),
+  radial-gradient(circle at 66% 59%,var(--ambient-a110) 0 1px,transparent 2.5px),
+  radial-gradient(circle at 78% 81%,var(--ambient-b110) 0 1.3px,transparent 3px),
+  radial-gradient(circle at 88% 41%,var(--ambient-a110) 0 1px,transparent 2px),
+  radial-gradient(circle at 92% 65%,var(--ambient-b110) 0 1.3px,transparent 3px);
+ opacity:.7;animation:float110 12s ease-in-out infinite;
+ animation-delay:var(--particle-clock110,0s);
+}
+.ambient110[data-motion-mood110="embers"]::after{animation-name:ember110}
+.ambient110[data-motion-mood110="dust"]::after{animation-name:dust110}
+.ambient110[data-motion-mood110="rain"]::after{display:none}
+@keyframes mist110{0%,100%{transform:translate3d(-2%,1%,0) scale(.98);opacity:.62}50%{transform:translate3d(3%,-2%,0) scale(1.055);opacity:1}}
+@keyframes float110{0%,100%{transform:translate3d(-2%,2.5%,0);opacity:.38}48%{transform:translate3d(2.5%,-4%,0);opacity:.88}78%{opacity:.58}}
+@keyframes ember110{0%{transform:translate3d(0,8%,0);opacity:0}22%{opacity:.8}70%{opacity:.65}100%{transform:translate3d(2%,-12%,0);opacity:0}}
+@keyframes dust110{0%,100%{transform:translate3d(-5%,1%,0);opacity:.28}50%{transform:translate3d(5%,-1%,0);opacity:.65}}
+.arena .weather-layer{animation-delay:var(--rain-clock110,0s)}
+/* A mesma luz discreta percorre as telas ilustradas longe da arena. */
+.motion-scene110{position:relative}
+.scene-glow110{
+ position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0;
+}
+.scene-glow110::before{
+ content:"";position:absolute;inset:-20%;
+ background:radial-gradient(ellipse at 71% 33%,#ffecbe20 0,transparent 36%),radial-gradient(ellipse at 86% 82%,#98c9e124 0,transparent 36%);
+ animation:sceneLight110 14s ease-in-out infinite;animation-delay:var(--scene-clock110,0s);
+}
+@keyframes sceneLight110{0%,100%{transform:translate3d(-2%,1%,0);opacity:.35}52%{transform:translate3d(5%,-3%,0);opacity:1}}
+/* Feedback táctil de interface: só controles interativos, sem mover cards durante leitura. */
+@media(hover:hover) and (pointer:fine){
+ .navbtn .nav-icon65 .icon65{transition:transform .18s ease-out}
+ .navbtn:hover:not(:disabled) .nav-icon65 .icon65{transform:translateY(-2px) scale(1.06)}
+ .navbtn:active:not(:disabled) .nav-icon65 .icon65{transform:scale(.94)}
+ .journey-actions68 button .icon65,.journey-quick-actions button .icon65{transition:transform .18s ease-out}
+ .journey-actions68 button:hover:not(:disabled) .icon65,.journey-quick-actions button:hover:not(:disabled) .icon65{transform:translateY(-2px)}
+}
+.motion-disabled110 .ambient110,.motion-disabled110 .scene-glow110,.reduced-fx30 .ambient110,.reduced-fx30 .scene-glow110{display:none!important}
+.motion-disabled110 .navbtn .icon65,.motion-disabled110 .journey-actions68 .icon65,.motion-disabled110 .journey-quick-actions .icon65,.reduced-fx30 .navbtn .icon65,.reduced-fx30 .journey-actions68 .icon65,.reduced-fx30 .journey-quick-actions .icon65{transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ .ambient110,.scene-glow110{display:none!important}
+ .navbtn .icon65,.journey-actions68 .icon65,.journey-quick-actions .icon65{transition:none!important;transform:none!important}
+}
+/* During long automatic travels the current waypoint and compass move subtly, never the countdown itself. */
+.journey-mode68.auto i,.route-line68 .current{
+ animation:waymark110 3.2s ease-in-out infinite;
+ animation-delay:var(--ui-clock110,0s);
+}
+.tempo109>.icon65{animation:compass110 3.2s ease-in-out infinite;animation-delay:var(--ui-clock110,0s)}
+.tempo-bar109 i{position:relative;overflow:hidden}
+.tempo-bar109 i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 15%,#fff9 50%,transparent 80%);transform:translateX(-100%);animation:passage110 3.2s ease-in-out infinite;animation-delay:var(--ui-clock110,0s)}
+@keyframes waymark110{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes compass110{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes passage110{0%,28%{transform:translateX(-100%);opacity:.2}75%,100%{transform:translateX(100%);opacity:.35}}
+.motion-disabled110 .journey-mode68 i,.motion-disabled110 .route-line68 .current,.motion-disabled110 .tempo109>.icon65,.motion-disabled110 .tempo-bar109 i::after,
+.reduced-fx30 .journey-mode68 i,.reduced-fx30 .route-line68 .current,.reduced-fx30 .tempo109>.icon65,.reduced-fx30 .tempo-bar109 i::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.journey-mode68 i,.route-line68 .current,.tempo109>.icon65,.tempo-bar109 i::after{animation:none!important}}
