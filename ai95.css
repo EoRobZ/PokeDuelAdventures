@@ -1,0 +1,28 @@
+/* Item decision cues are a separate keyed visual layer, not a new timer. */
+.ai-item-layer95{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;isolation:isolate}
+.ai-item-event95{position:absolute;bottom:clamp(75px,23%,145px);width:min(300px,45%);display:flex;justify-content:center}
+.ai-item-event95.ally{left:3%}.ai-item-event95.enemy{right:3%}
+.ai-item-glow95{position:absolute;inset:-65% 14% -28%;background:radial-gradient(ellipse,#e0ffd38a 0%,#8af2b645 25%,#84fdba00 66%);opacity:0;animation:aiItemBloom95 .8s ease-out both;filter:blur(2px)}
+.ai-item-glow95::after{content:"✦　✧　✦";position:absolute;left:10%;top:38%;right:10%;text-align:center;font-size:25px;letter-spacing:7px;color:#d9ffe0;text-shadow:0 0 10px #58ffd3;animation:aiItemSpark95 .9s ease-out both}
+.ai-item-badge95{position:relative;z-index:1;display:flex;align-items:center;gap:9px;max-width:100%;padding:8px 11px;border-radius:12px;border:1px solid #a4e8c176;background:linear-gradient(120deg,#203d3be8,#132831f5);box-shadow:0 4px 15px #0008;animation:aiItemBadge95 .22s ease-out both}
+.ai-item-event95.enemy .ai-item-badge95{border-color:#e8ba8e76;background:linear-gradient(120deg,#412f38ed,#17283af5)}
+.ai-item-badge95>img{width:35px;height:35px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 4px #0008)}
+.ai-item-badge95>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ai-item-badge95 small{font-size:9px;line-height:1.2;color:#d3e4de;text-transform:uppercase;letter-spacing:.05em;white-space:normal}
+.ai-item-badge95 b{font-size:12px;line-height:1.23;color:#e3fae7}
+.ai-item-badge95 span{font-size:10px;color:#c1d5ca}
+@keyframes aiItemBloom95{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes aiItemSpark95{0%{opacity:0;transform:translateY(13px)}35%{opacity:1}100%{opacity:0;transform:translateY(-35px)}}
+@keyframes aiItemBadge95{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.ai-item-settings95{margin:15px 0;padding:17px;border:1px solid #d1b67652;background:radial-gradient(ellipse at 5% 0%,#daba7420,transparent 55%),#13283677;border-radius:14px}
+.ai-item-settings95>header{display:flex;align-items:center;gap:13px;padding-bottom:13px;border-bottom:1px solid #ffffff18;margin-bottom:13px}
+.ai-item-settings95>header>img{width:56px;height:56px;object-fit:contain}.ai-item-settings95>header>div{flex:1;min-width:0}.ai-item-settings95>header h2{margin:5px 0}.ai-item-settings95>header p{margin:0;color:var(--muted,#b5c3ce);font-size:12px;line-height:1.45}
+.ai-item-settings95>header button{flex:none}.ai-item-setting-grid95{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.ai-item-setting-grid95>div{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid #ffffff16;border-radius:10px;background:#10203077;min-width:0}
+.ai-item-setting-grid95 small{color:var(--muted,#b5c3ce);line-height:1.4}.ai-item-setting-grid95>div>button,.ai-item-setting-grid95 .controls{margin-top:auto}.ai-item-setting-grid95 .controls{display:flex;gap:5px;flex-wrap:wrap}
+.ai-item-settings95>.muted{margin:12px 0 0;line-height:1.5;font-size:11px}
+.ai-stock95 .cardhead img{width:31px;height:31px;object-fit:contain}.ai-stock95>div:not(.cardhead){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff12;font-size:12px}.ai-stock95 b{color:#e8d19a;font-variant-numeric:tabular-nums}.ai-stock95 button{margin-top:10px;width:100%}
+@media(max-width:600px){.ai-item-event95{width:47%;bottom:clamp(48px,18%,92px)}.ai-item-event95.ally{left:1%}.ai-item-event95.enemy{right:1%}.ai-item-badge95{gap:5px;padding:5px 6px}.ai-item-badge95>img{width:25px;height:25px}.ai-item-badge95 small{font-size:7px}.ai-item-badge95 b{font-size:10px}.ai-item-badge95 span{font-size:8px}.ai-item-settings95>header{flex-wrap:wrap}.ai-item-settings95>header button{width:100%}.ai-item-setting-grid95{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ai-item-glow95,.ai-item-glow95::after{display:none}.ai-item-badge95{animation:none}}
+.economy45 .ai-item-glow95,.economy45 .ai-item-glow95::after{display:none}
+.reduced-fx30 .ai-item-glow95,.reduced-fx30 .ai-item-glow95::after{display:none}
+.reduced-fx30 .ai-item-badge95{animation:none}

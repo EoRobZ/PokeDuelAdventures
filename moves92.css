@@ -1,0 +1,22 @@
+/* Poderes: actionable slot destinations and safe-boundary feedback. */
+.power-guide92{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;margin:0 0 12px;border:1px solid var(--border66,#63768a);border-radius:11px;background:linear-gradient(130deg,var(--panel2-66,#25364d),var(--dark66,#101a2b))}
+.power-guide92>div{display:grid;gap:4px;min-width:0}.power-guide92 small{font-size:10px;letter-spacing:.11em;font-weight:800;color:var(--accent66,#c9b18b)}.power-guide92 b{font:700 18px/1.2 Georgia,serif;color:var(--ink66,#f1e4cb)}.power-guide92 p{margin:0;color:var(--muted66,#c6d3e2);font-size:12px;line-height:1.4}
+.power-guide-icon92{flex:none;font-size:27px;color:var(--accent66,#c9b18b);background:#07111f70;padding:8px 12px;border:1px solid var(--border66,#63768a);border-radius:10px}
+.power-guide92.power-guide-picked92{border-color:#a9dfcc;background:linear-gradient(125deg,color-mix(in srgb,var(--panel2-66,#25364d) 82%,#70c6b0),var(--dark66,#101a2b));box-shadow:0 0 0 1px #88d9bd40}
+.power-card79.power-slot92{position:relative;outline:1px dashed color-mix(in srgb,var(--move79) 40%,transparent);outline-offset:-5px}
+.power-card79.power-slot92.power-slot-active92{outline:2px solid var(--accent66,#c9b18b);outline-offset:-3px}
+.power-card79.power-slot92 .slot-select79{min-height:42px;white-space:normal;font-weight:750}
+.power-card79.power-slot92 .slot-select79.active,.power-card79.power-slot92.power-slot-active92 .slot-select79{background:var(--accent66,#c9b18b);border-color:#f2d5a0;color:var(--dark66,#101a2b)}
+.power-guide-picked92+.power-grid79 .slot-select79:not(:disabled){background:#a6d9c3;border:1px solid #c9f1da;color:#163129}
+.power-card79.power-learned92[draggable=true],.power-card79.power-slot92[draggable=true]{cursor:grab;user-select:none;-webkit-user-select:none}
+.power-card79.power-learned92[draggable=true]:active,.power-card79.power-slot92[draggable=true]:active{cursor:grabbing}
+.power-card79.power-learned92 img,.power-card79.power-slot92 img{pointer-events:none}
+.power-card79.power-picked92{outline:2px solid #a6d9c3;outline-offset:-3px;background:linear-gradient(150deg,color-mix(in srgb,var(--panel2-66,#25364d) 83%,#63ad98),var(--dark66,#101a2b))}
+.power-learned-actions92{display:grid;gap:6px;margin-top:auto}.power-learned-actions92 button{min-height:40px;padding:7px 8px;white-space:normal;margin:0!important}
+.power-pick92[aria-pressed=true]{border-color:#9fe0c7;background:#306a6066}
+.power-equip92:not(:disabled){background:color-mix(in srgb,var(--move79) 22%,var(--panel66,#1b2940));color:var(--ink66,#f1e4cb);border-color:color-mix(in srgb,var(--move79) 72%,var(--border66,#63768a))}
+.power-drag-source92{opacity:.55}
+.power-slot92.power-drag-hover92{outline:3px solid #b1f1d7;outline-offset:-2px;box-shadow:0 0 15px #a0e6c4a0}
+.power-note79.power-pending92{border-color:#e6ca8a;background:linear-gradient(120deg,#b6934f33,var(--panel66,#1b2940));box-shadow:0 0 0 1px #d8bb7644}.power-pending92 b{color:#ffe1a4}
+.power-card79 button:focus-visible,.power-guide92 button:focus-visible{outline:2px solid var(--accent66,#c9b18b);outline-offset:2px}
+@media(max-width:620px){.power-guide92{padding:10px;gap:8px}.power-guide92 b{font-size:16px}.power-guide92 p{font-size:11px}.power-guide-icon92{display:none}.power-guide92 button{max-width:110px;font-size:11px}.power-card79.power-slot92 .slot-select79,.power-learned-actions92 button{min-height:43px}}

@@ -1,0 +1,12 @@
+0.24 integration: capture animation, IV preservation, shiny registry, master guard, ultra purchase, restock reserve, batch protection, dex reward, save migration PASS
+151 species odds, per-species ball restrictions, attempt cap, no-stock pause and skip recovery: PASS
+0.27: 151 attributes, immunity, 31 nodes, legendary/master, boss, treasure, genetic egg, equip/unequip, evolution and migration PASS
+Actual bootstrap with persisted save and equipment: PASS
+0.30 actual campaign start/finish: 8 gyms, 5 league, postgame reward idempotency, missing requirement, defeat/recovery, persisted preferences PASS
+Automatic battle timer stress: 1200 callbacks; 12 wins; 2 defeats; 0 badges; capture-off respected PASS
+Capture OFF remains OFF after real reload PASS
+0.33: 13 unique arena paths/files, route fallback, 8 move variants, visual toggle, focus without scheduler change, dex badge, save migration PASS
+0.37: daily snapshot, single claim, rollover, unique challenge, paid training, time guard, IV preservation, old session migration, trade list and sale guard, actual reload, bounded balance functions PASS
+
+Testes executados em Node com DOM simulado; não equivalem a teste visual em navegador.
+O balanceamento é inicial: simulação sem insígnia; testes de transição por vitórias forçadas.

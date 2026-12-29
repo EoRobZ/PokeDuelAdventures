@@ -39,15 +39,16 @@ function journeyActivity68(s){
  if(s.j.paused)return {kind:'protect',label:'Aguardando organização'};
  return {kind:'auto',label:'Avanço automático'};
 }
+function journeyEventKey92(n){return Object.prototype.hasOwnProperty.call(EVENT68,n?.event)?n.event:"mystery";}
 function journeyChip68(n,s,large=false){
  const status=journeyStatus68(n,s),ev=journeyEvent68(n),scene=journeyScene68(n,s.d),dest=n.event==='destination',number=dest?'FINAL':String(n.index+1).padStart(2,'0');
  const semantic=(dest?'Destino: ':'Etapa '+(n.index+1)+': ')+ev.label+' · '+scene.label+' · '+journeyStateLabel68(status);
- return '<li class="route-chip68 '+status+' event-'+ev.kind+(dest?' destination':'')+(large?' detailed':'')+'" data-stage68="'+n.index+'" data-near68="'+(n.index===s.p+1?'1':'0')+'"'+(status==='current'?' aria-current="step"':'')+' title="'+esc(semantic)+'" aria-label="'+esc(semantic)+'" style="--scene68:url(\''+scene.path+'\')">'+
+ return '<li class="route-chip68 '+status+' event-'+ev.kind+(dest?' destination':'')+(large?' detailed':'')+'" data-event92="'+journeyEventKey92(n)+'" data-stage68="'+n.index+'" data-near68="'+(n.index===s.p+1?'1':'0')+'"'+(status==='current'?' aria-current="step"':'')+' title="'+esc(semantic)+'" aria-label="'+esc(semantic)+'" style="--scene68:url(\''+scene.path+'\')">'+
  '<div class="chip-top68"><span>'+number+'</span>'+(status==='done'?icon65('check',17,'chip-check68'):status==='current'?'<span class="chip-now68">AGORA</span>':'')+'</div>'+
  '<div class="chip-body68">'+icon65(ev.icon,40,'chip-icon68')+'<div><strong>'+esc(large?ev.label:ev.short)+'</strong><small>'+esc(scene.label)+'</small></div></div>'+(large?'<span class="chip-status68">'+journeyStateLabel68(status)+'</span>':'')+'</li>';
 }
 function journeyProgress68(s){
- const points=s.j.nodes.map(n=>{const status=journeyStatus68(n,s),ev=journeyEvent68(n);return '<span class="'+status+' event-'+ev.kind+'" title="Etapa '+(n.index+1)+' · '+esc(ev.label)+'"></span>';}).join('');
+ const points=s.j.nodes.map(n=>{const status=journeyStatus68(n,s),ev=journeyEvent68(n);return '<span class="'+status+' event-'+ev.kind+'" data-event92="'+journeyEventKey92(n)+'" title="Etapa '+(n.index+1)+' · '+esc(ev.label)+'"></span>';}).join('');
  return '<div class="route-line68" style="--route-count68:'+s.j.total+'" role="progressbar" aria-label="Etapas concluídas" aria-valuemin="0" aria-valuemax="'+s.j.total+'" aria-valuenow="'+s.p+'" aria-valuetext="'+s.p+' de '+s.j.total+' concluídas">'+points+'</div>';
 }
 function journey68(){

@@ -1,0 +1,62 @@
+POKÉMON LAÇOS — RELATÓRIO DE VALIDAÇÃO 0.10.0
+Base de produção: Gameplay Híbrido 0.9.0
+Data: 28/12/2026
+
+ESCOPO VALIDADO
+- Somente sistemas de gameplay; sem exploração caminhável, cidades, NPCs ou World Creator.
+- Batalha automática mantida, sem PP e sem botões de ataque manual.
+- Golpes temáticos por família de espécies e fallback por tipagem.
+- Efeitos de status, itens de cura e evoluções especiais.
+- Troca automática tática e compatibilidade do save 0.9.0.
+
+RESULTADOS
+1. JavaScript
+   - game.js: sintaxe aprovada.
+   - moves10.js: sintaxe aprovada.
+   - species.js e campaign.js: sintaxe aprovada.
+   - Exceções no harness de runtime: 0.
+
+2. Cobertura de espécies e golpes
+   - 151 espécies verificadas.
+   - 80 famílias com conjuntos temáticos dedicados.
+   - 133 golpes cadastrados.
+   - 4 golpes válidos por espécie; nenhum ID ausente.
+   - 22.801 confrontos (151 × 151) avaliados; 0 resultado inválido.
+
+3. Efeitos de status
+   - 6 condições: veneno, queimadura, paralisia, sono, congelamento e confusão.
+   - Imunidades básicas por tipo verificadas.
+   - Dano periódico de veneno/queimadura, redução de dano por queimadura e bloqueios de turno verificados.
+   - 6 remédios testados; 6/6 curaram a condição correta.
+   - Golpes de status sem dano direto e imunidade de Thunder Wave contra Ground verificados.
+   - Centro Pokémon recuperou PV e removeu status de toda a equipe no teste.
+
+4. Evoluções especiais
+   - 16 caminhos de evolução com pedra em 14 espécies de origem.
+   - 16/16 evoluções testadas, incluindo as três ramificações de Eevee.
+   - Evolução preservou proporção de PV e consumiu o item correto.
+   - 52 regras de evolução por nível mantidas e verificadas.
+
+5. Inteligência e batalha
+   - Agendador automático executou turnos sem controles manuais.
+   - Troca automática após desmaio selecionou um Pokémon saudável.
+   - IA considerou recuperação quando a equipe estava com PV baixos.
+   - Golpes de drenagem e recuo testados.
+   - Inicialização de batalha de ginásio preservada.
+
+6. Pacote incremental
+   - ZIP íntegro; teste de integridade sem erros.
+   - Aplicação do patch em uma cópia limpa da versão 0.9.0 aprovada.
+   - Somente 10 arquivos novos/alterados; nenhum asset duplicado no ZIP.
+
+7. Interface e persistência
+   - Telas de aventura, progressão, perfil, equipe, Pokédex, mochila, treinamento, creche, missões e configurações renderizadas no harness.
+   - Botões de pedra evolutiva, remédios e compra na mochila acionados pelo fluxo da interface.
+   - Save legado 0.9.0 sem campos novos aceito e normalizado.
+   - Equipe, espécie, status, itens antigos e dados de campanha preservados no teste de migração.
+
+LIMITAÇÃO DA VALIDAÇÃO VISUAL
+O navegador de teste bloqueou a navegação para servidores locais por política administrativa. Portanto, a renderização funcional foi exercitada em harness DOM/Chromium, mas a conferência visual final da página completa deve ser feita ao abrir o patch no navegador do usuário.
+
+CONCLUSÃO
+A versão 0.10.0 passou nos testes automatizados de lógica, cobertura, compatibilidade e ações de interface descritos acima. Isso não substitui o teste visual final no ambiente do usuário.

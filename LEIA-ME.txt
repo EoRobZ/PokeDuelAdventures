@@ -1,24 +1,17 @@
-POKÉMON LAÇOS — AUDITOR DE ASSETS 1.0
-Windows 10/11 • Windows PowerShell 5.1 • não precisa de administrador ou internet.
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.11.0
 
-1. Extraia todos os arquivos deste ZIP na pasta do jogo (ao lado de index.html e assets).
-   O auditor também pode ser executado de uma subpasta ou de outro local.
-2. Dê dois cliques em Auditar_Assets.bat.
-3. Confira a pasta sugerida e pressione Enter. Se for outra pasta, digite o caminho.
-4. O relatório será criado na pasta principal do jogo, fora de assets, com o nome
-   Auditoria_Assets_AAAAMMDD_HHMMSS_mmm.zip. Envie SOMENTE esse ZIP ao ChatGPT.
+PATCH CUMULATIVO SOBRE A VERSÃO 0.10.0
 
-O relatório inclui RESUMO.txt, inventario.csv, pastas.csv, duplicados.csv,
-catalogo_verificado.csv e erros.csv. Não contém as imagens, sons ou saves.
-Inclui caminhos locais: confira se está confortável em compartilhá-los.
+Instalação:
+1. Faça backup do save pelo menu Configurações > Exportar save.
+2. Feche o jogo.
+3. Extraia este patch diretamente por cima da pasta da versão 0.10.0, preservando a estrutura.
+4. Não exclua nem substitua a pasta assets.
+5. Abra novamente o index.html.
 
-Nenhum asset é movido, removido, baixado, alterado ou executado.
-A comparação SHA-256 identifica conteúdo exatamente igual, não semelhança visual.
-Não apague duplicatas automaticamente: o jogo pode precisar de caminhos distintos.
-A presença de um arquivo não significa que ele já é usado no jogo.
-O catálogo verifica os caminhos previstos pelo importador 1.0, incluindo nomes
-alternativos em pastas de sprites. O inventário inclui todos os demais arquivos.
-Metadados de PNG/APNG/WebP são lidos do cabeçalho; GIFs têm contagem de quadros.
-O auditor não testa reprodução de áudio nem executa o jogo.
-Se Windows bloquear o script, confira a origem dos arquivos; não desative o antivírus.
-A pasta de relatórios é separada e pode ser removida manualmente quando não for mais necessária.
+Este pacote contém somente arquivos novos ou alterados. Não é o jogo completo e não duplica assets.
+
+A batalha permanece 100% automática, sem PP e sem seleção manual de golpes.
+O save schema v1 e a chave de armazenamento são preservados.
+
+Base: 0.10.0 | Destino: 0.11.0

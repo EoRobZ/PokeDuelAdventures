@@ -1,0 +1,42 @@
+POKÉMON LAÇOS — VALIDAÇÃO GAMEPLAY HÍBRIDO 0.13.0
+Base: 0.12.0
+
+ESCOPO
+Patch incremental focado em percurso automático de 31 etapas por ginásio, batalhas sem botão de iniciar, eventos aleatórios, recuperação automática, IV/CP, coleção filtrável, venda protegida e mercado de Poké Bolas.
+
+TESTES DE SINTAXE
+- expedition13.js: aprovado com node --check.
+- Scripts-base preservados: species.js, daycare.js, campaign.js, moves10.js, battle11.js, game.js e battle12.js verificados sem alteração.
+
+TESTES DE EXECUÇÃO (HARNESS JAVASCRIPT COM DOM MÍNIMO SIMULADO)
+- Novo inicial recebe IVs individuais e CP: aprovado.
+- Percurso automático inicia após escolher o primeiro Pokémon: aprovado.
+- Interface principal não contém botão manual de iniciar batalha: aprovado.
+- Percurso de 31 nós gerado: aprovado.
+- Percursos gerados para os oito ginásios: aprovado.
+- Distribuição de batalhas e eventos do primeiro percurso: 16 batalhas + 15 eventos: aprovado.
+- Percursos de um único estágio possuem pelo menos 12 batalhas e eventos aleatórios: aprovado.
+- Encontro contra treinador é automático e não permite captura: aprovado.
+- Vitória contra treinador conta uma única batalha sem acionar a flag legada de desafio: aprovado.
+- Conclusão do percurso libera automaticamente o ginásio: aprovado.
+- Vitória no ginásio cria o percurso do próximo desafio: aprovado.
+- Liga também inicia automaticamente após o percurso de 31 etapas: aprovado.
+- Captura preserva os IVs exatos do Pokémon encontrado, inclusive em batalha antiga da versão 0.12: aprovado.
+- Pokémon shiny recebe IVs aleatórios com soma mínima de 70/93 (aprox. 75%): aprovado.
+- CP calculado sem valores inválidos para as 151 espécies: aprovado.
+- Filtros de CP/IV e ordenação da coleção: aprovado.
+- Venda individual com confirmação, crédito de moedas e proteção de shiny/lendários/favoritos: aprovado.
+- Mercado rápido com pacotes de 1, 5 e 10 Poké Bolas/Great Balls: aprovado.
+- Derrota reinicia o percurso, zera requisitos do desafio atual e encaminha ao Centro Pokémon com retorno automático: aprovado.
+- Save legado sem campos de IV/percurso continua válido e recebe migração: aprovado.
+- Identificação de versão 0.13.0 na tela de configurações: aprovado.
+
+COMPATIBILIDADE
+- Mantém save schema v1 e a chave de armazenamento existente.
+- Não apaga equipe, PC, Pokédex, itens, campanha, creche ou treinamento.
+- Pokémon existentes recebem IVs aleatórios apenas uma vez e passam a persistir esses valores.
+- Pokémon já capturados em uma batalha antiga preservam os IVs do encontro na captura.
+- Nenhum asset novo é necessário; o patch reutiliza a pasta assets existente.
+
+LIMITAÇÃO DE QA
+A execução foi validada por harness JavaScript com DOM mínimo simulado e testes de lógica. A inspeção visual final em navegador real, incluindo responsividade e ritmo percebido dos eventos, ainda precisa ser conferida no ambiente do usuário.

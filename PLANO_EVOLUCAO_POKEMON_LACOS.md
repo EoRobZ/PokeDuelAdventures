@@ -1,0 +1,147 @@
+# Pokémon Laços — Plano diretor de evolução
+## Região: Vale dos Ecos • Temporada 01: O Chamado do Silêncio
+**Ponto de partida:** Gameplay Híbrido 0.91.0, a última entrega anterior a este ciclo.
+**Direção:** aventura de RPG automática com estratégia, coleção, escolhas significativas e arte de fantasia ilustrada. Um jogo próprio, não uma cópia visual do Poke'Catch.
+**Formato de trabalho:** marcos pequenos, cumulativos e validados entre si; um ZIP integrado para atualizar por cima do projeto, preservando os dados do jogador. Nenhum recurso futuro é apresentado como implementado antes dos testes.
+
+## Princípios inegociáveis
+1. A aventura e o combate são automáticos, inclusive enquanto o jogador visita menus. Sem PP e sem botão geral de pausa; só intervalos seguros, captura protegida, recuperação ou cenas breves.
+2. A interface deve parecer um jogo, não um painel administrativo. Arte pintada de alta qualidade, profundidade, hierarquia, ornamentos significativos, ícones próprios, animações com intenção e leitura clara.
+3. Pokémon existentes, IVs, EVs, apelidos, itens, conquistas, etapas, moedas, preferências e save jamais devem ser descartados em uma atualização.
+4. O jogador controla objetivos, formação, regras de captura, gastos, treinamento e personalização; a IA executa as decisões rotineiras.
+5. Cosméticos não alteram atributos de combate. Nada de monetização compulsória, compra de vantagem ou loja de itens ficticiamente online.
+6. O ritmo de progressão deve recompensar coleção, estratégia e exploração de rotas, não obrigar clicar continuamente.
+7. Não reduzir qualidade de imagem para economizar tamanho do ZIP. Separar os assets e manter formatos editáveis. Aproveitar a biblioteca local de sprites já fornecida.
+8. Entregar dados de espécies e golpes com base verificável, distinguir comportamento oficial de adaptações de Laços; quando uma regra for customizada, explicá-la na interface.
+
+## Fase A — Estabilidade e fluidez (prioridade máxima)
+- [ ] Testar todas as abas em uma sessão longa de combate (Aventura, Progresso, Perfil, Equipe/PC, Pokédex, Poderes/TMs, Mochila, Treino, Creche, Missões, Configurações).
+- [ ] Filtrar e ordenar equipe/PC por espécie, nível, IV, CP, Shiny, duplicados, favorito, HP, tipo e elegibilidade conforme suporte; manter seleção e rolagem úteis.
+- [ ] Melhorar comparação de repetidos e destacar melhor potencial sem excluir automaticamente.
+- [ ] Corrigir equipagem de golpes aprendidos; aceitar clique no slot e arrastar/soltar; trocar com segurança sem perder o golpe original ou aceitar golpe incompatível.
+- [ ] Exibir claramente por que um botão fica bloqueado (em combate, em treino, em creche, TM ausente, slot inválido) e como proceder; se possível enfileirar para intervalo seguro.
+- [ ] Treino de IV com seleção clara, tempo/preço, requisitos, progresso, conclusão e preservação do Pokémon.
+- [ ] Resgatar tudo nas missões prontas, total e resumo de recompensas, sem pagamento dobrado.
+- [ ] Revisar guarda de timers, eventos, modais, carregamento, atualização, captura protegida e restauração após fechar a página.
+- [ ] Evitar troca de aba automática em cura, conquista, notícia, evolução ou progresso de missão; dar feedback sem bloquear.
+- [ ] Revisar atalhos, teclado, foco, contraste, redução de movimento, controles de áudio e uso em 1080p e tela menor.
+
+## Fase B — Identidade visual e descoberta
+- [ ] Mapa da expedição: cada categoria (selvagem, treinador, chefe, raro, lendário, moedas, suprimentos, descanso, baú, surpresa, tesouro e destino) com fundo/acento distintivo e ícone; manter a arte da rota, marcar etapa atual e concluída sem depender apenas de cores.
+- [ ] Ícone oficial do projeto no navegador, atalho e cabeçalho; emblema Laços com leitura em tamanho pequeno.
+- [ ] Cartão do treinador: retrato de personagem ilustrado, companheiro fixo, posicionamento, molduras ornamentadas e cenários, incluindo raros e secretos.
+- [ ] Loja de Estilo separada do mercado: catálogo, prévia, filtros, requisitos, compra com moedas de jogo, propriedade e equipagem persistentes; molduras recompensadas por feitos raros.
+- [ ] Mais telas ilustradas, rotas com silhuetas e atmosferas distintas, melhor composição dos líderes, NPCs, Rocket, Centro, treino e creche. Preservar os cenários pintados e a câmera de cura aprovada.
+- [ ] Galeria de arte e conquistas com estado de descoberta, progressão e legendas; proteger spoilers da história.
+- [ ] Feitos: comemoração visual breve, emblemas únicos, efeitos e disponibilidade; nada de pop-ups repetitivos no carregamento de saves antigos.
+- [ ] Evolução, captura, derrota, reencontros e batalhas de chefe com iluminação e movimentos distintos; efeito deve ajudar a entender o evento real.
+- [ ] Revisar proporção dos sprites, sombra, altura de voo, enquadramento, clima e legibilidade das barras em todas as arenas.
+- [ ] Melhorar tela inicial e onboarding: explicar o mínimo necessário com identidade e ação, não tutorial longo.
+
+## Fase C — Profundidade estratégica e economia
+- [ ] IA de cura: poção/status/reviver conforme disponibilidade e regras, PV, risco, imunidade, turno, reserva de itens e custo; mostrar motivo e consumo.
+- [ ] Treinadores adversários com equipe persistente e inventário limitado conforme dificuldade/tema; não permitir cura infinita ou uso de item pelo selvagem.
+- [ ] Perfis táticos configuráveis: agressivo, equilibrado, conservação e exploração; decisão de golpe/switch baseada em tipo, dano, status e sobrevivência.
+- [ ] Análise de confronto compreensível: dano provável, vantagem, risco, uso de item e estratégia; não prometer vitória.
+- [ ] Batalhas duplas: protótipo isolado com dois ativos por lado, quatro participantes e velocidade/prioridade, foco de alvo, golpe em área, efeitos aliados e substituições; somente integrar aos nós especiais após testes completos.
+- [ ] Treinadores e líderes com roster temático, retratos, estratégias distintas e dificuldade gradual; rematches opcionais.
+- [ ] Drops e recompensas de acordo com risco e região; itens raros só em marcos justos, Master Ball extremamente limitada.
+- [ ] Ajustar progressão de experiência, CP, IV/EV e itens em simulações com equipes diferentes; evitar estagnação impossível e inflação de moedas.
+- [ ] Introduzir objetivos voluntários e desafios semanais locais sem depender de conexão: vitórias, tipo específico, rota, clima, coleção, evoluções e recuperação.
+- [ ] Explicar parâmetros de captura; evitar fuga frustrante infinita; respeitar filtros, Master Ball, prioridades e estoque.
+- [ ] Telemetria local opcional (sem dados pessoais): contador de derrotas, causas, turnos, itens, progresso por etapa; útil para balancear campanhas.
+
+## Fase D — Coleção, treino e creche
+- [ ] Creche genética: compatibilidade, seleção de pais, herança parcial dos seis IVs, restantes variáveis; raridade Shiny explícita e baixa.
+- [ ] Possibilidade de selecionar automaticamente pais elegíveis conforme objetivo (IV, espécie/linhagem); nunca transferir titular, favorito protegido ou Pokémon em treino sem escolha.
+- [ ] Cuidados/alimentação automáticos opcionais, com limite de recursos, custos claros e botão de desativar.
+- [ ] Ovos com progresso, tempo, possíveis resultados, origem e visual especial na eclosão.
+- [ ] Catálogo de TMs: separar referências de golpes jogáveis, indicar compatibilidade e como desbloquear. Missões especiais para alguns TMs; sem equipar referência não implementada.
+- [ ] Conquistas de coleção: espécies, por tipo, região, evoluções, Shiny, IVs, recordes, lendas, primeiro uso de Master Ball, sequências e desafios secretos.
+- [ ] Álbum, ordenações, favoritos, rótulos personalizados e registro de proveniência (captura, ovo, missão e futuramente troca).
+- [ ] Investigações de avistamento e lendários: notícia da Pokédex, cenas de descoberta, retorno à campanha, raridade justa e eventos que mudam oportunidades, não garantias.
+- [ ] Desafios de coleção por região e recompensas cosméticas em vez de inflar estatísticas.
+
+## Fase E — Temporada 1, campanha cinematográfica
+### Ato 1: A transmissão interrompida
+Final mundial televisionada. Dois Pokémon abandonam o combate sem explicação; transmissão cai. Carvalho convoca o iniciante pelo nome para investigar. Escolha do primeiro companheiro; um diário registra o primeiro laço.
+### Ato 2: A Separação
+Terminada a primeira insígnia, companheiro por volta do nível 20, um confronto significativo: hesita, não responde e se afasta. O treinador se pergunta se falhou e promete reencontrá-lo. Preservar exatamente sua identidade, IVs, evolução, apelido e histórico. Não retirar o único Pokémon sem continuidade segura. Saves avançados nunca perdem um Pokémon retroativamente.
+### Ato 3: Pistas e suspeitas
+Relatos, treinadores rivais, vestígios, operações da Rocket reais, laboratórios e desvios. Entre ginásios, cenas breves, pistas e missões integradas. Não revelar Mewtwo antes da hora.
+### Ato 4: A falsa resposta
+Confronto com Giovanni: a Rocket capturou e roubou Pokémon, mas não é responsável pelo chamado em massa. Revelação coerente com sinais das rotas e diálogos anteriores.
+### Ato 5: O chamado e o retorno
+Expedição final inédita, narrativa emocional e obstáculos crescentes. Mewtwo quer provar que Pokémon e humanos não possuem laço genuíno. Ordena ao companheiro que ataque seu treinador; ele hesita, quebra o controle e escolhe retornar. Batalha em fases contra os Pokémon reunidos, depois Mewtwo. Vitória conclui a temporada e não encerra a diversão.
+### Design de implementação
+- Motor de cenas e diálogos com estado versionado, avanço mínimo, replay pelo Caderno dos Ecos, opção de reduzir/rever cenas.
+- Gatilhos explícitos, separados dos timers de combate, persistentes após recarregar, sem duplicar prêmios.
+- Checkpoints e continuação; cenas antigas acessíveis ao jogador veterano, sem retroagir separação.
+- Imagens originais e específicas, expressões, enquadramento, transições, partículas, som ambiente e música original (nenhum trecho reconhecível de obras existentes).
+- Implementar atos por marcos, com testes reais de progressão. Não anunciar a luta final como jogável se houver apenas cena ou storyboard.
+
+## Fase F — Endgame e novas temporadas
+- [ ] Expedições de alto nível e regiões distintas, cadeias de rematches, Liga com condições especiais.
+- [ ] Torre ou arena de desafios: encontros consecutivos, seleção de dificuldade, recorde e recompensas cosméticas.
+- [ ] Investigações pós-temporada sobre lendários/eventos e grupos de expedição.
+- [ ] Coleção de insígnias, troféus, títulos, retratos e molduras exclusivas por desempenho.
+- [ ] Missões narrativas de personagens secundários; temporada seguinte construída sem apagar a primeira.
+- [ ] Eventos sazonais locais determinísticos com recuperação de save e recompensas limitadas.
+- [ ] Modos opcionais: torneio de IA, campanha de desafios por tipo, treino tático isolado e simulação de equipes.
+
+## Fase G — Multiplayer e cidade (frente independente, não fingir que existe)
+- [ ] Definir identidade de conta e IDs persistentes, servidor autoritativo, modelo de armazenamento, autenticação e políticas de privacidade.
+- [ ] Planejar migração de save local sem duplicar Pokémon; regras de confiança e auditoria.
+- [ ] Trade entre amigos: convite, oferta de ambos, prévia exata do Pokémon/IVs/nível/apelido/itens, confirmação dupla, bloqueio dos itens enquanto oferta pendente, transferência atômica uma única vez, cancelamento/reconexão e trilha de auditoria.
+- [ ] Evitar fraude, duplicação de Pokémon, conflitos, manipulação de save e exposição de dados. Teste concorrente e rollback de transações.
+- [ ] Perfil público configurável, amigos, pedidos e privacidade. Não publicar dados reais em perfis por padrão.
+- [ ] PvP assíncrono com simulação do servidor, depois batalhas duplas/cooperativas conforme infraestrutura.
+- [ ] Futuro World Creator: cidades caminham/convivem em outra etapa do projeto; mapas, colisão, ponto de ação e personagens independentes do loop atual.
+- [ ] Se houver distribuição pública, revisar permissões e licenças das marcas, personagens, sprites, efeitos e demais assets. Não pressupor direito de publicar conteúdo de terceiros.
+
+## Critérios de aceite por entrega
+- Todos os scripts carregam na ordem real do index.html; nenhuma dependência ausente; todos os assets do pacote estão corretos.
+- Teste de regressão da campanha completa (8 ginásios, 5 Liga), incluindo troca de abas durante batalha, captura, cura, jornada, detour e recarga.
+- Teste de save anterior e novo; exportação/importação sem perda, dados adicionais normalizados e identificadores preservados; nenhuma recompensa ou compra duplicada.
+- Para cada funcionalidade: teste do caminho de sucesso, bloqueio legítimo, falta de recurso, cancelamento, recarga e interação simultânea com o combate.
+- Interface: ambas as paletas, 1080p, viewport menor, texto legível, foco, sem sobreposição e sem mudança involuntária de aba.
+- Não confundir teste simulando DOM/timers com validação no navegador real. Revisar visualmente no ambiente disponível; informar exatamente o que ainda depende da instalação e dos sprites locais.
+- ZIP único cumulativo, changelog claro, compatibilidade definida e instalação direta na pasta do jogo com backup prévio.
+
+## Sequência prática
+1. Corrigir o que Robson relatou enquanto testa a 0.91.
+2. Integrar melhorias independentes de UI, treinos, creche, conquistas e IA após testes individuais.
+3. Construir a loja de estilo, ornamentos e narrativa por marcos seguros.
+4. Validar e consolidar tudo que estiver efetivamente pronto em ZIP completo cumulativo.
+5. Adicionar batalhas duplas, final interativo da temporada e multiplayer em ciclos dedicados, depois de arquitetura e testes que protejam a campanha existente.
+
+## Marco entregue: 0.98.0
+Este marco realiza sete frentes do plano, sem apresentar os projetos futuros como concluídos:
+- **0.92 — Navegação e organização:** mapa com 12 categorias visualmente distintas, ícone/favicon, ordenação e filtros da coleção, troca de golpes por clique/arraste e fila segura.
+- **0.93 — Treino e genética:** aperfeiçoamento de IV com conclusão automática opcional, recibos; creche com sugestão de par protegido, cuidados opcionais, linhagem e herança real de três atributos; três IVs restantes são sorteados; chance de Shiny varia de 1/512 a 1/128 conforme os pais.
+- **0.94 — Conquistas e missões:** 105 conquistas e 96 missões permanentes, emblemas individualizados, avisos não bloqueantes e resgate de recompensas em lote, sem pagamentos duplicados.
+- **0.95 — Inteligência e itens:** poção/remédio consomem um turno e o estoque real; oponentes treinadores têm recursos finitos. Ajustes de política e regras de consumo em Configurações.
+- **0.96 — Ateliê do Vale:** loja separada, dez molduras elaboradas, dois retratos e quatro cenários, compras únicas com moedas do jogo, peças de conquista e segredo.
+- **0.97 — O Chamado do Silêncio:** onze cenas/episódios, transmissão ilustrada, Carvalho, suspeita e reviravolta, campanha cinematográfica opcional; para novo jogo optante, separação e retorno seguros; para save antigo, diário sem retirada de Pokémon. Confronto final real e automático contra Mewtwo após a Liga.
+- **0.98 — Arena de Duplas (experimental):** duas equipes de dois, seleção de parceiros, prioridade, velocidade, cálculo de dano, status e alguns golpes em área na Central de Treinamento. É um simulador jogável sem alteração no save ou na campanha; a versão em etapas oficiais será uma evolução posterior.
+
+**Ainda futuras:** integração das duplas às expedições competitivas, confronto narrativo em múltiplas fases antes de Mewtwo, novos mapas, mais personalização, eventos, torneios, trade/MultiPlayer online com servidor autoritativo. A loja local já funciona; o trade não foi simulado nem anunciado como disponível.
+
+
+## Marco 0.99.0 — Santuário dos Laços
+- Auditoria cumulativa: manutenção das suítes de campanha, captura, cura, navegação, IV, estilos, missão, duplas, história e saves anteriores.
+- Proteção do save: checkpoints válidos, último turno completo, cópia anterior a importação/reinício, recuperação automática de checkpoint quando a leitura primária falhar, preservação dos bytes do arquivo inválido. Nenhum serviço remoto; exportação manual JSON continua recomendada.
+- O Ato 5 tem agora quatro confrontos consecutivos reais em arena ilustrada própria, com os PV, status e estoque do mesmo combate. Ausência de cura automática entre fases, sem captura, uma vitória e recompensa ao final. Em save que já estava enfrentando a batalha de fase única 0.98, a fase única é preservada para não alterar uma tentativa em andamento.
+- Cena do reencontro ampliada com a escolha do companheiro diante de Mewtwo. Relíquia visual exclusiva da temporada desbloqueada pelo encerramento real, sem benefício de combate.
+- Dossiê da jornada: até 180 encontros resolvidos desde a atualização, separado por resultado e região. Não inventa histórico anterior, não coleta dados externos, não altera simulação. Exportação de relatório e pistas de balanceamento.
+- Próximos marcos: validar 0.99 na instalação do jogador; integrar duplas a etapas especiais com economia própria, desafios pós-temporada, missões semanais e mais cenários. Multiplayer/trade exige infraestrutura própria e segue separado.
+
+
+## Marco Alpha 1.0.0 — Torre dos Ecos
+- Conteúdo pós-Liga: Torre com Trilha de Bronze, Juramento de Prata e Ascensão do Vale. Cinco adversários consecutivos por grau, cada grau desbloqueado pela conclusão do anterior. Arena pintada original, fases e painel de guardiões adaptados; histórico de tentativas, recorde e conclusões. São batalhas reais da mesma engine, com PV/status/suprimentos reais, sem captura, XP, alteração nos nós da campanha ou vitória normal. A primeira conclusão de cada grau concede prêmio único; repetir apenas melhora recordes. Tempo limite de 120 turnos por fase evita confrontos intermináveis. Derrota mantém campanha e inicia recuperação se necessário.
+- Contratos semanais da Guilda: quatro metas, selecionadas entre oito tipos, com escala baseada na quantidade de insígnias ao início do período. Rotação às segundas no horário local, pelo relógio do dispositivo, não pelo offset do jogo. Resgate individual ou Resgatar tudo; bônus de conclusão; até quatro períodos anteriores registrados ficam acessíveis para recompensas já conquistadas. Sem contagem retroativa ou servidor externo.
+- Dois cosméticos da Torre: cenário de retrato pelo bronze e moldura ornamental pelo ouro, sem bônus. Ateliê de Estilo tem agora 19 peças adicionais desde 0.96.
+- Próximos marcos: validar em navegador com sprites locais; integrar duplas à campanha, repescagem de líderes e novos relatos de temporada. Trade, contas e multiplayer real continuam dependendo da infraestrutura autoritativa separada. O número 1.0.0 indica marco da evolução Alpha, não lançamento final.
+
+## Hotfix Alpha 1.0.1 — integridade das atividades
+Foram reproduzidas as telas de proteção de Missões e Treinamento com o módulo progression37 omitido e o save informado. O pacote agora é uma distribuição integral do código, estilos e assets disponíveis, em vez de uma união baseada só nos patches recentes. Na edição de teste, a coleção e campanha do save fornecido abriram intactas, ambas as abas funcionaram e os fluxos reais de treinamento e resgate foram exercitados sobre uma cópia. Verificar **a pasta extraída do ZIP**, não apenas o workspace de origem, passa a ser requisito obrigatório em toda entrega.

@@ -1,0 +1,51 @@
+/* 0.92 — Expeditions: each activity has its own illuminated scene, icon silhouette and edge.
+   All cards retain the actual geographical scenery; color is redundant with label and icon. */
+.route-chip68[data-event92],.route-line68 [data-event92]{
+ --event92:#8ca5b6;--glow92:#b5c9dc;--deep92:#19394e;--mid92:#244258b5;--sigil92:url('assets/ui/icons65/mystery.webp');
+}
+[data-event92][data-event92="wild"]{--event92:#6ea970;--glow92:#a4da8e;--deep92:#143828;--mid92:#386b39a8;--sigil92:url('assets/ui/icons65/wild.webp')}
+[data-event92][data-event92="trainer"]{--event92:#cf7279;--glow92:#f1a5a5;--deep92:#451f2e;--mid92:#883b4aaf;--sigil92:url('assets/ui/icons65/duel.webp')}
+[data-event92][data-event92="boss"]{--event92:#ee9152;--glow92:#ffd0a1;--deep92:#482a24;--mid92:#ae542db5;--sigil92:url('assets/ui/icons65/boss.webp')}
+[data-event92][data-event92="rare"]{--event92:#ad86dd;--glow92:#e5c8ff;--deep92:#34244e;--mid92:#71439aa8;--sigil92:url('assets/ui/icons65/shiny.webp')}
+[data-event92][data-event92="legend"]{--event92:#d3adeb;--glow92:#ffe2ff;--deep92:#35224b;--mid92:#a074c5a8;--sigil92:url('assets/ui/icons65/legend.webp')}
+[data-event92][data-event92="coins"]{--event92:#d0ae69;--glow92:#ffe4a0;--deep92:#45351d;--mid92:#9f752bad;--sigil92:url('assets/ui/icons65/coins.webp')}
+[data-event92][data-event92="supply"]{--event92:#60b2c1;--glow92:#a5e8ec;--deep92:#15383e;--mid92:#2e828d9c;--sigil92:url('assets/ui/icons65/supply.webp')}
+[data-event92][data-event92="rest"]{--event92:#729dcf;--glow92:#b6ddff;--deep92:#1e3451;--mid92:#416aa2ad;--sigil92:url('assets/ui/icons65/rest.webp')}
+[data-event92][data-event92="cache"]{--event92:#c48f62;--glow92:#ffca92;--deep92:#3f3028;--mid92:#965b3aa8;--sigil92:url('assets/ui/icons65/treasure.webp')}
+[data-event92][data-event92="mystery"]{--event92:#55aaa3;--glow92:#9de1d7;--deep92:#1d3b3c;--mid92:#24756d9e;--sigil92:url('assets/ui/icons65/mystery.webp')}
+[data-event92][data-event92="treasure"]{--event92:#e0c16b;--glow92:#fff1ad;--deep92:#42331e;--mid92:#b18b37a8;--sigil92:url('assets/ui/icons65/treasure.webp')}
+[data-event92][data-event92="destination"]{--event92:#e0c68a;--glow92:#fff1cb;--deep92:#453527;--mid92:#92733eb5;--sigil92:url('assets/ui/icons65/trophy.webp')}
+.route-chip68[data-event92]{
+ background:
+ linear-gradient(100deg,#0a1728f4 0%,var(--deep92) 39%,var(--mid92) 100%),
+ var(--scene68) center 46%/cover;
+ border:1px solid var(--event92);
+ border-left-width:3px;
+ box-shadow:inset 0 0 0 1px #07122080,0 3px 8px #020c1630;
+ border-radius:8px;
+}
+.route-chip68[data-event92]::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ right:-4px;bottom:-14px;width:68%;height:108%;
+ background:var(--sigil92) right center/contain no-repeat;opacity:.16;
+ mask-image:linear-gradient(to right,transparent,#000 40%);
+}
+.route-chip68[data-event92]::after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;
+ background:radial-gradient(ellipse at 100% 10%,var(--glow92) 0%,transparent 62%);
+ opacity:.075;
+}
+.route-chip68[data-event92] .chip-body68 strong{color:#fff5de;text-shadow:0 1px 3px #000b}
+.route-chip68[data-event92] .chip-top68>span:first-child{color:var(--glow92)}
+.route-chip68[data-event92] .chip-icon68{background:radial-gradient(ellipse at 50% 50%,#0a152880,transparent 75%);filter:drop-shadow(0 2px 4px #000c)}
+.map-route68>.route-chip68[data-event92]{min-height:97px}
+.map-route68>.route-chip68[data-event92].done{border-color:var(--event92);opacity:.78;box-shadow:inset 0 0 0 1px #8abe9870}
+.route-chip68[data-event92].done .chip-status68{color:#b5e5be}
+.route-chip68[data-event92].current{border-color:#ffe3a1;box-shadow:0 0 0 2px #f1d18b33,0 0 12px #f0c66b33,inset 0 0 0 1px #ffdb8266;opacity:1}
+.route-chip68[data-event92].current .chip-top68>span:first-child{color:#ffe3a1}
+.route-chip68[data-event92].current::after{opacity:.14}
+.route-line68 .upcoming[data-event92]{background:var(--event92);opacity:.72}
+.route-line68 .done[data-event92]{background:linear-gradient(90deg,#ac8c55,#f2d59b)}
+.route-line68 .current[data-event92]{background:#ffefbb}
+.route-chip68[data-event92][data-event92="destination"]{border-style:double;border-width:3px;}
+@media(max-width:600px){.route-chip68[data-event92]::before{width:73%;height:80%;opacity:.12}.map-route68>.route-chip68[data-event92]{min-height:90px}}

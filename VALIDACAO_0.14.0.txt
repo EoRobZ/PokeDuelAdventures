@@ -1,0 +1,27 @@
+POKÉMON LAÇOS — RELATÓRIO DE VALIDAÇÃO 0.14.0
+Data: 29/12/2026
+Base: Gameplay Híbrido 0.13.0
+
+RESULTADOS AUTOMATIZADOS
+- Sintaxe JavaScript de todos os módulos do projeto: APROVADO.
+- Patch incremental aplicado sobre cópia limpa da 0.13.0: APROVADO.
+- Painel central de etapa/descanso removido da arena sem batalha: APROVADO.
+- Botão/manual de iniciar batalha ausente na tela de percurso: APROVADO.
+- Último evento permanece visível no registro inferior: APROVADO.
+- Avanço automático após evento: APROVADO (timer base 250 ms, ajustado por velocidade).
+- Agendador automático de batalhas selvagens, treinadores, ginásios e Liga: APROVADO (timer base 260 ms, ajustado por velocidade).
+- Resolução da segunda ação não é cancelada ao trocar de aba; busy volta a false e o combate retoma: APROVADO.
+- Centro Pokémon: recuperação de PV e status e retorno automático após derrota: APROVADO.
+- Fluxo de recuperação automática não apresenta botão manual de retorno: APROVADO.
+- Raridade, filtros e ordenação do PC: APROVADO.
+- Pokémon com IV total >= 85% protegidos contra venda acidental: APROVADO.
+- Bônus por sequência de 5 vitórias e preservação de recorde: APROVADO.
+- Save schema v1 e campos antigos preservados: APROVADO.
+- Assets não duplicados nem modificados pelo patch: APROVADO.
+- ZIP íntegro: APROVADO.
+
+TESTES DE RUNTIME
+Foram executados testes com DOM simulado, cobrindo inicialização, geração de eventos, renderização da tela de aventura, ausência do painel bloqueante, batalha automática, sequência de vitórias, raridade, proteção de IV alto, recuperação no Centro Pokémon, retorno automático e troca de abas durante um turno.
+
+LIMITES
+Os testes automatizados passaram. Ainda é necessária conferência visual no navegador do usuário para validar a sensação de velocidade, animações e comportamento real da interface. O teste em DOM simulado não substitui a execução manual no Chrome/Edge.

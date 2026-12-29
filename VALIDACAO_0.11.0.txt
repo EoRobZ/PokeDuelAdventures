@@ -1,0 +1,67 @@
+POKÉMON LAÇOS — RELATÓRIO DE VALIDAÇÃO 0.11.0
+Base de produção: Gameplay Híbrido 0.10.0
+Data: 28/12/2026
+
+ESCOPO
+- Evolução do motor de combate automático e da IA tática.
+- Sem exploração caminhável, cidades, NPCs, mapas ou World Creator.
+- Sem PP e sem seleção manual de golpes.
+- Compatibilidade com save schema v1 da versão 0.10.0.
+
+RESULTADOS
+1. Sintaxe e inicialização
+- game.js, battle11.js, campaign.js, species.js e demais módulos: sintaxe aprovada.
+- Inicialização no harness Chromium/DOM: aprovada.
+- Exceções JavaScript capturadas no harness: 0.
+- Navegação do navegador de teste para localhost bloqueada por política administrativa; por isso a conferência visual final da página completa não foi declarada como aprovada.
+
+2. Cobertura de golpes
+- 151 espécies verificadas.
+- 4 golpes válidos e distintos por espécie.
+- 80 famílias de golpes.
+- 143 definições no banco de golpes.
+- 604 associações espécie/golpe verificadas.
+- Categorias encontradas: físico, especial e tático/status.
+- Nenhum ID de golpe ausente e nenhuma categoria inválida.
+
+3. Resolução de combate
+- Dano físico e especial calculados separadamente.
+- Atributos especiais derivados dos atributos-base existentes no protótipo; não são estatísticas oficiais.
+- STAB, efetividade, precisão, crítico e queimadura continuam considerados.
+- Estágios temporários de Ataque, Defesa, Ataque Especial, Defesa Especial, Precisão e Esquiva limitados a -6/+6.
+- Golpes táticos de fortalecimento e enfraquecimento testados.
+- Aumento de Ataque em +2 duplicou o dano estimado no caso controlado.
+- Redução de Ataque em -1 aplicada corretamente ao alvo.
+- Precisão reduzida de 100% para aproximadamente 66,7% no teste de -1 estágio.
+- Estágios são reiniciados entre adversários de um mesmo desafio de ginásio/Liga.
+
+4. Golpes e condições
+- Golpes de status e recuperação não causam dano direto.
+- Pó do sono aplicou sono sem reduzir PV.
+- Onda de trovão não paralisou Pokémon terrestres.
+- Imunidades de status existentes foram preservadas.
+- Chute duplo executou e registrou dois impactos.
+- Golpes de múltiplos acertos encerram a sequência quando o alvo desmaia.
+
+5. Inteligência e substituição
+- IA avalia dano esperado, precisão, efetividade, chance de nocaute, status, cura, fortalecimento e recuo.
+- Troca preventiva testada em cenário de risco de nocaute.
+- Integração da troca preventiva no agendador automático testada; Pokémon saudável entrou e o adversário executou a resposta automática.
+- Limite de trocas preventivas por batalha evita alternância infinita.
+- Escolha de substituição considera PV, nível, capacidade ofensiva, dano recebido esperado e status.
+
+6. Campanha e compatibilidade
+- Progressão de ginásios e Liga preservada.
+- Estágios, histórico de golpes e limite de trocas preventivas reiniciam ao entrar o próximo Pokémon do líder.
+- Save 0.10.0 schema v1 aceito no teste de compatibilidade.
+- Equipe, espécie, nível, campanha e chave de armazenamento preservados.
+- Novos estágios são dados da batalha e não exigem reset do save.
+
+7. Pacote incremental
+- Patch aplicado sobre uma cópia limpa da versão 0.10.0.
+- Somente arquivos novos ou alterados incluídos.
+- Nenhum asset foi incluído ou duplicado.
+- Integridade do ZIP e comparação dos arquivos aplicados verificadas.
+
+CONCLUSÃO
+Os testes automatizados de cobertura, lógica de combate, status, múltiplos acertos, estágios, troca preventiva, progressão e compatibilidade do save passaram. A conferência visual final no navegador do usuário ainda é necessária.

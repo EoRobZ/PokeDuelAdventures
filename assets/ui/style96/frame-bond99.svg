@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#583c65"/><stop offset=".19" stop-color="#f8d995"/><stop offset=".32" stop-color="#fff5d1"/><stop offset=".51" stop-color="#9b622b"/><stop offset=".68" stop-color="#f9e4ad"/><stop offset=".85" stop-color="#846532"/><stop offset="1" stop-color="#ead4a4"/></linearGradient>
+ <linearGradient id="purple" x1="0" x2="1" y2="1"><stop stop-color="#efdbff"/><stop offset=".28" stop-color="#c0a0ff"/><stop offset=".58" stop-color="#8156c6"/><stop offset="1" stop-color="#37204d"/></linearGradient>
+ <linearGradient id="silver" x1="0" x2=".8" y2="1"><stop stop-color="#ded3ff"/><stop offset=".48" stop-color="#615487"/><stop offset="1" stop-color="#eae3fc"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff9e1" stop-opacity=".9"/><stop offset=".35" stop-color="#d8a7ff" stop-opacity=".4"/><stop offset="1" stop-color="#b486ff" stop-opacity="0"/></radialGradient>
+ <g id="leaf"><path d="M0 0Q16-8 31-2Q25 15 3 21Q14 10 0 0" fill="url(#gold)" stroke="#422b49" stroke-width="1.4"/><path d="M4 16Q16 4 28 0" fill="none" stroke="#fff0c3" stroke-width="1.2"/></g>
+ <g id="crystal"><path d="M0-22 12-7 8 12 0 21-8 12-12-7Z" fill="url(#purple)" stroke="#f0d4fd" stroke-width="1.2"/><path d="M0-22V21M-12-7H12M-8 12 0-7 8 12" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width=".65"/></g>
+ <g id="corner"><path d="M7 100V39Q7 7 39 7H100L75 18Q42 19 28 39Q19 55 18 77Z" fill="#302145" stroke="url(#gold)" stroke-width="3.5"/><path d="M12 78Q19 23 79 12L56 27Q44 32 28 52Z" fill="url(#silver)" stroke="#8a62bb" stroke-width="1"/><use href="#leaf" transform="translate(16 55) rotate(-65) scale(.7)"/><use href="#leaf" transform="translate(30 24) rotate(-18) scale(.8)"/><use href="#crystal" transform="translate(27 26) rotate(-45) scale(.95)"/><circle cx="8" cy="87" r="3" fill="#d3b2ff"/><circle cx="86" cy="8" r="3" fill="#d3b2ff"/></g>
+ </defs>
+ <path d="M43 6H317Q354 6 354 43V397Q354 434 317 434H43Q6 434 6 397V43Q6 6 43 6Z" fill="none" stroke="#140f23" stroke-width="12"/>
+ <path d="M43 7H317Q353 7 353 43V397Q353 433 317 433H43Q7 433 7 397V43Q7 7 43 7Z" fill="none" stroke="url(#gold)" stroke-width="7"/>
+ <rect x="16" y="16" width="328" height="408" rx="27" fill="none" stroke="#bfa1f7" stroke-width="1.4"/>
+ <rect x="21" y="21" width="318" height="398" rx="24" fill="none" stroke="#e5cda2" stroke-width=".8" stroke-dasharray="2 4"/>
+ <use href="#corner"/><use href="#corner" transform="translate(360 0) scale(-1 1)"/><use href="#corner" transform="translate(0 440) scale(1 -1)"/><use href="#corner" transform="translate(360 440) scale(-1 -1)"/>
+ <g transform="translate(180 16)"><ellipse rx="52" ry="30" fill="url(#glow)"/><path d="M-68-7Q-37-13-20 3L0 14 20 3Q37-13 68-7L51 9Q30 18 11 17L0 30-11 17Q-30 18-51 9Z" fill="url(#gold)" stroke="#3d264d" stroke-width="1.7"/><path d="M-49 1Q-34 12-17 9M49 1Q34 12 17 9" stroke="#fff1cb" stroke-width="1.4" fill="none"/><use href="#crystal" transform="translate(0 3) scale(1.05)"/></g>
+ <g transform="translate(180 418)"><ellipse rx="45" ry="23" fill="url(#glow)"/><path d="M-57 12Q-33-17-15-8L0 5 15-8Q33-17 57 12L24 14 0 20-24 14Z" fill="url(#gold)" stroke="#382549" stroke-width="1.5"/><path d="M0 10Q-21-3-10-11Q-3-15 0-7Q3-15 10-11Q21-3 0 10Z" fill="url(#purple)" stroke="#fff3c9" stroke-width="2"/></g>
+ <g transform="translate(7 220)"><use href="#crystal" transform="scale(.6)"/><circle cy="-23" r="2.5" fill="#f7e3a9"/><circle cy="23" r="2.5" fill="#f7e3a9"/></g>
+ <g transform="translate(353 220)"><use href="#crystal" transform="scale(.6)"/><circle cy="-23" r="2.5" fill="#f7e3a9"/><circle cy="23" r="2.5" fill="#f7e3a9"/></g>
+</svg>

@@ -9,10 +9,19 @@ function recordRuntime77(area,err){
 function renderSection77(name,fn,fallback=''){
  try{const h=fn();if(typeof h!=='string')throw Error('Conteúdo indisponível');return h;}catch(err){recordRuntime77(name,err);return typeof fallback==='function'?fallback():fallback;}
 }
-function fallbackPage77(page){return '<section class="card recovery-page77"><div>'+icon65('guardCharm',44)+'</div><div><span class="eyebrow">PROTEÇÃO DA JORNADA</span><h2>Esta tela não carregou por completo</h2><p>Seu progresso está preservado. A jornada continua quando houver um confronto válido.</p><div class="controls"><button class="primary" data-act="retryView77">Tentar novamente</button><button data-tab="adventure">Voltar à aventura</button>'+(page!=='team'?'<button data-tab="team">Equipe / PC</button>':'')+'</div></div></section>';}
+function missingActivity101(){return typeof syncDay37!=='function'||typeof ensure37!=='function'||typeof TRAIN37==='undefined';}
+function fallbackPage77(page){
+ const missing=(window.LacosBoot101?.failed||[]).filter(x=>typeof x==='string');
+ if(['training','quests'].includes(page)&&missingActivity101()&&!missing.includes('progression37.js'))missing.push('progression37.js');
+ const latest=runtime77.errors.filter(e=>e.area==='tela '+page||e.area==='renderização '+page).at(-1);
+ const detail=missing.length?'Arquivos de código ausentes ou não carregados: '+missing.join(', ')+'. Extraia o pacote completo na mesma pasta e recarregue a página.':latest?'Detalhe técnico: '+latest.message:'Nenhum detalhe adicional disponível.';
+ return '<section class="card recovery-page77"><div>'+icon65('guardCharm',44)+'</div><div><span class="eyebrow">PROTEÇÃO DA JORNADA</span><h2>Esta tela não carregou por completo</h2><p>Seu progresso está preservado. A jornada continua quando houver um confronto válido.</p><p class="muted small">'+esc(detail)+'</p><div class="controls"><button class="primary" data-act="retryView77">Tentar novamente</button><button data-tab="adventure">Voltar à aventura</button>'+(page!=='team'?'<button data-tab="team">Equipe / PC</button>':'')+'</div></div></section>';
+}
 function renderPage77(page){
  const pages={adventure,progression,team,dex,bag,training,quests,settings,center:centerPage,profile:profilePage,daycare:daycarePage};
+ if(typeof stylePage96==='function')pages.style=stylePage96;
  if(typeof powers79==='function')pages.powers=powers79;
+ if(['training','quests'].includes(page)&&!missingActivity101()&&!state.progress37)ensure37(state);
  return renderSection77('tela '+page,pages[page]||adventure,()=>fallbackPage77(page));
 }
 function resumeAllowed77(){
@@ -22,7 +31,7 @@ function resumeAllowed77(){
 }
 function navigate77(next){
  if(!state?.team?.length)return false;
- if(!['adventure','progression','team','dex','bag','training','quests','settings','profile','daycare','powers'].includes(next))return false;
+ if(!['adventure','progression','team','dex','bag','training','quests','settings','profile','daycare','powers','style'].includes(next))return false;
  if(teamReturn46){teamReturn46=false;clearTimeout(teamReturnTimer46);teamReturnTimer46=null;}
  if(next==='team')return openTeam63();
  tab=(next==='adventure'&&typeof recoveryActive90==='function'&&recoveryActive90())?'center':next;
@@ -101,7 +110,7 @@ function watchRuntime77(){
 }
 setInterval(watchRuntime77,1800);
 const actionBefore77=action;action=function(el){if(el.dataset.act==='retryView77'){const m=$('main');if(m)panelCache30.delete(m);runtime77.lastPaint='';render();schedule();return;}return actionBefore77(el);};
-const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 0.91.0 · boletim de avistamentos e investigações de campo.');};
+const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.1 · Correção de integridade das atividades.');};
 window.PokemonLacosRuntime77={status:()=>({tab,busy,turn:state?.battle?.turn,protectedCapture:!!state.captureRules16?.awaitingStock,pending:timer!=null||battleActionTimer12!=null||captureTimer15!=null,recoveries:runtime77.recoveries,errors:runtime77.errors.slice()}),check:watchRuntime77};
 bootComplete77=true;
 render();if(state.team.length)schedule();

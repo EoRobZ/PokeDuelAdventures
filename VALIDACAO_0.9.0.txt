@@ -1,0 +1,24 @@
+POKÉMON LAÇOS — RELATÓRIO DE VALIDAÇÃO 0.9.0
+Data: 28/12/2026
+Base de atualização: 0.7.1 (cumulativa; inclui a separação gameplay-only da 0.8.0).
+
+RESULTADOS AUTOMATIZADOS
+- Inicialização e seleção dos quatro iniciais: APROVADO.
+- Gameplay-only: sem carregamento do módulo World Creator, sem canvas de mapa e sem controles de caminhada: APROVADO.
+- Combate após iniciar encontro: turnos executados automaticamente, sem botões de seleção de golpes: APROVADO.
+- Catálogo de golpes: quatro opções distintas, sem PP, para 151 espécies: APROVADO.
+- Cobertura de IA: 151 espécies × 151 adversários = 22.801 confrontos avaliados sem exceções: APROVADO.
+- Tipagem: efetividade, imunidade e cobertura neutra de tipos únicos: APROVADO.
+- Críticos, registro de métricas e contador de turnos: APROVADO.
+- Troca automática após desmaio: APROVADO.
+- Experiência e evolução: 52 regras de evolução por nível testadas: APROVADO.
+- Campanha: inicialização de batalha de ginásio e pré-requisitos de etapa: APROVADO.
+- Telas principais: 10/10 renderizadas no teste de lógica: APROVADO.
+- Compatibilidade de save: campos de turno e métricas novos são normalizados; estrutura anterior 0.6+ preservada: APROVADO.
+- Exceções JavaScript no teste de runtime: 0.
+
+LIMITES DESTA VALIDAÇÃO
+Os testes foram executados em runtime de navegador com DOM simulado e ambiente de Chromium remoto. A política do navegador deste ambiente bloqueou a abertura direta de endereços locais e arquivos locais; portanto, a conferência visual final de imagens, CSS, responsividade e ritmo de animação ainda deve ser feita ao abrir o pacote no computador do usuário.
+
+OBSERVAÇÃO DE CONTEÚDO
+Os quatro golpes são provisórios e derivados de tipo/nível. O próximo refinamento de combate poderá substituir esse catálogo por listas de aprendizado individuais e acrescentar efeitos de status e estratégia mais avançada, sem introduzir PP.
