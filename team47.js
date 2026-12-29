@@ -5,7 +5,7 @@ function teamMetrics47(p,inTeam){
  const hpNow=Math.max(0,Math.min(maxhp(p),p.hp)),hmax=maxhp(p);
  const level=Math.max(1,p.lv),exp=Math.max(0,p.xp||0),need=xpNeed(p);
  return '<div class="mon-vitals47"><span>PV <b>'+hpNow+' / '+hmax+'</b></span><span>EXP <b>'+exp+' / '+need+'</b></span></div>'+
- '<div class="bond47"><span>Laço</span><div class="bond-meter47" role="progressbar" aria-label="Amizade" aria-valuemin="0" aria-valuemax="255" aria-valuenow="'+p.bond+'"><i style="width:'+Math.min(100,Math.max(0,(p.bond||0)/255*100))+'%"></i></div><b>'+p.bond+'/255</b></div>';
+ '<div class="bond47"><span>Laços</span><div class="bond-meter47" role="progressbar" aria-label="Bônus de lealdade" aria-valuemin="0" aria-valuemax="230" aria-valuenow="'+Math.min(230,bondValue108(p))+'" aria-valuetext="'+bondText108(p)+' laços · bônus '+bondBonus108(p)+'% EXP"><i style="width:'+bondProgress108(p)+'%"></i></div><b>'+bondText108(p)+'</b></div>';
 }
 monCard=function(p,inTeam){
  let html=card47Base(p,inTeam);

@@ -178,3 +178,33 @@ Foram reproduzidas as telas de proteção de Missões e Treinamento com o módul
 - Pesquisa adicional PokeCatch: guias comunitários documentam capítulos com limites graduais (o print do Robson mostra o terceiro capítulo no Nv.30) e rotas opcionais com pré-requisitos. Fonte direta https://pokecatch-online.app/ abriu sem texto legível; guias de referência https://pokecatchonline.com/guide/ e https://eeeeeeeedison.github.io/pokecatch-online-guide/en/guide/progression-teams . Não verificamos uma fórmula exata de XP. Laços deve adotar a lógica geral de capítulos, não copiar números ou arte.
 - Próximos ciclos: calibrar o ritmo completo da temporada com novas etapas e requisitos que gerem escolhas reais; expedições opcionais Safari, caverna, central elétrica, arquipélago, espécies/habitats exclusivos, missões e materiais; replay idempotente com prêmios bem definidos; sem tornar exploração caminhável um requisito agora.
 - Direção de arte da história: revisar orientação dos Pokémon (exemplo Blastoise e Charizard de costas um para o outro), ilustrar Professor Carvalho de forma consistente, ampliar retratos de personagens e fundos, animações e transições cinematográficas suaves, mantendo identidade não pixel art. Não alterar indiscriminadamente cutscenes aprovadas; validar cada fase e preservar companheiro/estado narrativo.
+
+## Alpha 1.0.6 — Horizontes do Vale
+- Quatro destinos ilustrados próprios, com condições de desbloqueio e diário de observações/capturas, visitas finitas (10, 12, 14 e 16 encontros), combate e captura reais e retorno ao checkpoint guardado. Os depósitos de XP/itens/moedas são reais; recompensas especiais únicas, sem regenerar campanha ou duplicar parcelas. O Safari, cavernas, usina e arquipélago são atividades paralelas não obrigatórias.
+- Integração de pesquisa, Pokédex e guias (15): habitats indicados por espécie, requisitos desbloqueáveis, registros verificados. Não atribuir exclusividade absoluta às espécies que também podem vir de evoluções, creche ou eventos.
+- Quatro cenários de retrato exclusivos de levantamento e moldura Cartógrafo dos Ecos por cumprir oito metas. Cosméticos sem efeito de combate.
+- Novos percursos principais: 48, 56, 64, 70, 76, 82, 88, 94 etapas nos ginásios; 72, 78, 84, 90, 96 na Liga. Trechos visuais de exploração/preparação/ascensão/desafio, descanso regular, encontros variados. EXP comum dos novos ginásios moderada, checkpoint no trecho final quando o líder vence; percurso já em andamento permanece com tamanho e regras históricas. Não impor espera obrigatória nem rebaixar Pokémon do usuário.
+- Três simulações com seis Pokémon Lv5 em condições artificiais de estoque abundante e velocidade 3x até a terceira insígnia: média de callbacks 765 → 1141 (+49%), turnos 294 → 452 (+54%), minutos de relógio simulado 2,68 → 3,26 (+22%). Não representa tempo real, não promete dois dias; serve de comparação controlada, sem falhas de runtime.
+- Revisão da narrativa: sprites Charizard/Blastoise com orientação correta e fuga inversa, Carvalho usa a apresentação existente do projeto, enquadrada em contato/retrato; Lia/Caio mantidos, Mewtwo usa sprite existente; Giovanni tenta a arte local com fallback. Corrigido o uso indevido da TV na separação. Transições, rolagem, estados e comportamento acessível. Novos retratos isolados daqueles personagens não puderam ser gerados nesta rodada.
+- Próximos marcos possíveis: testar ritmo em partidas reais, aprofundar relato e recompensas específicas de cada habitat, melhorar ainda mais retratos/cenas dos antagonistas, duplas integradas e materiais para oficina, depois multiplayer real.
+
+## Alpha 1.0.7 — Primeiro Laço
+- Início acessível para os quatro iniciais, suporte de campo crescente em
+  dificuldade, não há captura obrigatória, sem alteração de líderes.
+- Curva intermediária calibrada por trecho; XP de rota moderada pós-Brock;
+  painel contextual de preparação por cobertura/nível e PC.
+- Próximo refinamento: medir duração real por insígnia, comparar
+  composições fortes/fracas em partidas completas e evoluir a progressão
+  sem criar espera artificial ou punir o jogador por escolher um inicial.
+
+### Diagnóstico adicional da duração
+Quatro jornadas novas, uma por inicial, no ritmo 3×, chegaram à oitava
+insígnia com 322–342 vitórias e 7–31 derrotas, em 623–898 segundos de
+atrasos programados acumulados em simulação. Tempo virtual não equivale
+a jogo real, mas confirma que o agendador atual avança muito rápido.
+Precisamos separar a velocidade visual dos combates do ritmo de travessia,
+mantendo ações automáticas e atividades paralelas, sem repetir derrotas
+artificialmente. Proposta: exploração automática entre encontros planejados
+com durações crescentes, progresso visível e retomada persistente, em
+novas jornadas (sem alterar as já iniciadas), calibrada para 24–48 horas
+até a Liga; testar a experiência real e ajustar com jogadores.

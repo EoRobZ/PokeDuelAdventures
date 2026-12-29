@@ -28,3 +28,47 @@ body[data-theme66="classic"] .episode97{background:#183835}.episode97.new97{bord
 .starter-grid97{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:14px}.starter-grid97 .itemcard{display:grid;justify-items:center;gap:4px;min-height:155px;padding:8px;border:1px solid #7b95a773;border-radius:10px;background:#203750}.starter-grid97 h3{margin:5px 0 0;font-size:14px}.starter-footer97{display:flex;justify-content:space-between;padding:0 14px 14px}
 @media(max-width:850px){.episodes97{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.episodes97{grid-template-columns:1fr}.season-head97{padding:14px;gap:8px;align-items:flex-start}.season-count97{min-width:74px;padding:6px}.season-count97 b{font-size:22px}.season-count97 small{font-size:7px}.season-head97 p{font-size:12px}.starter-grid97{grid-template-columns:repeat(2,minmax(0,1fr))}.starter-modes97{grid-template-columns:1fr}.starter-modes97 button{min-height:110px}.cinema97 header{padding:9px 12px}.cinema-art97{height:210px}.cinema-text97{padding:12px;min-height:100px}.cinema-text97 p{font-size:14px}.cinema97 footer{padding:9px}.tv97{width:88%}.tv-mon97{transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.cinema97 *{animation:none!important}.flight97 .tv-mon97{opacity:.3}.departure97{opacity:.3}}
+
+/* 1.0.6: the story scene is a discrete, cinematic layer; not a combat timer. */
+.story106 .cinema-art97{height:clamp(230px,42vh,405px);background-position:center;isolation:isolate}
+.story106 .cinema-art97::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0813210d 50%,#081827b5),radial-gradient(ellipse at center,#0000 45%,#09162850)}
+.story106 .cinema-text97{border-left:3px solid #d4b57e}
+.story106 .tv97{width:min(88%,680px);height:84%;max-height:355px;box-shadow:0 0 0 1px #bdad85,0 8px 30px #050912bb}
+.story106 .tv-stage97{min-height:0}
+.story-fixed-mon106{display:block;width:min(140px,100%);aspect-ratio:1;background-image:var(--story-mon106);background-repeat:no-repeat;background-size:400% 100%;background-position:0 0;image-rendering:pixelated;transform-origin:center}
+.story-fixed-mon106.face-right106{transform:scaleX(-1)}
+.tv-mon97 .story-fixed-mon106{width:min(150px,100%)}
+.tv-painting106{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;z-index:1;animation:reveal-art106 .42s ease-out both}
+.tv-painting106[hidden],.portrait-art106 img[hidden]{display:none!important}
+.story106 .tv-mon97{bottom:0;height:82%}
+.story106 .halt97:not(.companion97) .tv-mon97{filter:drop-shadow(0 0 10px #aacfff)}
+.story106 .companion97.halt97,.story106 .companion97.quiet97{filter:drop-shadow(0 0 13px #b3baff) drop-shadow(0 8px 8px #0008)}
+.story-portrait106{position:absolute;z-index:2;right:3%;bottom:29px;width:min(35%,238px);height:87%;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;pointer-events:none}
+.portrait-art106{position:relative;display:grid;place-items:end center;min-height:0;isolation:isolate}
+.portrait-art106 img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 10px #050b17bc);animation:portrait-enter106 .35s ease-out both;z-index:1}
+.portrait-fallback106{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:86px;height:86px;display:grid;place-items:center;border-radius:50%;background:#11273bdd;border:1px solid #dec69180;z-index:0}
+.portrait-art106:has(>img:not([hidden])) .portrait-fallback106,.portrait-art106:has(>.carvalho-crop106:not([hidden])) .portrait-fallback106{visibility:hidden}
+.portrait-art106 .story-fixed-mon106{width:90px}
+.portrait-id106{display:grid;gap:2px;padding:7px 12px;background:linear-gradient(115deg,#0e2439ed,#1b3547ea);border:1px solid #cbb07e96;border-radius:8px;text-align:center;box-shadow:0 5px 12px #09142399}
+.portrait-id106 small{font-size:8px;line-height:1.3;letter-spacing:.12em;color:#e8c892}
+.portrait-id106 strong{font:700 clamp(13px,2vw,17px)/1.2 Georgia;color:#faecd2}
+.psychic106 .portrait-art106 img{filter:drop-shadow(0 0 13px #baa6ecaa) drop-shadow(0 7px 10px #050b17bc)}
+.starter-hero97.lab97.has-portrait106{position:relative;min-height:190px;padding-right:39%;overflow:hidden}
+.starter-hero97 .story-portrait106{bottom:7px;right:3%;width:34%;height:94%}
+.starter-hero97 .portrait-id106{display:none}
+@keyframes reveal-art106{from{opacity:.2}to{opacity:1}}
+@keyframes portrait-enter106{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.story106 .cinema-art97{height:240px}.story106 .tv97{width:92%;height:84%}.story106 .tv-mon97{transform:none}.story106 .tv-mon97 .story-fixed-mon106{width:100px}.story-portrait106{width:43%;right:3%;height:83%}.portrait-id106{padding:5px 6px}.portrait-id106 small{font-size:7px}.starter-hero97.lab97.has-portrait106{min-height:170px;padding:15px 42% 15px 15px}.starter-hero97 .story-portrait106{width:40%}}
+@media(prefers-reduced-motion:reduce){.story106 .tv-painting106,.story106 .portrait-art106 img,.starter-hero97 .portrait-art106 img{animation:none!important}.story106 .flight97 .tv-mon97{opacity:.68}.story106 .flight97 .left97{transform:translateX(-20%)}.story106 .flight97 .right97{transform:translateX(20%)}.story106 .departure97{opacity:.6}}
+.portrait-art106 img{min-width:0;min-height:0}
+.episode-art97{overflow:hidden}.episode-painted106{width:100%;height:100%;object-fit:cover;object-position:50% 60%}.episode-painted106[hidden]{display:none}
+/* Narrow/short devices must be able to reach every narrative and starter control. */
+#modal .card:has(.story106),#modal .card:has(.starter97){overflow-x:hidden;overflow-y:auto;max-height:90dvh}
+/* Reuse the owner's previously created Professor Carvalho artwork as a framed cropped portrait.
+   Only the visual crop is shown; the introductory UI and lettering stay out of frame. */
+.carvalho-crop106{position:relative;overflow:hidden;aspect-ratio:1;width:min(100%,200px);max-height:100%;border:1px solid #e0c48b;border-radius:14px 14px 5px 5px;background:#93d6e6;box-shadow:0 5px 17px #081421aa;align-self:end;isolation:isolate}
+.carvalho-crop106 img{position:absolute;left:-66.6667%;top:-10.606%;width:570.91%;max-width:none;height:auto;max-height:none;object-fit:unset;filter:none;animation:none;display:block}
+.carvalho-crop106[hidden]{display:none!important}.portrait-art106:has(.carvalho-crop106[hidden]) .portrait-fallback106{visibility:visible}
+.psychic106 .portrait-fallback106{width:min(90%,185px);height:auto;aspect-ratio:1;background:radial-gradient(#c7a7f97a,#2c1d529e 65%,#091e31d4);border:1px solid #c5adff88;box-shadow:0 0 30px #b38dfd66;bottom:5%}
+.psychic106 .story-fixed-mon106{width:92%;filter:drop-shadow(0 0 13px #c6a8ff)}
+.story-portrait106 .leader57{width:92px;height:92px;object-fit:contain}

@@ -121,7 +121,7 @@ finishCampaignBattle=function(win,b,p){
  if(!r.defeated.includes(b.index))r.defeated.push(b.index);
  const live=r.reserve.map((e,i)=>({e,i})).filter(x=>x.e?.hp>0);
  if(!live.length){b.index=g.team.length-1;return campaignFinishBase75(true,b,p);}
- state.settings.chain=false;state.profile.metrics.knockouts++;awardTeamXP(p,18+b.enemy.lv*10);p.bond=Math.min(255,p.bond+2);
+ state.settings.chain=false;state.profile.metrics.knockouts++;awardTeamXP(p,18+b.enemy.lv*10);addBond108(p,2);
  const next=live.sort((a,c)=>aiMatch75(c.e,p)-aiMatch75(a.e,p))[0];
  aiSendOut75(b,next.i);b.autoSwitchCount=0;b.lastAutoSwitchTurn=-1;b.lastAllyMove=null;r.lastSwitch=b.turn;
  b.paused=false;busy=false;

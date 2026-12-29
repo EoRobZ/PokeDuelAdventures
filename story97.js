@@ -129,17 +129,38 @@ const CHAPTER97=[
 function chapter97(id){return CHAPTER97.find(c=>c.id===id);}
 function beats97(c){return typeof c.beats==='function'?c.beats(state):c.beats;}
 let opened97=null,beat97=0;
+// Scene assets are fixed first-frame sprites, independent of the optional asset hydrator.
+// Both native front sprites face left; only the left combatant is mirrored before departure.
+function fixedStoryMon106(n,face){
+ return '<span class="story-fixed-mon106 face-'+face+'106" aria-hidden="true" style="--story-mon106:url(\'assets/pokemon/'+n+'.png\')"></span>';
+}
+function portrait106(speaker,scene=''){
+ const map={
+  'Professor Carvalho':{src:'assets/story72/carvalho106.webp',role:scene==='lab'?'PESQUISADOR · LABORATÓRIO':'PESQUISADOR · CONTATO'},
+  'Lia':{src:'assets/story72/lia.webp',role:'PESQUISA DE CAMPO'},
+  'Caio':{src:'assets/story72/caio.webp',role:'ANÁLISE DE SINAIS'},
+  'Giovanni':{src:null,role:'EQUIPE ROCKET'},
+  'Mewtwo':{src:null,role:'ORIGEM DO CHAMADO'}
+ };
+ const p=map[speaker];if(!p)return '';
+ const fallback=speaker==='Mewtwo'?fixedStoryMon106(150,'left'):speaker==='Giovanni'?leaderArt57('Giovanni','R'):icon65('profile',58);
+ const visual=speaker==='Professor Carvalho'?'<div class="carvalho-crop106"><img src="'+p.src+'" alt="" decoding="async" onerror="this.parentElement.hidden=true"></div>':p.src?'<img src="'+p.src+'" alt="" decoding="async" onerror="this.hidden=true">':'';
+ return '<aside class="story-portrait106 '+(speaker==='Mewtwo'?'psychic106':speaker==='Professor Carvalho'?'professor106':'')+'" aria-label="'+esc(speaker)+'"><div class="portrait-art106"><span class="portrait-fallback106" aria-hidden="true">'+fallback+'</span>'+visual+'</div><div class="portrait-id106"><small>'+esc(p.role)+'</small><strong>'+esc(speaker)+'</strong></div></aside>';
+}
 function broadcast97(phase){
  if(phase==='cut')return '<div class="tv97 cut97"><div class="tv-noise97"></div><div class="tv-caption97">TRANSMISSÃO INTERROMPIDA</div></div>';
  if(!['tv','halt','flight'].includes(phase))return '';
- return '<div class="tv97 '+phase+'97"><div class="tv-banner97"><span>FINAL MUNDIAL</span><b>● AO VIVO</b></div><div class="tv-stage97"><div class="tv-mon97 left97">'+spr({n:6,shiny:false},2)+'</div><div class="tv-mon97 right97">'+spr({n:9,shiny:false},2)+'</div></div><div class="tv-lower97">'+(phase==='flight'?'OS POKÉMON DEIXAM A ARENA':phase==='halt'?'COMANDOS NÃO RESPONDIDOS':'A ÚLTIMA RODADA')+'</div></div>';
+ const outward=phase==='flight',picture='';
+ return '<div class="tv97 '+phase+'97"><div class="tv-banner97"><span>FINAL MUNDIAL</span><b>● AO VIVO</b></div><div class="tv-stage97"><div class="tv-mon97 left97" aria-label="Charizard">'+fixedStoryMon106(6,outward?'left':'right')+'</div><div class="tv-mon97 right97" aria-label="Blastoise">'+fixedStoryMon106(9,outward?'right':'left')+'</div>'+picture+'</div><div class="tv-lower97">'+(outward?'OS POKÉMON DEIXAM A ARENA':phase==='halt'?'COMANDOS NÃO RESPONDIDOS':'A ÚLTIMA RODADA')+'</div></div>';
 }
 function showStory97(){
  const c=chapter97(opened97);if(!c||!c.open(state))return;
  const beats=beats97(c),i=Math.max(0,Math.min(beat97,beats.length-1)),[speaker,copy,phase]=beats[i],last=i===beats.length-1;
- const image=phase==='lab'?'assets/scenery/ecos64_laboratorio.webp':c.art;
- const visual=broadcast97(phase)||(phase==='departure'||phase==='return'||phase==='choice'?'<div class="companion97 '+phase+'97">'+(starterMon97()?spr(starterMon97(),2):icon65('favorite',70))+'</div>':'');
- showModal('<section class="cinema97" aria-label="'+esc(c.title)+'"><header><div><span class="eyebrow">TEMPORADA 01 · O CHAMADO DO SILÊNCIO</span><h2>'+esc(c.title)+'</h2></div><button class="mini" data-act="story97Skip" aria-label="Pular ou fechar cena">'+icon65('close',25)+'</button></header><div class="cinema-art97" style="--scene97:url(\''+image+'\')">'+visual+'<span class="cinema-sub97">'+esc(c.subtitle)+'</span></div><div class="cinema-text97"><span class="eyebrow">'+esc(speaker)+'</span><p>'+esc(copy)+'</p></div><footer><button class="mini" data-act="story97Prev" '+(!i?'disabled':'')+'>Anterior</button><span class="cinema-progress97" aria-label="'+(i+1)+' de '+beats.length+'">'+beats.map((_,j)=>'<i class="'+(j<=i?'lit97':'')+'"></i>').join('')+' <small>'+(i+1)+'/'+beats.length+'</small></span><button class="primary" data-act="'+(last?'story97Finish':'story97Next')+'">'+(last?'Concluir':'Continuar')+' '+icon65(last?'check':'play',20)+'</button></footer></section>');
+ const isLab=phase==='lab'||c.id==='lab',image=isLab?'assets/scenery/ecos64_laboratorio.webp':c.art;
+ const companionPhase=['departure','return','choice'].includes(phase)||c.id==='separation'&&['halt','quiet'].includes(phase);
+ const visual=c.id==='prologue'&&broadcast97(phase)|| (companionPhase?'<div class="companion97 '+phase+'97">'+(starterMon97()?spr(starterMon97(),2):icon65('favorite',70))+'</div>':'');
+ const portrait=portrait106(speaker,isLab?'lab':c.id);
+ showModal('<section class="cinema97 story106" aria-label="'+esc(c.title)+'"><header><div><span class="eyebrow">TEMPORADA 01 · O CHAMADO DO SILÊNCIO</span><h2>'+esc(c.title)+'</h2></div><button class="mini" data-act="story97Skip" aria-label="Pular ou fechar cena">'+icon65('close',25)+'</button></header><div class="cinema-art97 '+(portrait?'has-portrait106':'')+'" style="--scene97:url(\''+image+'\')">'+visual+portrait+'<span class="cinema-sub97">'+esc(c.subtitle)+'</span></div><div class="cinema-text97" aria-live="polite"><span class="eyebrow">'+esc(speaker)+'</span><p>'+esc(copy)+'</p></div><footer><button class="mini" data-act="story97Prev" '+(!i?'disabled':'')+'>Anterior</button><span class="cinema-progress97" aria-label="'+(i+1)+' de '+beats.length+'">'+beats.map((_,j)=>'<i class="'+(j<=i?'lit97':'')+'"></i>').join('')+' <small>'+(i+1)+'/'+beats.length+'</small></span><button class="primary" data-act="'+(last?'story97Finish':'story97Next')+'">'+(last?'Concluir':'Continuar')+' '+icon65(last?'check':'play',20)+'</button></footer></section>');
 }
 function openStory97(id){const c=chapter97(id);if(!c||!c.open(state))return false;opened97=id;beat97=0;showStory97();return true;}
 const closeBefore97=closeModal;closeModal=function(){const old=opened97;opened97=null;beat97=0;const out=closeBefore97();if(old==='prologue'&&!state.team.length){initStory97().introDone=true;starter();}return out;};
@@ -149,7 +170,7 @@ starter=function(){
  const x=initStory97();if(opened97)return;
  if(x.mode==='undecided'){showModal('<section class="starter97"><div class="starter-hero97"><span class="eyebrow">POKÉMON LAÇOS · TEMPORADA 01</span><h1>O Chamado do Silêncio</h1><p>Escolha como viver sua primeira jornada.</p></div><div class="starter-modes97"><button data-act="storyMode97" data-id="cinematic">'+icon65('adventure',45)+'<strong>Campanha cinematográfica</strong><small>Cenas narrativas e a ausência temporária do inicial. Seu companheiro fica protegido e poderá voltar.</small></button><button data-act="storyMode97" data-id="journal">'+icon65('quests',45)+'<strong>Jornada livre</strong><small>Combate automático e Caderno de Ecos, sem retirar Pokémon da equipe.</small></button></div></section>');return;}
  if(x.mode==='cinematic'&&!x.introDone){openStory97('prologue');return;}
- showModal('<section class="starter97"><div class="starter-hero97 lab97"><span class="eyebrow">LABORATÓRIO · PROFESSOR CARVALHO</span><h1>Seu primeiro laço</h1><p>Escolha um companheiro. A verdadeira aventura começa agora.</p></div><div class="starter-grid97">'+START.map(n=>'<button class="itemcard" data-act="starter" data-n="'+n+'">'+spr({n,shiny:false},1.6)+'<h3>'+esc(DB[n].name)+'</h3><small>'+esc(type({n}))+' · Nv. 5</small></button>').join('')+'</div><div class="starter-footer97"><button class="mini" data-act="story97Open" data-id="prologue">Ver prólogo</button><button class="mini" data-act="storyMode97" data-id="undecided">Alterar modo</button></div></section>');
+ showModal('<section class="starter97"><div class="starter-hero97 lab97 has-portrait106">'+portrait106('Professor Carvalho','lab')+'<span class="eyebrow">LABORATÓRIO · PROFESSOR CARVALHO</span><h1>Seu primeiro laço</h1><p>Escolha um companheiro. A verdadeira aventura começa agora.</p></div><div class="starter-grid97">'+START.map(n=>'<button class="itemcard" data-act="starter" data-n="'+n+'">'+spr({n,shiny:false},1.6)+'<h3>'+esc(DB[n].name)+'</h3><small>'+esc(type({n}))+' · Nv. 5</small></button>').join('')+'</div><div class="starter-footer97"><button class="mini" data-act="story97Open" data-id="prologue">Ver prólogo</button><button class="mini" data-act="storyMode97" data-id="undecided">Alterar modo</button></div></section>');
 };
 function finalReady97(){
  const x=initStory97();return league97()&&!x.finalWon&&!x.absent&&safeBoundary97()&&state.team.some(p=>p.hp>0)&&!(typeof investigation91==='function'&&investigation91());
@@ -219,7 +240,7 @@ function protection97(){
 function storyTeaser97(c,i){
  const x=initStory97(),open=c.open(state),read=x.read.includes(c.id);
  const icon=icon65(open?(read?'check':'quests'):'lock',21);
- const body=open?'<span class="episode-art97" style="--episode97:url(\''+c.art+'\')"></span>':'<span class="episode-locked97">'+icon65('lock',37)+'</span>';
+ const body=open?'<span class="episode-art97" style="--episode97:url(\''+c.art+'\')">'+''+'</span>':'<span class="episode-locked97">'+icon65('lock',37)+'</span>';
  return '<button class="episode97 '+(open?(read?'read97':'new97'):'locked97')+'" data-act="story97Open" data-id="'+c.id+'" '+(!open?'disabled':'')+' aria-label="'+esc(open?c.title:'Capítulo '+String(i+1).padStart(2,'0')+' · requisito: '+c.req)+'">'+body+'<div class="episode-copy97"><span class="eyebrow">'+String(i+1).padStart(2,'0')+' · '+(open?(read?'LIDA':'DISPONÍVEL'):'BLOQUEADO')+'</span><strong>'+esc(open?c.title:'Capítulo '+String(i+1).padStart(2,'0'))+'</strong><small>'+esc(open?c.subtitle:c.req)+'</small></div>'+icon+'</button>';
 }
 function finalePanel97(){

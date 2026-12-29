@@ -1,0 +1,18 @@
+/* Individual lifetime record; true numbers displayed without a false denominator. */
+.mon-history108{display:grid;gap:10px;padding:13px;border:1px solid var(--border66,#63768a);border-radius:13px;background:linear-gradient(145deg,var(--panel2-66,#25364d),var(--dark66,#101a2b))}
+.stat-sheet73 .mon-history108>header{display:block;padding:0;border:0;background:none}
+.mon-history108>header h3{font:700 20px/1.2 Georgia,serif;color:var(--ink66,#f1e4cb);margin:4px 0}
+.mon-history-grid108{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mon-history-grid108 article{display:flex;flex-direction:column;gap:5px;padding:11px;min-width:0;border:1px solid var(--border66,#63768a);border-radius:10px;background:var(--panel66,#1b2940)}
+.mon-history-grid108 article>div:first-child{display:flex;align-items:center;gap:7px}
+.mon-history-grid108 article>div:first-child .icon65{flex:none}
+.mon-history-grid108 small{font-size:9px;color:var(--accent66,#c9b18b);font-weight:800;letter-spacing:.06em}
+.mon-history-grid108 strong{font:700 clamp(17px,2.4vw,28px)/1.15 Georgia,serif;color:#f5dcac;overflow-wrap:anywhere;word-break:break-word}
+.mon-history-grid108 b{font-size:12px;color:var(--ink66,#f1e4cb);overflow-wrap:anywhere}
+.mon-history-grid108 p{margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--muted66,#c6d3e2)}
+.history-origin-tag108{align-self:flex-start;padding:3px 6px;border-radius:6px;border:1px solid #d0b57b55;background:#ddc18b12;color:#ebd2a5;font-size:10px}
+.history-bonus108{height:6px;border-radius:90px;background:#0a142680;overflow:hidden;margin:3px 0}
+.history-bonus108 i{display:block;height:100%;border-radius:90px;background:linear-gradient(90deg,#5ab4a5,#b6ecb0)}
+.bond47 b,.creche103-bond b{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.bond47{grid-template-columns:auto minmax(30px,1fr) minmax(0,auto)!important}.bond47 b{text-align:right;max-width:100%}
+@media(max-width:610px){.mon-history-grid108{grid-template-columns:1fr}.mon-history-grid108 article{padding:10px}.mon-history-grid108 strong{font-size:23px}}

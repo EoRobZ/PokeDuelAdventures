@@ -90,7 +90,7 @@ action=function(el){
   if(ivSession81(t))return claimIVTraining81();
   const p=state.box.find(q=>q.uid===t?.uid);
   if(!safeTraining81(p,true)||remainingTraining81(t))return;
-  const mode=TRAIN37[t.mode37]||TRAIN37.basic;state.training=null;gain(p,mode.xp);p.bond=Math.min(255,p.bond+mode.bond);state.progress37.trainingCount++;notify('Treinamento concluído!');return commitTraining81();
+  const mode=TRAIN37[t.mode37]||TRAIN37.basic;state.training=null;gain(p,mode.xp);addBond108(p,mode.bond);state.progress37.trainingCount++;notify('Treinamento concluído!');return commitTraining81();
  }
  return trainingActionBase81(el);
 };

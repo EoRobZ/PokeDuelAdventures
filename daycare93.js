@@ -31,7 +31,7 @@ geneticEgg27=function(a,b,n,now){
  // Keep rare shiny premium when possible, but never discard actual inherited loci.
  if(shiny)for(let i=0;i<255&&best.total<140;i++){const candidate=rollEggIV93(a,b);if(candidate.total>best.total)best=candidate;}
  const parents=[a,b].map(p=>({uid:p.uid,n:p.n,shiny:!!p.shiny,ivs:{...p.ivs}}));
- return {n,shiny,bond:Math.min(25,Math.floor((a.bond+b.bond)/20)),start:now,end:now+(typeof projectNurseryTime104==='function'?projectNurseryTime104(NURSERY_BREED_MS):NURSERY_BREED_MS),ivs:best.ivs,evs:evsFor73({}),genetic27:true,nature27:Math.random()<.5?choice([a,b]).nature27:choice(Object.keys(NATURES27)),lineage93:{parents,inherited:best.inherited,birthIVs:{...best.ivs}}};
+ return {n,shiny,bond:eggBond108(a,b),start:now,end:now+(typeof projectNurseryTime104==='function'?projectNurseryTime104(NURSERY_BREED_MS):NURSERY_BREED_MS),ivs:best.ivs,evs:evsFor73({}),genetic27:true,nature27:Math.random()<.5?choice([a,b]).nature27:choice(Object.keys(NATURES27)),lineage93:{parents,inherited:best.inherited,birthIVs:{...best.ivs}}};
 };
 function isReservedAuto93(p){
  return !p||state.team.some(q=>q.uid===p.uid)||nurseryHas(p.uid)||state.training?.uid===p.uid||state.progress37?.trade?.includes(p.uid)||state.locked24?.includes(p.uid)||state.favorites?.includes(p.uid)||!!p.held27||!!p.shiny||NURSERY_BANNED.has(p.n)||state.tactics39?.presets?.some(group=>group.includes(p.uid));
@@ -73,8 +73,8 @@ function autoCare93(){
  if(!bootComplete77||document.hidden||busy||!state.team.length||!state.daycare93?.autoCare)return 0;
  const now=Date.now(),d=state.nursery,reserve=careReserve93();let count=0;
  for(const q of d.pairs){
-  for(const uid of q.parents){const p=nurseryMon(uid);if(!p||p.bond>=255||now-(d.fed[uid]||0)<60000||state.money-75<reserve)continue;
-   state.money-=75;p.bond=Math.min(255,p.bond+5);d.fed[uid]=now;count++;
+  for(const uid of q.parents){const p=nurseryMon(uid);if(!p||now-(d.fed[uid]||0)<60000||state.money-75<reserve)continue;
+   state.money-=75;addBond108(p,5);d.fed[uid]=now;count++;
   }
  }
  if(count){ensureProfile();state.profile.metrics.nurseryMeals+=count;addLog('Creche: '+count+' cuidado(s) automático(s) · ₽ '+(75*count)+'.');save();if(tab==='daycare')render();}
@@ -105,7 +105,7 @@ function daycareAssist93(){
   const pair=bestNurseryPair93(i);if(q.parents.length===2||q.job)return '<div class="daycare-suggestion93"><b>Jardim '+(i+1)+'</b><small>Já possui um par ou reprodução ativa.</small></div>';
   if(!pair)return '<div class="daycare-suggestion93"><b>Jardim '+(i+1)+'</b><small>Não há par compatível livre no PC.</small></div>';
   return '<div class="daycare-suggestion93"><b>Jardim '+(i+1)+' · melhor par disponível</b><div class="suggested-parents93">'+pair.parents.map(p=>'<div>'+spr(p,.9)+'<b>'+esc(DB[p.n].name)+'</b><small>IV '+ivPercent13(p)+'%</small></div>').join('<span>+</span>')+'</div><small>Filhote possível: '+esc(DB[pair.n].name)+'</small><button data-act="daycareHost93" data-id="'+i+'" data-pair="'+esc(pair.parents.filter(p=>!q.parents.includes(p.uid)).map(p=>p.uid).join(','))+'">Hospedar par sugerido</button></div>';
- }).join('')+'</div><div class="daycare-care93"><div><b>Cuidado automático</b><small>Opcional: +5 amizade por ₽ 75, no máximo uma vez por minuto por residente. Apenas enquanto o jogo estiver aberto. Respeita também a reserva de reposição de Pokébolas.</small></div><label>Saldo a preservar <input id="daycareReserve93" type="number" min="500" max="100000" step="100" value="'+state.daycare93.reserve+'"></label><button data-act="daycareCare93" class="'+(auto?'primary':'')+'" aria-pressed="'+auto+'">'+(auto?'Ativado':'Desativado')+'</button></div><p class="daycare-care-note93">Reserva efetiva: ₽ '+fmt(careReserve93())+'. Ovos e incubação continuam com os controles manuais habituais.</p></section>';
+ }).join('')+'</div><div class="daycare-care93"><div><b>Cuidado automático</b><small>Opcional: +5 Laços por ₽ 75, no máximo uma vez por minuto por residente, inclusive após o bônus máximo. Apenas enquanto o jogo estiver aberto. Desative quando quiser; a reserva de reposição continua protegida.</small></div><label>Saldo a preservar <input id="daycareReserve93" type="number" min="500" max="100000" step="100" value="'+state.daycare93.reserve+'"></label><button data-act="daycareCare93" class="'+(auto?'primary':'')+'" aria-pressed="'+auto+'">'+(auto?'Ativado':'Desativado')+'</button></div><p class="daycare-care-note93">Reserva efetiva: ₽ '+fmt(careReserve93())+'. Ovos e incubação continuam com os controles manuais habituais.</p></section>';
 }
 let selectedLineage93='';
 function daycareGenetics93(){

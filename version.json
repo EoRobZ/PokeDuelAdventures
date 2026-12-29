@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.5",
+  "version": "1.0.8",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Travessia da Liga: checkpoints, recuperação tática, cura proporcional e curva EXP",
+  "focus": "Gerações e Lealdade: qualidade genética de ovos, origem do treinador, EXP acumulada e Laços vitalícios; correção da automação pós-Liga",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -130,7 +130,10 @@
     "1.0.1",
     "1.0.2",
     "1.0.3",
-    "1.0.4"
+    "1.0.4",
+    "1.0.5",
+    "1.0.6",
+    "1.0.7"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -178,7 +181,7 @@
   "daycare93": "Treino IV concluído opcionalmente automático; recibo; sugestão de pares protegidos, cuidado e linhagem de três IVs herdados; chance Shiny 1/512 a 1/128",
   "quests94": "96 missões permanentes, 105 conquistas e emblemas, celebrações sem pausa; resgatar tudo idempotente",
   "ai95": "IA itens reais e inventário NPC finito, turno consumido, limites configuráveis, cura e feedback",
-  "style96": "25 cosméticos adicionais desde 0.96, dezesseis molduras, retratos e cenários; Campus dos Patronos por nove projetos.",
+  "style96": "30 cosméticos adicionais desde 0.96, incluindo 17 molduras, retratos e cenários; quatro cenários em levantamento de habitats e relíquia Cartógrafo dos Ecos.",
   "story97": "Onze capítulos, cena TV, modo cinematográfico optante, escrow inicial, retorno enfileirado, diário seguro para saves antigos, confronto em quatro fases após Liga e epílogo",
   "saveProtection99": "Checkpoint local, cópia anterior a importação ou reinício, preservação de arquivo inválido e gravação em estados válidos.",
   "finale99": "Quatro fases contínuas, sem captura, com arena original e checkpoint entre adversários; confronto antigo preservado.",
@@ -199,5 +202,12 @@
   "balance105": "Derrotas comuns na etapa atual, líderes da Liga retornam ao trecho final de 75%; postos a cada 5–6 etapas e cura de campo após treinador (limitada ao evento). Trilha da Liga escalonada e ajustes pequenos em reintentos, sem rebaixar Pokémon.",
   "xp105": "EXP não linear, redução de ganho de oponentes fracos, cap 95–99 até campeão; migração relativa idempotente dos níveis existentes.",
   "healing105": "Poção 25 ou 10% dos PV máximos, Super Poção 60 ou 30%, Hiper Poção 120 ou 45%, Cura Total exclusiva de status, IA estoque finito, compra automática entre combates respeitando reservas e tarifas.",
-  "guide105": "14 guias internos com busca, laboratório de projeção dos atributos individuais e CP em cópia sem mutação, links de pesquisa, tipo, creche, treinamento e projetos."
+  "guide105": "15 guias internos com busca, laboratório de projeção de atributos e CP em cópia sem mutação, links de pesquisa, tipos, creche, treinamento, projetos e expedições.",
+  "story106": "Transmissão mundial corrigida usando arena anterior e sprites frente a frente; cena de separação própria; retrato Carvalho reutilizado da arte existente, Lia/Caio, Giovanni sprite local/fallback e Mewtwo sprite; transições e navegação sem alterar narrativa.",
+  "pacing106": "Novas jornadas principais com 48–94 etapas de ginásio e 72–96 da Liga, trechos reais, descanso garantido e EXP de rota de ginásio moderada; save/rota em andamento preservados e vitória para líder retorna ao trecho final.",
+  "expeditions106": "Safari, Caverna Âmbar, Usina e Arquipélago: habitats com requisitos, visitas finitas de 10–16 encontros, batalha/captura real, objetivos únicos, checkpoint e retorno. Quatro paisagens e moldura secreta sem efeito de combate. Conexões para Pokédex/pesquisa, quatro cenários de retrato e moldura Cartógrafo dos Ecos por oito objetivos.",
+  "beginner107": "Primeira insígnia: encontros mais acessíveis e ajuda de campo decrescente, movimentos dos oponentes limitados no percurso, XP inicial reforçada, recomendações táticas. A partir de Brock, níveis de rota crescem por trecho e XP de rota é moderada. Líderes e Liga não foram enfraquecidos.",
+  "eggs108": "Comum 85%, raro 13%, excepcional 2%, IVs sorteados 0–31/12–31/22–31, três loci herdados. Shiny multiplicador 1/1.5/2, limitado a 1/64; ovos antigos intactos; espécie depende dos pais.",
+  "bonds108": "Laços e EXP vitalícios em inteiro seguro, bônus de EXP permanece limitado a 10%; origem do treinador em inicial, captura e hatch; migração histórica conservadora.",
+  "postgame108": "Exploração automática interminável após Liga 5/5, migração de campeão parado, recompensa fixa única; fila do confronto narrativo no limite seguro de um encontro."
 }

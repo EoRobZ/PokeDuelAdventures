@@ -1,67 +1,73 @@
-POKÉMON LAÇOS — ALPHA 1.0.5: TRAVESSIA DA LIGA
-Atualização cumulativa: contém todo o código das versões anteriores e as artes
-alteradas. Não é necessário instalar os patches anteriores individualmente.
+POKÉMON LAÇOS — ALPHA 1.0.6: HORIZONTES DO VALE
+Atualização cumulativa com as melhorias anteriores, expedições opcionais,
+travessias mais extensas, arte e correções nas cenas da história.
 
-INSTALAR
-Feche o jogo, exporte o JSON de progresso e faça uma cópia da pasta atual.
-Extraia o ZIP por cima da instalação, substitua os arquivos e abra index.html na
-mesma pasta/origem. Ctrl+F5. Preserve seus sprites animados e arquivos locais.
-O ZIP completo é alternativa; não é necessário instalar os dois.
-O save privado utilizado nos testes não está incluído.
+INSTALAÇÃO
+Feche o jogo, exporte seu progresso JSON e faça uma cópia da pasta atual.
+Extraia o ZIP cumulativo inteiro por cima da pasta existente, aceite substituir
+os arquivos e abra index.html na mesma origem; Ctrl+F5. Preserve sua biblioteca
+local de sprites animados e arquivos de assets. Você não precisa instalar
+atualizações anteriores nem baixar os dois pacotes. O save pessoal utilizado
+nos testes não está incluído.
 
-RECUPERAÇÃO E CAMINHO DA LIGA
-- Derrota comum: mantém exatamente as etapas concluídas e tenta novamente a etapa
-  atual depois da cura. Após duas derrotas na mesma etapa, a patrulha ajusta
-  discretamente nível (até 4 níveis abaixo) e tamanho do time. Não afeta líderes.
-- Postos de apoio planejados aproximadamente a cada 5 etapas da Liga e 6 das demais
-  rotas. Os postos recuperam 45% dos PV máximos dos vivos, reanimam desmaiados com
-  30% e removem condições. Os nós concluídos e o combate atual do save não mudam.
-- Após vencer um treinador: recuperação de 40% dos PV máximos dos vivos e
-  reanimação a 25%, com remoção de status. Após derrotar time de cinco ou mais,
-  recuperação completa. Não há cura gratuita entre adversários do mesmo duelo.
-- A preparação automática antes do líder (ligada por padrão, pode ser desativada
-  no planejamento da equipe) usa Centro Pokémon para equipe ferida.
-- Derrota ao líder do ginásio reinicia o percurso desse ginásio; derrota ao líder
-  da Liga retorna ao trecho final (75% da rota). Insígnias e membros anteriores
-  da Liga conquistados não são apagados.
-- Treinadores comuns da Liga usam times de 3–4, ou 4–5 no trecho final. Os líderes
-  mantêm suas equipes. Preparação de Lorelei começa em Nv.79–84; Bruno Nv.82–87,
-  crescendo até Nv.91–96 para o Rival. Chefes intermediários são mais fortes.
-- Painel de apoio indica próxima recuperação, etapas preservadas e reintentos.
+EXPEDIÇÕES — NOVA ABA
+Quatro habitats opcionais com artes próprias, requisitos e objetivos exclusivos:
+• Safari da Aurora — 2 insígnias e 8 espécies registradas. 10 encontros/visita.
+  Levantamento: concluir visita e observar 4 espécies; registro: capturar 2
+  espécies diferentes no Safari.
+• Caverna Âmbar — 3 insígnias e 14 espécies registradas. 12 encontros/visita.
+  Levantamento: 4 observações distintas e conclusão; registro: 3 capturas distintas.
+• Usina dos Ecos — 4 insígnias e 20 espécies registradas. 14 encontros/visita.
+  Levantamento: 5 observações distintas e conclusão; registro: 3 capturas distintas.
+• Arquipélago das Brumas — 6 insígnias e 28 espécies registradas. 16 encontros/visita.
+  Levantamento: 5 observações distintas e conclusão; registro: 4 capturas distintas.
 
-CURA PROPORCIONAL E INTELIGENTE
-- Poção: 25 PV ou 10% dos PV máximos (o maior); Super: 60 PV ou 30%;
-  Hiper: 120 PV ou 45%. Não excedem o PV máximo.
-- Cura Total é tratamento de condições de status, NÃO recupera PV.
-- IA considera risco, dano previsto, eficiência e estoque; usar item consome ação.
-  Não usa item quando o ataque garante um resultado melhor. NPC tem estoque
-  finito, sem reabastecimento quando troca Pokémon dentro da batalha.
-- Configurações > Suprimentos automáticos: reposição configurável, ativada por
-  padrão, somente entre lutas; prioriza captura, respeita reservas da creche e
-  reposição, registra o débito no extrato e aplica desconto da Oficina.
-- Produtos disponíveis no Mercado, com novos ícones e preços explicados.
+Escolha um destino; termina o combate corrente antes de partir. O percurso
+principal, nós concluídos, insígnias e vitórias da rota ficam guardados.
+Encontros, capturas, desgaste, cura, XP, gasto e reposição são reais. As condições
+dia/noite/chuva alteram a fauna disponível. Nem todas as espécies são absolutamente
+exclusivas de um habitat: alguns encontros são raros ou não aparecem nas listas
+comuns de rotas; outras fontes de captura/evolução também podem existir.
+Conclua a visita ou solicite retorno seguro. A campanha retoma a partir do
+checkpoint, nunca se sobrepõe a investigações Shiny, Torre, Revanches ou final
+narrativo. Vitória/derrota/fuga/captura e save/reload não duplicam a progressão.
+Não é exploração com personagem caminhando: os combates seguem automáticos.
 
-PROGRESSÃO E EXP
-- Necessidade deixa de ser linear: cresce com nível e acelera em níveis altos.
-  Oponentes muito abaixo do seu nível fornecem menos XP e a reserva atrasada
-  recebe apoio moderado. O limite da Liga é 95 a 99; 100 após o Campeão.
-- Níveis, IVs, EVs, espécie, itens, amizade e progresso dos saves antigos são
-  mantidos. Barra parcial de EXP migra proporcionalmente uma única vez.
-- Esta é a primeira recalibração da velocidade de crescimento; a duração
-  desejada da temporada será refinada em nova rodada com capítulos próprios e
-  objetivos alternativos, não apenas mais derrotas ou esperas.
+OBJETIVOS E COLEÇÃO
+Cada área tem diário próprio de avistamentos, espécies capturadas e visitas.
+Prêmios de levantamento e registro são únicos. Quatro cenários de retrato
+liberados pelo levantamento de cada habitat. Uma moldura relíquia secreta
+recompensa os oito objetivos de exploração. Cosméticos não afetam combate.
+O mapa/progresso mostra um atalho para as expedições. As fichas da Pokédex e
+Pesquisa de Campo indicam habitats opcionais relacionados à espécie e seus
+requisitos reais. Agora há 15 guias internos, incluindo Expedições.
 
-GUIAS E LABORATÓRIO
-- Nova aba Guias: 14 temas com busca e links reais para as atividades. Jornada,
-  XP, tipos, golpes, genética, captura, cura, creche, treino, missões, raridades,
-  economia, endgame e backup.
-- Nova aba Laboratório: escolha qualquer Pokémon da equipe/PC, simule nível e
-  um IV, compare os seis atributos e CP, sem alterar estado algum. Não prevê
-  evolução de espécie, clima ou status. Centraliza Pesquisa de Campo, Atlas,
-  Sinergia, Treinamento, Creche e Projetos.
+RITMO DA CAMPANHA
+Novos capítulos: 48–94 etapas de ginásio; 72–96 na Liga; trechos de exploração,
+preparação e ascensão, mais eventos, descanso a cada 5–6 etapas, raros/chefes.
+A EXP da rota de novos capítulos de ginásio é moderada, sem perder níveis já
+obtidos; o líder vencendo retorna ao trecho final, derrota comum preserva nós.
+Percursos já ativos mantêm seus nós, tamanho, etapa e regra de checkpoint
+histórica; este conteúdo entra quando a próxima rota é gerada.
+A intenção é prolongar o desafio com conteúdo e escolhas, não impor bloqueios
+por relógio. Ainda precisamos aferir a duração em jogadas reais, não prometer
+dois dias até a terceira insígnia.
+
+CENAS NARRATIVAS
+O prólogo mostra Charizard e Blastoise voltados um para o outro, depois saindo
+em direções opostas. A separação do companheiro não repete a transmissão mundial.
+Carvalho agora usa a arte de apresentação existente do projeto, enquadrada
+como retrato; Lia e Caio preservam seus retratos. Giovanni usa sprite de treinador
+local quando disponível, com emblema alternativo; Mewtwo usa o sprite existente.
+A abertura usa a arena ilustrada anterior e sprites de batalha animados pela
+cena. Não foram gerados novos retratos personalizados de todos os personagens
+nesta rodada. Layout cinematográfico, transições suaves, redução de movimento,
+rolagem em telas estreitas e fallback em falta de asset. História e save
+permanecem intactos, inclusive modo livre e companheiro temporariamente ausente.
 
 VALIDAÇÃO
-Ver VALIDACAO_1.0.5.txt e BALANCEAMENTO_1.0.5.md para metodologia e resultados
-de simulações com motor real, RNG controlado e DOM/cronômetros simulados.
-Não houve teste visual em navegador real neste ambiente; recomendamos conferir
-as novas telas e a experiência com sua instalação.
+Suítes automatizadas de regressão, testes reais dos scripts do jogo com DOM e
+cronômetros simulados, teste da cópia do progresso e dos ZIPs extraídos.
+Veja VALIDACAO_1.0.6.txt. Ilustrações e emblemas foram conferidos separadamente.
+O executável Chromium não está disponível neste ambiente; conferir visual e
+performance na instalação do jogador continua recomendado.

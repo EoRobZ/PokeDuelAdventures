@@ -1,0 +1,47 @@
+POKÉMON LAÇOS — ALPHA 1.0.8: GERAÇÕES E LEALDADE
+Atualização cumulativa desde 0.65.0, incluindo Primeiro Laço (1.0.7).
+Feche o jogo, exporte seu progresso e faça backup da pasta. Extraia este
+ZIP inteiro por cima da instalação atual; aceite substituir e preserve
+a biblioteca de sprites animados. Abra index.html na mesma origem;
+Ctrl+F5. Não é necessário reinstalar 1.0.7 ou patches anteriores.
+
+CORREÇÃO PRIORITÁRIA: PÓS-LIGA
+O save do jogador havia concluído as oito insígnias e cinco desafios da Liga.
+A antiga regra encerrava a automação após o título de campeão. Agora o
+pós-jogo inicia automaticamente, renova as 48 etapas ao terminar e pode
+retomar saves de campeões parados. O prêmio fixo de primeira conclusão
+(2.500 moedas + 5 Ultra Balls) é único; ganhos genuínos em cada encontro,
+itens e capturas continuam. Expedições, Tower, investigações, revanches
+e confronto narrativo preservam o percurso principal. O confronto de
+Mewtwo pode ser solicitado para iniciar ao fim do encontro atual.
+
+CRECHE
+Grau de ovo | ocorrência | três IVs sorteados | multiplicador Shiny
+Comum       | 85%        | 0–31                | 1×
+Raro        | 13%        | 12–31               | 1,5×
+Excepcional |  2%        | 22–31               | 2×
+Três IVs distintos continuam herdados dos pais, e a espécie é definida
+pelos pais compatíveis. O grau não concede um lendário nem garante IV
+perfeito ou Shiny. A chance-base Shiny é 1/512, 1/256 ou 1/128 conforme
+a quantidade de pais Shiny. O máximo é 1/64. Grau e genética são
+persistentes desde a reprodução e não mudam em recarga ou incubação.
+Ovos anteriores preservam seus dados e não recebem grau retroativo.
+Três artes distintas, cartões de probabilidades, estimativa por par,
+identificação na incubadora, linhagem, celebração e ficha.
+
+HISTÓRICO INDIVIDUAL
+- Cada novo inicial, captura e eclosão guarda ID e nome do treinador
+  original no momento de aquisição. Identidade declarada em importações
+  é preservada, não autenticada como serviço online.
+- Laços sem teto de gameplay (limite técnico de inteiro seguro).
+  +5% EXP aos 150, +10% aos 230; 255 continua marco de conquista.
+  Nenhum aumento adicional de dano, CP ou atributos por Laços acumulados.
+- EXP vitalícia contabiliza ganhos reais a partir desta atualização,
+  inclusive no nível máximo. Não é XP armazenada para pular níveis
+  após nova insígnia. Antigos históricos desconhecidos não são inventados.
+- Comparação, ficha, equipe e creche refletem os valores de histórico.
+  Cuidados automáticos seguem reserva e opção do jogador.
+
+O save usado em teste é uma cópia; não está incluído. Não apague o
+progresso do navegador. Se o jogo já estiver no pós-Liga, só atualizar
+e recarregar: ele deve retomar automaticamente.

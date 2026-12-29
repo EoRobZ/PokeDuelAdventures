@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 440" preserveAspectRatio="none"><defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#674128"/><stop offset=".18" stop-color="#fff0b8"/><stop offset=".35" stop-color="#ba8240"/><stop offset=".54" stop-color="#74482b"/><stop offset=".77" stop-color="#f8db8f"/><stop offset="1" stop-color="#b78740"/></linearGradient>
+<linearGradient id="teal" x2="1" y2="1"><stop stop-color="#bdeade"/><stop offset=".35" stop-color="#4d9f96"/><stop offset="1" stop-color="#164b58"/></linearGradient>
+<linearGradient id="amber" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".45" stop-color="#d9923b"/><stop offset="1" stop-color="#834826"/></linearGradient>
+<linearGradient id="violet" x2="1" y2="1"><stop stop-color="#f4dbff"/><stop offset=".45" stop-color="#a777d1"/><stop offset="1" stop-color="#514076"/></linearGradient>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#d7f9ff"/><stop offset=".45" stop-color="#68b8de"/><stop offset="1" stop-color="#24547d"/></linearGradient>
+<g id="corner"><path d="M4 78V22Q4 4 22 4H78L56 20H30Q20 20 20 32v24Z" fill="url(#metal)" stroke="#442d25" stroke-width="3"/><path d="M10 60V26Q10 10 27 10h33L49 16H29Q16 16 16 29v20Z" fill="#fff2bf"/><path d="M5 35Q25 46 42 22 39 42 22 52l1 14-13-11Z" fill="url(#teal)" stroke="#dcb87d" stroke-width="2"/><path d="M22 10q3 18 22 22-15-1-26-11z" fill="#ecf7d7" opacity=".9"/><path d="M22 46l10 11-10 11-10-11Z" fill="url(#amber)" stroke="#ffdeb0" stroke-width="2"/></g>
+<g id="leaf"><path d="M0 0Q19-15 39 0 19 13 0 0Z" fill="url(#teal)" stroke="#dcbc77" stroke-width="1.7"/><path d="M2 0h34" stroke="#b6e5d1" stroke-width="1.2"/></g>
+</defs>
+<rect x="8" y="8" width="344" height="424" rx="25" fill="none" stroke="#311e17" stroke-width="11"/>
+<rect x="13" y="13" width="334" height="414" rx="22" fill="none" stroke="url(#metal)" stroke-width="9"/>
+<rect x="22" y="22" width="316" height="396" rx="19" fill="none" stroke="#73a9aa" stroke-width="3"/>
+<rect x="25" y="25" width="310" height="390" rx="16" fill="none" stroke="#775b37" stroke-width="1.5"/>
+<g transform="translate(0,0)"><use xlink:href="#corner"/></g><g transform="translate(360,0) scale(-1,1)"><use xlink:href="#corner"/></g><g transform="translate(0,440) scale(1,-1)"><use xlink:href="#corner"/></g><g transform="translate(360,440) scale(-1,-1)"><use xlink:href="#corner"/></g>
+<path d="M10 112v216m340-216v216" stroke="url(#metal)" stroke-width="6"/><path d="M8 116q18 19 2 40 21 17 0 39 20 22 0 42 20 17 0 38 18 19-2 44M352 116q-18 19-2 40-21 17 0 39-20 22 0 42-20 17 0 38-18 19 2 44" fill="none" stroke="#f6d995" stroke-width="2.4"/>
+<g transform="translate(6,220)"><path d="M-1-35 12-23 19 0 12 23-1 35-8 0Z" fill="url(#metal)" stroke="#614525" stroke-width="2"/><path d="M4-22 14 0 4 22-3 0Z" fill="url(#violet)" stroke="#eacd9d" stroke-width="1.5"/></g>
+<g transform="translate(354,220) scale(-1,1)"><path d="M-1-35 12-23 19 0 12 23-1 35-8 0Z" fill="url(#metal)" stroke="#614525" stroke-width="2"/><path d="M4-22 14 0 4 22-3 0Z" fill="url(#blue)" stroke="#eacd9d" stroke-width="1.5"/></g>
+<path d="M83 8h52l10 10h70l10-10h52l-13 15h-37l-16 14h-63l-16-14H96Z" fill="url(#metal)" stroke="#3b2a1d" stroke-width="2.5"/>
+<circle cx="180" cy="24" r="28" fill="#163c4a" stroke="url(#metal)" stroke-width="5"/><circle cx="180" cy="24" r="20" fill="none" stroke="#8bc4c5" stroke-width="1.3"/>
+<path d="M180 3 185 17 201 24 185 29 180 45 175 29 159 24 175 18Z" fill="url(#metal)" stroke="#684826" stroke-width="1.4"/><path d="m180 3 5 14-5 7-5-6Z" fill="#fff1b1"/><circle cx="180" cy="24" r="3.3" fill="#376b78" stroke="#fff2bf"/>
+<g transform="translate(115,425) rotate(-12)"><use xlink:href="#leaf"/></g><g transform="translate(245,425) rotate(192)"><use xlink:href="#leaf"/></g><path d="M114 428h132l-15 9H129Z" fill="url(#metal)" stroke="#523522" stroke-width="2.5"/>
+<path d="M144 426l12-12 12 12-12 12Z" fill="url(#amber)" stroke="#ffe4a6" stroke-width="2"/><path d="M171 426l9-15 9 15-9 14Z" fill="url(#teal)" stroke="#ffe4a6" stroke-width="2"/><path d="M192 426l12-12 12 12-12 12Z" fill="url(#blue)" stroke="#ffe4a6" stroke-width="2"/>
+</svg>

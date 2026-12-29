@@ -82,10 +82,17 @@ addBattleNode13=function(node){
  if(!['wild','rare','legend'].includes(node?.event))return addBattleBase85(node);
  if(node.event==='legend')node.event='wild';
  const r=routeForNode13(node),e=initEvents85(state),q=EVENT_QUEST_MAP85.get(e.active),now=Date.now(),chance=questChance85(q,node,state,now),epic=chance>0&&Math.random()<chance;
- const rawN=epic?q.n:choice(node.event==='rare'?rarePool85(r):normalPool85(r));
- const n=epic||typeof naturalStage86!=='function'?rawN:naturalStage86(rawN,r.level[1]);
- const level=epic?Math.min(levelCap(),r.level[1]+4):node.event==='rare'?Math.min(levelCap(),r.level[1]):minWildLevel85(n,rand(r.level[0],r.level[1]),r.level[1]);
- const shiny=Math.random()<shinyChance85(n,r.id,state,now),enemy=make(n,level,shiny);
+ const d=stageDescriptor13(),rookie=typeof beginnerRange107==='function'&&beginnerRange107(r,d),relief=retryOffset105();
+ // Ordinary first-chapter wild encounters honor the same curve and retry relief as trainers.
+ const ramp=rookie||(typeof chapterRange107==='function'&&chapterRange107(r,d));
+ const levels=ramp?[Math.max(1,ramp[0]-relief),Math.max(1,ramp[1]-relief)]:r.level;
+ const pool=node.event==='rare'?rarePool85(r):normalPool85(r);
+ const eligible=rookie&&node.event==='wild'?beginnerPool107(r,pool):pool;
+ const rawN=epic?q.n:choice(eligible);
+ const level=epic?Math.min(levelCap(),r.level[1]+4):node.event==='rare'?Math.min(levelCap(),levels[1]):rand(levels[0],levels[1]);
+ const n=epic||typeof naturalStage86!=='function'?rawN:naturalStage86(rawN,ramp?level:r.level[1]);
+ const encounterLevel=ramp||epic||node.event==='rare'?level:minWildLevel85(n,level,r.level[1]);
+ const shiny=Math.random()<shinyChance85(n,r.id,state,now),enemy=make(n,encounterLevel,shiny);
  const legend=epic&&LEGENDARY_IDS_13.has(n),dragon=epic&&n===149;
  state.route=r.id;
  state.battle={enemy,kind:'wild',turn:0,lastAllyMove:null,lastEnemyMove:null,paused:false,weather:weather(),stages:freshBattleStages12(),journeyNode:true,journeyIndex:state.journey.progress,journeyEvent:legend?'legend':dragon?'rare':node.event,journeyTrainer:false,autoSwitchCount:0};

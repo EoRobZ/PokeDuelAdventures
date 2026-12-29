@@ -91,7 +91,7 @@ endBattle=function(win){
  if(!live.length)return endRouteBase86(win); // One journey victory, one route win, one monetary reward.
  const p=current();
  ensureProfile();state.profile.metrics.knockouts++;
- if(p){const prior=winningEnemy73;try{winningEnemy73=b.enemy;awardTeamXP(p,18+b.enemy.lv*10);}finally{winningEnemy73=prior;}p.bond=Math.min(255,p.bond+2);}
+ if(p){const prior=winningEnemy73;try{winningEnemy73=b.enemy;awardTeamXP(p,18+b.enemy.lv*10);}finally{winningEnemy73=prior;}addBond108(p,2);}
  const next=live.sort((a,c)=>aiMatch75(c.e,p)-aiMatch75(a.e,p))[0];
  aiSendOut75(b,next.i);b.autoSwitchCount=0;b.lastAutoSwitchTurn=-1;b.lastAllyMove=null;r.lastSwitch=b.turn;b.paused=false;busy=false;
  addLog(m.name+' enviou '+DB[b.enemy.n].name+'! ('+(r.defeated.length+1)+'/'+m.team.length+')');

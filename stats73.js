@@ -35,7 +35,7 @@ geneticEgg27=function(a,b,n,now){
   if(!shiny||ivTotal73({ivs})>=140)break;
   if(j===255)ivs=randomIVs73(true);
  }
- return {n,shiny,bond:Math.min(25,Math.floor((a.bond+b.bond)/20)),start:now,end:now+NURSERY_BREED_MS,ivs,evs:evsFor73({}),genetic27:true,nature27:Math.random()<.5?choice([a,b]).nature27:choice(Object.keys(NATURES27))};
+ return {n,shiny,bond:eggBond108(a,b),start:now,end:now+NURSERY_BREED_MS,ivs,evs:evsFor73({}),genetic27:true,nature27:Math.random()<.5?choice([a,b]).nature27:choice(Object.keys(NATURES27))};
 };
 // Initiative uses the permanent SPEED value, plus the same temporary effects.
 // Nature is already included in combatStat73, so no second nature multiplier.
@@ -99,7 +99,7 @@ action=function(el){
   if(start>=0&&end>start)h=h.slice(0,start)+statSheet73(p)+h.slice(end);
  }else if(a==='genetics27'&&h.includes('depth-sheet27')){
   const start=h.indexOf('<h2>'),end=h.indexOf('<label>Item equipado');
-  if(start>=0&&end>start)h=h.slice(0,start)+statSheet73(p)+'<div class="genetics-extras73"><b>'+esc(ABILITY27[p.ability27][0])+'</b><p>'+esc(ABILITY27[p.ability27][1])+'</p><small>Amizade '+p.bond+'/255 · '+(p.gender27==='female'?'Fêmea':p.gender27==='male'?'Macho':'Sem gênero')+' · bônus EXP '+(p.bond>=230?10:p.bond>=150?5:0)+'%</small><p class="muted small">Itens equipados ficam protegidos contra venda.</p></div>'+h.slice(end);
+  if(start>=0&&end>start)h=h.slice(0,start)+statSheet73(p)+'<div class="genetics-extras73"><b>'+esc(ABILITY27[p.ability27][0])+'</b><p>'+esc(ABILITY27[p.ability27][1])+'</p><small>Laços '+bondText108(p)+' · '+(p.gender27==='female'?'Fêmea':p.gender27==='male'?'Macho':'Sem gênero')+' · bônus EXP '+(p.bond>=230?10:p.bond>=150?5:0)+'%</small><p class="muted small">Itens equipados ficam protegidos contra venda.</p></div>'+h.slice(end);
  }
  if(h.includes('stat-sheet73'))m.innerHTML=h.replace(/<div class="card( collection-modal70)?">/,'<div class="card collection-modal70 stats-modal73">');
  return result;

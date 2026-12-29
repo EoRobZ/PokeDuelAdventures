@@ -367,7 +367,7 @@ endBattle=function(win){
     if(!win)leaderRetry105();
     endBattleBase13(win);
     if(win&&(state.campaign.badges!==oldBadges||state.campaign.league!==oldLeague)){
-      state.journey=freshJourney13(state);state.journey.paused=(state.campaign.badges===8&&state.campaign.league>=5)||tab==='team';state.settings.chain=!state.journey.paused;if(tab==='center')tab='adventure';state.route=stageDescriptor13().routes[0]||'victory';addLog(state.journey.paused?'Campeão concluído! A campanha principal foi finalizada.':'Novo desafio liberado. Um novo percurso automático foi preparado.');save();render();schedule();
+      state.journey=freshJourney13(state);state.journey.paused=tab==='team';state.settings.chain=!state.journey.paused;if(tab==='center')tab='adventure';state.route=stageDescriptor13().routes[0]||'victory';addLog(state.journey.paused?'A equipe está em edição segura.':'Novo percurso automático preparado.');save();render();schedule();
     }else if(!win){
       state.settings.chain=true;state.journey.paused=false;
       if(centerVisit){centerVisit.resume=true;tab='center';schedule();}

@@ -1,0 +1,38 @@
+/* Laços — grade taxonomy, independent of Shiny, with illustrated egg icon. */
+.egg108-legend{padding:18px;border:1px solid #73917d80;border-radius:14px;background:linear-gradient(125deg,#1b3939,#14283b 70%);display:grid;gap:14px;box-shadow:inset 0 1px 0 #a9d1b619}
+.egg108-legend header{display:flex;align-items:center;gap:13px}
+.egg108-legend header>div{display:grid;gap:5px}
+.egg108-legend header h2{color:#ffe3b2;font-size:1.2rem}
+.egg108-legend header p,.egg108-note{font-size:.84rem;line-height:1.5;color:#c2d4d0}
+.egg108-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.egg108-tier,.egg108-projections>div{min-width:0;display:grid;gap:8px;border:1px solid var(--egg108-edge);border-radius:10px;background:linear-gradient(145deg,var(--egg108-tint),#122735 68%);}
+.egg108-common{--egg108-edge:#83b995;--egg108-tint:#477b5949;--egg108-accent:#c5eac9}
+.egg108-rare{--egg108-edge:#6aade5;--egg108-tint:#376cbd49;--egg108-accent:#a7dbf9}
+.egg108-exceptional{--egg108-edge:#cd94e9;--egg108-tint:#8a4dbe55;--egg108-accent:#eac1ff}
+.egg108-legacy{--egg108-edge:#84949d;--egg108-tint:#6c829844;--egg108-accent:#d0dce1}
+.egg108-tier{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:12px 9px;text-align:left}
+.egg108-tier h3{color:var(--egg108-accent);font-size:.98rem;overflow-wrap:anywhere}
+.egg108-token{display:grid;place-items:center;border:1px solid var(--egg108-edge);background:radial-gradient(ellipse,var(--egg108-tint),#13293a 70%);border-radius:11px;width:72px;height:82px}
+.egg108-token img{filter:drop-shadow(0 0 6px var(--egg108-edge))}
+.egg108-odds{display:block;margin:3px 0 8px;font-size:.81rem;font-weight:700;color:var(--egg108-accent)}
+.egg108-tier dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:3px 7px;font-size:.72rem;line-height:1.4}
+.egg108-tier dt{color:#b6cece}
+.egg108-tier dd{margin:0;font-weight:700;color:#e5eff0;text-align:right}
+.egg108-badge{display:inline-flex;align-items:center;gap:7px;justify-self:start;justify-content:start;max-width:100%;width:max-content;flex-wrap:wrap;padding:5px 11px;border:1px solid var(--egg108-edge);border-radius:8px;background:var(--egg108-tint);color:var(--egg108-accent);font-size:.82rem;font-weight:700}
+.egg108-badge small{font-size:.69rem;opacity:.85}
+.creche103-inc .egg108-badge{justify-self:center}
+.creche103-inc .egg108-egg-common{border-color:#83b995;background:radial-gradient(ellipse,#477b5980,#153b42 70%)}
+.creche103-inc .egg108-egg-rare{border-color:#6aade5;background:radial-gradient(ellipse,#376cbd99,#173044 70%)}
+.creche103-inc .egg108-egg-exceptional{border-color:#cd94e9;background:radial-gradient(ellipse,#8a4dbea8,#222d46 70%);box-shadow:inset 0 0 24px #bd8cee33}
+.egg108-pair{display:grid;gap:8px}
+.egg108-pair h4{font-size:.9rem}
+.egg108-projections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.egg108-projections>div{padding:8px;gap:3px}
+.egg108-projections span{font-size:.73rem;font-weight:700;color:var(--egg108-accent);overflow-wrap:anywhere}
+.egg108-projections strong{font-size:1.22rem;color:var(--egg108-accent)}
+.egg108-projections small{font-size:.71rem}
+.creche-arrival103 .egg108-badge{margin-top:5px;margin-bottom:4px}
+.daycare-genetics93 .egg108-badge{margin:7px 0}
+@media(max-width:1180px){.egg108-tier{grid-template-columns:1fr}.egg108-token{width:100%;height:70px}}
+@media(max-width:550px){.egg108-legend{padding:10px}.egg108-tiers{grid-template-columns:1fr}.egg108-tier{grid-template-columns:auto minmax(0,1fr)}.egg108-token{width:68px;height:74px}.egg108-projections{grid-template-columns:1fr}.egg108-projections>div{grid-template-columns:1fr auto;gap:4px}.egg108-projections strong{text-align:right}}
+.egg108-dossier{margin:5px 0;display:flex;flex-wrap:wrap;gap:5px}
