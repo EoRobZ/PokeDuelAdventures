@@ -1,0 +1,47 @@
+ALPHA 1.0.3 — RELATÓRIO DE VALIDAÇÃO
+37 suítes automatizadas com scripts reais e DOM/timers simulados, sem navegador real.
+Todas concluíram com código 0. As novas ilustrações foram conferidas separadamente.
+Suite: 
+0 ai95_gate.cjs
+0 catalog87_gate.cjs
+0 center90_gate.cjs
+0 collection92_gate.cjs
+0 creche103_gate.cjs
+0 decisions103_gate.cjs
+0 duplas98_gate.cjs
+0 economy103_gate.cjs
+0 field99_gate.cjs
+0 fresh90_gate.cjs
+0 gate82.cjs
+0 gate84.cjs
+0 gate85_91.cjs
+0 gate91.cjs
+0 gate93.cjs
+0 gate94.cjs
+0 journey86_gate.cjs
+0 ledger103_gate.cjs
+0 map92_gate.cjs
+0 moves79_gate.cjs
+0 navigation83_stress.cjs
+0 profile88_gate.cjs
+0 protect99_gate.cjs
+0 quests80_gate.cjs
+0 regression90.cjs
+0 rematch103_gate.cjs
+0 research102_gate.cjs
+0 resilience77_gate.cjs
+0 scale89_gate.cjs
+0 story97_gate.cjs
+0 style96_gate.cjs
+0 synergy102_gate.cjs
+0 team78_gate.cjs
+0 test81.cjs
+0 teste-interfaces-simulado.cjs
+0 tower100_gate.cjs
+0 weekly100_gate.cjs
+
+Verificações adicionais: preservação de saldo, campanha, UID, espécie, IV e EV em
+save anterior; continuidade de investigação Shiny, creche com ovo legado, novo
+filhote com UID único, compra, reposição, extrato, gestão de reserva, oito revanches,
+observatório tático. Save do usuário não distribuído. Este não é um teste visual
+em navegador real; recomenda-se validar no ambiente do jogador.

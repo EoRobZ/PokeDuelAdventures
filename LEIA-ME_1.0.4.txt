@@ -1,0 +1,46 @@
+POKÉMON LAÇOS — ALPHA 1.0.4: PATRONOS DO VALE
+Atualização cumulativa de todo o código até 1.0.4, incluindo os hotfixes de
+Missões, Treinamento e busca Shiny, economia, creche, revanches e observatório.
+
+INSTALAÇÃO
+Feche o jogo, exporte seu progresso e faça uma cópia da pasta.
+Extraia o ZIP cumulativo por cima da pasta existente, aceite substituir os
+arquivos, abra index.html na mesma pasta/origem e use Ctrl+F5.
+Preserve os sprites animados e demais assets locais. O ZIP completo é uma
+alternativa que inclui todo o projeto disponível; não precisa dos dois.
+Nenhum save pessoal está incluído.
+
+PROJETOS DO VALE
+Nova aba em Atividades, com campus pintado original, brasão, três áreas de
+investimento, nove melhorias permanentes, prévia de benefício e saldo, 
+requisitos de insígnias, confirmação explícita e recibos. Não há dinheiro real,
+rendimento passivo de moedas, assinatura ou compra obrigatória. O saldo existente 
+fica intacto até que o jogador confirme cada investimento.
+• Laboratório dos Laços (1, 3 e 6 insígnias): 25.000 / 75.000 / 200.000.
+  Descontos no custo de novos treinos de IV: 10% / 15% / 25%.
+  Redução do tempo: 10% / 20% / 30%. Cada treino ainda concede +1 IV.
+• Estufa do Recanto (1, 3 e 6 insígnias): 18.000 / 60.000 / 160.000.
+  Reduções de 10% / 20% / 30% na reprodução e incubação; taxas Shiny,
+  herança e disponibilidade dos pais não mudam.
+• Oficina de Expedições (2, 4 e 7 insígnias): 35.000 / 100.000 / 250.000.
+  Descontos de 5% / 10% / 15% sobre Pokébolas e medicamentos na tarifa da
+  progressão atual. Mesma regra na compra comum, em lote e reposição.
+  Não muda preço das pedras, equipamentos nem disponibilidade da Master Ball.
+  O desconto de um nível substitui o anterior, não acumula.
+• Total para completar as nove melhorias: 923.000 moedas.
+• Recompensa exclusiva: cenário "Campus dos Patronos" na Loja de Estilo,
+  liberado quando os nove projetos forem concluídos; exclusivamente visual.
+• Extrato do mercado registra os pagamentos como "Projetos do Vale".
+  A confirmação alerta se seu saldo ficará abaixo da reserva automática.
+• Novos treinos e fases de criação usam o benefício atual. Treinos pagos e ovos
+  já em andamento não perdem seus prazos, atributos nem custo original.
+• A jornada continua no fundo; o investimento só grava em checkpoint seguro.
+  Clique duplo não debita novamente. Falha de persistência desfaz o débito.
+
+VALIDAÇÃO
+38 suítes de regressão automatizadas (scripts reais, DOM e timers simulados).
+Testes específicos com compras, descontos reais, herança de cronômetros antigos,
+liberação de recompensas, persistência, pagamentos repetidos e falha de storage.
+Testado também com cópia de save fornecido, sem alterar o arquivo pessoal.
+A ilustração do campus e brasão foram conferidos. O navegador real e a biblioteca
+de sprites locais precisam de validação na instalação do jogador.

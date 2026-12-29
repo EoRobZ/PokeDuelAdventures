@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#59412b"/><stop offset=".19" stop-color="#fbe8ad"/><stop offset=".34" stop-color="#c68b37"/><stop offset=".49" stop-color="#76532c"/><stop offset=".7" stop-color="#fff0bf"/><stop offset="1" stop-color="#b68a49"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bceef7"/><stop offset=".5" stop-color="#537c9c"/><stop offset="1" stop-color="#17374e"/></linearGradient>
+ <g id="corner"><path d="M5 97V36Q5 6 36 5H97L76 20Q38 18 24 44L17 81Z" fill="#162c3d" stroke="url(#metal)" stroke-width="3"/><path d="M10 69 40 29 75 9 58 30 39 39 22 63Z" fill="url(#metal)" stroke="#52382b" stroke-width="1"/><path d="M28 10 42 28 28 43 14 28Z" fill="url(#blue)" stroke="#ffe0a0" stroke-width="2"/><path d="M28 10V43M14 28H42" stroke="#fff" stroke-opacity=".5" fill="none"/></g>
+ <g id="medal"><path d="M0-21 15-15 21 0 15 15 0 21-15 15-21 0-15-15Z" fill="#142d3d" stroke="url(#metal)" stroke-width="3"/><path d="M0-14 10-5 10 7 0 14-10 7-10-5Z" fill="currentColor" stroke="#fbefd1" stroke-width="1"/><path d="M0-14V14M-10-5 10-5M-10 7 0-5 10 7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".75"/></g>
+ </defs>
+ <rect x="6" y="6" width="348" height="428" rx="25" fill="none" stroke="#0b1b2d" stroke-width="12"/>
+ <rect x="8" y="8" width="344" height="424" rx="24" fill="none" stroke="url(#metal)" stroke-width="7"/>
+ <rect x="16" y="16" width="328" height="408" rx="19" fill="none" stroke="#b2cbd4" stroke-width="1.2"/><rect x="22" y="22" width="316" height="396" rx="15" fill="none" stroke="#e7c784" stroke-dasharray="2 4" stroke-width=".9"/>
+ <use href="#corner"/><use href="#corner" transform="translate(360 0) scale(-1 1)"/><use href="#corner" transform="translate(0 440) scale(1 -1)"/><use href="#corner" transform="translate(360 440) scale(-1 -1)"/>
+ <g transform="translate(180 20)"><path d="M-75 1-44-2-29 5-20-10-9 1 0-20 9 1 20-10 29 5 44-2 75 1 56 18 28 22 0 32-28 22-56 18Z" fill="url(#metal)" stroke="#483329" stroke-width="2"/><path d="M-29 8 0 21 29 8 21 19 0 25-21 19Z" fill="#267983" stroke="#fdea9c" stroke-width="1"/><path d="M0-12 11 2 0 16-11 2Z" fill="url(#blue)" stroke="#fff2bd" stroke-width="2"/></g>
+ <use href="#medal" style="color:#b2a68e" transform="translate(10 101) scale(.64)"/><use href="#medal" style="color:#68c6ef" transform="translate(10 180) scale(.64)"/><use href="#medal" style="color:#f9df75" transform="translate(10 260) scale(.64)"/><use href="#medal" style="color:#7bca8b" transform="translate(10 339) scale(.64)"/>
+ <use href="#medal" style="color:#c184c8" transform="translate(350 101) scale(.64)"/><use href="#medal" style="color:#e89cbc" transform="translate(350 180) scale(.64)"/><use href="#medal" style="color:#ef795c" transform="translate(350 260) scale(.64)"/><use href="#medal" style="color:#c09b6f" transform="translate(350 339) scale(.64)"/>
+ <g transform="translate(180 420)"><path d="M-63 11-40-11-15-8 0 2 15-8 40-11 63 11 35 17 0 20-35 17Z" fill="url(#metal)" stroke="#483329" stroke-width="1.8"/><circle r="13" cy="-2" fill="#18374e" stroke="#fff1b8" stroke-width="2"/><path d="M0-11 3-3 11-2 3 1 0 10-3 1-11-2-3-3Z" fill="#ffdea5"/></g>
+</svg>

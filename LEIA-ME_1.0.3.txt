@@ -1,0 +1,54 @@
+POKÉMON LAÇOS — ALPHA 1.0.3: RECANTO E HONRA
+Atualização cumulativa de todo o código até 1.0.3, incluindo as correções anteriores
+de Missões, Treinamento e busca Shiny. Não é necessário instalar patches em sequência.
+
+INSTALAÇÃO
+Feche o jogo, exporte seu progresso e faça uma cópia da pasta atual.
+Extraia o ZIP cumulativo por cima da pasta de instalação, aceite substituir os
+arquivos e abra index.html na mesma pasta/origem. Pressione Ctrl+F5.
+Preserve a pasta de sprites animados e outros assets locais. O ZIP completo
+é uma alternativa que contém todo o projeto disponível, mas não substitui
+necessariamente sua biblioteca local de sprites. Use apenas um dos dois.
+Nenhum save pessoal está incluído.
+
+ECONOMIA
+Preços por seis faixas de progressão, não pela carteira. Início mantém preços
+originais; 7–8 insígnias antes da Liga: Poké Bola 500, Great 1.200, Ultra 2.400,
+Poção 600. Pós-Liga: 600, 1.440, 2.880 e 720. Pedras e equipamentos avançados
+também sobem. Compra e reposição automática usam o mesmo preço atual.
+Seu saldo e itens existentes permanecem exatamente como estão.
+Mochila e loja: extrato local, resumo de entradas/saídas líquidas e metas de
+reserva que protegem dinheiro da reposição automática. Metas não descontam saldo.
+Loja de Estilo: três molduras premium (35.000, 150.000, 500.000); não dão vantagem.
+Master Ball permanece exclusiva de conquistas raras.
+
+CRECHE POKÉMON
+Quatro etapas: selecionar os pais, reprodução, incubação e receber o filhote.
+Nova ilustração original; timers e filtros, comparação genética, sugestões por
+objetivo e confirmação de proteção, cuidado facultativo respeitando reserva.
+Três IVs distintos herdados e três sorteados; objetivo não garante herança.
+Chance Shiny por ovo: 1/512 (nenhum pai Shiny), 1/256 (um) ou 1/128 (ambos).
+O nascimento tem celebração não bloqueante e acesso à ficha. Ovos anteriores
+permanecem válidos; não são recriados nem recebem linhagem fictícia.
+
+CIRCUITO DE REVANCHES
+Aventura: oito confrontos opcionais liberados pelas respectivas insígnias.
+Equipes adversárias adaptadas ao progresso, usando a batalha automática real.
+Selos de Honra por primeiras vitórias, moldura Coroa dos Oito por todos os selos.
+Sem XP, captura ou moedas por repetir, sem alterar etapa da campanha.
+A entrada aguarda o término do combate corrente; não concorre com Torre,
+história ou investigação Shiny. Recordes e tentativas são persistentes.
+
+OBSERVATÓRIO TÁTICO
+Na Aventura, abra Decisões da IA. As últimas 16 ações reais (dano, precisão,
+fatores de tipo, itens e decisões) explicam o combate; a previsão não garante
+resultado e não muda o comportamento da IA.
+
+GUIA
+GUIA_REFERENCIAS_LACOS.md contém a pesquisa, 28 ideias, fontes, prioridades e
+o que foi implementado nesta atualização. Multiplayer real segue futuro.
+
+VALIDAÇÃO
+37 suítes de regressão automatizadas em DOM/timers simulados, testes de
+compatibilidade dos pacotes extraídos e cópia do save fornecido. Validação visual
+das novas artes. Testes em navegador real e sprites locais ainda necessários.
