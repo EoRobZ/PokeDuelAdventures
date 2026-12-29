@@ -1,0 +1,82 @@
+POKÉMON LAÇOS 0.83.0 — LAÇOS ESTRATÉGICOS
+PACOTE ÚNICO CUMULATIVO 0.66–0.83
+Atualização por cima da 0.65, 0.66, 0.72, 0.76 ou de qualquer intermediária.
+Não é uma instalação independente; mantenha a pasta original e seus sprites/assets locais.
+
+INSTALAÇÃO
+1) Na versão atual, Configurações > Exportar save JSON. Guarde uma cópia por segurança.
+2) Feche todas as abas do jogo.
+3) Extraia TODO o ZIP diretamente na pasta onde fica index.html. Substitua os arquivos coincidentes.
+4) Abra index.html e confirme ALPHA 0.83.0. Se necessário, Ctrl+F5.
+5) Não apague pastas antigas nem o armazenamento do navegador. Não é necessário escolher patches.
+O arquivo 0.76 anterior e seu save são a base atual preservada.
+
+0.77 — ESTABILIDADE
+• As falhas isoladas de uma tela não interrompem os timers da jornada.
+• Navegação com retomada automática; painel de compatibilidade em caso de falha visual.
+• Recuperação de callback sem encerrar/sortear batalha indevidamente; respeito à proteção de captura.
+• Edição de equipe/poderes protege o intervalo entre dois encontros; o combate atual termina.
+• Se a proteção precisar de Pokébolas ou espaço no PC, reabasteça/libere espaço. Não é uma pausa geral.
+• Tela de carregamento única durante a inicialização; o render normal ocorre após os módulos.
+
+0.78 — ORGANIZAÇÃO DA EQUIPE
+• Arraste Pokémon do PC para um espaço ocupado da equipe e substitua diretamente; de volta ao PC também.
+• Arraste para os espaços vazios/reordene. Alternativa por clique/toque (Mover e escolher destino).
+• Se o combate estiver em andamento, a troca solicitada é aplicada ao acabar, na janela segura de edição.
+• Protege Pokémon ocupados na creche, treinamento e lista de trocas; mantém UID, IV, EV, PV, itens e favoritos.
+• Clique direto no cartão para abrir a ficha de atributos; botão Equipamento / gerenciar item na ficha.
+
+0.79 — PODERES / TMs
+• Nova aba lateral Poderes / TMs, também acessível na ficha individual.
+• Quatro golpes ativos personalizados. Escolha um espaço, depois um poder aprendido para equipar.
+• Aprendizado por nível/evolução e 19 marcos únicos de TMs. Cada TM é consumida ao aprender novo golpe compatível.
+• Compatibilidade/learnset são uma seleção do Laços, não promessa de legalidade para todos os jogos oficiais.
+• Potência, precisão, tipo e categoria factuais preservados. Sem PP e sem ataques manuais.
+• Prepare uma janela segura; quando concluir edição ou sair da aba, a jornada retoma.
+
+0.80 — MURAL DE MISSÕES E CONQUISTAS
+• 53 novas missões permanentes, além dos objetivos e diárias anteriores.
+• 62 conquistas no total com ícones e galeria própria, filtros e Caderno de Ecos preservado.
+• Master Ball apenas duas recompensas únicas difíceis: vencer a Liga ou registrar 120 espécies.
+• A primeira insígnia deixou de conceder Master Ball. Nenhuma Master Ball já possuída foi removida.
+• Master Ball não é vendida e permanece reservada para capturas lendárias.
+
+0.81 — TREINAMENTO
+• Modo EXP/amizade anterior mantido; aperfeiçoamento individual de IV na reserva PC.
+• Escolha PV, Ataque, Defesa, Ataque Especial, Defesa Especial ou Velocidade; +1 no IV ao finalizar e resgatar.
+• Limite 31, custo e tempo aumentam com o IV (não é um salto automático ao máximo).
+• Uma sessão simultânea, Pokémon do PC livre; contagem real persistente, mesmo recarregando.
+• EVs não são alterados pelo treino de IV; CP e atributos atualizam após conclusão.
+• A jornada continua em paralelo. Modo compatível se algum elemento visual falhar.
+
+0.82 — CONTROLE DE ÁUDIO
+• Alto-falante e percentual no topo: mixer geral, silenciar, música, efeitos e vozes dos Pokémon.
+• Volume geral inicial de 22%, limites conservadores por faixa, preferências do antigo save preservadas.
+• Controle independente e sem autoplay indevido. Ajuste o volume do dispositivo também ao usar fones.
+• Trilha anterior mantida, sem arquivos musicais novos.
+
+0.83 — ARTE DOS PODERES
+• 149 emblemas vetoriais originais dos movimentos e disco de TM, com símbolos elementais e categoria.
+• Brasa, Roda de Fogo, Dança das Espadas, Explosão de Fogo e demais movimentos têm emblemas próprios.
+• Pequeno indicador de tipo preservado. Arte leve em SVG, disponível offline.
+• Arraste não perde o nó visual quando uma batalha atualiza a interface.
+
+TESTES
+• Reconstituição exata dos JS/CSS do 0.76 pelas versões anteriores e conferência do pacote.
+• Testes de todas as telas com 300 Pokémon, ações de treino, captura, loja, Pokédex, perfil, comparação e saves.
+• Navegação real dos listeners (DOM e timers SIMULADOS): 113 cliques entre as abas e 563 callbacks com
+  capturas até a primeira insígnia, 52 vitórias, 9 derrotas, 16 capturas e zero erros capturados.
+• Falhas de renderização forçadas em Missões/Treinamento: combate continuou; retry e retorno testados.
+• Transferência com equipe cheia e PC com 1.000 Pokémon; troca pendente e guardas testadas.
+• 151 conjuntos padrão, 149 poderes, 19 recompensas TM, edição, evolução e save/reload.
+• 53 missões, 62 conquistas, resgate único, Master Ball restrita e preservação de estoque.
+• Treinamento +1, custo, cap, tempo, XP e amizade, proteção contra duplicações.
+• Volume, mute, persistência e ausência de reinícios indevidos. 150 SVGs distintos validados.
+• Regressão ampla de 8 ginásios, 5 Liga e pós-jogo, coleta, captura, save e itens (três execuções).
+Limitação: o navegador real do Robson e seus recursos locais não estavam disponíveis para execução aqui.
+Não é possível afirmar reprodução exata da falha específica de seu save: as telas abriam no ambiente
+simulado e foram reconstruídas com proteção adicional. Confira Missões/Treinamento e a navegação na
+0.83; se houver nova falha, preserve o save e informe a tela. Não apague o armazenamento do navegador.
+
+0.66–0.76 também incluídas: Centro, jornada automática, temas, efeitos, percurso, visual da coleção,
+áudio e narrativa, 6 atributos/IV/EV, dano real, IA e atlas. Ver LEIA-ME_0.76.0.txt.

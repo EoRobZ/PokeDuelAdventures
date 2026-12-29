@@ -1,0 +1,57 @@
+/* 0.89 — separate world-scale visual layer, deliberately independent of actor animation transforms. */
+.arena[data-scale-stage89].battle-layout18{--ground89:72px;--desktop-scale89:3.0}
+.arena[data-scale-stage89].battle-layout18.illustrated64{--ground89:77px}
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale89][data-scale-mode89]{
+ top:auto!important;bottom:calc(var(--ground89) + var(--lift89,0px))!important;
+ justify-content:flex-end;align-items:center;
+}
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale89][data-scale-mode89] .sprite{
+ --s:var(--actual-scale89,calc(var(--ratio89,.63) * var(--desktop-scale89,3)))!important;
+ flex-shrink:0;max-width:none;max-height:none;transform-origin:center bottom;
+}
+/* Shadow follows the creature's extent and stays on the floor when an airborne creature rises. */
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale89][data-scale-mode89] .actor-shadow{
+ --shadow-size89:var(--actual-scale89,calc(var(--ratio89,.63) * var(--desktop-scale89,3)));
+ width:min(92%,calc(64px * var(--shadow-size89) * var(--shadow-ratio89,.7)))!important;
+ height:clamp(7px,calc(64px * var(--shadow-size89) * .11),25px)!important;
+ bottom:calc(4px - var(--lift89,0px))!important;
+ background:#101a2090;box-shadow:none;filter:blur(3px);opacity:.85;
+}
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale-mode89=air] .actor-shadow{opacity:.58;filter:blur(4px)}
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale-mode89=swim] .actor-shadow{opacity:.65}
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale-mode89=ground] .sprite{animation:hero-idle 1.35s steps(2,end) infinite}
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale-mode89=air] .sprite,
+.arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale-mode89=swim] .sprite{animation:foe-hover 1.8s ease-in-out infinite}
+.arena[data-scale-stage89].arena-scene20 .stage-actor[data-scale89] .sprite.sprite-animated16{animation:none}
+.arena[data-scale-stage89].capture-escape .stage-actor.enemy[data-scale89] .sprite{animation:capture-release15 .45s ease-out both}
+.species-measure89{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 3px}
+.species-measure89>div{border:1px solid #cbb17b39;border-radius:9px;background:#101e2940;display:grid;gap:2px;padding:8px 12px}
+.species-measure89 small{color:var(--muted66,#c3d6ce);font-size:10px;letter-spacing:.02em;text-transform:uppercase}
+.species-measure89 b{font-size:17px;line-height:1.2;color:var(--accent66,#e6c586);font-variant-numeric:tabular-nums}
+.size-note89{display:block;color:var(--muted66,#c3d6ce);font-size:10px;line-height:1.35;opacity:.88;margin-bottom:10px}
+@media(max-width:1100px){.arena[data-scale-stage89].battle-layout18{--desktop-scale89:2.65}}
+@media(max-width:600px){
+ .arena[data-scale-stage89].battle-layout18,.arena[data-scale-stage89].battle-layout18.illustrated64{--ground89:63px;--desktop-scale89:2.25}
+ .arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale-mode89=air]{--lift89:22px!important}
+ .arena[data-scale-stage89].battle-layout18 .stage-actor[data-scale-mode89=swim]{--lift89:13px!important}
+ .species-measure89{gap:5px}.species-measure89>div{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.arena[data-scale-stage89] .stage-actor[data-scale89] .sprite{animation:none!important}}
+body.reduced-fx30 .arena[data-scale-stage89] .stage-actor[data-scale89] .sprite{animation:none!important}
+/* At desktop widths give mature Pokémon an extra breathing strip below both HUDs. */
+@media(min-width:601px){
+ body .arena[data-scale-stage89].battle-layout18.arena55.illustrated64,
+ body.focus33 .arena[data-scale-stage89].battle-layout18.arena55.illustrated64{
+  height:clamp(490px,43vw,790px)!important;
+ }
+ @supports(height:1cqw){
+  body .arena[data-scale-stage89].battle-layout18.arena55.illustrated64,
+  body.focus33 .arena[data-scale-stage89].battle-layout18.arena55.illustrated64{
+   height:clamp(490px,51cqw,790px)!important;
+  }
+ }
+}
+.arena[data-scale-stage89].capture-shake .stage-actor.enemy[data-scale89] .sprite{animation:none!important;transform:scale(.35)}
+/* Real individual GIF/APNG/PNG assets use contain; anchor wide art at its feet instead of vertically centering it.
+   Legacy four-frame sheets retain the hydrator's exact horizontal frame position. */
+.arena[data-scale-stage89] .stage-actor[data-scale89] .sprite[style*="background-size: contain"]{background-position:center bottom!important}

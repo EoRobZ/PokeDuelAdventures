@@ -1,0 +1,5 @@
+/* Shared optional semantic effectiveness indicators for preview consumers. */
+.damage74-type[data-effectiveness="0"]{color:#bac3cf}
+.damage74-type[data-effectiveness="0.25"],.damage74-type[data-effectiveness="0.5"]{color:#f0b4a3}
+.damage74-type[data-effectiveness="2"],.damage74-type[data-effectiveness="4"]{color:#a6edbf}
+.damage74-preview-number{font-variant-numeric:tabular-nums}

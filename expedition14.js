@@ -116,7 +116,7 @@ team = function(){
     const rarityFilter=filter.startsWith('rarity-')?filter.slice(7):null;
     const matchesRarity=!rarityFilter||rarityKey14(p)===rarityFilter;
     const matchesStandard=filter==='all'||filter==='favorite'&&state.favorites.includes(p.uid)||filter==='shiny'&&p.shiny||filter==='highiv'&&iv>=80||filter==='lowiv'&&iv<40||Object.hasOwn(types,filter)&&DB[p.n].code.includes(filter)||!!rarityFilter;
-    return name.includes(teamQuery.toLowerCase())&&matchesStandard&&matchesRarity&&(!teamCpMin13||cp>=Number(teamCpMin13))&&(!teamCpMax13||cp<=Number(teamCpMax13))&&(!teamIvMin13||iv>=Number(teamIvMin13));
+    return (typeof matchesName88==="function"?matchesName88(p,teamQuery):name.includes(teamQuery.toLowerCase()))&&matchesStandard&&matchesRarity&&(!teamCpMin13||cp>=Number(teamCpMin13))&&(!teamCpMax13||cp<=Number(teamCpMax13))&&(!teamIvMin13||iv>=Number(teamIvMin13));
   });
   const rarityRank=p=>RARITY_META_14[rarityKey14(p)].rank;
   if(teamSort==='level')pool.sort((a,b)=>b.lv-a.lv);
@@ -160,6 +160,7 @@ settings = function(){
 
 // Agendador único: reduz esperas entre eventos/ações, invalida timers antigos e retoma após retorno à aba.
 schedule = function(){
+  if(!bootComplete77)return;
   clearTimeout(timer);
   timer=null;
   const token=++scheduleToken14;
@@ -167,7 +168,7 @@ schedule = function(){
 
   if(tab==='center'){
     if(centerVisit?.phase==='travel'){
-      timer=setTimeout(()=>{
+      timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
         if(token!==scheduleToken14||tab!=='center'||!centerVisit)return;
         const cured=state.team.filter(p=>p.status).length;
         state.team.forEach(p=>{p.hp=maxhp(p);p.status=null;});
@@ -180,7 +181,7 @@ schedule = function(){
         save();render();schedule();
       },Math.max(2800,Math.round(3600/state.speed)));
     }else if(centerVisit?.phase==='healed'&&centerVisit.resume){
-      timer=setTimeout(()=>{
+      timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
         if(token!==scheduleToken14||tab!=='center'||!centerVisit?.resume)return;
         const back=centerVisit.returnTab66||'adventure';centerVisit=null;tab=back==='center'?'adventure':back;
         if(state.journey)state.journey.paused=tab==='team';
@@ -197,7 +198,7 @@ schedule = function(){
   if(state.battle){
     const b=state.battle;
     if(b.paused)return;
-    timer=setTimeout(()=>{
+    timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
       if(token!==scheduleToken14||state.battle!==b||b.paused||!canRunJourney66())return;
       const enemy=b.enemy;
       let active=current();
@@ -228,10 +229,10 @@ schedule = function(){
   if(j.paused||!state.settings.chain)return;
   if(!state.team.some(p=>p.hp>0)){visitCenter(true);return;}
   if(j.progress>=j.total){
-    timer=setTimeout(()=>{if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!j.paused&&state.settings.chain)startCampaignChallenge13();},Math.max(150,Math.round(250/state.speed)));
+    timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!j.paused&&state.settings.chain)startCampaignChallenge13();},Math.max(150,Math.round(250/state.speed)));
     return;
   }
-  timer=setTimeout(()=>{
+  timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
     if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!busy&&state.settings.chain&&!j.paused)processJourneyNode13();
   },Math.max(130,Math.round(250/state.speed)));
 };

@@ -38,7 +38,7 @@ function captureDelay15(ms){
 }
 function captureTimerRun15(ms, fn){
   clearTimeout(captureTimer15);
-  captureTimer15 = setTimeout(fn, captureDelay15(ms));
+  captureTimer15 = setTimeout(()=>{captureTimer15=null;fn();}, captureDelay15(ms));
 }
 function captureMarkup15(){
   if(!captureFx15) return '';
@@ -81,7 +81,7 @@ adventure = function(){
     html = html.replace(/<button data-act="capture" data-item="ball"[\s\S]*?<\/button><button data-act="capture" data-item="great"[\s\S]*?<\/button>/, '');
     html = html.replace(
       'Encontro selvagem: combate automático. A captura é opcional e permanece sob seu controle.',
-      'Encontro selvagem: quando o adversário estiver com pouca vida, uma Poké Bola será lançada automaticamente se houver estoque. A chance atual de captura foi mantida.'
+      'Encontro selvagem: quando o adversário estiver com pouca vida, uma Poké Bola será lançada automaticamente se houver estoque. Consulte o radar para ver a chance real e o risco de fuga.'
     );
   }
   if(b?.enemy?.shiny){

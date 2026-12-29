@@ -1,0 +1,50 @@
+/* 0.69 | illustrated capture choreography and authentic encounter/evolution moments */
+.arena .capture-fx.capture69{--cap-accent:#a8e5df;--cap-rgb:168,229,223;pointer-events:none;overflow:hidden;z-index:14}
+.arena .capture69.rare-shiny69{--cap-accent:#ffe7a6;--cap-rgb:255,222,135}
+.arena .capture69.rare-master69{--cap-accent:#e6c4ff;--cap-rgb:210,159,255}
+.capture69 .capture-ball-art.cap-ball69{width:clamp(44px,6vw,86px);height:clamp(44px,6vw,86px);left:var(--cap-x);top:var(--cap-y);border:0;box-shadow:none;background:none;filter:drop-shadow(0 5px 5px #04151a80) drop-shadow(0 0 12px rgba(var(--cap-rgb),.48));animation:none;transform:translate(-50%,-50%);opacity:1;z-index:3}
+.capture69 .cap-ball69:before,.capture69 .cap-ball69:after{display:none!important}
+.capture69 .cap-ball69 img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.capture69.throw .cap-ball69{animation:capFlight69 var(--cap-time) cubic-bezier(.2,.78,.25,1) both}
+.capture69.impact .cap-ball69{animation:capImpact69 var(--cap-time) ease-out both}
+.capture69.shake .cap-ball69{animation:capShake69 calc(var(--cap-time) / 3) ease-in-out 3}
+.capture69.success .cap-ball69{animation:capConfirm69 var(--cap-time) ease-out both}
+.capture69.escape .cap-ball69{animation:capRelease69 var(--cap-time) ease-out both}
+@keyframes capFlight69{0%{left:23%;top:75%;transform:translate(-50%,-50%) rotate(-155deg) scale(.62)}45%{top:41%;transform:translate(-50%,-50%) rotate(30deg) scale(.9)}100%{left:var(--cap-x);top:var(--cap-y);transform:translate(-50%,-50%) rotate(200deg)}}
+@keyframes capImpact69{0%{transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes capShake69{0%,100%{transform:translate(-50%,-50%)}35%{transform:translate(-53%,-52%) rotate(-20deg)}69%{transform:translate(-47%,-52%) rotate(20deg)}}
+@keyframes capConfirm69{0%{transform:translate(-50%,-50%) scale(.95)}28%{transform:translate(-50%,-50%) scale(1.15)}100%{transform:translate(-50%,-50%);filter:drop-shadow(0 0 12px var(--cap-accent))}}
+@keyframes capRelease69{0%{transform:translate(-50%,-50%) scale(1)}40%{opacity:.6}100%{opacity:0;transform:translate(-50%,-105%) rotate(30deg) scale(.65)}}
+.cap-aura69{position:absolute;left:var(--cap-x);top:var(--cap-y);width:clamp(92px,15vw,220px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;color:var(--cap-accent)}
+.cap-ring69,.cap-rays69{position:absolute;inset:0;border-radius:50%;opacity:0}
+.cap-ring69{border:2px solid currentColor;box-shadow:inset 0 0 22px rgba(var(--cap-rgb),.35),0 0 20px rgba(var(--cap-rgb),.25);background:radial-gradient(circle,rgba(var(--cap-rgb),.25),transparent 65%)}
+.cap-ring69.inner69{inset:22%;border-width:1px;border-style:dashed}
+.cap-rays69 i{position:absolute;left:49%;top:49%;width:7px;height:7px;background:currentColor;box-shadow:0 0 7px currentColor;transform:rotate(calc(var(--ray)*45deg)) translateY(clamp(-84px,-6vw,-45px)) rotate(45deg)}
+.capture69.impact .cap-ring69,.capture69.success .cap-ring69,.capture69.escape .cap-ring69{animation:capBloom69 var(--cap-time) ease-out both}
+.capture69.success .cap-rays69{animation:capBloom69 var(--cap-time) ease-out both}
+.capture69.shake .cap-ring69.inner69{opacity:.8;animation:capPulse69 calc(var(--cap-time)/3) ease-in-out 3}
+.capture69.escape .cap-aura69{color:#f1c6b7}
+@keyframes capBloom69{0%{opacity:.9;transform:scale(.4)}35%{opacity:.8}100%{opacity:0;transform:scale(1.25)}}
+@keyframes capPulse69{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+.cap-label69{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;max-width:90%;width:max-content;padding:9px 15px;background:linear-gradient(110deg,#10283aef,#172435f5);border:1px solid var(--cap-accent);border-radius:14px;box-shadow:0 7px 28px #07111a80,inset 0 0 18px rgba(var(--cap-rgb),.08);color:#f5f5ed;text-align:left;z-index:4}
+.cap-label69>img{flex:none;object-fit:contain}.cap-label69 strong,.cap-label69 small{display:block}.cap-label69 strong{color:var(--cap-accent);font-size:clamp(12px,1.4vw,17px);line-height:1.35}.cap-label69 small{font-size:clamp(10px,1.2vw,13px);line-height:1.35;color:#e1e6ec}
+.cap-steps69{display:flex;gap:4px;align-self:center}.cap-steps69 i{display:block;width:6px;height:6px;border-radius:50%;background:var(--cap-accent);opacity:.4;animation:capDot69 calc(var(--cap-time)/3) ease-out 3}.cap-steps69 i:nth-child(2){animation-delay:calc(var(--cap-time)/9)}.cap-steps69 i:nth-child(3){animation-delay:calc(var(--cap-time)/4.5)}@keyframes capDot69{50%{opacity:1;transform:scale(1.2)}}
+.arena.encounter69{--rare-accent69:#d6c1ff;--rare-rgb69:214,193,255}.arena.encounter69-shiny{--rare-accent69:#ffe5a0;--rare-rgb69:255,229,160}
+.encounter69 .battle-hud-opponent18{border:1px solid var(--rare-accent69)!important;box-shadow:0 0 20px rgba(var(--rare-rgb69),.23)!important}
+.encounter69 .battle-hud-opponent18 small{color:var(--rare-accent69)}
+.rare-arrival69{position:absolute;z-index:13;left:50%;top:42%;transform:translate(-50%,-50%);pointer-events:none;display:flex;align-items:center;gap:15px;max-width:90%;width:max-content;padding:12px 24px 12px 15px;background:radial-gradient(ellipse at left,rgba(var(--rare-rgb69),.18),transparent 62%),linear-gradient(120deg,#102437f7,#142131fc);color:var(--rare-accent69);border:1px solid var(--rare-accent69);border-radius:18px;box-shadow:0 15px 36px #06121ca0,0 0 23px rgba(var(--rare-rgb69),.25);animation:rareReveal69 2.55s ease both}
+.arrival-emblem69{display:grid;place-items:center;border-radius:50%;width:70px;height:70px;border:1px solid currentColor;background:radial-gradient(circle,rgba(var(--rare-rgb69),.24),transparent 66%);flex:none}.arrival-emblem69 img{object-fit:contain;filter:drop-shadow(0 0 8px currentColor)}
+.arrival-copy69{display:grid;gap:3px}.arrival-copy69 small{font-size:10px;font-weight:800;letter-spacing:.13em}.arrival-copy69 strong{font-family:Georgia,serif;color:#fffaf0;font-size:clamp(18px,3.2vw,33px);line-height:1.08}.arrival-copy69 span{font-size:clamp(10px,1.4vw,13px);color:#e8edf9}
+@keyframes rareReveal69{0%{opacity:0;transform:translate(-50%,-42%) scale(.94)}13%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-55%)}}
+.evo-rail69{position:fixed;right:clamp(10px,2vw,28px);bottom:clamp(10px,3vh,28px);width:min(370px,calc(100vw - 20px));display:grid;gap:8px;pointer-events:none;z-index:77}
+.evo-card69{--evo-accent:#a9e8e0;isolation:isolate;overflow:hidden;color:#f4f3ee;border:1px solid #a9c7bd;border-radius:18px;box-shadow:0 12px 40px #031017a0;background:radial-gradient(ellipse at 82% 55%,#75bcc93f,transparent 50%),linear-gradient(125deg,#132b3efb,#182137fc);padding:14px;animation:evoCard69 5.2s ease both}
+.evo-card69.evo-shiny-card69{--evo-accent:#ffe5a0;border-color:var(--evo-accent);background:radial-gradient(ellipse at 82% 55%,#d6b56745,transparent 55%),linear-gradient(125deg,#293543fb,#282338fc)}
+.evo-title69{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ffffff22;padding-bottom:9px}.evo-title69 strong,.evo-title69 small{display:block}.evo-title69 small{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--evo-accent)}.evo-title69 strong{font:700 20px/1.3 Georgia,serif;color:#fff4e5}
+.evo-journey69{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;text-align:center;padding:12px 0 9px}
+.evo-stage69{min-width:0;display:grid;justify-items:center;gap:5px}.evo-stage69 b{font-size:12px;overflow-wrap:anywhere}.evo-after69 b{color:var(--evo-accent)}.evo-sprite69{display:grid;place-items:center;height:86px;width:86px;position:relative;border:1px solid #d3e7e324;border-radius:50%;background:radial-gradient(circle,#c8eeed1c,transparent 65%)}.evo-sprite69 .sprite{max-width:78px;max-height:78px}.evo-after69 .evo-sprite69{border-color:var(--evo-accent);box-shadow:0 0 13px #b0e4dd38,inset 0 0 16px #b0e4dd22;animation:evoSpark69 1.2s ease-out both}.evo-arrow69{color:var(--evo-accent);font-size:25px;text-shadow:0 0 8px currentColor}.evo-method69{display:flex;align-items:center;gap:6px;font-size:12px;color:#e5e8ec;border-top:1px solid #ffffff22;padding-top:7px}.evo-shiny69{margin-left:auto;color:#ffe5a0}
+@keyframes evoSpark69{0%{opacity:.25;transform:scale(.83)}45%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}@keyframes evoCard69{0%{opacity:0;transform:translateY(12px)}9%,87%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+@media(max-width:600px){.cap-label69{top:42%;padding:7px 9px;gap:6px}.cap-label69>img{width:26px;height:26px}.cap-steps69{display:none}.rare-arrival69{gap:8px;padding:8px 13px;top:40%}.arrival-emblem69{width:44px;height:44px}.arrival-emblem69 img{width:38px;height:38px}.evo-rail69{max-width:330px}.evo-card69{padding:10px}}
+@keyframes staticNotice69{0%,90%{opacity:1}100%{opacity:0}}
+.reduced-fx30 .capture69 .cap-ball69,.economy45 .capture69 .cap-ball69{animation:none!important;left:var(--cap-x);top:var(--cap-y)}.reduced-fx30 .rare-arrival69,.economy45 .rare-arrival69{animation:staticNotice69 2.55s linear both!important}.reduced-fx30 .evo-card69,.economy45 .evo-card69{animation:staticNotice69 5.2s linear both!important}
+@media(prefers-reduced-motion:reduce){.capture69 .cap-ball69,.capture69 .cap-ring69,.capture69 .cap-rays69,.cap-steps69 i,.evo-after69 .evo-sprite69{animation:none!important}.capture69 .cap-ball69{left:var(--cap-x);top:var(--cap-y)}.rare-arrival69{animation:staticNotice69 2.55s linear both!important}.evo-card69{animation:staticNotice69 5.2s linear both!important}}
+.reduced-fx30 .capture69 .cap-ring69,.reduced-fx30 .capture69 .cap-rays69,.reduced-fx30 .cap-steps69 i,.reduced-fx30 .evo-after69 .evo-sprite69,.economy45 .capture69 .cap-ring69,.economy45 .capture69 .cap-rays69,.economy45 .cap-steps69 i,.economy45 .evo-after69 .evo-sprite69{animation:none!important}

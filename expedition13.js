@@ -24,45 +24,26 @@ const centerPageBase13 = centerPage;
 const rightPanelBase13 = rightPanel;
 const settingsBase13 = settings;
 
-const EXPEDITION_LENGTH_13 = 31;
+const EXPEDITION_LENGTH_13 = 31; // Legacy saved routes remain 31 until concluded/reset.
+function journeyLength86(d){
+ const gym=[22,24,27,30,33,36,39,42],league=[44,47,50,53,56];
+ return d.type==='gym'?(gym[d.index]||22):d.type==='league'?(league[d.index]||44):48;
+}
 const LEGENDARY_IDS_13 = new Set([144,145,146,150,151]);
 let pendingSellUid13 = null;
 let teamCpMin13 = '';
 let teamCpMax13 = '';
 let teamIvMin13 = '';
 
-function rollIVs13(shiny=false){
-  if(!shiny)return {atk:rand(0,31),def:rand(0,31),hp:rand(0,31)};
-  // Shiny mantém valores aleatórios, mas só aceita combinações com IV total >= 70/93.
-  let iv,tries=0;do{iv={atk:rand(0,31),def:rand(0,31),hp:rand(0,31)};tries++}while(iv.atk+iv.def+iv.hp<70&&tries<128);return iv.atk+iv.def+iv.hp>=70?iv:{atk:24,def:24,hp:24};
-}
-function ensureMonIV13(p){
-  if(!p||!DB[p.n])return p;
-  const oldMax=maxhpBase13(p);
-  const oldHp=Number.isFinite(p.hp)?p.hp:oldMax;
-  const hadValid=p.ivs&&['atk','def','hp'].every(k=>Number.isInteger(p.ivs[k])&&p.ivs[k]>=0&&p.ivs[k]<=31);
-  if(!hadValid)p.ivs=rollIVs13(!!p.shiny);
-  else p.ivs={atk:p.ivs.atk,def:p.ivs.def,hp:p.ivs.hp};
-  const nextMax=maxhp(p);
-  p.hp=hadValid?Math.max(0,Math.min(nextMax,oldHp)):oldHp<=0?0:oldHp>=oldMax?nextMax:Math.min(nextMax,Math.max(1,Math.round(nextMax*oldHp/Math.max(1,oldMax))));
-  return p;
-}
-function ivTotal13(p){const v=p?.ivs||{atk:0,def:0,hp:0};return (v.atk||0)+(v.def||0)+(v.hp||0)}
-function ivPercent13(p){return Math.round(ivTotal13(p)/93*100)}
-function cp13(p){
-  if(!p||!DB[p.n])return 0;
-  const iv=p.ivs||{atk:0,def:0,hp:0};
-  const d=DB[p.n];
-  const cpm=.35+((Math.max(1,Math.min(100,p.lv))-1)/99)*.55;
-  const atk=d.atk*7.5+(iv.atk||0);
-  const def=d.def*8.5+(iv.def||0);
-  const hpv=d.hp*2.2+(iv.hp||0);
-  return Math.max(10,Math.floor((atk*Math.sqrt(Math.max(1,def))*Math.sqrt(Math.max(1,hpv))*cpm*cpm)/10));
-}
+function rollIVs13(shiny=false){return randomIVs73(shiny)}
+function ensureMonIV13(p){return ensureStats73(p)}
+function ivTotal13(p){return ivTotal73(p)}
+function ivPercent13(p){return ivPercent73(p)}
+function cp13(p){return cpValue73(p)}
 function ivRank13(p){const pct=ivPercent13(p);return pct>=85?'Excelente':pct>=65?'Ótimo':pct>=45?'Bom':pct>=25?'Regular':'Baixo'}
 
-maxhp=function(p){return maxhpBase13(p)+Math.round((p?.ivs?.hp||0)*.25)};
-make=function(n,lv,shiny=false){const p=makeBase13(n,lv,shiny);p.ivs=rollIVs13(shiny);p.hp=maxhp(p);return p};
+maxhp=function(p){return maxHp73(p)};
+make=function(n,lv,shiny=false){const p=makeBase13(n,lv,shiny);p.ivs=rollIVs13(shiny);p.evs=evsFor73({});p.stats73=1;p.hp=maxhp(p);return p};
 normalize=function(s){const out=normalizeBase13(s);for(const p of [...(out.team||[]),...(out.box||[]),...(out.battle?[out.battle.enemy]:[])])ensureMonIV13(p);ensureJourney13(out);return out};
 blank=function(){const out=blankBase13();out.journey=freshJourney13(out);out.settings.chain=true;return out};
 
@@ -81,12 +62,13 @@ function allocate13(total,weights){
   return out;
 }
 function buildJourneyNodes13(desc){
-  const routeCount=desc.routes.length;
-  const segmentSizes=allocate13(EXPEDITION_LENGTH_13,desc.goals);
+  const routeCount=desc.routes.length,total=journeyLength86(desc);
+  const segmentSizes=allocate13(total,desc.goals);
   const nodes=[];
   desc.routes.forEach((routeId,segment)=>{
     const size=segmentSizes[segment]||0;
-    const battleCount=routeCount>1?(desc.goals[segment]||3):Math.max(desc.goals[segment]||6,12);
+    const base=desc.goals[segment]||3;
+    const battleCount=routeCount>1?base:Math.max(base,Math.round(size*(desc.type==='league'?.62:desc.type==='postgame'?.58:.55)));
     const slots=new Set();
     for(let i=0;i<Math.min(size,battleCount);i++)slots.add(Math.min(size-1,Math.floor((i+.5)*size/Math.min(size,battleCount))));
     const local=[];
@@ -103,17 +85,18 @@ function buildJourneyNodes13(desc){
     }
     nodes.push(...local);
   });
-  while(nodes.length<EXPEDITION_LENGTH_13)nodes.push({type:'event',event:'mystery',routeId:desc.routes.at(-1)});
-  return nodes.slice(0,EXPEDITION_LENGTH_13).map((n,i)=>({...n,index:i,done:false}));
+  while(nodes.length<total)nodes.push({type:'event',event:'mystery',routeId:desc.routes.at(-1)});
+  if(!nodes.some(n=>n.event==='trainer')){const n=nodes.find(n=>n.type==='battle');if(n)n.event='trainer';}
+  return nodes.slice(0,total).map((n,i)=>({...n,index:i,done:false}));
 }
 function freshJourney13(s=state){
   const d=stageDescriptor13(s);
-  return {version:1,stageKey:d.key,stageType:d.type,stageIndex:d.index,label:d.label,progress:0,total:EXPEDITION_LENGTH_13,nodes:buildJourneyNodes13(d),attempts:0,paused:false,lastEvent:'O percurso está pronto. A próxima etapa será iniciada automaticamente.',startedAt:Date.now()};
+  return {version:1,stageKey:d.key,stageType:d.type,stageIndex:d.index,label:d.label,progress:0,total:journeyLength86(d),nodes:buildJourneyNodes13(d),attempts:0,paused:false,lastEvent:'O percurso está pronto. A próxima etapa será iniciada automaticamente.',startedAt:Date.now()};
 }
 function ensureJourney13(s=state){
   const d=stageDescriptor13(s),j=s.journey;
-  if(!j||j.version!==1||j.stageKey!==d.key||!Array.isArray(j.nodes)||j.nodes.length!==EXPEDITION_LENGTH_13){s.journey=freshJourney13(s);return s.journey}
-  j.total=EXPEDITION_LENGTH_13;j.progress=Math.max(0,Math.min(EXPEDITION_LENGTH_13,Math.floor(Number(j.progress)||0)));j.attempts=Math.max(0,Math.floor(Number(j.attempts)||0));j.paused=!!j.paused;j.label=d.label;
+  if(!j||j.version!==1||j.stageKey!==d.key||!Array.isArray(j.nodes)||j.nodes.length<1||j.nodes.length>100){s.journey=freshJourney13(s);return s.journey}
+  j.total=j.nodes.length;j.progress=Math.max(0,Math.min(j.total,Math.floor(Number(j.progress)||0)));j.attempts=Math.max(0,Math.floor(Number(j.attempts)||0));j.paused=!!j.paused;j.label=d.label;
   j.nodes=j.nodes.map((n,i)=>({index:i,type:n?.type==='battle'?'battle':'event',event:typeof n?.event==='string'?n.event:'mystery',routeId:descRoute13(n?.routeId,d.routes),done:i<j.progress}));
   return j;
 }
@@ -141,7 +124,7 @@ function addBattleNode13(node){
   state.route=r.id;
   state.battle={enemy,kind:'wild',turn:0,lastAllyMove:null,lastEnemyMove:null,paused:!!shiny,weather:weather(),stages:freshBattleStages12(),journeyNode:true,journeyIndex:state.journey.progress,journeyEvent:node.event,journeyTrainer:!isWild,autoSwitchCount:0};
   seen(enemy.n);
-  if(shiny){ensureProfile();state.profile.metrics.shinySeen++;notify('Shiny encontrado! O combate foi pausado para decidir a captura.');}
+  if(shiny){ensureProfile();state.profile.metrics.shinySeen++;notify('Shiny encontrado! As regras de prioridade de captura estão ativas.');}
   addLog(isWild?`${shiny?'✧ SHINY! ':''}${DB[enemy.n].name} apareceu no percurso.`:`Um treinador desafiou você com ${DB[enemy.n].name}!`);
   state.journey.lastEvent=isWild?`${DB[enemy.n].name} apareceu. A equipe está lutando automaticamente.`:`Treinador encontrado: ${DB[enemy.n].name}. Batalha automática iniciada.`;
   save();render();schedule();
@@ -193,7 +176,7 @@ function startCampaignChallenge13(){
     return true;
   }
   // A trilha só termina quando os requisitos reais do desafio também foram atingidos.
-  state.journey.progress=EXPEDITION_LENGTH_13-1;
+  state.journey.progress=Math.max(0,state.journey.total-1);
   state.journey.lastEvent='Última etapa concluída. Preparando o desafio do líder.';
   save();render();
   return false;
@@ -224,7 +207,7 @@ function expeditionArena13(){
   if(!state.battle){
     const node=currentNode13();
     const label=!node?'Desafio do ginásio':node.type==='battle'?(node.event==='trainer'?'Treinador à frente':'Pokémon selvagem à frente'):({coins:'Recompensa no caminho',supply:'Suprimentos encontrados',rest:'Ponto de descanso',cache:'Baú encontrado',mystery:'Evento surpresa'}[node.event]||'Próximo evento');
-    html=html.replace(/<div class="stage-ready">[\s\S]*?<\/div>/,`<div class="stage-ready journey-ready"><span class="eyebrow">${node?`ETAPA ${node.index+1} / ${EXPEDITION_LENGTH_13}`:'PERCURSO'}</span><h2>${label}</h2><p>${esc(state.journey?.lastEvent||'A equipe está se preparando para o próximo evento.')}</p><span class="auto-stamp">AVANÇO AUTOMÁTICO</span></div>`);
+    html=html.replace(/<div class="stage-ready">[\s\S]*?<\/div>/,`<div class="stage-ready journey-ready"><span class="eyebrow">${node?`ETAPA ${node.index+1} / ${state.journey.total}`:'PERCURSO'}</span><h2>${label}</h2><p>${esc(state.journey?.lastEvent||'A equipe está se preparando para o próximo evento.')}</p><span class="auto-stamp">AVANÇO AUTOMÁTICO</span></div>`);
   }else{
     const b=state.battle;
     if(b.journeyTrainer){html=html.replace('ADVERSÁRIO SELVAGEM','TREINADOR ADVERSÁRIO').replace(`${route().name}</span>`,`Treinador · ${route().name}</span>`)}
@@ -239,7 +222,7 @@ adventure=function(){
   const battleStatus=b?(b.paused?(b.enemy.shiny?'Shiny encontrado · aguardando sua decisão':'Combate pausado'):'Combate automático em andamento'):(j.paused?'Percurso pausado':`Próximo evento em instantes · ${j.progress}/${j.total}`);
   const captureControls=b&&b.kind==='wild'&&!b.journeyTrainer?`<button data-act="capture" data-item="ball" ${busy||!state.items.ball?'disabled':''}>Poké Bola · ${state.items.ball}</button><button data-act="capture" data-item="great" ${busy||!state.items.great?'disabled':''}>Great Ball · ${state.items.great}</button>`:'';
   const pauseLabel=j.paused?'▶ Retomar percurso':'Ⅱ Pausar percurso';
-  const battleCopy=b?(b.enemy.shiny?'Um Pokémon shiny apareceu. Você pode tentar capturá-lo ou retomar o combate automático.':b.journeyTrainer?'O adversário é um treinador: captura indisponível. A equipe escolhe golpes e substituições automaticamente.':'Encontro selvagem: combate automático. A captura é opcional e permanece sob seu controle.'):'O percurso avança sozinho por 31 etapas. Batalhas, capturas e eventos acontecem automaticamente; se toda a equipe desmaiar, a enfermeira recupera o time e o percurso recomeça.';
+  const battleCopy=b?(b.enemy.shiny?'Um Pokémon shiny apareceu. Você pode tentar capturá-lo ou retomar o combate automático.':b.journeyTrainer?'O adversário é um treinador: captura indisponível. A equipe escolhe golpes e substituições automaticamente.':'Encontro selvagem: combate automático. A captura é opcional e permanece sob seu controle.'):'O percurso avança sozinho por etapas adaptadas ao desafio. Batalhas, capturas e eventos acontecem automaticamente; se toda a equipe desmaiar, a enfermeira recupera o time e o percurso recomeça.';
   return title('Jornada automática','Prepare a equipe e acompanhe o percurso. Não é necessário iniciar batalhas manualmente.','PERCURSO')+
     `<div class="journey-panel card">${journeyTrack13()}<div class="journey-summary-row"><div><small>DESAFIO FINAL</small><b>${esc(d.label)}</b></div><div><small>ETAPA ATUAL</small><b>${Math.min(j.progress+1,j.total)} / ${j.total}</b></div><div><small>MOEDAS</small><b>₽ ${fmt(state.money)}</b></div></div></div>`+
     `<div class="card stage-card">${arena()}<div class="battle-toolbar"><div class="switches"><span class="auto-indicator"><i>●</i> 100% AUTOMÁTICO · SEM PP</span>${b&&b.kind==='wild'&&!b.journeyTrainer?`<label class="assist-toggle"><input type="checkbox" data-setting="autoCapture" ${state.settings.autoCapture?'checked':''}> Captura assistida</label>`:''}<button class="mini" data-act="${j.paused?'startExpedition':'pauseExpedition'}">${pauseLabel}</button></div><div class="speed"><small>Velocidade</small>${[1,2,3].map(n=>`<button class="mini ${state.speed===n?'selected':''}" data-act="speed" data-n="${n}">${n}×</button>`).join('')}</div></div><div class="auto-status"><div class="auto-status-copy"><b>${battleStatus}</b><small>${esc(battleCopy)}</small></div><div class="battle-actions">${captureControls}${b?`<button class="mini" data-act="toggleBattlePause">${b.paused?'▶ Retomar combate':'Ⅱ Pausar combate'}</button>`:''}<button class="mini" data-tab="bag">Mercado</button></div></div></div>`+
@@ -357,13 +340,13 @@ progressRoute=function(r,goal){
 };
 progression=function(){
   return progressionBase13()
-    .replace(/<button class="primary" data-act="campaignGym"[^>]*>[\s\S]*?<\/button>/g,'<span class="pill auto-gym-ready">O líder será enfrentado automaticamente ao concluir as 31 etapas.</span>')
+    .replace(/<button class="primary" data-act="campaignGym"[^>]*>[\s\S]*?<\/button>/g,'<span class="pill auto-gym-ready">O líder será enfrentado automaticamente ao concluir todas as etapas.</span>')
     .replace(/<button class="mini" data-act="campaignLeague"[^>]*>[\s\S]*?<\/button>/g,'<span class="pill auto-gym-ready">Desafio automático</span>')
     .replace(/<button data-act="goChallenge"[^>]*>[\s\S]*?<\/button>/g,'<span class="pill auto-gym-ready">Desafios extras serão integrados ao percurso em uma etapa futura.</span>')
     .replace(/Uma batalha especial para testar sua equipe, independente das insígnias\./g,'A progressão acontece pelo percurso automático; não é necessário iniciar batalhas manualmente.');
 };
 
-settings=function(){return settingsBase13().replace('Gameplay Híbrido 0.12.0 · combate 100% automático, iniciativa por prioridade e Velocidade, clima fixo por batalha, golpes táticos, críticos e trocas automáticas.','Gameplay Híbrido 0.13.0 · percurso automático de 31 etapas, eventos aleatórios, combate 100% automático, IV individual, CP e coleção filtrável.');};
+settings=function(){return settingsBase13().replace('Gameplay Híbrido 0.12.0 · combate 100% automático, iniciativa por prioridade e Velocidade, clima fixo por batalha, golpes táticos, críticos e trocas automáticas.','Gameplay Híbrido 0.13.0 · percurso automático com duração adaptada, eventos aleatórios, combate 100% automático, IV individual, CP e coleção filtrável.');};
 
 centerPage=function(){
   return centerPageBase13().replace('A equipe recuperada!','Equipe recuperada!').replace('Voltar às etapas','Retornar ao percurso').replace('Você escolhe quando iniciar a próxima batalha.','O percurso será retomado automaticamente desde a primeira etapa.');

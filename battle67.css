@@ -1,0 +1,37 @@
+/* Elemental ink-and-light overlays: one keyed layer per resolved move. */
+.combat-art67{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;isolation:isolate;contain:paint}
+.combat-art67 .battle-svg67{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trail67,.trail-halo67{stroke-linecap:round;stroke-width:4;stroke-dasharray:32 100;stroke-dashoffset:35;opacity:0;animation:trail67 var(--time67) cubic-bezier(.15,.6,.35,1) both}
+.trail-halo67{stroke-width:13;filter:blur(5px);opacity:0;animation:trailHalo67 var(--time67) ease-out both}
+.shape-bolt67{stroke-width:7;stroke-dasharray:12 1 20 80}
+.shape-slash67{stroke-width:6;stroke-dasharray:28 100}
+.shape-orb67,.shape-comet67{stroke-width:9}
+.shape-quake67{stroke-dasharray:5 6;stroke-width:4}
+.source-bloom67,.impact67{transform-origin:0 0;opacity:0;animation:source67 var(--time67) ease-out both}
+.impact67{animation:impact67 var(--time67) cubic-bezier(.15,.8,.25,1) both}
+.impact67 .motif67{stroke-width:4;filter:drop-shadow(0 0 5px var(--energy67));}
+.impact67 .core67{filter:drop-shadow(0 0 6px var(--energy67))}
+.impact-ring67{animation:ring67 var(--time67) ease-out both;transform-origin:0 0}
+.dust67{animation:dust67 var(--time67) ease-out both;animation-delay:var(--delay);transform-origin:0 0}
+.combat-art67.critical .motif67,.combat-art67.super .motif67{stroke-width:6}
+.combat-art67.critical .impact-ring67{stroke-width:4}
+.combat-art67.status .trail67,.combat-art67.status .trail-halo67{opacity:0;animation:none}
+.combat-art67.immune .motif67,.combat-art67.immune .core67,.combat-art67.immune .dust67{display:none}
+.combat-art67.immune .impact-ring67{stroke:#dbe8f0;stroke-dasharray:8 7;stroke-width:3}
+.combat-art67.resist .impact67{opacity:.6}
+.battle-move67{position:absolute;left:50%;bottom:clamp(56px,13%,92px);transform:translateX(-50%);max-width:calc(100% - 24px);display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid var(--energy67);border-radius:10px;background:rgba(12,24,39,.88);color:#fcf7ed;box-shadow:0 5px 15px #0005,inset 0 0 12px #fff1;white-space:nowrap;font-size:12px;animation:banner67 calc(var(--time67) * 1.45) ease-out both}
+.battle-move67 strong{max-width:190px;overflow:hidden;text-overflow:ellipsis;font-size:12px;letter-spacing:.03em}
+.move-type67{display:grid;place-items:center;width:18px;height:18px;flex:none;border-radius:50%;background:var(--energy67)}
+.move-type67 img{width:17px;height:17px;object-fit:contain}
+.move-result67{font-size:9px;letter-spacing:.09em;font-weight:800;color:var(--energy-light67);border-left:1px solid #ffffff35;padding-left:6px}
+.arena:has(>.combat-art67) .move-fx33:not(.local-ready45) i{visibility:hidden}
+/* Keep local FX asset markup and layout; new illustration is only the default treatment. */
+@keyframes trail67{0%{opacity:0;stroke-dashoffset:36}22%{opacity:1}59%{opacity:1;stroke-dashoffset:-63}100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes trailHalo67{0%{opacity:0;stroke-dashoffset:34}22%{opacity:.75}65%{opacity:.5;stroke-dashoffset:-55}100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes source67{0%{opacity:0;transform:scale(.45)}25%{opacity:.82;transform:scale(.85)}70%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes impact67{0%,21%{opacity:0;transform:scale(.38) rotate(-5deg)}43%{opacity:1;transform:scale(1.02) rotate(0)}70%{opacity:.82;transform:scale(1.17)}100%{opacity:0;transform:scale(1.28)}}
+@keyframes ring67{0%,18%{opacity:0;transform:scale(.3)}42%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.85)}}
+@keyframes dust67{0%,23%{opacity:0;transform:translate(0,0) scale(.35)}43%{opacity:1}95%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+@keyframes banner67{0%{opacity:0;transform:translate(-50%,4px)}16%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-2px)}}
+@media(max-width:560px){.battle-move67{bottom:48px;max-width:calc(100% - 16px);padding:4px 6px;gap:4px}.battle-move67 strong{max-width:110px;font-size:10px}.move-result67{font-size:8px;letter-spacing:.02em}.move-type67{width:15px;height:15px}.move-type67 img{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){.combat-art67{display:none}.arena:has(>.combat-art67) .move-fx33:not(.local-ready45) i{visibility:visible}}

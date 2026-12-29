@@ -149,28 +149,9 @@ schedule=function(){
  return scheduleBase18();
 };
 
-// Primeira insígnia concede uma Master Ball única. Saves que já venceram Brock recebem
-// a recompensa na migração, sem duplicá-la em carregamentos posteriores.
-function grantBrockMasterBall18(s=state){
-  if(!s||s.masterBallRewarded18||Number(s.campaign?.badges||0)<1)return false;
-  ensureMasterBallState18(s);
-  s.items.master++;
-  s.masterBallRewarded18=true;
-  addLog('Recompensa especial: você recebeu 1 Master Ball pela conquista da primeira insígnia. Ela será reservada para lendários.');
-  return true;
-}
-const endBattleBase18=endBattle;
-endBattle=function(win){
-  const badgesBefore=Number(state?.campaign?.badges)||0;
-  const result=endBattleBase18(win);
-  const badgesAfter=Number(state?.campaign?.badges)||0;
-  if(win&&badgesBefore<1&&badgesAfter>=1&&!state.masterBallRewarded18){
-    grantBrockMasterBall18(state);
-    save();render();
-  }
-  return result;
-};
-if(state&&state.campaign?.badges>=1&&!state.masterBallRewarded18){grantBrockMasterBall18(state);save();}
+// Desde 0.80, Master Ball é recompensa de conquistas específicas da Guilda.
+ // Preserva o saldo e marcador histórico dos saves; nenhum presente automático por Brock.
+function grantBrockMasterBall18(s=state){return false;}
 
 // Configuração de HP e Master Ball é acrescentada ao painel já existente.
 const captureRulesCardBase18=captureRulesCard16;
@@ -187,7 +168,7 @@ captureRulesCard16=function(){
 const bagBase18=bag;
 bag=function(){
   let html=bagBase18();
-  const masterCard=`<div class="itemcard"><h3>Master Ball</h3><p>Captura garantida. Reservada para Pokémon lendários.</p><div class="row between"><b>${state.items.master||0} un.</b><span class="muted small">Recompensa especial</span></div><div class="notice">Não disponível para compra. Você recebe uma ao conquistar a primeira insígnia.</div></div>`;
+  const masterCard=`<div class="itemcard"><h3>Master Ball</h3><p>Captura garantida. Reservada para Pokémon lendários.</p><div class="row between"><b>${state.items.master||0} un.</b><span class="muted small">Recompensa especial</span></div><div class="notice">Não disponível para compra. Recompensa única por vencer a Liga ou registrar 120 espécies no diário de missões.</div></div>`;
   const pattern=/<div class="itemcard"><h3>Master Ball<\/h3>[\s\S]*?<\/div><\/div>/;
   if(pattern.test(html))html=html.replace(pattern,masterCard);
   else html=html.replace('</div></div>',`</div>${masterCard}</div>`);
@@ -245,10 +226,9 @@ settings=function(){
 document.addEventListener('change',e=>{
   if(e.target?.id==='importFile')setTimeout(()=>{
     ensureMasterBallState18(state);
-    if(state?.campaign?.badges>=1&&!state.masterBallRewarded18)grantBrockMasterBall18(state);
     save();render();schedule();
   },220);
 });
 
-if(state){ensureMasterBallState18(state);if(state.campaign?.badges>=1&&!state.masterBallRewarded18){grantBrockMasterBall18(state);}save();render();}
+if(state){ensureMasterBallState18(state);save();render();}
 window.PokemonLacosBattle18={captureHpLimit:captureHpLimit18,captureHpReady:captureHpReady18,masterBallEligible:masterBallEligible18,arenaProfile:arenaProfile18};

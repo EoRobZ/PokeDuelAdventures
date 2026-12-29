@@ -1,0 +1,73 @@
+/* 0.68 — Compact cinematic journey ribbon; full atlas lives in the existing dialog. */
+.journey-panel.card>.journey68{--journey-border68:#b6a272;--journey-ink68:#fff2dc;--journey-sub68:#d4e1e5;--journey-dark68:#081c27;--journey-panel68:#142b3e;--journey-green68:#79cf9d;--journey-gold68:#edd29b;position:relative;isolation:isolate;overflow:hidden;padding:12px 13px 10px;border:1px solid var(--journey-border68);border-radius:15px;color:var(--journey-ink68);background:linear-gradient(100deg,#0a1b29f4 0%,#101f2ce3 49%,#19283b9e 100%),var(--journey-scene68) center 43%/cover;box-shadow:0 7px 19px #03101e55,inset 0 0 0 3px #11243670}
+body[data-theme66="classic"] .journey-panel.card>.journey68{--journey-panel68:#173a36;--journey-dark68:#0b262a;background:linear-gradient(100deg,#09282ce9 0%,#102d32e8 48%,#173a329e 100%),var(--journey-scene68) center 44%/cover}
+.journey-hero68{display:flex;align-items:center;gap:11px;min-width:0}
+.journey-emblem68{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:11px;background:radial-gradient(ellipse,#a4a87b30,#112436e9 75%);border:1px solid #c6af7c92;box-shadow:inset 0 0 0 3px #f0c66b14,0 5px 12px #0006}
+.journey-emblem68 .badge57,.journey-emblem68 .icon65{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 3px #0007)}
+.journey-title68{flex:1;min-width:0;display:grid;gap:2px}
+.journey-title68 .eyebrow{font-size:9px;letter-spacing:.13em;color:#ead39e}
+.journey-title68 h2{font:700 clamp(18px,2vw,26px)/1.12 Georgia,serif;color:#fff0d2;margin:0;overflow-wrap:anywhere}
+.journey-active68{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0;line-height:1.35}
+.journey-active68 b{font-size:11px;color:#f7ead1;font-weight:700}
+.journey-active68 small{font-size:10px;color:var(--journey-sub68)}
+.journey-meter68{display:grid;justify-items:end;white-space:nowrap;flex:none;gap:2px}
+.journey-meter68 b{font:700 28px/1.02 Georgia,serif;color:#f6d593;font-variant-numeric:tabular-nums}.journey-meter68 b span{font-size:.58em;margin-left:1px}
+.journey-meter68 small{font-size:10px;color:#d6dddf}
+.route-line68{display:grid;grid-template-columns:repeat(var(--route-count68,31),minmax(0,1fr));gap:2px;margin:9px 1px 8px;height:6px}
+.route-line68 span{height:100%;border-radius:2px;min-width:0;background:#5669758a}
+.route-line68 .done{background:linear-gradient(90deg,#b18e52,#efd29a)}
+.route-line68 .current{background:#ffefbb;box-shadow:0 0 8px #ffe5a5bf}
+.route-line68 .upcoming.event-boss{background:#b77d777e}
+.route-line68 .upcoming.event-rare{background:#9383ba}
+.route-preview68,.map-route68{display:grid;list-style:none;margin:0;padding:0;gap:5px;min-width:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+.route-chip68{min-width:0;display:grid;align-content:space-between;gap:5px;min-height:67px;padding:6px 7px;overflow:hidden;position:relative;isolation:isolate;border:1px solid #6c84947e;border-radius:8px;background:linear-gradient(120deg,#0b1c2be9,#112637c0 76%,#173547ad),var(--scene68) center 47%/cover;color:#f7f3e6;box-shadow:inset 0 0 0 1px #ffffff08}
+.route-chip68.current{border:1px solid #ffdc87;background:linear-gradient(115deg,#182e41e4,#1c3b4ab9 70%,#2c53688c),var(--scene68) center 44%/cover;box-shadow:0 0 0 1px #ecd09d5a,inset 0 0 0 2px #f2d39918}
+.route-chip68.done{border-color:#6a9f8355;opacity:.78}.route-chip68.upcoming.event-boss{border-color:#b2977288}.route-chip68.upcoming.event-rare{border-color:#a590bd9a}.route-chip68.upcoming.event-gift{border-color:#c2aa6e60}
+.chip-top68{display:flex;justify-content:space-between;align-items:center;gap:3px;font-size:9px;font-weight:800;color:#cfdae1;letter-spacing:.07em;line-height:1}
+.chip-top68 .chip-now68{font-size:8px;border-radius:4px;padding:3px 4px;background:#f5d592;color:#253142;letter-spacing:.03em;white-space:nowrap}
+.chip-top68 .chip-check68{width:15px;height:15px;object-fit:contain}
+.chip-body68{display:flex;gap:4px;align-items:center;min-width:0}
+.chip-body68 .chip-icon68{width:35px;height:35px;flex:0 0 35px;object-fit:contain;filter:drop-shadow(0 3px 3px #0009)}
+.chip-body68>div{flex:1;min-width:0;display:grid;gap:3px}
+.chip-body68 strong{font-size:11px;line-height:1.1;color:#fff4d1;overflow-wrap:anywhere}
+.chip-body68 small{font-size:9px;line-height:1.15;color:#d2dce1;overflow-wrap:anywhere}
+.route-chip68:not(.current) .chip-body68 small{display:none}
+.journey-footer68{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;flex-wrap:wrap}
+.journey-mode68{display:inline-flex;align-items:center;gap:6px;color:#d1e8d8;font-size:10px;font-weight:700;line-height:1.4;min-width:0}
+.journey-mode68 i{width:7px;height:7px;flex:none;border-radius:100%;background:#80d89e;box-shadow:0 0 5px #68c78e8c}.journey-mode68.protect{color:#f0d7a3}.journey-mode68.protect i{background:#efca77;box-shadow:none}.journey-mode68.stop i{background:#b6b3aa;box-shadow:none}
+.journey-actions68{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+.journey-actions68 button{min-height:30px;padding:5px 8px;font-size:10px;border-radius:6px;background:#102536bd;border:1px solid #667f8f75;color:#e8e2d2}
+.journey-actions68 button:hover{border-color:#e8c989;background:#27394d}
+.journey-actions68 .journey-mapbtn68{display:flex;align-items:center;gap:4px;white-space:nowrap;background:linear-gradient(110deg,#e5c485,#bb9558);border:1px solid #f4dbab;color:#1b2e39;font-weight:850}
+.journey-mapbtn68 .icon65{width:19px;height:19px;object-fit:contain;filter:drop-shadow(0 1px 1px #0005)}
+.journey-actions68 .dex-alert33{position:static;display:inline-block;min-width:14px;padding:2px 4px;font-size:9px;line-height:1}
+@media(max-width:1120px){.route-preview68 .chip-body68{gap:3px}.route-preview68 .chip-icon68{width:29px;height:29px;flex-basis:29px}.route-preview68 .chip-body68 small{display:none}.route-chip68{padding:5px;min-height:62px}.chip-body68 strong{font-size:10px}}
+@media(max-width:700px){.journey-panel.card>.journey68{padding:9px}.journey-title68 h2{font-size:18px}.journey-emblem68{width:41px;height:41px;flex-basis:41px}.journey-emblem68 .badge57,.journey-emblem68 .icon65{width:33px;height:33px}.journey-hero68{gap:7px}.journey-title68 .eyebrow{font-size:8px}.journey-active68 b{font-size:10px}.journey-active68 small{font-size:9px}.journey-meter68 b{font-size:24px}.journey-meter68 small{font-size:9px}.route-preview68{display:flex;gap:5px}.route-preview68>.route-chip68{display:none;flex:1;min-height:63px}.route-preview68>.route-chip68.current,.route-preview68>.route-chip68[data-near68="1"]{display:grid}.route-preview68 .chip-body68 small{display:block}.route-preview68 .chip-icon68{width:32px;height:32px;flex-basis:32px}.journey-actions68{gap:3px}.journey-actions68 button{min-height:35px;padding:5px 7px}.journey-actions68 .journey-mapbtn68{gap:3px}.journey-mode68{font-size:9px}}
+/* Detailed route atlas: opened explicitly; never changes expedition state or pushes the arena down. */
+#modal .card:has(.journey-atlas68){width:min(1040px,100%);max-width:none;padding:0;overflow:auto;border-radius:15px;border-color:#bca36c;background:var(--panel66,#13283b)}
+.journey-atlas68{min-width:0;color:#f5eedc}
+.map-head68{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px;border-bottom:1px solid #bca36c95;background:linear-gradient(95deg,#0a1b2aee 0%,#132736db 45%,#101e2c35 100%),var(--map-dest68) center 38%/cover}
+.map-head-copy68{min-width:0;flex:1}.map-head68 h2{font:700 clamp(24px,3vw,37px)/1.1 Georgia,serif;margin:6px 0 5px;color:#ffe9be}.map-head68 p{font-size:12px;color:#dce4e4;margin:0;line-height:1.5}
+.map-destination68{display:flex;align-items:center;gap:9px;margin-top:12px;color:#f7e7c5}.map-destination68 .badge57,.map-destination68 .icon65{width:45px;height:45px;object-fit:contain}.map-destination68>div{display:grid;gap:3px;min-width:0}.map-destination68 strong{font:700 20px Georgia,serif;color:#ffe7ae}.map-destination68 small{font-size:11px;color:#f0dfbd}
+.map-close68{flex:none;padding:7px 10px;border-color:#c9b289;background:#102537e0;color:#f5e0b6}
+.map-stats68{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:12px 16px}
+.map-stats68>div{display:flex;align-items:center;gap:7px;min-width:0;border:1px solid #879ca75c;border-radius:8px;padding:8px;background:#0b1c29b0}.map-stats68>div>.icon65{width:27px;height:27px;object-fit:contain}.map-stats68>div>span{display:grid;gap:3px;min-width:0}.map-stats68 small{font-size:10px;color:#c6d4dd}.map-stats68 b{font-size:13px;color:#f7e5be;overflow-wrap:anywhere}
+.map-legend68{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:0 17px 11px;border-bottom:1px solid #8ea0ac4f;font-size:11px;color:#d2dce3}.map-legend68>span{display:flex;align-items:center;gap:5px}.map-legend68 i{width:9px;height:9px;border-radius:50%;background:#657988}.map-legend68 .done i{background:#96cda4}.map-legend68 .current i{background:#ecd19a}.map-legend68>button{margin-left:auto;background:#102637;border-color:#8096a1}
+.map-body68{padding:12px 16px;display:grid;gap:14px}
+.map-segment68,.map-final68{min-width:0;padding:11px 12px 12px;border:1px solid #839cac55;border-radius:11px;background:#0c2030a8}
+.segment-title68,.map-final68{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap}.segment-title68{margin-bottom:9px}.segment-title68 .eyebrow,.map-final68 .eyebrow{font-size:9px;color:#dbcc9e}.segment-title68 h3,.map-final68 h3{font:700 19px Georgia,serif;color:#f6e7c3;margin:3px 0}.segment-title68>small,.map-final68 small{font-size:11px;color:#c5d4dc}
+.map-route68{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.map-route68>.route-chip68{padding:8px;min-height:96px}
+.map-route68>.route-chip68.done{opacity:.84;border-color:#7f9e8e}
+.map-route68 .chip-body68{gap:5px}
+.map-route68 .chip-body68 strong{font-size:12px}
+.map-route68 .chip-body68 small{display:block;font-size:10px;line-height:1.2}
+.map-route68 .chip-icon68{width:35px;height:35px;flex-basis:35px}
+.chip-status68{font-size:9px;font-weight:700;color:#c6d3de;line-height:1.1}.route-chip68.current .chip-status68{color:#f5d492}.route-chip68.done .chip-status68{color:#aae0ba}
+.map-final68>.map-route68{display:block;width:min(230px,100%);min-width:205px}
+.map-note68{margin:0 16px 14px;padding:8px 10px;border-radius:7px;background:#0d2232;color:#c0d5df;font-size:11px;line-height:1.5}
+@media(max-width:850px){.map-route68{grid-template-columns:repeat(4,minmax(0,1fr))}.map-stats68{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.map-head68{padding:12px}.map-stats68{padding:9px;gap:5px}.map-stats68>div{padding:6px;gap:4px}.map-stats68 b{font-size:12px}.map-stats68 small{font-size:9px}.map-stats68>div>.icon65{width:22px;height:22px}.map-legend68{padding:0 9px 8px;gap:6px;font-size:10px}.map-body68{padding:9px;gap:8px}.map-segment68,.map-final68{padding:8px}.map-route68{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.map-route68>.route-chip68{padding:7px;min-height:90px}.map-route68 .chip-body68 strong{font-size:11px}.map-route68 .chip-body68 small{font-size:9px}.map-note68{margin:0 9px 9px}.map-final68>.map-route68{width:100%;min-width:0}.segment-title68 h3,.map-final68 h3{font-size:17px}}
+
+/* Keep location captions visible throughout the expanded atlas. */
+.map-route68>.route-chip68:not(.current) .chip-body68 small{display:block}

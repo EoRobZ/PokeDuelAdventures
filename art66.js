@@ -67,7 +67,7 @@ function applyTheme66(){
 }
 function setTheme66(choice){if(!['night','classic'].includes(choice))return;theme66=choice;try{localStorage.setItem('pokemon-lacos-theme66',choice);}catch(_){}applyTheme66();render();}
 const settingsBase66=settings;settings=function(){
- return '<section class="card theme-panel66"><div><span class="eyebrow">IDENTIDADE VISUAL</span><h2>Escolha seu ambiente</h2><p>Mesmas ilustrações e ícones. Escolha a paleta que combina com a sua jornada.</p></div><div class="theme-choices66"><button data-act="themeChoice66" data-id="night" aria-pressed="'+(theme66==='night')+'" class="'+(theme66==='night'?'selected':'')+'"><span class="theme-swatch66 night"></span><b>Azul noturno</b><small>Azul profundo · ouro suave</small></button><button data-act="themeChoice66" data-id="classic" aria-pressed="'+(theme66==='classic')+'" class="'+(theme66==='classic'?'selected':'')+'"><span class="theme-swatch66 classic"></span><b>Verde clássico</b><small>Verde-petróleo · dourado</small></button></div></section>'+settingsBase66().replace(/Gameplay Híbrido 0\.65\.0[^<]*/,'Gameplay Híbrido 0.66.0 · recuperação ilustrada, percurso contínuo e duas paletas.');
+ return '<section class="card theme-panel66"><div><span class="eyebrow">IDENTIDADE VISUAL</span><h2>Escolha seu ambiente</h2><p>Mesmas ilustrações e ícones. Escolha a paleta que combina com a sua jornada.</p></div><div class="theme-choices66"><button data-act="themeChoice66" data-id="night" aria-pressed="'+(theme66==='night')+'" class="'+(theme66==='night'?'selected':'')+'"><span class="theme-swatch66 night"></span><b>Azul noturno</b><small>Azul profundo · ouro suave</small></button><button data-act="themeChoice66" data-id="classic" aria-pressed="'+(theme66==='classic')+'" class="'+(theme66==='classic'?'selected':'')+'"><span class="theme-swatch66 classic"></span><b>Verde clássico</b><small>Verde-petróleo · dourado</small></button></div></section>'+settingsBase66().replace(/Gameplay Híbrido 0\.65\.0[^<]*/,'Gameplay Híbrido 0.76.0 · atributos, dano, estratégia e atlas de tipos.');
 };
 const actionBase66=action;action=function(el){
  const a=el.dataset.act;
@@ -89,7 +89,7 @@ const renderBase66=render;render=function(){
  if(label&&state.team.length){
   const j=state.journey,b=state.battle;
   const status=state.captureRules16?.awaitingStock?'Captura protegida · reabasteça para continuar':tab==='team'&&!b?'Edição segura da equipe · jornada continua ao sair':postgameStop66()?'Campanha concluída':b?'Jornada em andamento · '+DB[b.enemy.n].name+' · turno '+(b.turn||1):'Jornada automática · preparando próxima etapa';
-  label.textContent=status+' · '+(j?.progress||0)+'/'+(j?.total||31);
+  label.textContent=status+' · '+(j?.progress||0)+'/'+(j?.total||journeyLength86(stageDescriptor13()));
  }
  return result;
 };

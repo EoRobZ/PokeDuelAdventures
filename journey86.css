@@ -1,0 +1,7 @@
+/* 0.86 — Route trainer portrait and compact reserve indicator, inside the arena. */
+.route-trainer86{position:absolute;z-index:8;right:12px;bottom:66px;display:flex;align-items:center;gap:6px;border:1px solid #d2bb826e;padding:6px 8px;border-radius:9px;max-width:185px;min-width:0;background:linear-gradient(105deg,#0a2031e8,#142c40df);color:#f6e9cd;box-shadow:0 4px 12px #0006;pointer-events:none}
+.route-trainer86.rocket86{background:linear-gradient(105deg,#361e31ed,#4b2539df);border-color:#d58e91}
+.route-portrait86{width:43px;height:53px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 4px #0007)}
+.route-roster86{min-width:0;display:grid;gap:2px}.route-roster86 strong{font-size:12px;color:#fff0d0;line-height:1.2;overflow-wrap:anywhere}.route-roster86 small{font-size:10px;color:#d6e3e9}.route-slots86{display:flex;gap:2px;flex-wrap:wrap}
+.route-slot86{display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid #8394a966;border-radius:5px;background:#0c192a}.route-slot86 img{width:17px;height:17px}.route-slot86.active86{border-color:#f1d190;box-shadow:0 0 5px #f7d89357}.route-slot86.defeated86{filter:saturate(.45);opacity:.63}.route-slot86.reserve86{opacity:.82}
+@media(max-width:700px){.route-trainer86{right:6px;bottom:58px;max-width:125px;padding:4px;gap:3px}.route-portrait86{width:30px;height:37px}.route-roster86 strong{font-size:10px}.route-roster86 small{font-size:9px}.route-slot86{width:15px;height:15px}.route-slot86 img{width:13px;height:13px}}

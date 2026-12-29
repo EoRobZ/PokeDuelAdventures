@@ -2,7 +2,7 @@
 // Team PC recovery: no reset of the save, team, or battle. The compatible UI only opens on failure or explicit choice.
 let teamSafe63=false,teamError63='',teamSafePage63=0,teamSafeQuery63='',pendingSwap63=null;
 function teamErrorLabel63(err){return String(err?.message||err||'Falha de renderização').slice(0,180);}
-function canManage63(){return !state.battle&&!busy;}
+function canManage63(){return !state.battle&&!busy&&!(typeof recoveryEditBlocked90==='function'&&recoveryEditBlocked90());}
 function canReserve63(p){return !!p&&state.box.some(x=>x.uid===p.uid)&&!nurseryHas(p.uid)&&state.training?.uid!==p.uid&&!state.progress37?.trade?.includes(p.uid);}
 function teamNotice63(){
  const locked=!!state.battle||busy,stock=!!state.battle&&state.captureRules16?.awaitingStock;
@@ -16,7 +16,7 @@ function safeMon63(p,active){
  '<button data-act="details" data-uid="'+esc(p.uid)+'">Ficha</button></div></article>';
 }
 function safeTeam63(){
- const query=teamSafeQuery63.trim().toLowerCase(),pool=state.box.filter(p=>DB[p.n]&&DB[p.n].name.toLowerCase().includes(query)),pages=Math.max(1,Math.ceil(pool.length/12));teamSafePage63=Math.max(0,Math.min(pages-1,teamSafePage63));
+ const query=teamSafeQuery63.trim().toLowerCase(),pool=state.box.filter(p=>DB[p.n]&&(typeof matchesName88==="function"?matchesName88(p,query):DB[p.n].name.toLowerCase().includes(query))),pages=Math.max(1,Math.ceil(pool.length/12));teamSafePage63=Math.max(0,Math.min(pages-1,teamSafePage63));
  return '<div class="safe-team63"><section class="safe-head63"><div><div class="eyebrow">EQUIPE / PC · MODO COMPATÍVEL</div><h1>Organizar companheiros</h1><p>Acesso alternativo, preservando o mesmo save.</p></div><button data-act="teamNormal63">Tentar visual completo</button></section>'+teamNotice63()+
  (teamError63?'<p class="safe-diagnostic63">Diagnóstico: '+esc(teamError63)+'</p>':'')+
  '<section class="card"><div class="cardhead"><h2>Equipe ativa</h2><span class="pill">'+state.team.length+'/6</span></div><div class="safe-grid63">'+state.team.map(p=>safeMon63(p,true)).join('')+'</div></section><section class="card"><div class="cardhead"><h2>PC · Reserva</h2><span class="pill">'+state.box.length+'</span></div><form id="safeSearchForm63"><label>Pesquisar Pokémon <input id="safeSearch63" value="'+esc(teamSafeQuery63)+'" placeholder="Nome do Pokémon"></label><button type="submit">Buscar</button></form><div class="safe-grid63">'+(pool.slice(teamSafePage63*12,teamSafePage63*12+12).map(p=>safeMon63(p,false)).join('')||'<p>Nenhum Pokémon encontrado.</p>')+'</div><div class="controls"><button data-act="safePage63" data-n="-1" '+(teamSafePage63===0?'disabled':'')+'>Anterior</button><span>'+String(teamSafePage63+1)+' / '+pages+'</span><button data-act="safePage63" data-n="1" '+(teamSafePage63+1>=pages?'disabled':'')+'>Próxima</button></div></section></div>';
@@ -32,13 +32,11 @@ const team63Base=team;team=function(){
 };
 function openTeam63(){
  if(!state?.team?.length)return false;
- if(tab==='center'&&centerVisit?.phase==='travel'){notify('Aguarde a recuperação da equipe.');return false;}
- if(tab==='center')centerVisit=null;
  teamReturn46=false;clearTimeout(teamReturnTimer46);teamReturnTimer46=null;clearTimeout(timer);timer=null;state.settings.chain=false;state.journey.paused=true;tab='team';
  // Save the existing state with normal pause semantics; no reset or new data.
  try{save();}catch(err){teamError63=teamErrorLabel63(err);}
  try{render();}catch(err){teamError63=teamErrorLabel63(err);teamSafe63=true;document.body.dataset.view='team';const main=$('main');if(main)main.innerHTML=safeTeam63();const right=$('right');if(right)right.innerHTML='';document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab==='team'));}
- if(state.battle&&!teamSafe63&&typeof resumeJourney66==='function')schedule();
+ if((state.battle||typeof recoveryActive90==='function'&&recoveryActive90())&&typeof resumeJourney66==='function')schedule();
  return true;
 }
 document.addEventListener('click',e=>{
