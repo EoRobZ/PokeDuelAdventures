@@ -137,11 +137,18 @@ adventure=function(){
  h=h.replace(/<div class="event-tracker85 report85">[\s\S]*?<button data-tab="dex">Pokédex<\/button><\/div>/,'');
  const x=investigation91();
  if(x?.phase==='queued')return '<section class="card queued91"><div>'+icon65('hourglass',28)+'</div><div><b>Investigação selecionada: '+esc(DB[x.n].name)+'</b><p>Terminando o encontro atual antes de viajar para '+esc(routeTitle85(x.route))+'.</p></div><button data-act="returnInvestigation91">Cancelar</button></section>'+h;
- if(!x){const bulletin=newsHero91(false);if(bulletin)h=bulletin+h;}
+ if(!x){
+  const bulletin=newsHero91(false);
+  if(bulletin.startsWith('<section class="bulletin91 ')){
+   const a=newsReport85(),done=state.newsResult91?.period===a.period&&state.newsResult91.found;
+   const ribbon='<section class="news-ribbon114" aria-label="Notícia de avistamento">'+icon65('shiny',28)+'<div><small>BOLETIM DO VALE · '+(done?'CONFIRMADO':'AVISTAMENTO')+'</small><b>'+esc(DB[a.n].name)+' Shiny · '+esc(routeTitle85(a.route))+'</b></div><span><b data-news-until91="'+a.ends+'">'+clock91(a.ends-Date.now())+'</b> restantes</span><button class="mini" data-act="newsJump114">Ver notícia ›</button></section>';
+   h=ribbon+h+bulletin.replace('<section class="bulletin91 ','<section id="avistamento114" class="bulletin91 ');
+  }else if(bulletin)h=bulletin+h;
+ }
  return h;
 };
 const actionBefore91=action;
-action=function(el){const a=el?.dataset?.act;if(a==='investigate91')return requestInvestigation91(el.dataset.id);if(a==='returnInvestigation91')return requestReturn91();if(a==='reopenNews91'){state.newsDismiss91=null;save();render();return;}if(a==='dismissNews91'){const r=newsReport85();if(String(r.period)===String(el.dataset.id)){state.newsDismiss91=r.period;save();render();}return;}return actionBefore91(el);};
+action=function(el){const a=el?.dataset?.act;if(a==='investigate91')return requestInvestigation91(el.dataset.id);if(a==='returnInvestigation91')return requestReturn91();if(a==='newsJump114'){document.getElementById('avistamento114')?.scrollIntoView?.({block:'start'});return;}if(a==='reopenNews91'){state.newsDismiss91=null;save();render();document.getElementById('avistamento114')?.scrollIntoView?.({block:'start'});return;}if(a==='dismissNews91'){const r=newsReport85();if(String(r.period)===String(el.dataset.id)){state.newsDismiss91=r.period;save();render();}return;}return actionBefore91(el);};
 const renderBefore91=render;
 render=function(){const out=renderBefore91();const x=investigation91(),el=$('liveText66');if(x&&el&&!recoveryActive90())el.textContent=x.phase==='queued'?'Investigação aguardando o fim do encontro':'Investigação ativa · '+DB[x.n].name+' Shiny · campanha preservada';return out;};
 let bulletinStamp91='';

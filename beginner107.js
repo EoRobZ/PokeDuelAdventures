@@ -105,7 +105,6 @@ function leaderPrep107(){
 const beginnerAdventureBase107=adventure;
 adventure=function(...args){
  const h=beginnerAdventureBase107(...args),panel=beginnerPanel107()+leaderPrep107();if(!panel)return h;
- const at=h.indexOf('<div class="card stage-card');
- return at>=0?h.slice(0,at)+panel+h.slice(at):panel+h;
+ return h+panel;
 };
 window.PokemonLacosBeginner107={range:beginnerRange107,phase:beginnerPhase107,panel:beginnerPanel107,support:beginnerSupport107};

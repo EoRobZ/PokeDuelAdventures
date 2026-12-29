@@ -54,7 +54,9 @@ updatePanel30=function(el,html,cache=true){
  try{
   // A different view must replace the previous DOM; never reuse stale keyed arena nodes.
   if(el.id==='main'&&runtime77.lastPaint!==tab){
-   el.innerHTML=html;panelCache30.set(el,html);runtime77.lastPaint=tab;return;
+   el.innerHTML=html;panelCache30.set(el,html);runtime77.lastPaint=tab;
+   if(typeof window.scrollTo==='function')window.scrollTo({top:0,left:0,behavior:'instant'});
+   return;
   }
   return resilientUpdateBase77(el,html,cache);
  }catch(err){
@@ -116,7 +118,7 @@ function watchRuntime77(){
 }
 setInterval(watchRuntime77,1800);
 const actionBefore77=action;action=function(el){if(el.dataset.act==='retryView77'){const m=$('main');if(m)panelCache30.delete(m);runtime77.lastPaint='';render();schedule();return;}return actionBefore77(el);};
-const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.13 · Treinadores em anime.');};
+const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.14 · Primeira jornada.');};
 window.PokemonLacosRuntime77={status:()=>({tab,busy,turn:state?.battle?.turn,protectedCapture:!!state.captureRules16?.awaitingStock,pending:timer!=null||battleActionTimer12!=null||captureTimer15!=null,recoveries:runtime77.recoveries,errors:runtime77.errors.slice()}),check:watchRuntime77};
 bootComplete77=true;
 render();if(state.team.length)schedule();

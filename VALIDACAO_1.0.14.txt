@@ -1,0 +1,8 @@
+Auditoria real da versão 1.0.13 publicada no GitHub Pages: iniciais, história, combate e captura a 1×, equipe, missões/resgate coletivo, cartão, mercado, configurações, treino e creche. Resultados detalhados em AUDITORIA_1.0.13_GITHUB.md.
+Validação da versão 1.0.14 por execução dos scripts reais do index.html com DOM/relógio simulados:
+- 4 iniciais com HTML de tipo não escapado, professor recorte transparente usado no prólogo e escolha.
+- 78 cenas renderizadas e narrativa/estado intactos; pré-carregamento de três imagens iniciais no HTML.
+- Prioridade DOM: trilha antes da arena, arena antes de detalhes de apoio/preparo/travessia/captura; alertas urgentes continuam antes da arena. Boletim resumido, tempo correto, acesso/dismiss/reabrir e investigação preservados.
+- Rolagem reinicia somente ao trocar tela. Fechamento rápido usa a ação existente para ficha e cartão; atalhos usam scroll em seletores locais sem alterar jogo.
+- 54 suites (incluindo testes anteriores e gates específicos) executadas; nenhuma alteração de regras, timers ou save.
+A 1.0.14 ainda não foi publicada: sua renderização no navegador real não está verificada. O teste publicado foi da 1.0.13.

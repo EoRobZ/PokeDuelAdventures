@@ -71,3 +71,17 @@ body[data-theme66="classic"] .journey-panel.card>.journey68{--journey-panel68:#1
 
 /* Keep location captions visible throughout the expanded atlas. */
 .map-route68>.route-chip68:not(.current) .chip-body68 small{display:block}
+
+/* Preserve the route preview and action targets in a compact arena-first header. */
+@media(min-width:701px){
+ body .pagehead.adventure-heading55{margin:0 0 8px}
+ .adventure-heading55 h1{margin:0 0 2px}
+ .adventure-heading55 p{margin:0;line-height:1.35}
+ .journey-panel.card>.journey68{padding:8px 10px}
+ .journey-emblem68{width:44px;height:44px;flex-basis:44px}
+ .journey-emblem68 .badge57,.journey-emblem68 .icon65{width:35px;height:35px}
+ .route-line68{margin:6px 1px;height:5px}
+ .route-preview68 .route-chip68{min-height:54px;padding:4px 6px;gap:3px}
+ .route-preview68 .chip-icon68{width:28px;height:28px;flex-basis:28px}
+ .journey-footer68{margin-top:6px}
+}

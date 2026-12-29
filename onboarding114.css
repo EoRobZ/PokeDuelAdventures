@@ -1,0 +1,22 @@
+/* Primeira jornada: professor em anime, tipos legíveis, diálogo acima do cabeçalho. */
+#modal.modal{z-index:1000;align-items:center;padding:12px;overflow:auto}
+#modal>.card{max-height:calc(100dvh - 24px);overflow-y:auto}
+body .starter-grid97 .itemcard{display:grid;grid-template-rows:1fr auto auto auto;align-items:center;align-content:start;gap:7px;min-height:150px;padding:12px 6px;white-space:normal}
+body .starter-grid97 h3{font-size:clamp(13px,1.25vw,18px);line-height:1.2}
+.starter-types114{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:center}
+.starter-types114 .type{font-size:11px;padding:3px 5px;line-height:1.15}
+.starter-level114{color:#e6c793;font-weight:700;font-size:11px}
+body .story-portrait106.professor106 .portrait-art106>img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 6px #06101d88)}
+body .starter-hero97 .professor106{width:34%;height:105%;bottom:0}
+body .starter-hero97 .professor106 .portrait-art106{height:100%}
+.modal-quick114{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin:0 0 12px;background:linear-gradient(130deg,#1a2e44,#172538);border:1px solid #b79d6670;border-radius:9px;color:#ead7b6;box-shadow:0 5px 13px #0004}
+.modal-quick114 span{font-size:10px;letter-spacing:.12em;font-weight:700}
+.modal-quick114 button{white-space:nowrap;color:#f9e8c2}
+@media(max-width:560px){body .starter-grid97 .itemcard{min-height:132px;padding:8px 4px}body .starter-hero97 .professor106{width:40%}.starter-types114 .type{font-size:10px}.modal-quick114 span{font-size:9px}}
+
+.modal-quick114:has(.sheet-links114){flex-wrap:wrap}
+.sheet-links114{display:flex;gap:6px;justify-content:flex-start;flex-basis:100%;overflow:auto;padding:2px 0}
+.sheet-links114 button{flex:0 0 auto;border:1px solid #8190a5;color:#e4edf7;padding:4px 8px}
+#modal .stat-sheet73>header,#modal .stats-summary73,#modal .power-detail79,#modal .mon-history108{scroll-margin-top:104px}
+body .team-notice46 button.primary{color:#182536!important}
+@media(max-width:560px){#modal .stat-sheet73>header,#modal .stats-summary73,#modal .power-detail79,#modal .mon-history108{scroll-margin-top:115px}}

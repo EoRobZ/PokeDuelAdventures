@@ -2,7 +2,7 @@
 // Transparent route policy: show the next support opportunity and exact retry rules.
 function supportPanel105(){
  const j=ensureJourney13(),d=stageDescriptor13();
- if(d.type==='postgame'||typeof investigation91==='function'&&investigation91()?.phase==='active'||typeof rematchRun103==='function'&&rematchRun103()||typeof towerRun100==='function'&&towerRun100())return '';
+ if(d.type==='postgame'||typeof investigation91==='function'&&investigation91()?.phase==='active'||typeof rematchRun103==='function'&&rematchRun103()||typeof towerRun100==='function'&&towerRun100()||typeof expeditionActive106==='function'&&expeditionActive106())return '';
  const upcoming=j.nodes.slice(j.progress).find(n=>n.event==='rest'||n.event==='trainer'||n.event==='boss');
  const after=upcoming?(upcoming.event==='rest'?'Etapa '+(upcoming.index+1)+' · posto de apoio':'Após o duelo da etapa '+(upcoming.index+1)):'Antes do desafio final';
  const retry=retryDepth105(),rule=d.type==='league'?'Derrotas comuns preservam as etapas; perder para o líder retorna ao trecho final.':'Derrotas comuns preservam as etapas; somente a derrota para o líder reinicia o percurso.';
@@ -13,6 +13,5 @@ const supportAdventure105=adventure;
 adventure=function(...args){
  const h=supportAdventure105(...args),panel=supportPanel105();
  if(!panel)return h;
- const marker='<div class="card stage-card';
- return h.includes(marker)?h.replace(marker,panel+marker):h+panel;
+ return h+panel;
 };

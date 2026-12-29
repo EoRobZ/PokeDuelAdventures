@@ -93,15 +93,15 @@ supportPanel105=function(){
 };
 function pacingPanel106(){
  const j=state.journey,d=stageDescriptor13();
- if(j?.pacing106!==1||j.stageKey!==d.key||d.type==='postgame'||typeof investigation91==='function'&&investigation91()?.phase==='active'||typeof rematchRun103==='function'&&rematchRun103()||typeof towerRun100==='function'&&towerRun100())return '';
+ if(j?.pacing106!==1||j.stageKey!==d.key||d.type==='postgame'||typeof investigation91==='function'&&investigation91()?.phase==='active'||typeof rematchRun103==='function'&&rematchRun103()||typeof towerRun100==='function'&&towerRun100()||typeof expeditionActive106==='function'&&expeditionActive106())return '';
  const legs=pacingLegs106(j),leader=(d.type==='gym'?GYMS:LEAGUE)[d.index],highest=Math.max(...leader.team.map(p=>p[1]));
  return '<section class="pacing106" aria-label="Trechos da campanha"><header><div><span class="eyebrow">TRAVESSIA · '+esc(d.label)+'</span><h3>A estrada até o próximo desafio</h3></div><span class="pacing-cap106">Equipe sugerida Nv. '+Math.max(1,highest-4)+'–'+highest+' · limite '+levelCap()+'</span></header><div class="pacing-grid106">'+legs.map((l,i)=>{
   const progress=Math.min(l.to-l.from,Math.max(0,j.progress-l.from)),size=l.to-l.from;
   return '<article class="pacing-leg106 '+(l.active?'active':l.done?'done':'')+'"><div>'+icon65(l.icon,30)+'<span><small>TRECHO '+(i+1)+' · '+(l.from+1)+'–'+l.to+'</small><strong>'+l.title+'</strong></span></div><p>'+l.hint+'</p><div class="pacing-bar106"><i style="width:'+100*progress/size+'%"></i></div><small>'+progress+'/'+size+' · '+(l.done?'Concluído':l.active?'Em curso':'A seguir')+'</small></article>';
  }).join('')+'</div><p class="pacing-note106">Marcos automáticos, sem espera obrigatória. O mapa é a rota real de combate; a coleta e a preparação são opcionais.'+(d.type==='gym'?' A EXP de encontros comuns é moderada neste capítulo.':'')+'</p></section>';
 }
-const pacing106TrackBase=journeyTrack13;
-journeyTrack13=function(...args){return pacing106TrackBase(...args)+pacingPanel106();};
+const pacing106AdventureBase=adventure;
+adventure=function(...args){return pacing106AdventureBase(...args)+pacingPanel106();};
 const pacing106ProgressBase=progression;
 progression=function(...args){return pacingPanel106()+pacing106ProgressBase(...args);};
 if(window.PokemonLacosJourney86)window.PokemonLacosJourney86.length=journeyLength86;

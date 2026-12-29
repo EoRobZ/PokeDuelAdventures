@@ -1,0 +1,8 @@
+POKÉMON LAÇOS · ALPHA 1.0.14 — PRIMEIRA IMPRESSÃO
+Atualização baseada na avaliação real do jogo publicado no GitHub Pages (1.0.13).
+- Professor Carvalho: nova arte anime transparente, com identidade do Vale e referência clássica fornecida pelo jogador.
+- Seleção dos quatro iniciais agora mostra os ícones/tipos corretamente em vez de exibir HTML. Pré-carregamento de artes do prólogo.
+- Arena antes das orientações e detalhes. O boletim Shiny aparece resumido, com contagem regressiva e acesso à notícia completa; alertas de captura importantes permanecem acima da arena. Painéis de ajuda e progressão ficam acessíveis depois do combate.
+- Ao trocar de aba, conteúdo abre no topo. Diálogos não ficam por trás do cabeçalho; fechamento rápido na ficha e personalização; atalhos para Resumo, IV/EV, Golpes e Histórico.
+- Nenhuma mudança de dano, captura, tempo de etapas, nível, economia ou save.
+Instale extraindo o ZIP completo por cima da pasta atual, substituindo os arquivos. Exporte seu JSON por segurança, não limpe o navegador nem reinicie a jornada. Ctrl+F5 após publicação.

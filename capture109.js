@@ -12,6 +12,7 @@ function catchStatus109(){
 const catchAdventureBase109=adventure;
 adventure=function(...args){
  const h=catchAdventureBase109(...args),panel=catchStatus109();if(!panel)return h;
+ if(!panel.includes("alert109"))return h+panel;
  const at=h.indexOf('<div class="card stage-card');return at>=0?h.slice(0,at)+panel+h.slice(at):panel+h;
 };
 const catchActionBase109=action;

@@ -235,3 +235,11 @@ Feedback dos jogadores: desacelerar golpes, não inserir travessias temporizadas
 
 ## 1.0.13 — Linguagem visual oficial
 Robson aprovou a prancha do jovem treinador, Lia e Caio em anime 2D. Direção oficial de personagens: jovial e expressiva, olhos estilizados, traço de contorno limpo, duas ou três cores de sombra, cores mais vibrantes, equipados como treinadores modernos. Não realismo adulto, render 3D, pixel art de retrato nem roupas medievais. Manter emblemas, teal/navy/dourado, Poké Bolas e especialidades do Vale; cenário e sprites animados permanecem. Treze retratos selecionáveis e seis arquétipos adversários substituídos sem mudar IDs, conquistas ou jogo.
+
+## 1.0.14 — Primeira impressão (auditoria ao vivo)
+A versão 1.0.13 publicada foi jogada em sessão nova, campanha cinematográfica, Charmander e 1×. Foram verificadas captura, formação do time, retomada, resgate de missões, telas de equipe, ficha, cartão, mercado, treinamento e creche. Veja AUDITORIA_1.0.13_GITHUB.md.
+- Professor Carvalho retratado em anime próprio com o jaleco, camisa rubra e livros da referência do jogador; corrige recorte antigo.
+- Tipos dos iniciais deixam de mostrar HTML escapado. Pré-carregamento das primeiras artes.
+- Arena antes das orientações, boletim Shiny compacto com notícia completa acessível, alertas de falta de estoque mantidos.
+- Rolagem da nova aba reinicia; diálogos acima do cabeçalho e fechamento fixo no cartão e ficha; atalhos nas informações da ficha.
+- Nenhum balanceamento ou relógio de combate alterado. Próximo foco: tutorial contextual da primeira captura, baseado em mais partidas reais, sem garantir vitórias artificiais.

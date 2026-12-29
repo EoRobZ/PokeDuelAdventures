@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Direção visual anime aprovada pelo jogador",
+  "focus": "Primeira impressão e navegação após auditoria do jogo publicado",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -138,7 +138,8 @@
     "1.0.9",
     "1.0.10",
     "1.0.11",
-    "1.0.12"
+    "1.0.12",
+    "1.0.13"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -222,5 +223,7 @@
   "portrait112": "Nove retratos legados trocados por pinturas originais contemporâneas do Vale, IDs e desbloqueios mantidos; Lia/Caio redesenhados com equipamento de captura e pesquisa; a arte do jogador na aventura usa o retrato selecionado.",
   "rivals112": "Painel VS de treinadores reais da rota, Rocket, líderes, Elite e rival com identificação e roster; seis ilustrações temáticas originais, sem efeito no combate.",
   "battlevis112": "Apresentação de golpe final por 780ms e segundo ataque por 640ms em 1×; reduz pulso visual; duração reduzida em 2×/3× e quando batalha não está visível; sem nova espera entre etapas.",
-  "anime113": "13 retratos selecionáveis e 6 adversários temáticos redesenhados no estilo de anime 2D aprovado; silhuetas expressivas, traço limpo, cel shading e identidade do Vale preservada. Sem alterações de gameplay, IDs, conquistas, loja ou save."
+  "anime113": "13 retratos selecionáveis e 6 adversários temáticos redesenhados no estilo de anime 2D aprovado; silhuetas expressivas, traço limpo, cel shading e identidade do Vale preservada. Sem alterações de gameplay, IDs, conquistas, loja ou save.",
+  "onboarding114": "Professor Carvalho em retrato anime transparente; tipos dos quatro iniciais renderizados corretamente; pré-carregamento de cenas iniciais, diálogos acima do cabeçalho com fechamento rápido e rolagem ao trocar de tela. Atalhos Resumo, IV/EV, Golpes, Histórico na ficha.",
+  "arena114": "Arena logo após a trilha compacta; preparação, suporte, captura normal e detalhes do boletim abaixo; avisos urgentes de captura e notícia resumida com cronômetro antes. Nenhuma mecânica alterada."
 }

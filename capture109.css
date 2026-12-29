@@ -3,3 +3,11 @@
 .catch-status109>div{flex:1;min-width:160px}.catch-status109 small{font-size:.67rem;letter-spacing:.14em;font-weight:800;color:#b0e2cd}.catch-status109 h3{margin:3px 0;color:#ffdfac;font-size:1rem}.catch-status109 p{margin:0;font-size:.8rem;line-height:1.35;color:#cddbdd}
 .catch-status109 .pill{white-space:nowrap}.catch-status109 button{align-self:center}
 @media(max-width:560px){.catch-status109{padding:10px}.catch-status109 button{width:100%}}
+
+/* The urgent controls stay immediately above combat; keep their message legible. */
+@media(min-width:701px){
+ .catch-status109.alert109{padding:7px 10px;gap:8px;margin:7px 0}
+ .catch-status109.alert109>.icon65{width:30px;height:30px;object-fit:contain}
+ .catch-status109.alert109 h3{margin:1px 0;font-size:.94rem}
+ .catch-status109.alert109 p{font-size:.76rem}
+}

@@ -15,3 +15,13 @@
 @media(max-width:580px){.bulletin-body91{grid-template-columns:78px 1fr;gap:10px;padding:14px 10px}.bulletin-mon91{min-height:95px;overflow:hidden}.bulletin-top91{padding:8px 10px;font-size:9px}.bulletin-pills91>span{font-size:.68rem}.bulletin-footer91{padding:10px}.bulletin-actions91{width:100%}.bulletin-actions91 button{flex:1;justify-content:center}.investigation-hud91{padding:12px}.investigation-stats91 small{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.bulletin-live91 i{animation:none}}
 .news-collapsed91{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #c4a76a70;background:#193244;border-radius:9px;margin-bottom:10px;color:#f5ddb0;font-size:.8rem}.news-collapsed91>span{flex:1}.news-collapsed91 button{white-space:nowrap}
+
+/* Arena-first: the detailed bulletin remains in document order after combat. */
+.news-ribbon114{display:flex;align-items:center;gap:9px;min-width:0;margin:0 0 8px;padding:6px 10px;border:1px solid #d7ba75a0;border-radius:10px;background:linear-gradient(110deg,#303149,#173b42);color:#eedcba}
+.news-ribbon114>div{flex:1;min-width:0;display:grid;gap:2px}
+.news-ribbon114>div small{font-size:9px;font-weight:800;letter-spacing:.10em;color:#f8cf8c;line-height:1.1}
+.news-ribbon114>div b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.news-ribbon114>span{font-size:11px;color:#d6e3e6;white-space:nowrap}
+.news-ribbon114 button{white-space:nowrap;flex:none;min-height:32px}
+#avistamento114{margin-top:12px;scroll-margin-top:90px}
+@media(max-width:560px){.news-ribbon114{flex-wrap:wrap;gap:5px;padding:7px}.news-ribbon114>div{flex:1 1 65%}.news-ribbon114>span{flex:1;padding-left:4px}.news-ribbon114 button{min-height:38px}}
