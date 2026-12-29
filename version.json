@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Login fictício e animações ambientais",
+  "focus": "Identidade dos treinadores, rivais e leitura de combate",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -136,7 +136,8 @@
     "1.0.7",
     "1.0.8",
     "1.0.9",
-    "1.0.10"
+    "1.0.10",
+    "1.0.11"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -216,5 +217,8 @@
   "capture109": "Captura automática ON já no primeiro boot, preferência explícita OFF preservada. Indicador de captura e regra de inéditos com ativação explícita na Aventura; captura segue PV, estoque, chances e limites.",
   "tempo109": "Golpes 1800/900/600ms e segunda ação 1200/600/400ms; intervalo entre etapas de 250/130/130ms. Esperas artificiais da 1.0.9 removidas; progresso preservado.",
   "login111": "Entrada local sem autenticação; nome sincronizado com cartão e perfil, sem alterar ID/saves e sem armazenar/transmitir senha; opção convidado.",
-  "motion110": "Camada visual leve: partículas e luz por bioma, cenários, transições de página/modal; redução de movimento respeitada; nenhum timer de gameplay alterado."
+  "motion110": "Camada visual leve: partículas e luz por bioma, cenários, transições de página/modal; redução de movimento respeitada; nenhum timer de gameplay alterado.",
+  "portrait112": "Nove retratos legados trocados por pinturas originais contemporâneas do Vale, IDs e desbloqueios mantidos; Lia/Caio redesenhados com equipamento de captura e pesquisa; a arte do jogador na aventura usa o retrato selecionado.",
+  "rivals112": "Painel VS de treinadores reais da rota, Rocket, líderes, Elite e rival com identificação e roster; seis ilustrações temáticas originais, sem efeito no combate.",
+  "battlevis112": "Apresentação de golpe final por 780ms e segundo ataque por 640ms em 1×; reduz pulso visual; duração reduzida em 2×/3× e quando batalha não está visível; sem nova espera entre etapas."
 }

@@ -1,0 +1,13 @@
+/* An actual move leaves a readable, non-flashing caption above the arena's
+   standard combat bar. It is keyed by action, and never blocks interactions. */
+.arena-feedback112{position:absolute;z-index:12;left:50%;bottom:clamp(44px,9%,74px);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;max-width:calc(100% - 28px);padding:6px 12px;border:1px solid #d8ae68a6;background:linear-gradient(110deg,#111d2ded,#182c3cf5);color:#fff2d8;border-radius:9px;box-shadow:0 4px 15px #0006;pointer-events:none;font-size:11px;text-align:center;white-space:normal;animation:combatCaption112 .18s ease-out both}
+.arena-feedback112 small{color:#a9bfca;overflow:hidden;text-overflow:ellipsis;max-width:100px;white-space:nowrap}
+.arena-feedback112 b{font-size:12px;white-space:nowrap;color:#ffe3aa;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.arena-feedback112 span{color:#f7f3e4;border-left:1px solid #ffffff38;padding-left:8px;overflow-wrap:anywhere}
+.arena:has(>.arena-feedback112) .battle-move67{display:none}
+.arena .stage-actor.hit-pulse{animation:combatImpact112 .36s ease-out}
+@keyframes combatCaption112{from{opacity:.6;transform:translate(-50%,3px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes combatImpact112{0%,100%{filter:none;transform:translateX(0)}44%{filter:brightness(1.13);transform:translateX(-4px)}}
+@media(max-width:560px){.arena-feedback112{bottom:41px;font-size:9px;gap:5px;padding:5px 7px}.arena-feedback112 b{font-size:10px;max-width:105px}.arena-feedback112 small{max-width:66px}.arena-feedback112 span{padding-left:5px}}
+@media(prefers-reduced-motion:reduce){.arena-feedback112,.arena .stage-actor.hit-pulse{animation:none!important}}
+body.reduced-fx30 .arena-feedback112,body.reduced-fx30 .arena .stage-actor.hit-pulse{animation:none!important}

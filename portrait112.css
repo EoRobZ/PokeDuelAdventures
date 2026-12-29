@@ -1,0 +1,9 @@
+/* Ateliê 1.0.12: uma linguagem de pintura para todas as aparências legadas. */
+body .trainer-field61 img,body .header-trainer img,body .studio-art62 img,body .trainer-portrait .trainer-art{image-rendering:auto!important}
+body .trainer-field61{max-width:18%;bottom:clamp(66px,9%,103px);left:6%;z-index:4;filter:drop-shadow(0 5px 5px #07101dae)}
+body .trainer-field61 img{height:clamp(80px,11vw,168px);max-width:100%;object-fit:contain;object-position:bottom}
+body .trainer-field61 span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#0d192bce;border:1px solid #d2b78565;border-radius:5px;padding:3px 6px;color:#f5e4c3}
+body .header-trainer img{object-fit:cover;object-position:center 9%;background:radial-gradient(circle at center,#415770,#1a283d);border-radius:8px}
+body .studio-art62.painted88 img{object-fit:contain;object-position:center 18%;filter:drop-shadow(0 2px 4px #0007)}
+body .studio-art62.painted88{background:radial-gradient(ellipse at 50% 40%,#48607678,#122033 74%);}
+@media(max-width:620px){body .trainer-field61{max-width:16%;left:4%;bottom:56px}body .trainer-field61 img{height:clamp(54px,13vw,94px)}body .trainer-field61 span{font-size:9px;padding:2px 3px}}

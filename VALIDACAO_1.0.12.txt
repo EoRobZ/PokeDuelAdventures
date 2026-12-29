@@ -1,0 +1,7 @@
+Testes de scripts do index.html real com DOM e relógio simulados:
+- nove IDs antigos carregam as novas artes locais; galeria, cartão e arena preservam escolha, UID, ID de treinador, dinheiro e companheiro permanente em save/reload.
+- Painel VS: treinadores de rota, Rocket, treze adversários da campanha, revanches, equipes e status. Encontros selvagens não exibem treinador humano fictício. Nenhum estado alterado por render.
+- Golpe de KO visível por 780ms em 1x; segunda ação por 640ms; escalonamento 2x/3x; recompensa uma única vez, checkpoint protegido, callback antigo cancelado, navegação e combate em segundo plano. Intervalo real de viagem de 250ms preservado.
+- Galeria de retratos visualmente inspecionada em prancha de contato, transparências e nove recortes conferidos. Lia/Caio mantendo identidade e equipamento temático.
+- 52 suites de regressão, incluindo login, captura, proteção de saves, missões, treinamento, rotas e pós-jogo.
+Chromium local indisponível: não foi possível confirmar layout ou animação em um navegador real.

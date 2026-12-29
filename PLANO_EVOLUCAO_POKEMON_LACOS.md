@@ -227,3 +227,8 @@ Feedback dos jogadores: desacelerar golpes, não inserir travessias temporizadas
 ## 1.0.11 — Portal do treinador e atmosferas vivas
 - Entrada local com nome e senha fictícia, sem autenticação ou armazenamento de senha. Nome integrado ao cartão, nome editável, perfil/ID e save existente preservados.
 - Cenários com movimento de luz, partículas contextuais e transições suaves, redução de movimento respeitada. Sem novos timers de simulação, sem travessia artificial.
+
+## 1.0.12 — Identidade dos treinadores
+- Nove retratos pixelados ou de outros estilos substituídos por pinturas originais de treinadores (equipamentos de travessia, insígnias, cápsulas, scanners). Lia e Caio preservam rosto e profissão, agora com equipamento de captura e pesquisa. IDs, títulos, escolhas e desbloqueios permanecem.
+- Rivais reais dos encontros recebem painel VS temático, nome e estado da equipe. Ilustrações de classe não são retratos canônicos dos líderes.
+- Correção de leitura: o golpe que nocauteia não encerra a renderização antes de ser exibido; segunda ação também é visível. Não reintroduzir esperas longas entre etapas. Pokémon animados continuam usando os sprites locais; arte pintada de espécies é frente própria futura.
