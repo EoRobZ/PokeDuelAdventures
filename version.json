@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.14",
+  "version": "1.0.16",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Primeira impressão e navegação após auditoria do jogo publicado",
+  "focus": "Conselho de campo e diagnóstico da curva de dificuldade",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -139,7 +139,9 @@
     "1.0.10",
     "1.0.11",
     "1.0.12",
-    "1.0.13"
+    "1.0.13",
+    "1.0.14",
+    "1.0.15"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -225,5 +227,7 @@
   "battlevis112": "Apresentação de golpe final por 780ms e segundo ataque por 640ms em 1×; reduz pulso visual; duração reduzida em 2×/3× e quando batalha não está visível; sem nova espera entre etapas.",
   "anime113": "13 retratos selecionáveis e 6 adversários temáticos redesenhados no estilo de anime 2D aprovado; silhuetas expressivas, traço limpo, cel shading e identidade do Vale preservada. Sem alterações de gameplay, IDs, conquistas, loja ou save.",
   "onboarding114": "Professor Carvalho em retrato anime transparente; tipos dos quatro iniciais renderizados corretamente; pré-carregamento de cenas iniciais, diálogos acima do cabeçalho com fechamento rápido e rolagem ao trocar de tela. Atalhos Resumo, IV/EV, Golpes, Histórico na ficha.",
-  "arena114": "Arena logo após a trilha compacta; preparação, suporte, captura normal e detalhes do boletim abaixo; avisos urgentes de captura e notícia resumida com cronômetro antes. Nenhuma mecânica alterada."
+  "arena114": "Arena logo após a trilha compacta; preparação, suporte, captura normal e detalhes do boletim abaixo; avisos urgentes de captura e notícia resumida com cronômetro antes. Nenhuma mecânica alterada.",
+  "battlefx115": "32 famílias de coreografia SVG; 18 tipos e mapeamento por golpe; trajetória escalada pelos sprites, efeitos de origem/impacto e resistência/imunidade; sem timers ou alteração de regras.",
+  "advisor116": "Conselho baseado em duas ou mais derrotas nas últimas 12 ocorrências da mesma rota e capítulo, fraquezas por tipo e até três opções do PC; preparação de troca usa fluxo protegido; reforço de cura opcional por contexto e orçamento."
 }

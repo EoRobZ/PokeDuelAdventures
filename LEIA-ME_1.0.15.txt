@@ -1,0 +1,9 @@
+POKÉMON LAÇOS · ALPHA 1.0.15 — ARTE EM COMBATE
+
+• Nova coreografia original vetorial: 32 famílias visuais para os 149 golpes ativos e todos os 18 tipos.
+• Brasa tem pequenas chamas; Roda de Fogo usa anel rotativo; Lança-chamas um jato contínuo; Explosão de Fogo uma explosão em estrela. Jato, bolhas, Surfe e Hidrobomba são diferentes. Há relâmpagos, cristais, rochas, cortes, ondas psíquicas, dano drenante, cura e movimentos táticos.
+• As trajetórias partem do Pokémon correto e chegam ao alvo respeitando tamanho e posição. Ataques de contato, em si, em área e do alto têm tratamento próprio, e imunidade não simula dano.
+• A animação dura aproximadamente 510ms a 1×; 2×/3× escalam junto ao ritmo atual. Não há espera adicionada, novo timer, mudança de dano, IA, captura, economia ou save.
+• Configurações > Ritmo visual da batalha > Estúdio de golpes: demonstre 32 golpes nos dois sentidos e três velocidades sem tocar no progresso. Os efeitos da biblioteca local continuam como complemento opcional; modo econômico/redução visual continuam disponíveis.
+• Instalação: extraia o ZIP cumulativo inteiro sobre a pasta atual do jogo. Preserve todos os sprites/sons originais; exporte seu progresso nas Configurações antes e recarregue com Ctrl+F5 após publicar. Não reinicie a jornada.
+

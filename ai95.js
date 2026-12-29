@@ -4,10 +4,10 @@
 const HEAL_KEYS105=Object.keys(HEALING_POTIONS105);
 const AI_ITEM_KEYS95=[...HEAL_KEYS105,...Object.keys(STATUS_MEDICINES_10)];
 for(const key of HEAL_KEYS105)ITEMS65.add(key);
-const AI_ITEM_DEFAULT95=Object.freeze({enabled:true,potions:true,medicines:true,maxPerFight:2,potionReserve:0,medicineReserve:0,threshold:45,autoRestock:true,restockTarget:2});
+const AI_ITEM_DEFAULT95=Object.freeze({enabled:true,potions:true,medicines:true,maxPerFight:2,potionReserve:0,medicineReserve:0,threshold:45,autoRestock:true,restockTarget:2,earlyStrong:false});
 function intItem95(v,lo,hi,def){const n=Number(v);return Number.isInteger(n)?Math.max(lo,Math.min(hi,n)):def;}
 function ensureAiItems95(s){
- const p=s.aiItems95||{};return s.aiItems95={enabled:p.enabled!==false,potions:p.potions!==false,medicines:p.medicines!==false,maxPerFight:intItem95(p.maxPerFight,1,5,2),potionReserve:intItem95(p.potionReserve,0,20,0),medicineReserve:intItem95(p.medicineReserve,0,10,0),threshold:intItem95(p.threshold,25,65,45),autoRestock:p.autoRestock!==false,restockTarget:intItem95(p.restockTarget,1,3,2)};
+ const p=s.aiItems95||{};return s.aiItems95={enabled:p.enabled!==false,potions:p.potions!==false,medicines:p.medicines!==false,maxPerFight:intItem95(p.maxPerFight,1,5,2),potionReserve:intItem95(p.potionReserve,0,20,0),medicineReserve:intItem95(p.medicineReserve,0,10,0),threshold:intItem95(p.threshold,25,65,45),autoRestock:p.autoRestock!==false,restockTarget:intItem95(p.restockTarget,1,3,2),earlyStrong:p.earlyStrong===true};
 }
 function npcSupplies95(b){
  if(!b||b.kind==='wild'&&!b.journeyTrainer)return {};
@@ -177,7 +177,14 @@ const arenaAiItemsBase95=arena;
 arena=function(){const h=arenaAiItemsBase95(),overlay=aiItemOverlay95();return overlay?h.replace(/(<div class="arena [^"]*"[^>]*>)/,'$1'+overlay):h;};
 function restockChoice105(){
  const badges=state.campaign?.badges||0,high=Math.max(0,...state.team.map(p=>maxhp(p)));
- return badges>=6&&high>=180?'hyperPotion':badges>=3&&high>=95?'superPotion':'potion';
+ // Prioritize capture reserve and the standard tariff. Upgrade earlier only
+ // when recent defeats show real need and the player has a financial cushion.
+ const ordinary=badges>=6&&high>=180?'hyperPotion':badges>=3&&high>=95?'superPotion':'potion';
+ if(ordinary!=='potion'||badges<1||high<85||state.aiItems95?.earlyStrong!==true)return ordinary;
+ const stage=state.journey?.stageKey,rows=(state.field99?.rows||[]).slice(-8).filter(r=>r.stageKey===stage&&r.route===state.route);
+ const price=ITEMS.superPotion?.cost||Infinity,cfg=state.aiItems95||AI_ITEM_DEFAULT95;
+ const cushion=restockReserve105()+captureBudget105()+price*(cfg.restockTarget+4);
+ return rows.filter(r=>r.outcome==='loss').length>=2&&state.money>=cushion?'superPotion':ordinary;
 }
 function restockReserve105(){return Math.max(0,Number(state.captureRules16?.restockReserve)||0,typeof careReserve93==='function'?careReserve93():0);}
 function captureBudget105(){
@@ -210,7 +217,7 @@ const healingScheduleBase105=schedule;
 schedule=function(){healingRestock105();return healingScheduleBase105();};
 function aiItemPanel95(){
  const c=state.aiItems95||AI_ITEM_DEFAULT95,choose=(act,vals,sel,fmt=x=>x)=>vals.map(v=>'<button data-act="'+act+'" data-n="'+v+'" class="'+(v===sel?'selected':'')+'" aria-pressed="'+(v===sel)+'">'+fmt(v)+'</button>').join('');
- return '<section class="card ai-item-settings95"><header><img src="assets/ui/icons65/potion.webp" alt=""><div><span class="eyebrow">MATERIAIS DE CAMPO</span><h2>Suprimentos automáticos</h2><p>A IA decide quando vale gastar um item, em vez de desperdiçar estoque ou perder a oportunidade de ataque.</p></div><button data-act="aiItemEnable95" aria-pressed="'+c.enabled+'" class="'+(c.enabled?'selected':'')+'">'+(c.enabled?'Ativado':'Desativado')+'</button></header><div class="ai-item-setting-grid95"><div><b>Recuperação de PV</b><small>Poção: 25 PV ou 10%; Super: 60 PV ou 30%; Hiper: 120 PV ou 45%. Sempre o maior valor, limitado aos PV perdidos.</small><button data-act="aiItemPotion95" aria-pressed="'+c.potions+'">'+(c.potions?'Permitidas':'Bloqueadas')+'</button></div><div><b>Remédios de status</b><small>Prefere o remédio específico. Cura Total remove status (sono, queimadura, etc.), NÃO restaura PV.</small><button data-act="aiItemMedicine95" aria-pressed="'+c.medicines+'">'+(c.medicines?'Permitidos':'Bloqueados')+'</button></div><div><b>PV para considerar poção</b><div class="controls">'+choose('aiItemThreshold95',[30,45,60],c.threshold,x=>x+'%')+'</div></div><div><b>Máximo automático por combate</b><div class="controls">'+choose('aiItemLimit95',[1,2,3,5],c.maxPerFight)+'</div></div><div><b>Reserva por tipo de poção</b><div class="controls">'+choose('aiItemReserve95',[0,1,3,5],c.potionReserve)+'</div></div><div><b>Reserva por tipo de remédio</b><div class="controls">'+choose('aiItemMedReserve95',[0,1,2],c.medicineReserve)+'</div></div><div><b>Reposição automática de cura</b><small>Entre batalhas: mantém a poção adequada para a sua etapa e 1 Cura Total a partir de 3 insígnias. Saldo protegido: ₽ '+fmt(restockReserve105())+'. A reposição de Pokébolas tem prioridade.</small><button data-act="aiHealRestock105" aria-pressed="'+c.autoRestock+'" class="'+(c.autoRestock?'selected':'')+'">'+(c.autoRestock?'Ativada':'Desativada')+'</button></div><div><b>Alvo de poções utilizáveis</b><small>Além da reserva de cada item. A compra usa os preços e descontos reais.</small><div class="controls">'+choose('aiHealTarget105',[1,2,3],c.restockTarget)+'</div></div></div><p class="muted small">Cada item ocupa uma ação. A IA evita cura inútil, respeita seus limites e não compra durante a batalha. Treinadores têm estoques finitos e selvagens não usam itens. A prioridade de captura continua igual.</p></section>';
+ return '<section class="card ai-item-settings95"><header><img src="assets/ui/icons65/potion.webp" alt=""><div><span class="eyebrow">MATERIAIS DE CAMPO</span><h2>Suprimentos automáticos</h2><p>A IA decide quando vale gastar um item, em vez de desperdiçar estoque ou perder a oportunidade de ataque.</p></div><button data-act="aiItemEnable95" aria-pressed="'+c.enabled+'" class="'+(c.enabled?'selected':'')+'">'+(c.enabled?'Ativado':'Desativado')+'</button></header><div class="ai-item-setting-grid95"><div><b>Recuperação de PV</b><small>Poção: 25 PV ou 10%; Super: 60 PV ou 30%; Hiper: 120 PV ou 45%. Sempre o maior valor, limitado aos PV perdidos.</small><button data-act="aiItemPotion95" aria-pressed="'+c.potions+'">'+(c.potions?'Permitidas':'Bloqueadas')+'</button></div><div><b>Remédios de status</b><small>Prefere o remédio específico. Cura Total remove status (sono, queimadura, etc.), NÃO restaura PV.</small><button data-act="aiItemMedicine95" aria-pressed="'+c.medicines+'">'+(c.medicines?'Permitidos':'Bloqueados')+'</button></div><div><b>PV para considerar poção</b><div class="controls">'+choose('aiItemThreshold95',[30,45,60],c.threshold,x=>x+'%')+'</div></div><div><b>Máximo automático por combate</b><div class="controls">'+choose('aiItemLimit95',[1,2,3,5],c.maxPerFight)+'</div></div><div><b>Reserva por tipo de poção</b><div class="controls">'+choose('aiItemReserve95',[0,1,3,5],c.potionReserve)+'</div></div><div><b>Reserva por tipo de remédio</b><div class="controls">'+choose('aiItemMedReserve95',[0,1,2],c.medicineReserve)+'</div></div><div><b>Reposição automática de cura</b><small>Entre batalhas: mantém a poção adequada para a sua etapa e 1 Cura Total a partir de 3 insígnias. Saldo protegido: ₽ '+fmt(restockReserve105())+'. A reposição de Pokébolas tem prioridade.</small><button data-act="aiHealRestock105" aria-pressed="'+c.autoRestock+'" class="'+(c.autoRestock?'selected':'')+'">'+(c.autoRestock?'Ativada':'Desativada')+'</button></div><div><b>Reforço tático de cura</b><small>Opcional: adianta Super Poções após duas derrotas recentes, com margem de dinheiro além das reservas. Pode elevar o gasto; não garante vitória.</small><button data-act="aiEarlyStrong116" aria-pressed="'+c.earlyStrong+'" class="'+(c.earlyStrong?'selected':'')+'">'+(c.earlyStrong?'Ativado':'Desativado')+'</button></div><div><b>Alvo de poções utilizáveis</b><small>Além da reserva de cada item. A compra usa os preços e descontos reais.</small><div class="controls">'+choose('aiHealTarget105',[1,2,3],c.restockTarget)+'</div></div></div><p class="muted small">Cada item ocupa uma ação. A IA evita cura inútil, respeita seus limites e não compra durante a batalha. Treinadores têm estoques finitos e selvagens não usam itens. A prioridade de captura continua igual.</p></section>';
 }
 const settingsAiItemsBase95=settings;
 settings=function(){return aiItemPanel95()+settingsAiItemsBase95();};
@@ -218,13 +225,14 @@ const tacticsItemsBase95=tacticsPanel39;
 tacticsPanel39=function(){return tacticsItemsBase95().replace('sem recuperar PV durante a batalha.','e podem usar suprimentos próprios limitados durante a batalha.');};
 const actionAiItemsBase95=action;
 action=function(el){
- const a=el.dataset.act;if(!['aiItemEnable95','aiItemPotion95','aiItemMedicine95','aiItemThreshold95','aiItemLimit95','aiItemReserve95','aiItemMedReserve95','aiHealRestock105','aiHealTarget105'].includes(a))return actionAiItemsBase95(el);
+ const a=el.dataset.act;if(!['aiItemEnable95','aiItemPotion95','aiItemMedicine95','aiItemThreshold95','aiItemLimit95','aiItemReserve95','aiItemMedReserve95','aiHealRestock105','aiHealTarget105','aiEarlyStrong116'].includes(a))return actionAiItemsBase95(el);
  if(busy){notify('Aguarde a próxima ação antes de alterar os suprimentos.');return;}
  const c=state.aiItems95||ensureAiItems95(state),v=Number(el.dataset.n);
  if(a==='aiItemEnable95')c.enabled=!c.enabled;
  if(a==='aiItemPotion95')c.potions=!c.potions;
  if(a==='aiItemMedicine95')c.medicines=!c.medicines;
  if(a==='aiHealRestock105')c.autoRestock=!c.autoRestock;
+ if(a==='aiEarlyStrong116')c.earlyStrong=!c.earlyStrong;
  if(a==='aiHealTarget105'&&[1,2,3].includes(v))c.restockTarget=v;
  if(a==='aiItemThreshold95'&&[30,45,60].includes(v))c.threshold=v;
  if(a==='aiItemLimit95'&&[1,2,3,5].includes(v))c.maxPerFight=v;

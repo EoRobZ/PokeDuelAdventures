@@ -243,3 +243,16 @@ A versão 1.0.13 publicada foi jogada em sessão nova, campanha cinematográfica
 - Arena antes das orientações, boletim Shiny compacto com notícia completa acessível, alertas de falta de estoque mantidos.
 - Rolagem da nova aba reinicia; diálogos acima do cabeçalho e fechamento fixo no cartão e ficha; atalhos nas informações da ficha.
 - Nenhum balanceamento ou relógio de combate alterado. Próximo foco: tutorial contextual da primeira captura, baseado em mais partidas reais, sem garantir vitórias artificiais.
+
+## Alpha 1.0.15 — Arte em combate
+- [x] 32 famílias visuais de golpes; 18 tipos, 149 golpes ativos; novo laboratório de prévia sem persistência.
+- [x] Preservação da cadência, captura, dano e controles de redução visual.
+- [ ] Validar a apresentação em tempo real após publicação.
+- [ ] Próximos ciclos: simular progressão e curva de aprendizado, consolidar identidade visual e ampliar conteúdo com qualidade.
+
+## Alpha 1.0.16 — Conselho de campo
+- [x] 12 simulações com todos os iniciais até a terceira insígnia; quatro temporadas longas, 2 campeões e 2 na Liga ao limite de callbacks, zero falhas de runtime.
+- [x] Conselhos táticos a partir de perdas registradas e preparação de troca existente, sem alterar integrantes automaticamente.
+- [x] Comparação de compras de cura: opção contextual desativada por padrão, manter reserva e orçamento.
+- [ ] Revisar curva completa por mecânicas e conteúdo, não tempos artificiais.
+- [ ] Trade Center: divulgar repetidos/Shiny/IV alto, propostas, filtro, aceite/recusa/cancelamento e histórico original. Protótipo offline identificado; trocas reais apenas em backend com autenticação e transações atômicas.

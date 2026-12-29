@@ -11,7 +11,7 @@ function ensureField99(s=state){
 function normalizeField99(s){
  const f=ensureField99(s),count=x=>Math.min(100000,Math.max(0,Math.floor(Number(x)||0)));
  f.rows=f.rows.filter(x=>x&&DB[x.n]&&ROUTES.some(r=>r.id===x.route)&&['win','loss','capture','flee'].includes(x.outcome)&&Number.isFinite(x.at)).slice(-FIELD99_LIMIT).map(x=>({
-  n:x.n,lv:Math.max(1,Math.min(100,count(x.lv))),route:x.route,outcome:x.outcome,kind:['wild','trainer','gym','league','story','investigation'].includes(x.kind)?x.kind:'wild',at:x.at,turns:count(x.turns),items:count(x.items),balls:count(x.balls),healthy:Math.min(6,count(x.healthy)),party:Math.min(6,count(x.party))
+  n:x.n,...(typeof x.stageKey==='string'&&/^(gym:[0-7]|league:[0-4]|postgame)$/.test(x.stageKey)?{stageKey:x.stageKey,step:count(x.step)}:{}),lv:Math.max(1,Math.min(100,count(x.lv))),route:x.route,outcome:x.outcome,kind:['wild','trainer','gym','league','story','investigation'].includes(x.kind)?x.kind:'wild',at:x.at,turns:count(x.turns),items:count(x.items),balls:count(x.balls),healthy:Math.min(6,count(x.healthy)),party:Math.min(6,count(x.party))
  }));
  return s;
 }
@@ -21,7 +21,7 @@ normalizeField99(state);
 function sampleField99(b){
  if(!b?.enemy||!DB[b.enemy.n])return null;
  const kind=b.storyFinal97?'story':b.investigation91?'investigation':b.kind==='gym'||b.kind==='league'?b.kind:b.journeyTrainer||b.kind==='trainer'?'trainer':'wild';
- return {n:b.enemy.n,lv:b.enemy.lv,route:state.route,kind,at:Date.now(),turns:Math.max(0,b.turn||0),items:Math.max(0,b.aiItemLedger95?.allyUsed||0),balls:Math.max(0,b.captureAttempts24||0),healthy:state.team.filter(p=>p.hp>0).length,party:state.team.length};
+ return {n:b.enemy.n,lv:b.enemy.lv,route:state.route,...(!b.investigation91&&!b.storyFinal97&&!b.events85&&typeof expeditionActive106==='function'&&!expeditionActive106()&&typeof rematchRun103==='function'&&!rematchRun103()&&typeof towerRun100==='function'&&!towerRun100()?{stageKey:state.journey?.stageKey,step:state.journey?.progress}:{}),kind,at:Date.now(),turns:Math.max(0,b.turn||0),items:Math.max(0,b.aiItemLedger95?.allyUsed||0),balls:Math.max(0,b.captureAttempts24||0),healthy:state.team.filter(p=>p.hp>0).length,party:state.team.length};
 }
 function appendField99(sample,outcome){
  if(!sample||!ROUTES.some(r=>r.id===sample.route))return;

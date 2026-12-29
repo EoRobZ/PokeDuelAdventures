@@ -31,12 +31,13 @@ hit=function(a,e,t,power,name,move,...rest){
  const before=Number(a?.hp)||0;
  const result=hitBaseBattle67.call(this,a,e,t,power,name,move,...rest);
  if(result&&b&&moveFx33?.b===b){
- frame={b,enemy:b.enemy,seq:moveFx33.seq45,source,target:moveFx33.target,type:t in palette?t:'N',category:move?.category||'',
- d:Number(result.d)||0,m:Number(result.m),critical:!!result.critical,tactical:!!moveFx33.tactical,heal:(Number(a?.hp)||0)>before,typeName:name||move?.name||'',until:moveFx33.until};
+ frame={b,enemy:b.enemy,allyUid:(source==='ally'?a:e)?.uid,seq:moveFx33.seq45,source,target:moveFx33.target,type:t in palette?t:'N',category:move?.category||'',
+ moveId:move?.id||'',drain:Number(move?.drain)||0,d:Number(result.d)||0,m:Number(result.m),critical:!!result.critical,tactical:!!moveFx33.tactical,heal:(Number(a?.hp)||0)>before,typeName:name||move?.name||'',until:moveFx33.until};
  }
  return result;
 };
 function artwork(f){
+ if(typeof BattleFX115!=='undefined')try{return BattleFX115.art({...f,speed:state.speed});}catch(_){/* Legacy effect fallback. */}
  const [light,base,motif,core,shape]=palette[f.type], tag='lc67'+f.seq;
  const status=f.tactical||f.category==='status';
  const defended=f.m===0&&!status;
@@ -59,7 +60,7 @@ function artwork(f){
 const arenaBaseBattle67=arena;
 arena=function(...args){
  const markup=arenaBaseBattle67.apply(this,args),f=frame;
- if(!f||!premium()||f.b!==state.battle||f.enemy!==f.b.enemy||Date.now()>f.until)return markup;
+ if(!f||!premium()||f.b!==state.battle||f.enemy!==f.b.enemy||(f.allyUid&&current()?.uid!==f.allyUid)||Date.now()>f.until)return markup;
  return markup.replace(/(<div class="arena [^"]*"[^>]*>)/, '$1'+artwork(f));
 };
 function actualPoint(stage,side){
@@ -74,11 +75,12 @@ function animateHit(f){
  if(!stage)return;
  const overlay=stage.querySelector('.combat-art67'),svg=overlay?.querySelector('svg');
  if(!svg||overlay===lastPaint)return;
- lastPaint=overlay;
  const a=actualPoint(stage,f.source),b=actualPoint(stage,f.target),s=stage.getBoundingClientRect();
  if(!a||!b||!s.width||!s.height)return;
+ lastPaint=overlay;
  svg.setAttribute('viewBox','0 0 '+s.width+' '+s.height);
  const sc=Math.max(.57,Math.min(1.12,Math.max(b.w,b.h)/135));
+ if(overlay.classList.contains('fx115'))BattleFX115.position(overlay,svg,a,b);
  const path=f.source===f.target?'M '+a.x+' '+a.y+'q-42-85 0-72q42-13 0 72':'M '+a.x+' '+a.y+' Q '+((a.x+b.x)/2)+' '+(Math.min(a.y,b.y)-Math.min(130,s.height*.25))+' '+b.x+' '+b.y;
  for(const edge of svg.querySelectorAll('.trail67,.trail-halo67'))edge.setAttribute('d',path);
  svg.querySelector('.source-pos67')?.setAttribute('transform','translate('+a.x+' '+a.y+') scale('+sc+')');
@@ -93,5 +95,5 @@ function animateHit(f){
  }
 }
  const renderBaseBattle67=render;
- render=function(...args){const result=renderBaseBattle67.apply(this,args);if(frame&&premium()&&state.battle===frame.b&&frame.b.enemy===frame.enemy){try{animateHit(frame);}catch(err){/* Art must never interrupt a turn. */}}return result;};
+ render=function(...args){const result=renderBaseBattle67.apply(this,args);if(frame&&premium()&&Date.now()<frame.until&&state.battle===frame.b&&frame.b.enemy===frame.enemy){try{animateHit(frame);}catch(err){/* Art must never interrupt a turn. */}}return result;};
 })();
