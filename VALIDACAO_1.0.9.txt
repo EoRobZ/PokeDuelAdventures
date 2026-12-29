@@ -1,0 +1,27 @@
+Alpha 1.0.9 — testes de captura e ritmo
+1. Reproduzido bug em boot LIMPO do 1.0.8, sem chamada a blank() depois
+   do carregamento: estado autoCapture=false. Charmander venceu Brock
+   sozinho (0 capturas, 1 integrante, 5 derrotas).
+2. Corrigido padrão inicial. Conta existente OFF continua OFF depois de
+   carregar save, até ativação explícita. Cartão da Aventura mostra estado e
+   permite ativação, ou habilitar inéditos.
+3. 12 partidas novas via scripts do index.html, relógio e timers simulados,
+   três por inicial com dia/noite/climas variados, estoque e dinheiro padrão,
+   todas completaram a primeira insígnia com seis Pokémon, 7–12 capturas;
+   1 derrota total. Tempo virtual 2757–2887s (46–48 min), velocidade 1×.
+4. Travessia nominal sem derrotas por capítulo: 2597, 5081, 8287, 10997,
+   14076, 17906, 21670, 25896 segundos (29,59 horas). Simulação separada
+   completa com equipe sintética de seis Lv5, recursos abundantes e
+   velocidade 3×, sem captura, alcançou oito badges em 1807,1 minutos
+   virtuais (30h07), 3695 callbacks, 1485 turnos, 4 derrotas, 11 curas,
+   390 vitórias, nenhum erro de runtime. Não é tempo real observado.
+5. Testes de leitura 1×/2×/3×, travessia persistente até em navegação e
+   reload, uma etapa após tempo offline, retorno de líder em 8s,
+   pós-Liga contínuo, recuperação em outra aba e fila de expedição Safari
+   preservam previsão, captura real conclui uma vez e consome uma bola.
+6. Regressões executam scripts reais em DOM/relógio/timers simulados,
+   incluindo teste de proteção, captura, história, níveis, XP, creche,
+   expedições, equipe, inventários, treino, missões e pós-jogo.
+   O teste da Torre desativa captura explicitamente na luta sintética
+   em que se exige finalizar por KO, para não simular um KO no meio de
+   animação de captura. Browser visual não testado.

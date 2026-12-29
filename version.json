@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Gerações e Lealdade: qualidade genética de ovos, origem do treinador, EXP acumulada e Laços vitalícios; correção da automação pós-Liga",
+  "focus": "Captura assistida na abertura e ritmo de jornada",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -133,7 +133,8 @@
     "1.0.4",
     "1.0.5",
     "1.0.6",
-    "1.0.7"
+    "1.0.7",
+    "1.0.8"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -209,5 +210,7 @@
   "beginner107": "Primeira insígnia: encontros mais acessíveis e ajuda de campo decrescente, movimentos dos oponentes limitados no percurso, XP inicial reforçada, recomendações táticas. A partir de Brock, níveis de rota crescem por trecho e XP de rota é moderada. Líderes e Liga não foram enfraquecidos.",
   "eggs108": "Comum 85%, raro 13%, excepcional 2%, IVs sorteados 0–31/12–31/22–31, três loci herdados. Shiny multiplicador 1/1.5/2, limitado a 1/64; ovos antigos intactos; espécie depende dos pais.",
   "bonds108": "Laços e EXP vitalícios em inteiro seguro, bônus de EXP permanece limitado a 10%; origem do treinador em inicial, captura e hatch; migração histórica conservadora.",
-  "postgame108": "Exploração automática interminável após Liga 5/5, migração de campeão parado, recompensa fixa única; fila do confronto narrativo no limite seguro de um encontro."
+  "postgame108": "Exploração automática interminável após Liga 5/5, migração de campeão parado, recompensa fixa única; fila do confronto narrativo no limite seguro de um encontro.",
+  "capture109": "Captura automática ON já no primeiro boot, preferência explícita OFF preservada. Indicador de captura e regra de inéditos com ativação explícita na Aventura; captura segue PV, estoque, chances e limites.",
+  "tempo109": "Turnos 1800/900/600ms e segunda ação 1200/600/400ms em 1×/2×/3×. Travessia com previsão persistente por etapa, cadência independente da velocidade; ~29,6h de deslocamentos nominais em rotas novas até 8 insígnias sem incluir combates, não medição real. Não recompensa em lote offline, retornos e retries preservados."
 }

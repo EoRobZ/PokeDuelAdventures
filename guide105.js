@@ -2,7 +2,7 @@
 // Library of actual game mechanics + read-only laboratory. Navigation never pauses the journey.
 const GUIDES105=[
  ['adventure','A jornada automática','Primeiros passos','ecos64_planicie.webp',
-  ['A equipe entra em combates, enfrenta treinadores e conclui eventos sem comandos por turno. Escolha até seis companheiros e organize o PC quando necessário. Novos capítulos têm trechos de exploração, preparação e ascensão.',
+  ['A equipe percorre automaticamente os trechos de exploração e enfrenta treinadores sem comandos por turno. O indicador de travessia mostra a chegada prevista; você pode usar outros menus e atividades. A velocidade 1×, 2× ou 3× altera os combates, não o tempo de exploração. Escolha até seis companheiros e organize o PC quando necessário. Novos capítulos têm trechos de exploração, preparação e ascensão.',
    'Antes da primeira insígnia, o Professor fornece apoio de campo após etapas de combate concluídas; a recuperação diminui progressivamente. Os primeiros adversários têm níveis e golpes mais acessíveis. Derrotas nas etapas comuns não apagam os pontos concluídos. Um posto de apoio recupera 45% dos PV máximos de cada companheiro vivo, reanima os desmaiados com 30% dos PV e remove condições.'],
   'Ver aventura','adventure'],
  ['progression','Progressão e experiência','Níveis e insígnias','ecos64_brock.webp',
@@ -18,7 +18,7 @@ const GUIDES105=[
   ['Cada Pokémon tem ID de treinador original registrado, Laços e EXP acumulados durante toda a vida. Os bônus de lealdade continuam limitados a +10% de EXP; o nível e seus limites não mudam. Cada um dos seis IVs vai de 0 a 31. EVs são pontos de esforço de combate, até 252 por atributo e 510 no total. A natureza modifica alguns atributos em 10%.',
    'O CP resume atributos, mas não substitui a avaliação de tipos, velocidade, golpes e funções da equipe. O laboratório permite projetar nível e um IV sem alterar seu Pokémon real.'], 'Abrir Laboratório','lab'],
  ['ball','Captura inteligente','Bolas, limites e prioridades','ecos64_bosque.webp',
-  ['O jogo considera a taxa da espécie, PV, status, tipo de bola e suas preferências. Poké Bola, Great e Ultra têm multiplicadores distintos. O limite de tentativas evita gastar indefinidamente; o alvo pode fugir.',
+  ['Novas jornadas começam com captura automática ativa. Na Aventura, o cartão de captura informa se ela foi desligada ou se espécies inéditas estão bloqueadas. O jogo considera a taxa da espécie, PV, status, tipo de bola e suas preferências. Poké Bola, Great e Ultra têm multiplicadores distintos. O limite de tentativas evita gastar indefinidamente; o alvo pode fugir.',
    'Configure prioridades para espécies inéditas, Shiny e potencial. Master Ball é recompensa rara de marcos, não produto de mercado. A proteção de captura pode aguardar estoque em encontros prioritários.'], 'Configurar captura','settings'],
  ['medicine','Cura e preparação','Sobreviva às expedições','ecos66_centro_maquina.webp',
   ['Poção cura o maior valor entre 25 PV e 10% dos PV máximos; Super entre 60 e 30%; Hiper entre 120 e 45%. Cura Total remove condições de status, mas não devolve PV.',

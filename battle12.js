@@ -208,7 +208,7 @@ attack=function(){
   const first=performActor12(firstSide,b,firstMove,firstActor.uid);
   if(first.stop)return;
   render();
-  const delay=Math.max(120,Math.round(220/state.speed));
+  const delay=typeof battleDelay109==='function'?battleDelay109(1200):Math.max(120,Math.round(220/state.speed));
   clearTimeout(battleActionTimer12);
   battleActionTimer12=setTimeout(()=>{
     battleActionTimer12=null;

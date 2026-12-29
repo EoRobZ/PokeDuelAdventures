@@ -1,0 +1,5 @@
+.catch-status109{display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px 16px;border:1px solid #639c8a;border-radius:12px;background:linear-gradient(110deg,#213f45,#142733 80%);color:#e2f1ed;flex-wrap:wrap}
+.catch-status109.alert109{border-color:#dca568;background:linear-gradient(110deg,#493b2f,#252d36 75%)}
+.catch-status109>div{flex:1;min-width:160px}.catch-status109 small{font-size:.67rem;letter-spacing:.14em;font-weight:800;color:#b0e2cd}.catch-status109 h3{margin:3px 0;color:#ffdfac;font-size:1rem}.catch-status109 p{margin:0;font-size:.8rem;line-height:1.35;color:#cddbdd}
+.catch-status109 .pill{white-space:nowrap}.catch-status109 button{align-self:center}
+@media(max-width:560px){.catch-status109{padding:10px}.catch-status109 button{width:100%}}

@@ -208,3 +208,15 @@ artificialmente. Proposta: exploração automática entre encontros planejados
 com durações crescentes, progresso visível e retomada persistente, em
 novas jornadas (sem alterar as já iniciadas), calibrada para 24–48 horas
 até a Liga; testar a experiência real e ajustar com jogadores.
+
+## Alpha 1.0.9 — Ritmo da Jornada
+- Bug de boot limpo: padrão de captura corrigido no game.js (sem alterar
+  preferências de saves). Cartão contextual para ativação explícita.
+- Combates no 1× com leitura de 1,8s entre turnos, 1,2s entre ações;
+  2×/3× proporcionais. Travessia automática com previsão persistente, não
+  dependente da velocidade visual. Jogador não precisa comandar avanços.
+- Rotas novas de 8 insígnias somam aproximadamente 29,6 horas nominais
+  de deslocamento; simulação completa 30h07. Ajustar a experiência
+  conforme o tempo real e retorno dos jogadores, sem apagar etapas.
+- Próxima prioridade: avaliar ritmo de busca, economia e estratégias em
+  partidas reais, ampliar conteúdos paralelos e acessibilidade da arena.

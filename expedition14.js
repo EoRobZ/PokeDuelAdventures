@@ -223,7 +223,7 @@ schedule = function(){
         save();render();counter();return;
       }
       attack();
-    },Math.max(120,Math.round(260/state.speed)));
+    },typeof battleDelay109==='function'?battleDelay109(1800):Math.max(120,Math.round(260/state.speed)));
     return;
   }
 
@@ -231,12 +231,12 @@ schedule = function(){
   if(j.paused||!state.settings.chain)return;
   if(!state.team.some(p=>p.hp>0)){visitCenter(true);return;}
   if(j.progress>=j.total){
-    timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!j.paused&&state.settings.chain)startCampaignChallenge13();},Math.max(150,Math.round(250/state.speed)));
+    timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!j.paused&&state.settings.chain)startCampaignChallenge13();},typeof journeyWait109==='function'?journeyWait109(j):Math.max(150,Math.round(250/state.speed)));
     return;
   }
   timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
     if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!busy&&state.settings.chain&&!j.paused)processJourneyNode13();
-  },Math.max(130,Math.round(250/state.speed)));
+  },typeof journeyWait109==='function'?journeyWait109(j):Math.max(130,Math.round(250/state.speed)));
 };
 
 // Retoma de forma segura ao voltar de outra aba ou quando a janela volta a ficar visível.

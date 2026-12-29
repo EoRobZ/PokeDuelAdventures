@@ -1,0 +1,6 @@
+.tempo109{display:flex;align-items:center;gap:12px;border:1px solid #53647a;border-radius:12px;padding:12px 15px;margin:10px 0 0;background:linear-gradient(120deg,#182b41,#111e30);color:#edf4f9;box-shadow:inset 0 1px #ffffff10}
+.tempo-copy109{flex:1;min-width:0}.tempo-copy109 small,.tempo-copy109 strong,.tempo-copy109 span{display:block}.tempo-copy109 small,.tempo-clock109 small{font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;color:#c4d4de}.tempo-copy109 strong{font-size:1rem;color:#f4d8a0;padding:3px 0}.tempo-copy109 span{font-size:.75rem;color:#d2dee9;line-height:1.4}
+.tempo-clock109{min-width:105px;text-align:right}.tempo-clock109 b{display:block;font-variant-numeric:tabular-nums;font-size:1.55rem;color:#f4d8a0;line-height:1.2}.tempo-bar109{height:5px;border-radius:5px;background:#34475b;overflow:hidden;margin-top:8px}.tempo-bar109 i{display:block;height:100%;background:linear-gradient(90deg,#83c5ad,#eac88c);transition:width 1s linear}
+.tempo-explain109{border:1px solid #53647a;background:linear-gradient(120deg,#192a3e,#152237);margin-bottom:12px}.tempo-explain109 p{font-size:.85rem;line-height:1.5;color:#d8e2eb}
+@media(max-width:600px){.tempo109{flex-wrap:wrap}.tempo-clock109{text-align:left;min-width:0}.tempo-copy109{min-width:60%}}
+@media(prefers-reduced-motion:reduce){.tempo-bar109 i{transition:none}}
