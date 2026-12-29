@@ -1,0 +1,42 @@
+POKÉMON LAÇOS — ALPHA 1.0.2: ARQUIVO DO VALE
+Este marco inclui o hotfix 1.0.1 de Missões/Treinamento e todas as atualizações anteriores.
+ATUALIZAÇÃO: feche o jogo, guarde o backup JSON, extraia o ZIP por cima da pasta existente,
+aceite substituir os arquivos e abra index.html na mesma origem. Ctrl+F5. Não limpe o save.
+A biblioteca de sprites animados e outros arquivos locais deve continuar na pasta.
+
+CORREÇÃO DA BUSCA SHINY
+O cenário alternava com o da campanha quando um encontro terminava e outro começava.
+Agora a rota e o cenário de investigação ficam fixos entre os encontros, e o percurso
+principal não se altera. Um pedido feito durante combate aguarda o encerramento completo.
+O horário/clima dos encontros continua sendo calculado normalmente; a imagem de ambiente
+é mantida durante aquela busca por estabilidade. O retorno à campanha continua automático
+quando o evento termina, o alvo é capturado ou se solicita retorno.
+Testado com o save fornecido, oito encontros automáticos e recarga da sessão.
+
+PESQUISA DE CAMPO (Pokédex > Abrir pesquisas)
+• 151 espécies, sete objetivos (oito pontos totais), pesquisa concluída com seis pontos.
+• Avistar, registrar, observar encontros, turnos, capturas, potencial genético e ambientes.
+• Raros/lendários têm metas de campo reduzidas para não exigir várias capturas raríssimas.
+• Histórico anterior aproveitado apenas quando realmente registrado. A partir desta versão,
+  encontros, ambiente e turnos são anotados pela engine. Não é preciso apagar a Pokédex.
+• Busca por nome/número, filtros, paginação, detalhes, habitats em rotas desbloqueadas.
+• Marcos 5/15/30/60/100/151 pesquisas concluídas com moedas e Ultra Balls, uma vez apenas.
+  O marco 60 libera o cenário de retrato Arquivo do Naturalista. Pode resgatar tudo.
+• Nenhum dado é enviado para servidor. A pesquisa não muda as taxas de Shiny, captura,
+  espécie ou XP. Inspirado no conceito de pesquisa de campo de Legends: Arceus:
+  https://legends.arceus.pokemon.com/en-us/gameplay/
+
+SINERGIA DA EQUIPE (Equipe / PC > Analisar equipe)
+• Cobertura dos golpes equipados contra os 18 tipos puros. Fraquezas, resistências e imunidades
+  da formação real, incluindo a Levitação já implementada. Sugestões de até três espécies
+  livres na reserva que complementam a cobertura ou resistência coletiva.
+• Não troca seus Pokémon nem altera a IA. Não é uma simulação de vitória: não considera
+  o tipo duplo do alvo, dano, habilidade do alvo, atributos, clima ou precisão.
+• A análise existe para ajudar o jogador a organizar o time; não obriga a pausar a jornada.
+
+INTEGRIDADE DOS ARQUIVOS
+Todos os arquivos JS, CSS e favicon incluídos, inclusive progression37.js. A versão completa
+também inclui os assets disponíveis no projeto. O atualizador cumulativo tem todos os
+arquivos de código e as artes novas, mas pressupõe a biblioteca de assets da instalação.
+Use apenas UM dos pacotes oferecidos. O save pessoal utilizado em teste NÃO está no ZIP.
+Validação real em navegador com seus sprites locais continua necessária.

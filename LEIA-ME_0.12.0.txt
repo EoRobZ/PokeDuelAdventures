@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.12.0
+PATCH INCREMENTAL SOBRE A VERSÃO 0.11.0
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça backup do save em Configurações > Exportar save JSON.
+3. Extraia o conteúdo deste ZIP diretamente sobre a pasta 0.11.0.
+4. Confirme a substituição de index.html e version.json quando solicitado.
+5. Preserve os arquivos existentes e a pasta assets.
+6. Abra index.html.
+
+O PATCH NÃO CONTÉM ASSETS. NÃO APAGUE A PASTA assets.
+
+A versão 0.12.0 adiciona ordem de ação por prioridade e Velocidade, clima fixo por batalha, modificadores de dano por clima e novos movimentos táticos. O combate permanece 100% automático e sem PP.

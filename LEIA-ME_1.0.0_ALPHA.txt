@@ -1,0 +1,38 @@
+POKÉMON LAÇOS — ALPHA 1.0.0: TORRE DOS ECOS
+CUMULATIVO ÚNICO: inclui 0.66–0.99 mais este marco. Não é uma versão final.
+Requer a pasta existente do Gameplay Híbrido 0.65 ou posterior com os sprites e assets originais.
+
+INSTALAÇÃO
+1. Exporte seu save JSON em Configurações; guarde a cópia fora da pasta do jogo. Feche as abas.
+2. Extraia TODO o ZIP sobre a pasta que contém index.html. Aceite substituir os arquivos.
+3. Abra o index.html na mesma origem/pasta. Confira ALPHA 1.0.0. Não limpe os dados do navegador.
+
+TORRE DOS ECOS (aba Progresso)
+• Após a Liga, três graus de resistência: Bronze (68–74), Prata (82–88), Ouro (94–100).
+  Cada um traz cinco adversários consecutivos, com PV, status e suprimentos da equipe real.
+  Conclua o grau anterior para desbloquear o seguinte.
+• A equipe luta automaticamente pela engine existente. Se estiver em um encontro, solicite
+  entrada após o término; o pedido pode ser cancelado. A Torre guarda a campanha e a retoma
+  após vitória, derrota ou saída voluntária. Recarregar mantém a fase atual.
+• Sem captura, XP, vitória normal ou recompensa repetível; estoque de suprimentos real.
+  Um prêmio único por primeira conclusão: Bronze ₽ 1.800 + 2 Ultra Balls,
+  Prata ₽ 3.000 + 3 Ultra Balls, Ouro ₽ 4.500 + 4 Ultra Balls.
+  Recorde, tentativas e conclusões ficam guardados. Limite 120 turnos por fase.
+• Nova arena ilustrada original, painel específico de guardiões em vez dos encontros selvagens.
+  Bronze libera cenário de retrato Horizonte Celeste; Ouro libera moldura Coroa das Alturas.
+  Cosméticos permanentes e sem alteração de atributos.
+
+CONTRATOS SEMANAIS (aba Missões)
+• Quatro metas por semana entre oito tipos: batalhas, captura, tática, condições, Centro,
+  treinamento, evolução ou nocaute. Metas adaptadas ao número de insígnias no início do período.
+• Renova na segunda-feira local. O relógio simulado do jogo não interfere. Não há servidor:
+  os dados são do navegador. Contagem a partir do primeiro registro da semana nesta versão.
+• Recompensa individual, Resgatar tudo e bônus de conclusão. Os quatro períodos anteriores
+  registrados preservam recompensas já conquistadas e não recebidas. Nenhuma Master Ball extra.
+  Rollback do relógio não regenera a semana nem permite resgatar duas vezes.
+
+MANTIDO
+• Tudo da 0.99: Cofre do Progresso, Dossiê, Santuário final em quatro fases; 0.98 e anteriores.
+• Arena de Duplas segue simulador isolado; trade/multiplayer online ainda não implementado.
+• A nova versão continua Alpha. Testes do código real em DOM/timers simulados estão descritos em
+  VALIDACAO_1.0.0.txt. A inspeção visual/comportamental no navegador da instalação ainda é necessária.

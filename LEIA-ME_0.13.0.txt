@@ -1,0 +1,29 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.13.0
+PATCH INCREMENTAL SOBRE A VERSÃO 0.12.0
+
+INSTALAÇÃO
+1. Feche o jogo.
+2. Faça backup do save em Configurações > Exportar save JSON.
+3. Extraia o conteúdo deste ZIP diretamente sobre a pasta 0.12.0.
+4. Confirme a substituição de index.html, style.css e version.json quando solicitado.
+5. Preserve os arquivos existentes e a pasta assets.
+6. Abra index.html.
+
+O PATCH NÃO CONTÉM ASSETS. NÃO APAGUE A PASTA assets.
+
+O QUE MUDA
+- Percurso automático de 31 etapas antes de cada ginásio.
+- Batalhas contra Pokémon selvagens e treinadores sem botão de iniciar.
+- Eventos aleatórios com moedas, itens, suprimentos e descanso.
+- Derrota reinicia o percurso; a enfermeira recupera a equipe e a jornada retorna automaticamente.
+- Pokémon recebem IVs individuais de Ataque, Defesa e PV, além de CP calculado por espécie, nível e IV.
+- Pokémon shiny têm IVs aleatórios com piso de aproximadamente 75%.
+- A captura preserva os IVs do Pokémon encontrado.
+- PC com filtros por CP, IV, tipo, favoritos e shiny, além de ordenação por CP/IV.
+- Venda individual de Pokémon comuns da reserva, com confirmação. Shinies, lendários, favoritos e Pokémon ocupados ficam protegidos.
+- Mercado rápido com pacotes de 1, 5 ou 10 Poké Bolas/Great Balls.
+
+O combate permanece 100% automático e sem PP. A captura continua sendo uma decisão do jogador, salvo se a captura assistida estiver ligada.
+
+SAVE
+A atualização mantém o save schema v1. Equipe, reserva, Pokédex, itens, campanha, creche e treinamento são preservados. Pokémon já existentes recebem IVs individuais na primeira abertura da versão 0.13.0.

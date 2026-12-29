@@ -1,0 +1,28 @@
+POKÉMON LAÇOS — ALPHA 1.0.1: CORREÇÃO DAS ATIVIDADES
+PACOTE DE INTEGRIDADE — inclui todos os arquivos de código/estilos e assets disponíveis
+no projeto atual, não somente os arquivos alterados desde 0.65.
+
+IMPORTANTE: NÃO APAGUE SEU SAVE OU SUA PASTA ATUAL.
+1. Feche todas as abas do jogo. Guarde o JSON exportado como backup.
+2. Extraia o ZIP COMPLETO na pasta atual onde existe index.html.
+3. Aceite substituir TODOS os arquivos coincidentes, incluindo progression37.js.
+4. Abra index.html no mesmo endereço e pressione Ctrl+F5. Confira ALPHA 1.0.1.
+5. Teste Missões e Treinamento. Você NÃO precisa importar o JSON se o jogo já abrir
+   com seu progresso. Não limpe o armazenamento do navegador.
+6. Mantenha a biblioteca original de sprites animados e demais arquivos locais.
+   Os assets disponíveis na versão de referência estão incluídos; não apague
+   arquivos adicionais já instalados.
+
+DIAGNÓSTICO
+O módulo progression37.js não foi carregado na instalação que apresentava o erro.
+Sem ele, Missões não encontra syncDay37 e Treinamento não encontra TRAIN37.
+A ausência foi reproduzida em ambiente de teste com o save informado.
+Agora o pacote contém TODOS os scripts e folhas de estilo referenciados no index.
+A proteção da jornada também informa arquivos ausentes ou o detalhe técnico da falha.
+
+O save fornecido tem a coleção, a equipe, os IV/EV, moedas e campanha preservados.
+Como não continha o registro opcional progress37, ele é criado sem apagar Pokémon,
+moedas ou insígnias. O histórico de treino/diárias que não estava naquele JSON não
+pode ser reconstruído com precisão; as atividades passam a funcionar novamente.
+O arquivo do jogador não foi alterado nem incluído no ZIP.
+Todas as melhorias da Alpha 1.0.0 e anteriores continuam disponíveis.

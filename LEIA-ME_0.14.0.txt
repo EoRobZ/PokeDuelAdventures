@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.14.0
+PATCH INCREMENTAL SOBRE A VERSÃO 0.13.0
+
+1. Faça backup do save (Configurações > Exportar save JSON).
+2. Feche a aba do jogo.
+3. Extraia o conteúdo deste ZIP por cima da pasta 0.13.0, mantendo a estrutura.
+4. Não apague nem substitua a pasta assets.
+5. Abra novamente o index.html.
+
+Esta atualização remove o painel de etapa que cobria a arena, acelera a progressão entre eventos e todos os tipos de batalha, coordena os timers inclusive ao trocar de aba, automatiza o retorno do Centro Pokémon, acrescenta raridades/filtros de coleção e bônus por sequência de vitórias.
+
+Não há botão de iniciar batalha. O combate e o percurso continuam automáticos. O usuário ainda pode pausar o percurso para organizar equipe e coleção.
+
+O patch preserva o save schema v1 e não altera os assets.

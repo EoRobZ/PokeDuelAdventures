@@ -1,0 +1,30 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.9.0
+
+FOCO
+Esta versão evolui o sistema central de batalha automática. Não inclui exploração caminhável, cidades, NPCs ou interação com cenários. Esses recursos ficam em outra frente do projeto.
+
+COMO JOGAR
+1. Abra index.html no navegador.
+2. Escolha um dos quatro Pokémon iniciais.
+3. Selecione uma etapa disponível.
+4. Clique em “Iniciar batalha”. A partir daí, os dois lados escolhem golpes automaticamente.
+5. A IA considera tipo, STAB, efetividade, precisão, força, repetição recente e situação do combate.
+6. Quando um Pokémon desmaia, o próximo saudável entra automaticamente.
+7. Ao vencer, receba experiência e recompensas; evoluções por nível acontecem automaticamente.
+8. Recupere a equipe quando necessário.
+
+REGRAS DO SISTEMA
+- Combate automático obrigatório; não existe seleção manual de golpes por turno.
+- Quatro golpes automáticos por Pokémon, provisoriamente gerados a partir da tipagem e do nível. As listas individuais oficiais de aprendizado e o balanceamento fino por espécie serão refinados em uma etapa posterior.
+- Sem PP.
+- Golpes podem errar; acertos críticos e efetividade são registrados.
+- Captura permanece manual por padrão. Captura assistida é opcional.
+- O jogador decide quando iniciar cada encontro; o combate, uma vez iniciado, é automático.
+- Troca após desmaio é automática.
+- A recuperação restaura todos os PV no atendimento.
+
+ATUALIZAÇÃO
+Faça backup do save em Configurações antes de atualizar. Feche o jogo e extraia o patch cumulativo 0.9.0 sobre a pasta da versão 0.7.1 ou 0.8.0. Preserve a pasta assets e não apague o save local do navegador. Se sua base for anterior à 0.7.1, use o pacote completo em uma nova pasta.
+
+COMPATIBILIDADE
+Preserva a chave de save 0.6+. Os novos campos de batalha e métricas são adicionados automaticamente.

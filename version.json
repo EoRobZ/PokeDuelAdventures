@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Hotfix de integridade das atividades: código e recursos disponíveis incluídos integralmente.",
+  "focus": "Pesquisa de Campo, análise da equipe e correção do avistamento Shiny",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -173,7 +173,7 @@
   "daycare93": "Treino IV concluído opcionalmente automático; recibo; sugestão de pares protegidos, cuidado e linhagem de três IVs herdados; chance Shiny 1/512 a 1/128",
   "quests94": "96 missões permanentes, 105 conquistas e emblemas, celebrações sem pausa; resgatar tudo idempotente",
   "ai95": "IA itens reais e inventário NPC finito, turno consumido, limites configuráveis, cura e feedback",
-  "style96": "19 cosméticos adicionais desde 0.96, doze molduras, retratos e cenários; prêmios e compras sem bônus de combate.",
+  "style96": "20 cosméticos adicionais desde 0.96, doze molduras, retratos e cenários; prêmios e compras sem bônus de combate.",
   "story97": "Onze capítulos, cena TV, modo cinematográfico optante, escrow inicial, retorno enfileirado, diário seguro para saves antigos, confronto em quatro fases após Liga e epílogo",
   "saveProtection99": "Checkpoint local, cópia anterior a importação ou reinício, preservação de arquivo inválido e gravação em estados válidos.",
   "finale99": "Quatro fases contínuas, sem captura, com arena original e checkpoint entre adversários; confronto antigo preservado.",
@@ -181,5 +181,8 @@
   "tower100": "Três graus de resistência pós-Liga, cinco adversários reais por grau. PV e estoque reais; sem XP/captura, prêmio único, recordes persistentes, retorno à campanha.",
   "weekly100": "Quatro contratos semanais rotativos, metas ajustadas à progressão, resgate conjunto, arquivo dos quatro períodos anteriores.",
   "releaseStage": "ALPHA: marco 1.0 de evolução, não versão final.",
-  "activity101": "Distribuição com todos os scripts e estilos do index; restauração aditiva do módulo progression37 ausente e diagnóstico de arquivos faltantes."
+  "activity101": "Distribuição com todos os scripts e estilos do index; restauração aditiva do módulo progression37 ausente e diagnóstico de arquivos faltantes.",
+  "research102": "151 pesquisas de espécie com oito pontos possíveis, seis para conclusão, evidência real de encontros/capturas/turnos/ambientes/IV, ranks únicos, detalhamento e busca, cenário de recompensa.",
+  "investigation102": "Cenário e região de investigação fixos entre encontros, entrada adiada até o fim da pilha de encerramento anterior, normalização de sessões antigas e preservação da campanha.",
+  "synergy102": "Análise da cobertura dos golpes equipados, vulnerabilidades defensivas e sugestões de reserva sem alterar a equipe; consideração dos 18 tipos puros."
 }

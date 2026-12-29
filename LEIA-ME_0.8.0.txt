@@ -1,0 +1,28 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.8.0
+
+FOCO DESTA VERSÃO
+Esta frente concentra-se no funcionamento do jogo: etapas, batalhas automáticas, experiência, evolução, captura, equipe e recuperação de PV. Não há exploração caminhável, NPCs ou interação com cenários nesta versão. Esses recursos pertencem a outra frente do projeto.
+
+COMO COMEÇAR
+1. Abra index.html no navegador.
+2. Escolha um dos quatro iniciais.
+3. Na tela Aventura, selecione uma etapa disponível.
+4. Clique em “Iniciar batalha”. Os dois Pokémon escolhem golpes automaticamente.
+5. Ao vencer, receba experiência e recompensas. Evoluções por nível acontecem automaticamente.
+6. Quando a equipe estiver debilitada, use “Recuperar equipe”.
+
+BATALHAS CONTÍNUAS
+O modo é opcional. Ative “Batalhas contínuas” para iniciar novos encontros automaticamente após cada resultado e retomar depois da recuperação. Desativado, cada batalha precisa ser iniciada pelo jogador.
+
+REGRAS
+- Combate automático é obrigatório; não há seleção de golpes por turno.
+- Não existe PP nesta versão.
+- Captura é manual por padrão; captura assistida é opcional.
+- Evoluções por nível são automáticas. Evoluções por pedra/troca e outros métodos especiais ficam para uma etapa futura.
+- A equipe recupera PV no atendimento; não há cura automática entre Pokémon de um mesmo desafio de líder.
+
+SAVE E INSTALAÇÃO
+O save permanece local no navegador. Antes de atualizar, exporte um backup em Configurações.
+Para atualizar a versão 0.7.1, feche o jogo e extraia o patch 0.8.0 sobre a pasta existente. Não apague assets nem o save. O módulo world.js deixa de ser carregado, mas pode permanecer na pasta sem efeito.
+
+A versão 0.8.0 preserva o formato de save 0.6+ e os IDs internos das etapas.

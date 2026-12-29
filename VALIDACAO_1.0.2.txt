@@ -1,0 +1,109 @@
+POKÉMON LAÇOS — ALPHA 1.0.2: VALIDAÇÃO
+32 suítes simuladas aprovadas; mais dois testes específicos com o save fornecido.
+Código e estilos completos verificados, incluindo progression37.js. Teste da pasta descompactada é parte da validação.
+Hunt: alternância de cenário reproduzida no save fornecido, corregida. Oito encontros automáticos e 15 callbacks controlados mantiveram a imagem, a rota e o checkpoint; navegação, recarga e retorno verificados.
+Missões / Treinamento: 6 titulares e 155 no PC preservados; IV, EV, nível, UID, espécie, shiny, equipamento e apelido iguais; moedas, campanha, etapa mantidas. Treino e resgate exercitados somente em cópia de teste.
+Pesquisa: captura real, contagem única do encontro, recarga, ambientes, exclusão de NPC, filtros, marcos e migração sem inventar evidência.
+Sinergia: cobertura por tipo, fraquezas/imunidade e candidatos do PC; modal não altera save.
+Arte: arquivo do professor original 1672×941, WebP qualidade alta, revisado.
+A instalação real do usuário com seus sprites ainda precisa de teste no navegador.
+
+OK ai95_gate.cjs
+  PASS player potion and cure actual turns/debit/log/FX, reserve/limit/enable/no stock, NPC finite distinct inventory, reload ledger, capture priority, settings.
+  PASS NPC supply persists across gym reserve switch; specific-med/full-heal fallback and toggle.
+OK catalog87_gate.cjs
+  PASS 920 records, 149 playable facts equal, English/Portuguese search, all filters/pagination, mission detail separate, no locked equip, no save/AI mutations, real index/menus.
+OK center90_gate.cjs
+  PASS 90: background recovery in 4 menus; free navigation, exact six-ball camera layer, no duplicate metrics, valid restored interrupted session, auto resume and team lock.
+OK collection92_gate.cjs
+  PASS collection92: actual registered controls level/IV/CP asc-desc, species/dupes/ranges, exact same-species search in compatibility mode, unchanged team/PC arrays; actual registered pick+slot and drag Charizard Soco de Fogo into Brasa, learned old move preserved, reorder unique set, real battle timer deferred swap+resume, compatible TM learn queued/consumed once, busy/unknown/cancel guards.
+OK duplas98_gate.cjs
+  PASS 98: isolated two-vs-two actual automatic turn callbacks, selected players, opposing presets, completion, clear cancel timer, unchanged real state/inventory/active battle timer, single-Pokémon guard.
+OK field99_gate.cjs
+  PASS 99: actual endBattle, capture record, flee, loss, reload, route details and bounded journal.
+OK fresh90_gate.cjs
+OK gate82.cjs
+  PASS conservative master, old preference preservation, logical/native gain, mute, no autoplay, seek/range input, persistence, cry and FX gates, Escape, 80 renders no restart
+OK gate84.cjs
+  capture84 PASS: 151 species odds, HP/ball/status monotonicity, bounded limits, gentle mode and rare grace, real 4-phase timer and stock, on-limit and intermediate retreat, no win/XP/route loot; Master success actual IV; trainer guard and real bootstrap save reload
+OK gate85_91.cjs
+  PASS missions, gates, route odds, 1/1024 legend shiny, forced encounter, cooldown/save, no legacy random legend, news seed/window/odds, no guaranteed event, navigation
+OK gate91.cjs
+  PASS 91: bulletin on Adventure/Dex, dismiss/reopen, queued active fight, voluntary detour, 35% target and actual shiny/capture, protected campaign progress/rewards, navigation, return/expiry, active save reload, postgame restoration.
+OK gate93.cjs
+  93 PASS: automatic/manual IV completion + persisted receipt, exact +1 and cap, HP, no battle timer changes; protected PC pair recommendation, care reserve and cooldown, actual breeding/incubation/hatch with 3 inherited loci, no premature reveal, lineage persists after reload.
+OK gate94.cjs
+  PASS 94 achievements distinct, new/multi unlock, no repeat, migration silent and history preserved, capture ledger, batch count/no duplicate, no schedule or route mutation, reload
+OK journey86_gate.cjs
+  PASS 86: all 14 stage lengths/requirements/map nodes, exact legacy 31-node migration, trainer teams, persisted reserve damage, one route win/reward, defeat reset.
+  PASS 86: real campaign challenge launch and full KO transitions through eight badges, five League opponents and paused 48-stage postgame.
+OK map92_gate.cjs
+  PASS 92: 47-node Bruno atlas + destination, preview and track, all 12 distinct category styles and status variants, intact label/ARIA and location art, refresh, no save mutation, icon and assets.
+OK moves79_gate.cjs
+  PASS: real index script order, 300 Pokémon, pagination, full search, withdraw/deposit, protections, market purchase, Pokédex, training/daycare/settings render, save migration; version 102
+  PASS: all 151 species defaults preserved, 4 unique slots, deterministic milestone TMs idempotent import/save, consumption and compatibility, safe edit/read-only/combat rejection, level and evolution persistence, rendered Powers/ficha icons.
+  PASS: active automatic encounter completes while Powers waits, holds only next encounter, resumes on release.
+OK navigation83_stress.cjs
+  PASS 89 menu clicks, 443 callbacks with captures; reached Brock badge; valid/persistent state. {"wins":36,"defeats":8,"captures":13,"errors":0}
+OK profile88_gate.cjs
+  PASS profile88: fixed chosen Pokémon across leader changes and sale, real achievement gates and art, persisted geometry/look/frame/scenery and actual reboot, nickname input/escape/reset/species display, same-species filter normal and fallback, arena/HUD/party and trainer card, unchanged Dex, legacy migration and save validity.
+OK protect99_gate.cjs
+  PASS 99: invalid write blocked; recent checkpoint and pre-replacement copy valid.
+  PASS 99: corrupted primary automatically restored from valid checkpoint; original bytes preserved.
+  PASS 99: unrecoverable input survives; startup prompts for manual recovery instead of overwriting.
+  PASS 99: existing saves, half-turn checkpoint, export controls.
+  PASS 99: actual file-import event retained the previous valid save.
+OK quests80_gate.cjs
+  PASS 80: 96 permanent missions, 105 achievements, all icons, daily + story, claim once, Master Ball only rare claims, migration, filter, profile.
+  PASS 80 full script reload: stock and mission/achievement ledgers survive bootstrap, no duplicate grant.
+OK regression90.cjs
+  0.24 integration: capture animation, IV preservation, shiny registry, master guard, ultra purchase, restock reserve, batch protection, dex reward, save migration PASS
+  151 species odds, per-species ball restrictions, attempt cap, no-stock pause and skip recovery: PASS
+  0.27: 151 attributes, immunity, variable route nodes, legendary/master, boss, treasure, genetic egg, equip/unequip, evolution and migration PASS
+  Actual bootstrap with persisted save and equipment: PASS
+  0.30 actual campaign start/finish: 8 gyms, 5 league, postgame reward idempotency, missing requirement, defeat/recovery, persisted preferences PASS
+  Automatic battle timer stress: 59 callbacks; 17 wins; 0 defeats; 1 badges; capture-off respected PASS
+  Capture OFF remains OFF after real reload PASS
+  0.33: 13 unique arena paths/files, route fallback, 8 move variants, visual toggle, focus without scheduler change, dex badge, save migration PASS
+  0.37: daily snapshot, single claim, rollover, unique challenge, paid training, time guard, IV preservation, old session migration, trade list and sale guard, actual reload, bounded balance functions PASS
+  0.39: saved team, training/trade guards, safe swap, recommendation, active stage reset, type selection, settings migration and pre-gym checkpoint PASS
+OK research102_gate.cjs
+  PASS 102: actual Dex entry, hidden unseen, paging, genuine encounter counted once, reload marker, actual capture and progress.
+  PASS 102: trainer exclusion, unique environments + battles, completion, filters and details.
+  PASS 102: rank reward only once and persists after normalization.
+  PASS 102: migration uses bounded historical evidence and no invented climate or turn history.
+OK resilience77_gate.cjs
+  PASS 77 real navigation listeners, all nine menu screens, forced quests/training errors without freezing actual scheduled battles, retry and safe team gap, liveness.
+OK scale89_gate.cjs
+  PASS 89: 151 source rows, species body measures, bounded arena sizes, Onix vs Pikachu >2x desktop and compressed mobile, same species same scale, markup, direction and non-mutating details.
+OK story97_gate.cjs
+  PASS 97: actual starter flow, TV beats, no single-team separation, real KO trigger, exact escrow and restoration, capture guard, final battle completion, old save safe.
+  PASS 97: full collection no loss, restore to PC when full, fresh script bootstrap of absent companion and safe recovery.
+  PASS 97: actual automatic finale through 15 scheduler callbacks with no campaign progress change.
+  PASS 99: in-progress four-phase finale persists and still excludes capture after fresh app bootstrap.
+  PASS 99: legacy 0.98 single-phase final still completes.
+  PASS 97: return request during battle, cancel, persisted queue, automatic safe return after battle.
+  PASS 99: real arena/phase UI, persistent HP/item ledger, no intermediate reward and safe loss.
+OK style96_gate.cjs
+  PASS style96: actual script bootstrap and navigation, secret hiding, locked and insufficient-balance rejection, one debit/purchase, preview nonmutating, equip/render, no stat or inventory changes, real achievement/mission grants, filters and secret persistence, actual reboot, malformed save normalization, old frames, separate market, battle navigation.
+  PASS 99: secret season relic unlocks from final victory, not purchase.
+OK synergy102_gate.cjs
+  PASS 102: type-only coverage, 4x/2x weakness, immunity, PC candidates, protected exclusion and read-only actual modal.
+OK team78_gate.cjs
+  PASS team78: capture-phase actual registered event path mouse drag, populated/empty slots, two-way and full-capacity atomic swap, drag reorder/deposit, mobile click selection, card dossier and equipment navigation, occupied guards, deferred/canceled battle swap, protected UID/item/EV preservation, safe fallback, and last-team-member guard.
+OK test81.cjs
+  training81 PASS: existing XP/bond mode; six selectable loci; price/time progression; PC/team/trade/daycare guards; no early/duplicate award; active battle+timer unchanged; real save/bootstrap; countdown updates; sole +1; 31 cap; HP and faint status; insufficient funds
+  training81 PASS: simulated renderer failure recovers with compatible controls; invalid session cannot grant trained IV
+OK teste-interfaces-simulado.cjs
+  PASS: real index script order, 300 Pokémon, pagination, full search, withdraw/deposit, protections, market purchase, Pokédex, training/daycare/settings render, save migration; version 102
+OK tower100_gate.cjs
+  PASS 100: locked before League, real entry, phases, persistent HP/items, reload, capture guard and first-only reward without campaign/XP changes.
+  PASS 100: three ranks, unlock order, no duplicate payouts, timeout and cosmetics.
+  PASS 100: actual automatic gauntlet through 11 callbacks.
+  PASS 100: queued entry after normal encounter stack, manual cancel and no campaign overwrite.
+  PASS 100: defeat preserves campaign and starts real Pokémon Center recovery.
+OK weekly100_gate.cjs
+  PASS 100: rotating contracts, counter baseline, progress, rewards, no repeat and save normalization.
+  PASS 100: rollover and backwards clock preserve archived receipts.
+  PASS 100: weekly rewards included in actual combined claim.
+  PASS 100: earned prior-week rewards remain claimable after rollover.

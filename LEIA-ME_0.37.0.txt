@@ -1,0 +1,8 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.37.0
+Base obrigatória: 0.33.0.
+1. Exporte o save JSON em Configurações e guarde backup da pasta do jogo.
+2. Feche o jogo. Extraia os arquivos deste ZIP sobre a pasta que contém index.html da 0.33.0, substituindo os arquivos solicitados.
+3. Preserve a pasta assets. Abra o jogo pelo mesmo caminho e atualize com Ctrl+F5.
+4. Missões: consulte a rotina diária e os desafios. Treinamento: escolha Pokémon da reserva e sessão. Equipe/PC: use Separar para troca (somente lista local).
+5. Em caso de problema, restaure a pasta e o backup JSON da versão anterior.
+Não é pacote completo. Não altere a chave de armazenamento nem mova o index.html para outra pasta se deseja manter o save local.
