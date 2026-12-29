@@ -20,7 +20,9 @@ const ASSET_LAYOUT16 = Object.freeze({
 });
 const assetCache16 = new Map();
 const assetPending16 = new Map();
-const assetHydrated16 = new WeakSet();
+const assetHydrated16 = new WeakMap();
+const probeCache120=new Map();
+const probePending120=new Map();
 let assetAuditStarted16 = false;
 let assetAuditResult16 = null;
 let assetAuditPromise16 = null;
@@ -77,13 +79,17 @@ function assetCandidates16(kind,key,options={}){
   ]);
 }
 function probeAsset16(url){
-  return new Promise(resolve=>{
+  if(probeCache120.has(url))return Promise.resolve(probeCache120.get(url));
+  if(probePending120.has(url))return probePending120.get(url);
+  const request=new Promise(resolve=>{
     if(typeof Image==='undefined'){resolve(null);return;}
-    const img=new Image();
+    const img=new Image();img.decoding='async';
     img.onload=()=>resolve({url,width:img.naturalWidth||img.width||0,height:img.naturalHeight||img.height||0,animated:isAnimatedAssetPath16(url),shiny:isShinyAssetPath16(url)});
-    img.onerror=()=>resolve(null);
-    img.src=url;
+    img.onerror=()=>resolve(null);img.src=url;
   });
+  probePending120.set(url,request);
+  request.then(value=>{probePending120.delete(url);if(probeCache120.size>=2800)probeCache120.delete(probeCache120.keys().next().value);probeCache120.set(url,value);});
+  return request;
 }
 function resolveAsset16(kind,key,options={}){
   const variant=kind==='pokemon'?`${options.shiny?'shiny':'normal'}:${options.animatedOnly?'animated':'any'}`:'default';
@@ -100,31 +106,32 @@ function resolveAsset16(kind,key,options={}){
   return task;
 }
 function hydratePokemonSprite16(node){
-  const id=Number(node.dataset.pokemonAsset);
-  if(!id||assetHydrated16.has(node))return;
-  assetHydrated16.add(node);
-  const shiny=node.dataset.pokemonShiny==='1';
-  resolveAsset16('pokemon',id,{shiny}).then(found=>{
-    if(!found||!node.isConnected)return;
-    node.style.backgroundImage=`url("${found.url}")`;
-    node.dataset.assetSource16=found.url;
-    node.dataset.assetMotion16=found.animated?'animated':'static';
+  const id=Number(node.dataset.pokemonAsset),shiny=node.dataset.pokemonShiny==='1',back=node.dataset.pokemonBack==='1';
+  if(!id)return;
+  const identity=id+':'+shiny+':'+back;
+  if(assetHydrated16.get(node)?.identity===identity)return;
+  const token={identity,final:false,frame:node.style.getPropertyValue?.('--frame')||String((shiny?2:0)+(back?1:0))};
+  assetHydrated16.set(node,token);
+  const current=()=>node.isConnected&&assetHydrated16.get(node)===token&&Number(node.dataset.pokemonAsset)===id&&(node.dataset.pokemonShiny==='1')===shiny&&(node.dataset.pokemonBack==='1')===back;
+  const apply=found=>{
+    if(!found||!current())return;
+    node.style.backgroundImage='url("'+found.url+'")';
+    node.dataset.assetSource16=found.url;node.dataset.assetMotion16=found.animated?'animated':'static';
     node.classList.toggle('sprite-animated16',!!found.animated);
-    // Spritesheets horizontais antigos continuam usando os quatro quadros (frente/costas/Shiny).
     const ratio=found.width/Math.max(1,found.height);
     const horizontalSheet=found.width>=200&&found.height<=100&&ratio>=2.5;
-    if(horizontalSheet){
-      node.style.backgroundSize=`calc(${found.width}px * var(--s,1)) calc(${found.height}px * var(--s,1))`;
-      node.style.backgroundPosition=`calc(-${found.width/4}px * var(--s,1) * var(--frame,0)) 0`;
-      node.style.backgroundRepeat='no-repeat';
-    }else{
-      // GIF/APNG/WebP animado é uma imagem completa: contain evita cortar quadros ou deformar o sprite.
-      node.style.setProperty('--frame','0');
-      node.style.backgroundSize='contain';
-      node.style.backgroundPosition='center';
-      node.style.backgroundRepeat='no-repeat';
-    }
-  });
+    if(horizontalSheet){node.style.setProperty('--frame',token.frame);node.style.backgroundSize='calc('+found.width+'px * var(--s,1)) calc('+found.height+'px * var(--s,1))';node.style.backgroundPosition='calc(-'+found.width/4+'px * var(--s,1) * var(--frame,0)) 0';}
+    else {node.style.setProperty('--frame','0');node.style.backgroundSize='contain';node.style.backgroundPosition='center';}
+    node.style.backgroundRepeat='no-repeat';
+  };
+  const cacheKey='pokemon:'+id+':'+(shiny?'shiny':'normal')+':any';
+  if(!assetCache16.has(cacheKey)&&node.closest?.('.arena,.party-panel55')){
+    // Fast static placeholder in parallel; authoritative animated/shiny resolver still decides final art.
+    const fallback=shiny?['assets/pokemon/shiny/'+id+'.png','pokemon/shiny/'+id+'.png']:['assets/pokemon/'+id+'.png','pokemon/'+id+'.png'];
+    let painted=false;
+    for(const url of fallback)probeAsset16(url).then(found=>{if(!token.final&&!painted&&found&&current()){painted=true;apply(found);}});
+  }
+  resolveAsset16('pokemon',id,{shiny}).then(found=>{if(!current())return;token.final=!!found;if(found)apply(found);});
 }
 function hydrateTrainerImages16(){
   const imgs=[...document.querySelectorAll('#trainerAvatar, img.trainer-art')];
@@ -159,7 +166,8 @@ function hydrateArenaImages16(){
   }
 }
 function hydrateAssets16(){
-  document.querySelectorAll('.sprite[data-pokemon-asset]').forEach(hydratePokemonSprite16);
+  const mobile=window.PokemonLacosMobile120;const deferRight=mobile?.small?.()&&mobile?.panel?.()!=='support';
+  document.querySelectorAll('.sprite[data-pokemon-asset]').forEach(node=>{if(!deferRight||!node.closest?.('#right'))hydratePokemonSprite16(node);});
   hydrateTrainerImages16();
   hydrateArenaImages16();
 }
@@ -173,7 +181,7 @@ async function auditAssets16(){
     assetAuditPromise16=(async()=>{
       let found=0,animated=0,shinyFound=0,shinyAnimated=0;
       const missing=[];let next=1;
-      const workers=Array.from({length:10},async()=>{
+      const workers=Array.from({length:3},async()=>{
         while(next<=151){
           const id=next++;
           const normal=await resolveAsset16('pokemon',id);
@@ -190,7 +198,7 @@ async function auditAssets16(){
     })();
   }
   await assetAuditPromise16;
-  output.innerHTML=assetAuditResult16;
+  const latest=document.getElementById('assetAudit16');if(latest)latest.innerHTML=assetAuditResult16;
 }
 
 const sprBase16=spr;
@@ -201,7 +209,7 @@ spr=function(p,scale=1,back=false){
 const renderAssetsBase16=render;
 render=function(){
   const result=renderAssetsBase16();
-  const hydrate=()=>{hydrateAssets16();if(document.body?.dataset?.view==='settings')auditAssets16();};
+  const hydrate=()=>{hydrateAssets16();const audit=document.getElementById('assetAudit16');if(audit&&assetAuditResult16)audit.innerHTML=assetAuditResult16;else if(audit&&assetAuditStarted16)audit.textContent='Verificação em andamento…';};
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(hydrate);else setTimeout(hydrate,0);
   return result;
 };
