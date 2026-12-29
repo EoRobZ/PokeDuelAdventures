@@ -2,7 +2,7 @@
 // Library of actual game mechanics + read-only laboratory. Navigation never pauses the journey.
 const GUIDES105=[
  ['adventure','A jornada automática','Primeiros passos','ecos64_planicie.webp',
-  ['A equipe percorre automaticamente os trechos de exploração e enfrenta treinadores sem comandos por turno. O indicador de travessia mostra a chegada prevista; você pode usar outros menus e atividades. A velocidade 1×, 2× ou 3× altera os combates, não o tempo de exploração. Escolha até seis companheiros e organize o PC quando necessário. Novos capítulos têm trechos de exploração, preparação e ascensão.',
+  ['A equipe percorre automaticamente os trechos de exploração e enfrenta treinadores sem comandos por turno. As etapas avançam sem espera artificial; você pode usar outros menus e atividades. A velocidade 1×, 2× ou 3× altera sobretudo a leitura dos golpes, e a próxima etapa começa logo após o encontro. Escolha até seis companheiros e organize o PC quando necessário. Novos capítulos têm trechos de exploração, preparação e ascensão.',
    'Antes da primeira insígnia, o Professor fornece apoio de campo após etapas de combate concluídas; a recuperação diminui progressivamente. Os primeiros adversários têm níveis e golpes mais acessíveis. Derrotas nas etapas comuns não apagam os pontos concluídos. Um posto de apoio recupera 45% dos PV máximos de cada companheiro vivo, reanima os desmaiados com 30% dos PV e remove condições.'],
   'Ver aventura','adventure'],
  ['progression','Progressão e experiência','Níveis e insígnias','ecos64_brock.webp',

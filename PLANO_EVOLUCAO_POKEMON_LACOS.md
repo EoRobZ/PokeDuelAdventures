@@ -220,3 +220,6 @@ até a Liga; testar a experiência real e ajustar com jogadores.
   conforme o tempo real e retorno dos jogadores, sem apagar etapas.
 - Próxima prioridade: avaliar ritmo de busca, economia e estratégias em
   partidas reais, ampliar conteúdos paralelos e acessibilidade da arena.
+
+## 1.0.10 — Correção do ritmo
+Feedback dos jogadores: desacelerar golpes, não inserir travessias temporizadas. Contagem regressiva retirada; 250 ms entre etapas em 1×, mantendo as janelas de leitura dos ataques. O balanceamento futuro deve usar dificuldade/XP e não espera passiva.
