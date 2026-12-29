@@ -1,0 +1,6 @@
+POKÉMON LAÇOS · ALPHA 1.0.13 — ELENCO ANIME DO VALE
+Nova direção de arte aprovada pelo Robson.
+13 retratos selecionáveis (9 treinadores, Lia, Caio, Astrônomo, Patrulheiro) e 6 classes de adversário foram refazidos em anime 2D expressivo, de cores vivas, contornos limpos e equipamentos de treinador.
+Lia e Caio também usam os novos retratos nas cenas narrativas. A Loja de Estilo e o cartão preservam as escolhas, nomes, IDs, conquistas, companheiro e molduras.
+Inclui todas as correções anteriores: login fictício, efeitos de cenário, ritmo automático sem espera de travessia e exibição de golpes no 1×.
+Instale o ZIP inteiro por cima da pasta atual, substituindo arquivos. Feche e reabra o jogo; Ctrl+F5 se necessário. Não reinicie a jornada nem apague o armazenamento local. Backup do progresso por JSON em Configurações.
