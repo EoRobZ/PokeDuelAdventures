@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — ALPHA 1.0.18 | ENGENHARIA DE CAPTURA, FASE I
+Extraia o ZIP cumulativo sobre a pasta existente, aceitando substituir os arquivos. Antes, exporte o progresso em Configurações. Preserve sprites e sons já instalados. Atualize a página com Ctrl+F5. A distribuição contém atualizações desde 0.65.0 e não contém saves pessoais.
+
+Laboratório abre na nova Central de Pokébolas. Cinco instalações independentes aparecem fisicamente após o resgate:
+- Bancada inicial (₽ 1.200; 2 min; sem insígnia).
+- Câmara de avaliação (₽ 3.200; 6 min; 1 insígnia): leitura do encontro selvagem.
+- Central de análise (₽ 8.000; 12 min; 2 insígnias): bônus relativo +3% na Poké Bola comum.
+- Montagem (₽ 18.000; 20 min; 3 insígnias): fabricação de lotes de Poké Bolas e Great Balls.
+- Calibração (₽ 45.000; 60 min; 6 insígnias): bônus relativo de +6% para Poké Bola, Great Ball e Ultra Ball; desbloqueia lote Ultra.
+O bônus relativo significa, por exemplo, chance de 30% torna-se 31,8% (+6% multiplicativo), limitada a 95%. Master Ball, lendários, critérios de PV, limites e fuga preservados.
+
+Produção repetível: 10 Poké Bolas por ₽1.200/6min; 10 Great por ₽3.000/10min; 10 Ultra por ₽9.000/18min. Não gera dinheiro automaticamente. Cada trabalho ocupa a fila compartilhada e é resgatável depois do prazo real. A jornada continua normalmente. As instalações anteriores, materiais, fabricação de amuletos, simulador de atributos e projeto único de Master Ball continuam acessíveis, sem perder investimentos.
+
+Esta é uma primeira fase funcional de uma carreira científica, não a árvore final. Oficina, Genética, Operações e Estufa ainda não receberam a própria expansão visual modular completa. Operações e Estufa levam às respectivas atividades existentes (expedições e creche). Próximas etapas: níveis independentes, materiais de patrulhas, reputação por profissão, árvores de pesquisa profundas e economia comercial futuramente online.

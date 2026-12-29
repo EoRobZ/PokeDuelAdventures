@@ -269,7 +269,7 @@ function expeditionArena13(){
   }else{
     const b=state.battle;
     if(b.journeyTrainer){html=html.replace('ADVERSÁRIO SELVAGEM','TREINADOR ADVERSÁRIO').replace(`${route().name}</span>`,`Treinador · ${route().name}</span>`)}
-    let hudCount=0;html=html.replace(/(<div><small>[^<]*<\/small><b>[^<]*<\/b>)/g,match=>{hudCount++;const mon=hudCount===1?b.enemy:current();return `${match}<small class="hud-cp">CP ${cp13(mon)} · IV ${ivPercent13(mon)}%</small>`});
+    let hudCount=0;html=html.replace(/(<div><small>[^<]*<\/small><b>[^<]*<\/b>)/g,match=>{hudCount++;const mon=hudCount===1?b.enemy:current();return `${match}<small class="hud-cp">CP ${cp13(mon)} · IV ${mon===b.enemy&&b.kind==='wild'&&!b.journeyTrainer&&typeof scannerUnlocked119==='function'&&!scannerUnlocked119()?'não escaneado':ivPercent13(mon)+'%'}</small>`});
   }
   return html;
 }

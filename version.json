@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.16",
+  "version": "1.0.19",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Conselho de campo e diagnóstico da curva de dificuldade",
+  "focus": "52 níveis de engenharia de captura e scanner genético Pokédex",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -141,7 +141,10 @@
     "1.0.12",
     "1.0.13",
     "1.0.14",
-    "1.0.15"
+    "1.0.15",
+    "1.0.16",
+    "1.0.17",
+    "1.0.18"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -229,5 +232,8 @@
   "onboarding114": "Professor Carvalho em retrato anime transparente; tipos dos quatro iniciais renderizados corretamente; pré-carregamento de cenas iniciais, diálogos acima do cabeçalho com fechamento rápido e rolagem ao trocar de tela. Atalhos Resumo, IV/EV, Golpes, Histórico na ficha.",
   "arena114": "Arena logo após a trilha compacta; preparação, suporte, captura normal e detalhes do boletim abaixo; avisos urgentes de captura e notícia resumida com cronômetro antes. Nenhuma mecânica alterada.",
   "battlefx115": "32 famílias de coreografia SVG; 18 tipos e mapeamento por golpe; trajetória escalada pelos sprites, efeitos de origem/impacto e resistência/imunidade; sem timers ou alteração de regras.",
-  "advisor116": "Conselho baseado em duas ou mais derrotas nas últimas 12 ocorrências da mesma rota e capítulo, fraquezas por tipo e até três opções do PC; preparação de troca usa fluxo protegido; reforço de cura opcional por contexto e orçamento."
+  "advisor116": "Conselho baseado em duas ou mais derrotas nas últimas 12 ocorrências da mesma rota e capítulo, fraquezas por tipo e até três opções do PC; preparação de troca usa fluxo protegido; reforço de cura opcional por contexto e orçamento.",
+  "lab117": "Quatro estações ilustradas em sala expansível; níveis do Projeto104 mantidos; trabalhos únicos com relógio real, materiais, amuletos e projeto Master Ball único condicionado à Liga e expedições. Projeção IV preservada.",
+  "lab118": "Setor de engenharia de captura. Cinco instalações visíveis com dependências, moedas e tempo real; produção repetível de três bolas; calibração +3%/+6% relativa limitada a não lendários, Master Ball preservada. Projetos anteriores intactos.",
+  "lab119": "52 níveis em 5 máquinas, custos escalonados, benefícios reais graduais, peças adicionais em marcos, scanner genético introduzido por Carvalho, filtros de captura por IV após obter, IVs e probabilidade antiga migrados sem perda."
 }

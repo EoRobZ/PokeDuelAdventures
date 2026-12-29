@@ -47,10 +47,10 @@ function shouldAutoCapture16(enemy){
  if(enemy.shiny&&r.captureShiny)return true;
  if(LEGENDARY_IDS_13.has(enemy.n)&&r.captureLegendary)return true;
  if(!state.caught.includes(enemy.n)&&r.captureNew)return true;
- return r.captureDuplicates&&state.caught.includes(enemy.n)&&ivPercent13(enemy)>=r.minIV&&cp13(enemy)>=r.minCP;
+ return (typeof scannerUnlocked119!=='function'||scannerUnlocked119())&&r.captureDuplicates&&state.caught.includes(enemy.n)&&ivPercent13(enemy)>=r.minIV&&cp13(enemy)>=r.minCP;
 }
 function allowedBalls24(enemy){
- const r=state.captureRules16||CAPTURE_RULES_DEFAULT16,isNew=!state.caught.includes(enemy.n),legend=LEGENDARY_IDS_13.has(enemy.n),iv=ivPercent13(enemy);
+ const r=state.captureRules16||CAPTURE_RULES_DEFAULT16,isNew=!state.caught.includes(enemy.n),legend=LEGENDARY_IDS_13.has(enemy.n),iv=(typeof scannerUnlocked119==='function'&&!scannerUnlocked119())?-1:ivPercent13(enemy);
  const greatList=state.captureSpecies24?.great||[],ultraList=state.captureSpecies24?.ultra||[];
  const great=greatList.length?greatList.includes(enemy.n):(enemy.shiny&&r.greatBallForShiny)||(isNew&&r.greatBallForNew)||iv>=r.greatBallMinIV;
  const ultra=ultraList.length?ultraList.includes(enemy.n):(enemy.shiny&&r.ultraBallForShiny)||(legend&&r.ultraBallForLegendary)||(isNew&&r.ultraBallForNew)||iv>=r.ultraBallMinIV;

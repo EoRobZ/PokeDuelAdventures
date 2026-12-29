@@ -1,0 +1,4 @@
+59 suítes automatizadas no fluxo real de scripts do index.html (DOM/timers simulados).
+Gates 117/118 atualizados somente onde a progressão nova deliberadamente altera as metas; gate 119 inclui 52 níveis, avanço sequencial, custo/duração/quantidade efetivos, resgate único, recarga durante lote, scanner e leitura real de seis IVs, captura de inéditos, persistência e migração das melhorias já compradas e de um trabalho 1.0.18 em andamento. Quatro iniciais simulados com sucesso.
+Arte de seis novos acessórios em WebP com canal alpha, arquivo da Pokédex verificado.
+A validação no navegador publicado ainda não foi realizada; não confundir simulação de DOM com sessão real.

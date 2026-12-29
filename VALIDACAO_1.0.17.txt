@@ -1,0 +1,8 @@
+Validação dos scripts reais do index.html em ambiente de DOM/relógio simulados:
+- Sala vazia na jornada nova, instalação visual após resgate, quatro máquinas; cliques dos slots, requisitos por nível, fila exclusiva, dinheiro/materiais reservados na confirmação.
+- Job persistente em reload/import; relógio real não é reduzido por 3x; resgate antecipado e repetido rejeitados. Caminho alternativo pelos Projetos do Vale utiliza a mesma fila. Compra e resgate com falha de armazenamento preservam saldo/resultado.
+- Projetos legados preservam benefícios e aparecem instalados; sessão de treino já iniciada mantém valores antigos; creche e oficina seguem inalteradas; nove recibos e recompensa de campus persistem.
+- Pesquisas dão materiais reais. Fabricação debita materiais e dá os equipamentos preexistentes. Master Ball exige os três fragmentos, expedições e Liga; uma unidade única mesmo após reload e tentativa de repetição.
+- Simulador IV, pesquisa de campo e sinergia permanecem. 57 suites registradas (incluindo novas regras e simulações dos quatro iniciais até duas insígnias) sem falha no checklist. Sem mudança no dano, captura, cadência ou XP.
+- Composição integral revisada visualmente com imagem da sala e quatro máquinas exatas, posicionadas nas plataformas.
+Limitação: o site publicado ainda foi observado na Alpha 1.0.14; a 1.0.17 não foi publicada nem testada visualmente no navegador em execução. A montagem e os arquivos foram revisados localmente.

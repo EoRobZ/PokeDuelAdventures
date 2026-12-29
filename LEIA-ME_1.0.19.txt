@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — ALPHA 1.0.19 | CARREIRA CIENTÍFICA + POKÉDEX
+Extraia este ZIP cumulativo sobre a pasta existente, aceitando substituir os arquivos. Antes, exporte seu progresso em Configurações. Preserve sprites e sons locais. Atualize o navegador com Ctrl+F5.
+
+52 níveis de engenharia de captura, distribuídos por 5 máquinas, independentes:
+- Bancada (10): nível 1 abre o setor; níveis 2–10 reduzem em 1 ponto percentual cada o custo dos lotes (até −9%).
+- Avaliação (8): nível 1 mostra leitura operacional; níveis 2–8 reduzem 3 pontos percentuais cada do tempo de fabricação (até −21%).
+- Análise de desempenho (12): +0,5% de chance relativa por nível para Poké Bola, até +6%.
+- Montagem (10): começa com 10 unidades por lote, +1 por nível até 19.
+- Calibração (12): +0,5% de chance relativa por nível para as três bolas comuns, até +6%. O bônus da Poké Bola usa o maior entre Análise e Calibração, não soma. Lendários, Master Ball e regras de PV/fuga permanecem inalterados. Chance máxima 95%.
+Aprimoramentos gastam moeda de jogo e tempo próprio. Preços aumentam geometricamente; níveis altos exigem insígnias e Liga quando indicado. Exemplo: calibração Lv. 1 custa ₽45.000 e Lv.12 custa cerca de ₽2 milhões, tornando-se uma meta de longo prazo. O preço real, prazo, unidades e próximo requisito são mostrados antes da confirmação. Todas as máquinas têm indicadores por nível; ao chegar ao Nv.4 recebem uma nova peça ilustrada e no Nv.8 um destaque visual. Não há 52 desenhos completamente diferentes: os módulos crescem por marcos visuais. A fila não interrompe a campanha.
+
+Nova tecnologia da Pokédex: missão do Professor Carvalho com arte original da lente genética. Em jornadas novas, na Aventura e Pokédex aparece o chamado. Pesquisa custa ₽150, dura um minuto e o resgate ativa a leitura de IVs dos Pokémon selvagens antes da captura, inclusive os 6 atributos no radar. Antes de fazer a pesquisa, inéditos e Shinies continuam elegíveis, e filtros por IV de duplicados e escolha de bola por IV ficam suspensos. IV dos Pokémon já capturados continua visível. Os jogadores antigos recebem a tecnologia automaticamente para preservar capacidades, e os bônus que já conquistaram em 1.0.18 são mapeados para os níveis equivalentes (inclusive pesquisas em curso). Nenhuma perda de moedas ou Pokémon por migração.
+
+Demais carreiras e integração com patrulhas, materiais, mercado entre jogadores permanecem na fila.
