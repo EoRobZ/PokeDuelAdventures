@@ -428,3 +428,30 @@
  .duel-strip112 .duel-copy112 small{font-size:7px!important}
  .duel-strip112 .duel-roster112{margin:0!important}
 }
+/* 1.0.22 · Keep the encounter readable and give the arena priority. */
+@media (max-width:900px), (max-width:1200px) and (max-height:600px) and (orientation:landscape){
+ .duel-strip112{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)!important;gap:4px!important;padding:4px 5px!important;margin:0 0 4px!important;min-height:0!important}
+ .duel-strip112 .duel-picture112{width:28px!important;max-height:32px!important;flex:none!important}
+ .duel-strip112 .duel-copy112{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0;gap:2px!important}
+ .duel-strip112 .duel-rival112 .duel-copy112{align-items:flex-end!important}
+ .duel-strip112 .duel-copy112 small{display:none!important}
+ .duel-strip112 .duel-copy112 strong{display:block!important;font-size:11px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+ .duel-strip112 .duel-copy112>span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;font-size:9px!important}
+ .duel-strip112 .duel-roster112{display:none!important}
+ .duel-strip112 .duel-seal112{width:22px!important;font-size:10px!important}
+ /* AUTO and live battle log already carry status. Keep the action accessible. */
+ body[data-mobile-hud121="simple"] .mobile-repeat122 .auto-status-copy{display:none!important}
+ body[data-mobile-hud121="simple"] .mobile-repeat122{display:flex!important;justify-content:flex-end!important;padding:0!important;border:0!important;background:none!important;margin:0!important;min-height:0!important}
+ body[data-mobile-hud121="simple"] .mobile-repeat122 .battle-actions{max-width:none!important;justify-content:flex-end!important;gap:4px!important}
+ body[data-mobile-hud121="simple"] .mobile-repeat122 .battle-actions button{min-height:32px!important;font-size:10px!important;padding:3px 9px!important}
+ body[data-mobile-hud121="simple"] .journey-quick-actions [data-tab="team"],body[data-mobile-hud121="simple"] .journey-quick-actions [data-tab="bag"]{display:none!important}
+ body[data-mobile-hud121="simple"] .journey-quick-actions:has([data-act="center"]:disabled){display:none!important}
+ body[data-mobile-hud121="simple"] .journey-quick-actions:not(:has([data-act="center"]:disabled)){grid-template-columns:1fr!important}
+ body[data-mobile-hud121="simple"] .arena-card55 .battle-toolbar{margin-bottom:4px!important}
+}
+@media (max-width:360px) and (orientation:portrait){
+ .duel-strip112 .duel-picture112{width:24px!important}.duel-strip112 .duel-copy112 strong{font-size:10px!important}
+}
+@media (max-width:900px), (max-width:1200px) and (max-height:600px) and (orientation:landscape){
+ .duel-strip112.kind-rocket .duel-rival112 .duel-copy112 small{display:block!important;font-size:7px!important;color:#ffc1a1!important;line-height:1!important}
+}

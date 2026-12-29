@@ -41,10 +41,21 @@
   if(small()){r?.setAttribute?.('aria-hidden',String(panel()!=='support'));nav?.setAttribute?.('aria-hidden',String(panel()!=='menu'));}
   else {r?.removeAttribute?.('aria-hidden');nav?.removeAttribute?.('aria-hidden');}
  }
+ const previousArena122=arena;
+ arena=function(...args){
+   const h=previousArena122.apply(this,args),b=state.battle,j=state.journey;
+   if(!j||!Number.isInteger(j.progress)||!Number.isInteger(j.total)||b&&(!b.journeyNode||b.investigation91||b.storyFinal97||b.rematch103||b.tower100||b.expedition106))return h;
+   const index=b&&Number.isInteger(b.journeyIndex)?b.journeyIndex:j.progress;
+   if(index<0||index>=j.total)return h;
+   return h.replace(/(<span class="arena-title">)(Treinador · )?Etapa\s+\d+(?=<(?:small|\/span)\b)/,(_,tag,prefix)=>tag+(prefix||'')+'Etapa '+(index+1));
+ };
  const previousAdventure120=adventure;
  adventure=function(...args){
   let h=previousAdventure120.apply(this,args);
   const buttons='<div class="mobile-combat-actions120"><button type="button" data-act="mobileSupport120" aria-controls="right" aria-expanded="'+String(panel()==='support')+'">'+icon65('team',24)+'<span>Apoio</span></button><button type="button" data-act="mobileHud121" aria-pressed="'+String(details121)+'" aria-label="Alternar detalhes do combate">'+icon65('dex',20)+'<span>'+(details121?'Resumir':'Detalhes')+'</span></button></div>';
+  // Collapse only duplicated explanatory text, never capture/recovery buttons or special alerts.
+  const b=state.battle,ordinary=b&&b.journeyNode&&!b.paused&&!b.enemy?.shiny&&!b.storyFinal97&&!b.investigation91&&!b.events85&&!b.encounter85&&!b.expedition106&&!b.tower100&&!b.rematch103&&!state.captureRules16?.awaitingStock;
+  if(ordinary)h=h.replace('<div class="auto-status">','<div class="auto-status mobile-repeat122">');
   return h.replace('<div class="battle-toolbar">','<div class="battle-toolbar">'+buttons).replace('<div class="journey-actions68">','<div class="journey-actions68"><button type="button" class="mobile-jump120" data-act="mobileArena120">Ver batalha</button>');
  };
  const previousRight120=rightPanel;

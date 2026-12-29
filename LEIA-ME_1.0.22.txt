@@ -1,0 +1,10 @@
+POKÉMON LAÇOS — ALPHA 1.0.22 | ARENA DOS GUARDIÕES
+Extraia este ZIP cumulativo sobre a pasta existente e aceite substituir arquivos. Exporte o progresso em Configurações primeiro. Preserve sprites/sons locais. Atualize o navegador com Ctrl+F5.
+
+MOBILE
+A versão 1.0.21 foi validada no GitHub Pages em três tamanhos de viewport. Com base no teste, nesta atualização a faixa VS fica mais fina, preservando retratos e nomes; o nome da etapa atual da jornada substitui o número legado do bioma na arena; instruções normais repetidas são recolhidas no modo simples e os atalhos duplicados de Equipe/Mercado deixam de ocupar outra linha. Ao usar Detalhes, todos os dados reaparecem. Alertas especiais de captura, falta de estoque e recuperação continuam disponíveis; nenhuma regra, velocidade ou XP foi alterada.
+
+ARENA DOS GUARDIÕES
+Treinamento > Arena dos Guardiões. Use seis Pokémon na equipe ativa. Escolha Articuno, Zapdos, Moltres, Mewtwo ou Mew. A arena traz seis companheiros em campo e um guardião central com PV ampliado, cenários e cores por espécie, ataques simultâneos de rodada, velocidade, golpes equipados e efetividade reais. O guardião tem três fases com transição protegida, ataques de área anunciados no feedback, dano crescente e limite de 36 rodadas. Os IVs, EVs, nível, itens equipados, golpes e naturezas dos companheiros são copiados; o treino começa com PV cheio. Não há consumo de itens, perda de PV real, experiência, captura, recompensas ou alteração na jornada. É um piloto funcional isolado para equilibrar o combate, não substitui ainda as investigações lendárias de captura. Golpes de suporte e efeitos de status ainda não são parte completa deste motor experimental. A campanha, laboratório e outros recursos permanecem intactos.
+
+Veja VALIDACAO_1.0.22.txt. A versão nova ainda precisa de validação visual no navegador publicado; sem teste físico.
