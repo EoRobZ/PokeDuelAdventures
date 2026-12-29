@@ -57,6 +57,7 @@ function applyScale89(stage){
  // The tighter of the two battle slots defines a shared scale for BOTH combatants.
  // Ground and hovering creatures of equal size remain comparable instead of shrinking flyers independently.
  let shared=320;
+ const compact=typeof window.PokemonLacosMobile120?.simple==='function'&&window.PokemonLacosMobile120.simple();
  const actorsInfo=[];
  for(const actor of actors){
   const rect=actor.getBoundingClientRect?.();
@@ -65,19 +66,20 @@ function applyScale89(stage){
   const hud=stage.querySelector(opponent?'.battle-hud-opponent18':'.battle-hud-player18');
   const h=hud?.getBoundingClientRect?.();
   // Actor bottom is the sprite's feet line. Guard the HUD, stage border, and transient lunge.
-  const ceiling=Math.max(s.top+34,h?.bottom||s.top+70)+9;
+  const ceiling=compact?s.top+78:Math.max(s.top+34,h?.bottom||s.top+70)+9;
   const room=Math.min(rect.height,rect.bottom-ceiling);
   if(!(room>0))continue;
   const lift=actor.dataset.scaleMode89==='air'?32:actor.dataset.scaleMode89==='swim'?18:0;
   // Allocate extra air clearance to a small sprite, while retaining the shared ground reference.
   shared=Math.min(shared,Math.max(1,rect.width-18),Math.max(1,room+lift));
-  actorsInfo.push({actor,room,rect});
+  actorsInfo.push({actor,room,rect,hud,h});
  }
- for(const {actor,room,rect} of actorsInfo){
+ for(const {actor,room,rect,hud,h} of actorsInfo){
   const intended=sizeBox89(Number(actor.dataset.scale89),shared,shared);
   const box=Math.max(1,Math.min(intended,Math.max(1,rect.width-14),Math.max(1,room)));
   const value=(box/64).toFixed(3);
   if(actor.style.getPropertyValue('--actual-scale89')!==value)actor.style.setProperty('--actual-scale89',value);
+  if(hud){if(compact){const top=Math.max(36,rect.bottom-s.top-box-(h?.height||34)-6);hud.style?.setProperty?.('--mobile-hud-top121',Math.round(top)+'px');}else hud.style?.removeProperty?.('--mobile-hud-top121');}
  }
 }
 function observeScale89(){

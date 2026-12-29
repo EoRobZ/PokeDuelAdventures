@@ -5,6 +5,9 @@
  const small=()=>typeof window.matchMedia==='function'?window.matchMedia(mobileQuery120).matches:(Number(window.innerWidth)||1024)<=900;
  const panel=()=>document.body?.dataset?.mobilePanel120||'';
  let opener=null;
+ let details121=false;
+ function simple121(){return small()&&!details121;}
+ function syncHud121(){document.body.dataset.mobileHud121=simple121()?'simple':'detail';for(const b of document.querySelectorAll?.('[data-act="mobileHud121"]')||[]){b.setAttribute?.('aria-pressed',String(details121));const label=b.querySelector?.('span');if(label)label.textContent=details121?'Resumir':'Detalhes';}}
  function setPanel(kind,trigger=null,restore=true){
   if(!['menu','support'].includes(kind)||!small()||kind==='support'&&tab!=='adventure')kind='';
   const old=panel();if(kind&&trigger)opener=trigger;
@@ -23,7 +26,7 @@
   return kind;
  }
  function sync(){
-  if((!small()&&panel())||(panel()==='support'&&tab!=='adventure'))setPanel('',null,false);
+  syncHud121();  if((!small()&&panel())||(panel()==='support'&&tab!=='adventure'))setPanel('',null,false);
   const page=tab==='center'?'adventure':tab;
   let visible=false;
   for(const b of document.querySelectorAll?.('.mobile-tab120[data-tab]')||[]){
@@ -41,7 +44,7 @@
  const previousAdventure120=adventure;
  adventure=function(...args){
   let h=previousAdventure120.apply(this,args);
-  const buttons='<div class="mobile-combat-actions120"><button type="button" data-act="mobileSupport120" aria-controls="right" aria-expanded="'+String(panel()==='support')+'">'+icon65('team',24)+'<span>Apoio da jornada</span></button></div>';
+  const buttons='<div class="mobile-combat-actions120"><button type="button" data-act="mobileSupport120" aria-controls="right" aria-expanded="'+String(panel()==='support')+'">'+icon65('team',24)+'<span>Apoio</span></button><button type="button" data-act="mobileHud121" aria-pressed="'+String(details121)+'" aria-label="Alternar detalhes do combate">'+icon65('dex',20)+'<span>'+(details121?'Resumir':'Detalhes')+'</span></button></div>';
   return h.replace('<div class="battle-toolbar">','<div class="battle-toolbar">'+buttons).replace('<div class="journey-actions68">','<div class="journey-actions68"><button type="button" class="mobile-jump120" data-act="mobileArena120">Ver batalha</button>');
  };
  const previousRight120=rightPanel;
@@ -60,12 +63,13 @@
   if(a==='assetAuditStart120'){auditAssets16();return true;}
   if(a==='mobileMenu120'){return setPanel(el.dataset.id==='close'||panel()==='menu'?'':'menu',el);}
   if(a==='mobileSupport120'){return setPanel(el.dataset.id==='close'||panel()==='support'?'':'support',el);}
+  if(a==='mobileHud121'){if(!small())return false;details121=!details121;syncHud121();try{window.PokemonLacosScale89?.observe?.()}catch(_){}return details121;}
   if(a==='mobileClose120'){return setPanel('');}
   if(a==='mobileArena120'){document.querySelector?.('.arena55')?.scrollIntoView?.({behavior:'instant',block:'start'});return true;}
   return previousAction120(el);
  };
  const previousRender120=render;
- render=function(...args){const result=previousRender120.apply(this,args);try{sync()}catch(_){}return result;};
+ render=function(...args){try{syncHud121()}catch(_){}const result=previousRender120.apply(this,args);try{sync()}catch(_){}return result;};
  // No game-loop callbacks are touched by these listeners. Keyboard and orientation are presentation only.
  document.addEventListener('keydown',e=>{
   const p=panel();if(!p||document.querySelector?.('#modal:not(.hidden)'))return;
@@ -79,6 +83,6 @@
  });
  window.addEventListener?.('resize',()=>{try{if(!small())setPanel('',null,false);sync();}catch(_){}});
  // Existing boot executed before this final layout layer; refresh once without rescheduling.
+ window.PokemonLacosMobile120={panel,setPanel,small,sync,simple:simple121};
  if(state?.team?.length)try{render()}catch(_){}else try{sync()}catch(_){}
- window.PokemonLacosMobile120={panel,setPanel,small,sync};
 })();

@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Mobile vertical e horizontal: navegação de toque, arena em primeiro plano, painéis acessíveis e carregamento progressivo",
+  "focus": "Polimento mobile: HUD simplificado flutuante, cabeçalho em duas linhas, rota e avisos compactos",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -145,7 +145,8 @@
     "1.0.16",
     "1.0.17",
     "1.0.18",
-    "1.0.19"
+    "1.0.19",
+    "1.0.20"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -237,5 +238,6 @@
   "lab117": "Quatro estações ilustradas em sala expansível; níveis do Projeto104 mantidos; trabalhos únicos com relógio real, materiais, amuletos e projeto Master Ball único condicionado à Liga e expedições. Projeção IV preservada.",
   "lab118": "Setor de engenharia de captura. Cinco instalações visíveis com dependências, moedas e tempo real; produção repetível de três bolas; calibração +3%/+6% relativa limitada a não lendários, Master Ball preservada. Projetos anteriores intactos.",
   "lab119": "52 níveis em 5 máquinas, custos escalonados, benefícios reais graduais, peças adicionais em marcos, scanner genético introduzido por Carvalho, filtros de captura por IV após obter, IVs e probabilidade antiga migrados sem perda.",
-  "mobile120": "Dock inferior em retrato e trilho lateral em paisagem de altura reduzida. Menu integral e painel de apoio em drawers; arena compacta, mapa, controles e modais responsivos; toque, safe areas e prevenção de zoom em inputs. Probes de sprites coalescidos, fallback estático prioritário visual e auditoria sob demanda. Nenhum timer de batalha ou save alterado."
+  "mobile120": "Dock inferior em retrato e trilho lateral em paisagem de altura reduzida. Menu integral e painel de apoio em drawers; arena compacta, mapa, controles e modais responsivos; toque, safe areas e prevenção de zoom em inputs. Probes de sprites coalescidos, fallback estático prioritário visual e auditoria sob demanda. Nenhum timer de batalha ou save alterado.",
+  "mobile121": "Revisão do print real de Robson. HUD padrão mostra nome, nível, status e PV acima dos combatentes, com botão Detalhes para CP/IV/EXP; cálculo de escala considera área para barras e sprites, sem mecânica alterada. Cabeçalho retrato em duas linhas, mapa/foco/opções em uma linha, aviso discreto superior, feedback de golpe substitui legenda redundante. Desktop inalterado."
 }
