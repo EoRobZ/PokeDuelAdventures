@@ -1,0 +1,12 @@
+FONTES DO ACERVO - POKEMON LACOS
+PokeAPI sprites: https://github.com/PokeAPI/sprites
+PokeAPI cries: https://github.com/PokeAPI/cries
+Pokemon Showdown: https://play.pokemonshowdown.com/fx/
+Treinadores e creditos: https://play.pokemonshowdown.com/sprites/trainers/
+Repositorio de sprites Showdown: https://github.com/smogon/sprites
+PokeSprite: https://github.com/msikma/pokesprite
+PokeSprite spritesheets: https://github.com/msikma/pokesprite-spritesheet
+Kenney Particle Pack: https://kenney.nl/assets/particle-pack
+Espelho: https://github.com/Calinou/kenney-particle-pack
+Kenney: CC0 1.0; licenca original no ZIP e na pasta extraida.
+Sprites e sons oficiais pertencem aos titulares da franquia. A licenca do codigo de um repositorio nao concede automaticamente licenca para suas artes. Materiais comunitarios podem exigir credito e permissao. Confira os termos e obtenha as autorizacoes aplicaveis antes de publicar ou redistribuir. Nenhum direito de uso comercial e concedido por este importador.

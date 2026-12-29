@@ -1,0 +1,27 @@
+POKÉMON LAÇOS — RELATÓRIO DE VALIDAÇÃO 0.18.0
+Base: Gameplay Híbrido 0.17.0
+
+TESTES EXECUTADOS
+- Sintaxe JavaScript de todos os módulos do projeto: APROVADA.
+- Testes isolados do módulo 0.18: APROVADOS.
+- Integração com as regras reais da coleção 0.16/0.17: APROVADA.
+- Pokémon novo: não tenta captura acima do limite de HP; fica elegível ao atingir 25% por padrão.
+- Pokémon repetido: continua respeitando IV/CP antes de tentar captura.
+- Status: sono/congelamento permitem tentativa até 40% por padrão; paralisia/veneno/queimadura usam limite intermediário.
+- Proteção contra nocaute acidental de alvo selvagem elegível: dano excessivo deixa 1 PV; veneno/queimadura também não encerram a oportunidade de captura.
+- Master Ball: selecionada somente para lendários elegíveis, pode ser lançada em qualquer HP e garante o resultado.
+- Teste do resolvedor Master Ball: somente a primeira rolagem é forçada; aleatoriedade subsequente (incluindo IVs) permanece normal.
+- Master Ball não pode ser comprada, não entra na reposição automática e é bloqueada contra espécies não lendárias.
+- Recompensa única da primeira insígnia e migração retroativa: APROVADAS.
+- Perfis de arena e identificação de lado nos elementos HTML: APROVADOS.
+- Patch aplicado sobre uma cópia limpa da 0.17.0: APROVADO.
+- Integridade do ZIP: APROVADA.
+
+COMPATIBILIDADE
+- Save v1 mantido.
+- O item Master Ball foi adicionado ao catálogo-base antes do carregamento do save para que seu estoque seja preservado ao fechar e reabrir o jogo.
+- Campos de configuração de HP e controle da recompensa são aditivos.
+- Equipe, PC, IVs, CP, capturas, insígnias e progresso do percurso são preservados.
+
+LIMITES DA VALIDAÇÃO
+A conferência visual final dos painéis, animação e fundos deve ser feita no navegador do usuário com a biblioteca local de assets. O patch reutiliza os fundos já existentes de floresta, lago e caverna; não adiciona novas artes nesta versão.

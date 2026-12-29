@@ -1,0 +1,9 @@
+POKÉMON LAÇOS | 0.45.0
+1. Faça backup do save JSON e feche o jogo.
+2. Extraia sobre a pasta que contém index.html da versão 0.42.0 (não dentro de assets).
+3. Substitua os arquivos solicitados. Não apague nem mova assets.
+4. Abra index.html; Ctrl+F5.
+5. Configurações > Ritmo visual da batalha: escolha Compacto, Cinematográfico ou Econômico.
+6. Configurações > Central de Assets > Explorar acervo: escolha a categoria. Verificar categoria confirma arquivos no navegador. Usado na batalha indica recurso carregado numa batalha durante esta sessão, não apenas presente no relatório. Fechar o jogo reinicia os indicadores de uso.
+7. Aventura: Diário de combate pode ser expandido. Efeitos locais são ativados por padrão, com alternativa visual CSS se o arquivo faltar.
+O patch não contém os assets locais, não modifica a estrutura do save, nem ativa multiplayer. O relatório é uma fotografia do acervo; não garante a presença atual de cada arquivo.

@@ -1,0 +1,9 @@
+POKÉMON LAÇOS — 0.66.0 | CENTRO POKÉMON E JORNADA CONTÍNUA
+Base obrigatória: 0.65.0 (99 ícones ilustrados).
+Faça backup da pasta e exporte o save. Feche o jogo, extraia todo este único ZIP diretamente sobre a pasta onde está index.html, aceitando sobrescrever. Preserve assets e armazenamento do navegador. Reabra index.html e pressione Ctrl+F5. Verifique ALPHA 0.66.0.
+
+CENTRO POKÉMON: cenário interno próprio com seis encaixes vazios na máquina, entrada sequencial das Pokébolas da equipe, energia luminosa e barra de progresso; cura real (PV completos e status removidos) ao término, seguida de retorno automático. A arte externa aparece no botão de acesso ao centro. Redução de efeitos respeitada.
+JORNADA: sem botões de pausar ou retomar percurso/combate; a arena tem largura explícita e responsiva. Jornada continua durante consulta de menus. Na Equipe / PC, o confronto atual termina automaticamente e a próxima etapa aguarda a edição para evitar trocas inconsistentes; ao sair, retoma. Se não houver uma bola elegível ou espaço no PC para uma captura prioritária, o jogo protege o encontro e retorna assim que o problema for resolvido. Expedições opcionais pós-Liga permanecem explícitas.
+ARTE: seis novas ilustrações (centro por dentro, centro por fora, treinamento, creche, mercado e guilda). Nova organização do percurso expandido e atalhos ilustrados.
+TEMAS: Azul noturno (padrão) ou Verde clássico. Botão Tema no cabeçalho ou em Configurações. Escolha gravada sem modificar a estrutura do save.
+VALIDAÇÃO: testes em DOM simulado usados para verificar captura, 1.200 callbacks, oito ginásios, cinco desafios da Liga, equipe/PC, troca direta, recuperação automática com seis Pokébolas, menus e tema. Todas as ações preservadas salvo os controles de pausa e retorno deliberadamente retirados; botões de tema adicionados. Alinhamento das bolas conferido visualmente sobre a arte original. O navegador real do Robson ainda precisa validar layout, CSS e animação.

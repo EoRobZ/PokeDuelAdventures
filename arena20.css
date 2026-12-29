@@ -1,0 +1,11 @@
+/* A arte é aplicada no primeiro paint e não é substituída por um fallback assíncrono. */
+.arena.battle-layout18.arena-scene20{background-image:var(--arena-art20);background-size:cover;background-position:center 70%;background-repeat:no-repeat;}
+/* A imagem frontal padrão olha à esquerda. Espelhar exclusivamente o jogador, sem inverter HUD, texto, partículas ou posição. A propriedade scale é independente da animação transform. */
+.arena.battle-layout18 .stage-actor.ally .sprite{scale:-1 1;}
+.arena.battle-layout18 .stage-actor.enemy .sprite{scale:1 1;}
+.arena-scene20 .stage-actor .sprite.sprite-animated16{animation:none;}
+.arena-scene20 .battle-ground{display:none;}
+.arena-scene20 .arena-location20{display:block;font:600 10px/1.2 system-ui,sans-serif;color:#d9ccaa;margin-top:3px;letter-spacing:.035em;}
+.arena.battle-layout18.arena-scene20 .arena-top{align-items:flex-start;}
+.arena-scene20[data-arena-night18="1"] .arena-atmosphere19{background:linear-gradient(180deg,#13244070 0%,#15253a35 48%,#0b19283a 100%);}
+@media(max-width:600px){.arena-scene20 .arena-location20{font-size:8px;}.arena-scene20 .arena-title{max-width:48%;}}

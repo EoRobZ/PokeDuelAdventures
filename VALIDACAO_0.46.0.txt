@@ -1,0 +1,7 @@
+Validação da versão 0.46.0
+- Sintaxe Node dos arquivos alterados: aprovada.
+- Regressão automatizada 0.24–0.45: aprovada, incluindo captura, mercado, genética, campanha, equipes e migração; 1.200 callbacks simulados sem exceção.
+- Chromium (página de teste com scripts e CSS do jogo incorporados): navegação para Equipe/PC com 300 exemplares; 18 cartões da reserva por página; pesquisa Pikachu; avanço de página; retirar e depositar Pokémon; 20 cartões de mercado; compra de 5 Pokébolas com desconto correto; filtro de evolução; fallback de imagem ausente; largura do painel mobile de 372px em viewport de 390px; conclusão de confronto real contra Magikarp e retorno automático à equipe; zero erros de página observados nesse roteiro.
+- Os ícones importados não estão disponíveis no ambiente local de teste, apenas seus caminhos no relatório. Testados com imagens substitutas e ausência simulada. A aparência dos ícones reais no PC do usuário não foi verificada.
+- A falha exata relatada pelo usuário não foi reproduzida sem o save dele. Foram encontrados dois fatores concretos: edição bloqueada durante confronto pausado ao mudar de tela e renderização de toda a reserva. Foram tratados neste patch.
+- O teste visual usou página incorporada, não o arquivo local do usuário. Não foi testado em celular físico.

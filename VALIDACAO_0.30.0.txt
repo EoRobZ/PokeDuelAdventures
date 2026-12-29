@@ -1,0 +1,9 @@
+VALIDAÇÃO 0.30.0
+- Sintaxe JavaScript: todos os módulos aprovados.
+- Regressão 0.24: captura animada, IV, registro Shiny, estoque, regras de bolas, venda e recompensas: aprovada.
+- Regressão 0.27: 151 espécies, atributos, eventos, genética, equipamentos, evolução e migração: aprovada.
+- 8 ginásios + 5 Liga: início e conclusão por pipeline real com vitórias forçadas para testar transições, não dificuldade. Save validado em cada adversário.
+- Pós-Liga: conclusão, pagamento único, reinício; recuperação de requisito ausente; derrota, centro e retomada: aprovados.
+- 1.200 callbacks em simulação automática com timer controlado, combate real e captura desativada: nenhuma interrupção do agendador; não é prova de balanceamento ou conclusão natural da campanha.
+- Preferências e progresso persistidos/recarregados pelo bootstrap: aprovados.
+- Teste visual e áudio real no navegador: não executados nesta versão; ambiente anterior bloqueou acesso local. Performance real e balanceamento prolongado ainda pendentes.

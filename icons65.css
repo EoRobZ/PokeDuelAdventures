@@ -1,0 +1,107 @@
+/* Pokémon Laços — bespoke illustrated icon language, 0.65. */
+.icon65{display:inline-block;object-fit:contain;vertical-align:middle;flex-shrink:0;image-rendering:auto!important;max-width:100%;pointer-events:none}
+body .nav{padding:14px 10px}
+.nav .navbtn{min-height:55px;padding:7px 9px;gap:10px;font-size:13px;line-height:1.2;border:1px solid #486a5b25;margin:4px 0;background:linear-gradient(110deg,#1d413747,#0c292b25);border-radius:11px}
+.nav .navbtn .nav-icon65{flex:0 0 42px;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:radial-gradient(ellipse,#547f5d3b,#17353666 70%);border:1px solid #5e886844;box-shadow:inset 0 1px 0 #ffffff0d}
+.nav-icon65 .icon65{width:40px;height:40px;filter:drop-shadow(0 2px 2px #0006)}
+.nav .navbtn .nav-text55{white-space:normal;min-width:0}
+.nav .navbtn.active{background:linear-gradient(115deg,#305d46,#193c37 74%);border-color:#d9b676;box-shadow:inset 4px 0 #e9cb88,0 4px 12px #020f1355;color:#fff1cb}
+.nav .navbtn.active .nav-icon65{background:radial-gradient(ellipse,#39694b,#132d2d);border-color:#d6b77c;filter:drop-shadow(0 0 6px #c7b27044)}
+.nav .navbtn:hover:not(.active){border-color:#9d9a66;background:linear-gradient(110deg,#315748,#183934)}
+.nav .nav-section55{font-size:10px;margin-left:7px}
+.nav .journey-summary .nav-progress65{display:flex;align-items:center;gap:7px;font-size:16px;line-height:1.16}
+.nav-progress65 .badge65{width:39px;height:39px}
+.nav-progress65>span:last-child{min-width:0}
+.asset57.badge65 img,.asset57.medal65 img{image-rendering:auto!important;filter:drop-shadow(0 2px 2px #0004)}
+.game-header55 #cash,.game-header55 #ballCount{display:inline-flex;gap:4px;align-items:center}
+#cash::before,#ballCount::before,#worldtime[data-climate65]::before{content:'';display:inline-block;width:24px;height:24px;vertical-align:middle;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat}
+#cash::before{background-image:url('assets/ui/icons65/coins.webp')}
+#ballCount::before{background-image:url('assets/ui/icons65/ball.webp')}
+#worldtime[data-climate65="sun"]::before{background-image:url('assets/ui/icons65/sun.webp')}
+#worldtime[data-climate65="moon"]::before{background-image:url('assets/ui/icons65/moon.webp')}
+#worldtime[data-climate65="cloud"]::before{background-image:url('assets/ui/icons65/cloud.webp')}
+#worldtime[data-climate65="rain"]::before{background-image:url('assets/ui/icons65/rain.webp')}
+.hud-ball65{background:transparent;border:0;width:33px;height:33px}
+.hud-ball65 .icon65{width:31px;height:31px}
+.arena-tag .icon65,.auto-stamp .icon65{margin:-4px 0}
+.arena-tag .climate65{width:21px;height:21px}
+.battle-caption55 .auto-stamp .icon65{width:20px;height:20px}
+.journey-event42 .journey-icon65{width:27px;height:27px}
+.journey-all42 .done{font-size:0}
+.journey-all42 .done:after{content:'';width:15px;height:15px;background:url('assets/ui/icons65/check.webp') center/contain no-repeat}
+.journey-destination42{font-size:0!important;width:54px;height:54px;background:url('assets/ui/icons65/legend.webp') center/contain no-repeat;filter:drop-shadow(0 2px 5px #0007)}
+.type.type65{display:inline-flex;gap:3px;align-items:center;padding:2px 5px;max-width:100%;white-space:nowrap;line-height:1.15}
+.type65 .icon65{width:15px;height:15px}
+.status-chip .status-icon65{width:11px;height:11px;vertical-align:middle;margin-right:2px}
+.right .cardhead h2 .icon65,.right .card>h2 .icon65{margin-right:3px;width:26px;height:26px}
+.right .consumables .consumable65{display:grid;place-items:center;line-height:1;min-height:42px}
+.right .consumables .consumable65 img{width:38px;height:38px;filter:drop-shadow(0 2px 3px #0005)}
+.enc-group .climate65,.atlas-enc60 .climate65{margin-right:4px;width:21px;height:21px}
+.market57 .market-item46 .illustrated-item65{min-width:75px;width:75px;height:75px;background:radial-gradient(ellipse,#66865a3d,#162e2f 80%);border-color:#9ca272}
+.market57 .market-item46 .illustrated-item65 img{width:70px;height:70px;image-rendering:auto!important;filter:drop-shadow(0 4px 3px #0006)}
+.market-heading46 h2 .icon65{width:32px;height:32px;margin-right:6px}
+.market-nav46 button .icon65{margin-right:5px}
+.profile-stat .profile-icon{width:37px;height:37px;background:radial-gradient(ellipse,#365d49,#153435);border-color:#65856c}
+.profile-stat .profile-icon .icon65{width:33px;height:33px}
+.trainer-card-seal .icon65{width:42px;height:42px}
+.nursery-egg-icon65{display:grid;place-items:center;width:77px;height:82px;filter:drop-shadow(0 5px 4px #091f2266);animation:idle-bob 2s ease-in-out infinite}
+.nursery-egg-icon65 .icon65{width:72px;height:72px}
+.center-nurse.nurse65{width:90px;height:90px;background:#0c2a2b;border:1px solid #bca16a;border-radius:13px;box-shadow:0 4px 15px #0006}
+.center-nurse.nurse65 .icon65{width:82px;height:82px}
+.settings-hero62 .settings-emblem62{font-size:0;background:radial-gradient(ellipse,#456847,#173638)}
+.settings-emblem62::after{content:'';width:60px;height:60px;background:url('assets/ui/icons65/settings.webp') center/contain no-repeat}
+body[data-view="adventure"]{--page-icon65:url('assets/ui/icons65/adventure.webp')}
+body[data-view="progression"]{--page-icon65:url('assets/ui/icons65/progression.webp')}
+body[data-view="profile"]{--page-icon65:url('assets/ui/icons65/profile.webp')}
+body[data-view="team"]{--page-icon65:url('assets/ui/icons65/team.webp')}
+body[data-view="dex"]{--page-icon65:url('assets/ui/icons65/dex.webp')}
+body[data-view="bag"]{--page-icon65:url('assets/ui/icons65/bag.webp')}
+body[data-view="training"]{--page-icon65:url('assets/ui/icons65/training.webp')}
+body[data-view="daycare"]{--page-icon65:url('assets/ui/icons65/daycare.webp')}
+body[data-view="quests"]{--page-icon65:url('assets/ui/icons65/quests.webp')}
+body[data-view="settings"]{--page-icon65:url('assets/ui/icons65/settings.webp')}
+body[data-view="center"]{--page-icon65:url('assets/ui/icons65/center.webp')}
+main .pagehead h1::before,main .team-hero47 h1::before,main .dex-hero50 h1::before,main .market-hero46 h1::before,main .mission-hero58 h1::before,main .activity-hero49 h1::before,main .settings-hero62 h1::before,main .atlas-top60 h1::before{content:'';display:inline-block;width:1.35em;height:1.35em;vertical-align:middle;margin-right:.2em;background:var(--page-icon65) center/contain no-repeat;filter:drop-shadow(0 2px 2px #0005)}
+@media(max-width:1250px){
+ .nav .navbtn{gap:7px;padding:6px;font-size:12px;min-height:49px}
+ .nav .navbtn .nav-icon65{width:36px;height:36px;flex-basis:36px}
+ .nav-icon65 .icon65{width:34px;height:34px}
+ .market57 .market-item46 .illustrated-item65{min-width:62px;width:62px;height:62px}
+ .market57 .market-item46 .illustrated-item65 img{width:58px;height:58px}
+}
+@media(max-width:900px){body .nav{padding:6px}.nav .navbtn{min-height:46px;gap:5px}.nav .navbtn .nav-text55{white-space:nowrap}.nav .navbtn .nav-icon65{width:29px;height:29px;flex-basis:29px}.nav-icon65 .icon65{width:27px;height:27px}}
+@media(max-width:600px){
+ #cash::before,#ballCount::before,#worldtime[data-climate65]::before{width:17px;height:17px}
+ .hud-ball65{width:22px;height:22px}.hud-ball65 .icon65{width:21px;height:21px}
+ .arena-tag .climate65{width:14px;height:14px}.battle-caption55 .auto-stamp .icon65{width:15px;height:15px}
+ .journey-event42 .journey-icon65{width:22px;height:22px}
+ .status-chip .status-icon65{display:none}
+ .type65 .icon65{width:13px;height:13px}
+ .settings-emblem62::after{width:43px;height:43px}
+}
+@media(prefers-reduced-motion:reduce){.nursery-egg-icon65{animation:none}}
+/* Action art: labels remain visible and accessible; icons are purely decorative. */
+.nav-progress65>span:last-child{font:600 15px/1.2 Georgia,serif;color:#f2dba4;margin-top:0}
+.nav-progress65 .badge65{display:inline-grid;flex:none;margin:0}
+.mon-card .mon-vitals47 .icon65{width:13px;height:13px;margin-right:2px}
+.mon-card .star.mini .favorite65{opacity:.48;filter:saturate(.6)}
+.mon-card .star.mini[aria-pressed="true"] .favorite65{opacity:1;filter:drop-shadow(0 0 4px #f2af6266)}
+.mon-card .mon-actions .icon65{width:16px;height:16px;vertical-align:middle}
+.egg-outline65{opacity:.32;display:grid;place-items:center}
+.egg-outline65 .icon65{width:46px;height:46px}
+#saveBtn,#teamSearch,#dexSearch,button[data-act=export],button[data-act=import],button[data-act=savePreset39],button[data-act=loadPreset39],button[data-act=compareToggle53],button[data-act=compareOpen53],button[data-act=compare24],button[data-act=compareClear53],button[data-act=details],button[data-act=startExpedition],button[data-act=pauseExpedition],button[data-act=returnRoute],button[data-act=claimQuest],button[data-act=dailyBonus37],button[data-act=nurseryAdd],button[data-act=nurseryFeed],button[data-act=cancel]{--command-icon65:none}
+#saveBtn,button[data-act=savePreset39]{--command-icon65:url('assets/ui/icons65/save.webp')}
+button[data-act=export]{--command-icon65:url('assets/ui/icons65/export.webp')}
+button[data-act=import],button[data-act=loadPreset39]{--command-icon65:url('assets/ui/icons65/import.webp')}
+button[data-act=compareToggle53],button[data-act=compareOpen53],button[data-act=compare24]{--command-icon65:url('assets/ui/icons65/compare.webp')}
+button[data-act=compareClear53]{--command-icon65:url('assets/ui/icons65/close.webp')}
+button[data-act=startExpedition],button[data-act=returnRoute]{--command-icon65:url('assets/ui/icons65/play.webp')}
+button[data-act=pauseExpedition]{--command-icon65:url('assets/ui/icons65/pause.webp')}
+button[data-act=claimQuest],button[data-act=dailyBonus37]{--command-icon65:url('assets/ui/icons65/trophy.webp')}
+button[data-act=nurseryAdd]{--command-icon65:url('assets/ui/icons65/egg.webp')}
+button[data-act=nurseryFeed]{--command-icon65:url('assets/ui/icons65/berry.webp')}
+#saveBtn::before,button[data-act=export]::before,button[data-act=import]::before,button[data-act=savePreset39]::before,button[data-act=loadPreset39]::before,button[data-act=compareToggle53]::before,button[data-act=compareOpen53]::before,button[data-act=compare24]::before,button[data-act=compareClear53]::before,button[data-act=startExpedition]::before,button[data-act=pauseExpedition]::before,button[data-act=returnRoute]::before,button[data-act=claimQuest]::before,button[data-act=dailyBonus37]::before,button[data-act=nurseryAdd]::before,button[data-act=nurseryFeed]::before{content:'';display:inline-block;width:20px;height:20px;vertical-align:middle;margin-right:4px;background:var(--command-icon65) center/contain no-repeat}
+#teamSearch,#dexSearch{background-image:url('assets/ui/icons65/search.webp');background-size:23px 23px;background-position:10px center;background-repeat:no-repeat;padding-left:39px}
+@media(max-width:1250px){.nav-progress65>span:last-child{font-size:13px}.nav-progress65 .badge65{width:30px;height:30px}}
+@media(max-width:600px){#saveBtn::before,button[data-act=compareToggle53]::before{width:15px;height:15px;margin-right:2px}}
+button[data-act=speed]:not([data-id="1"]):not([data-n="1"])::before{content:'';display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:2px;background:url('assets/ui/icons65/fast.webp') center/contain no-repeat}

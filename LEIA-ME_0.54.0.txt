@@ -1,0 +1,15 @@
+Pokémon Laços — Gameplay Híbrido 0.54.0
+Navegação, foco e modais
+Base obrigatória: 0.53.0
+
+Foco visível, marcação da navegação ativa e fechamento de modais via Esc quando existe Cancelar; tentativa de contenção do foco via Tab. Sem alterar combate.
+
+INSTALAÇÃO
+1. Feche o jogo. Exporte uma cópia do save JSON e faça backup da pasta.
+2. Extraia este ZIP sobre a pasta que contém index.html da versão 0.53.0, mantendo a estrutura. Aceite substituir os arquivos de código indicados.
+3. Reabra o index.html e use Ctrl+F5. Não apague/renomeie assets nem limpe os dados do navegador.
+4. Confira o número de versão. Teste o fluxo descrito e conserve o backup anterior.
+   
+VALIDAÇÃO
+Testes Node/VM com ordem real do index.html; objetos DOM simulados, 300 Pokémon, paginação, filtros, retirada/depósito, proteção, mercado, registro da Pokédex, atividades e migração de save. Regressões de combate automático, 1.200 callbacks, captura, campanha, creche, economia e táticas.
+A inspeção de layout em Chromium não pôde ser concluída: o navegador do ambiente não estava disponível. Os arquivos reais de som e sprites adicionais estão no PC de Robson; caminhos verificados pelo inventário, reprodução/aparência não verificadas. Não confundir estes testes de lógica com teste visual, de áudio ou em celular real.

@@ -1,0 +1,103 @@
+/* Pokémon Laços 0.19.0 — ambientação e composição de batalha. */
+.arena.battle-layout18.arena-scene19{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-size:100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.arena.battle-layout18.arena-profile18-brock{
+  background-image:url("assets/scenery/arena_cave.png");
+  background-position:center 58%;
+}
+.arena.battle-layout18.arena-profile18-brock .arena-atmosphere19{
+  background:
+    radial-gradient(ellipse at 50% 12%,#f4d69a20 0%,transparent 46%),
+    linear-gradient(180deg,#15232a18 0%,transparent 42%,#3a291b22 100%);
+}
+.arena-scene19 .arena-atmosphere19{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,#0b20231a 0%,transparent 42%,#081b1d30 100%);
+}
+.arena-scene19 .arena-depth19{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 0 2px #d7bd7b18,inset 0 -55px 65px #07181936;
+}
+.arena-scene19 .weather-layer{z-index:3;opacity:0;}
+.arena-scene19[data-arena-weather18="Chuva"] .weather-layer{opacity:.23;animation-duration:1.05s;}
+.arena-scene19[data-arena-night18="1"] .arena-atmosphere19{
+  background:linear-gradient(180deg,#111a3c64 0%,#15243a22 42%,#07191f52 100%);
+}
+.arena-scene19[data-arena-weather18="Nublado"] .arena-atmosphere19{
+  background:linear-gradient(180deg,#71828a22 0%,transparent 58%,#1b292c18 100%);
+}
+.arena-scene19[data-arena-weather18="Sol"] .arena-atmosphere19{
+  background:radial-gradient(ellipse at 50% 0%,#ffe6a51e 0%,transparent 58%);
+}
+
+/* Identidade de cada desafio: os mesmos fundos recebem tratamento cromático leve, sem esconder os sprites. */
+.arena-theme19-water .arena-atmosphere19{background:linear-gradient(180deg,#6cb9dc16 0%,transparent 48%,#126b8b24 100%);}
+.arena-theme19-electric .arena-atmosphere19{background:radial-gradient(ellipse at 78% 18%,#ffe27a30 0%,transparent 36%),linear-gradient(120deg,#123c5a12,transparent 55%);}
+.arena-theme19-flora .arena-atmosphere19{background:radial-gradient(ellipse at 18% 22%,#a6e58b24 0%,transparent 40%),linear-gradient(180deg,#284d2820,transparent 70%);}
+.arena-theme19-poison .arena-atmosphere19{background:radial-gradient(ellipse at 80% 35%,#a86acb28 0%,transparent 42%),linear-gradient(180deg,#271c3820,transparent 72%);}
+.arena-theme19-psychic .arena-atmosphere19{background:radial-gradient(ellipse at 50% 28%,#c58bea28 0%,transparent 48%),linear-gradient(180deg,#33204b22,transparent 72%);}
+.arena-theme19-volcanic .arena-atmosphere19{background:radial-gradient(ellipse at 50% 90%,#ff7b322c 0%,transparent 58%),linear-gradient(180deg,#3a1c1420,transparent 72%);}
+.arena-theme19-earth .arena-atmosphere19,.arena-theme19-rock .arena-atmosphere19{background:linear-gradient(180deg,#e0bd8214 0%,transparent 55%,#5a412522 100%);}
+.arena-theme19-ice .arena-atmosphere19{background:radial-gradient(ellipse at 50% 12%,#b8f4ff30 0%,transparent 50%),linear-gradient(180deg,#16445c28,transparent 75%);}
+.arena-theme19-martial .arena-atmosphere19{background:linear-gradient(120deg,#8b3a3420,transparent 55%,#c49b5420);}
+.arena-theme19-ghost .arena-atmosphere19{background:radial-gradient(ellipse at 52% 38%,#9b77d52a 0%,transparent 48%),linear-gradient(180deg,#1c183a30,transparent 75%);}
+.arena-theme19-dragon .arena-atmosphere19{background:radial-gradient(ellipse at 75% 20%,#c86b5a26 0%,transparent 42%),linear-gradient(120deg,#182c4920,transparent 70%);}
+.arena-theme19-champion .arena-atmosphere19{background:radial-gradient(ellipse at 50% 10%,#f4d48a2e 0%,transparent 54%),linear-gradient(180deg,#253b3220,transparent 70%);}
+
+/* O jogador sempre ocupa o lado esquerdo e o oponente o direito, em uma linha de batalha mais legível. */
+.arena.battle-layout18 .stage-actor.ally{
+  left:7%;right:auto;top:auto;bottom:58px;width:37%;height:45%;
+  align-items:center;justify-content:flex-end;
+}
+.arena.battle-layout18 .stage-actor.enemy{
+  left:auto;right:7%;top:auto;bottom:58px;width:37%;height:45%;
+  align-items:center;justify-content:flex-end;
+}
+.arena.battle-layout18 .stage-actor .sprite{
+  --s:2.7!important;
+  filter:drop-shadow(0 8px 5px #0a171b9c);
+  transform-origin:center bottom;
+}
+.arena.battle-layout18 .actor-shadow{
+  width:clamp(90px,12vw,150px);height:22px;bottom:13px;
+  background:#0a191c70;filter:blur(2px);
+}
+/* Pokémon aquáticos e voadores podem ocupar uma altura maior sem trocar de lado. */
+.arena.battle-layout18 .stage-actor.enemy.arena-floater19{bottom:104px;height:39%;}
+.arena.battle-layout18[data-arena-profile19="lake"] .stage-actor.enemy.arena-floater19{bottom:116px;height:37%;}
+.arena.battle-layout18 .stage-actor.enemy[data-enemy-types19*="V"]{bottom:126px;height:38%;}
+
+/* Painéis permanecem ligados ao seu lado; reduzem ligeiramente o peso visual sobre o cenário. */
+.arena.battle-layout18 .battle-hud-player18{left:14px;right:auto;top:58px;bottom:auto;}
+.arena.battle-layout18 .battle-hud-opponent18{right:14px;left:auto;top:58px;bottom:auto;}
+.arena.battle-layout18 .battle-hud-player18 .hud-top small:before{content:'◆ ';color:#e8c27b;}
+.arena.battle-layout18 .battle-hud-opponent18 .hud-top small:before{content:'⚔ ';color:#d99b83;}
+.arena-scene19 .battle-caption{z-index:9;backdrop-filter:blur(3px);}
+.arena-scene19 .arena-top{z-index:8;}
+
+@media(max-width:850px){
+  .arena.battle-layout18 .stage-actor.ally{left:4%;bottom:64px;width:43%;height:43%;}
+  .arena.battle-layout18 .stage-actor.enemy{right:4%;bottom:64px;width:43%;height:43%;}
+  .arena.battle-layout18 .stage-actor .sprite{--s:2.05!important;}
+  .arena.battle-layout18 .stage-actor.enemy.arena-floater19{bottom:100px;height:36%;}
+  .arena.battle-layout18 .stage-actor.enemy[data-enemy-types19*="V"]{bottom:112px;height:35%;}
+  .arena.battle-layout18 .battle-hud-player18{left:8px;top:54px;width:45%;}
+  .arena.battle-layout18 .battle-hud-opponent18{right:8px;top:54px;width:45%;}
+}
+@media(max-width:600px){
+  .arena.battle-layout18 .stage-actor.ally{left:2%;bottom:61px;width:46%;height:43%;}
+  .arena.battle-layout18 .stage-actor.enemy{right:2%;bottom:61px;width:46%;height:43%;}
+  .arena.battle-layout18 .stage-actor .sprite{--s:1.72!important;}
+  .arena.battle-layout18 .stage-actor.enemy.arena-floater19{bottom:94px;height:35%;}
+  .arena.battle-layout18 .stage-actor.enemy[data-enemy-types19*="V"]{bottom:104px;height:34%;}
+  .arena.battle-layout18 .battle-hud-player18{left:6px;top:50px;width:47%;padding:7px;}
+  .arena.battle-layout18 .battle-hud-opponent18{right:6px;top:50px;width:47%;padding:7px;}
+  .arena.battle-layout18 .battle-hud .hud-top b{font-size:12px;}
+}
+@media(prefers-reduced-motion:reduce){.arena-scene19 .weather-layer{animation:none!important;}}

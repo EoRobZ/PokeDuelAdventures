@@ -1,0 +1,17 @@
+VALIDAÇÃO — POKÉMON LAÇOS 0.19.0
+
+Base: 0.18.0
+Patch: incremental
+
+Verificações executadas:
+- Sintaxe JavaScript do novo módulo arena19.js e dos demais módulos existentes.
+- Carregamento do script após battle18.js e da folha arena19.css.
+- Resolução do perfil brock para assets/scenery/arena_brock.png.
+- Mapeamento de arenas para os 8 ginásios e 5 membros da Liga.
+- Identidade de lado: player à esquerda e opponent à direita.
+- Elevação visual de oponentes dos tipos Água/Voador sem inversão de lado.
+- Clima e tema não alteram os dados da batalha.
+- Save v1 não recebe campos nem migrações nesta versão.
+- Patch aplicado sobre cópia limpa da 0.18.0.
+
+Limitação de validação: os testes de lógica e de estrutura passaram. A tentativa de captura de tela em Chromium headless não concluiu neste ambiente; portanto a conferência visual final deve ser feita no navegador do usuário.

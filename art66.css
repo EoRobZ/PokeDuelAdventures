@@ -1,0 +1,108 @@
+/* 0.66 — readable panoramic battle, illustrated recovery sequence, two visual palettes. */
+:root{--panel66:#123335;--panel2-66:#1b413c;--border66:#78927b;--ink66:#f3e3c0;--muted66:#c3d6ce;--accent66:#e6c586;--dark66:#10282d}
+body[data-theme66="night"]{--panel66:#1b2940;--panel2-66:#25364d;--border66:#63768a;--ink66:#f1e4cb;--muted66:#c6d3e2;--accent66:#c9b18b;--dark66:#101a2b}
+/* An explicit width prevents aspect-ratio/max-height from shrinking the arena in wide layouts. */
+body .arena-card55{width:100%;max-width:100%;min-width:0;container-type:inline-size}
+body .arena.battle-layout18.arena55.illustrated64,body.focus33 .arena.battle-layout18.arena55.illustrated64{
+ width:100%!important;max-width:100%!important;min-width:0;box-sizing:border-box;
+ aspect-ratio:auto!important;height:clamp(430px,40vw,780px)!important;min-height:0;max-height:none;
+ background-position:center 72%;background-size:cover;
+}
+@supports(height:1cqw){body .arena.battle-layout18.arena55.illustrated64,body.focus33 .arena.battle-layout18.arena55.illustrated64{height:clamp(430px,48cqw,790px)!important}}
+body .arena.battle-layout18.arena55:not(.illustrated64){width:100%;max-width:100%;box-sizing:border-box}
+.journey-panel .journey42{padding:16px 19px;box-shadow:0 8px 24px #030e1b65}
+.journey42 .journey-main42{gap:13px}
+.journey42 .journey-name42 h2{font-size:clamp(24px,2.4vw,36px)}
+.journey42 .journey-name42 small{font-size:13px}
+.journey42 .journey-pct42 b{font-size:34px}
+.journey42 .journey-detail42{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:9px}
+.journey42 .journey-panorama42{grid-column:1;grid-row:1/3;min-height:140px;background-position:center 40%;padding:17px}
+.journey42 .journey-stats42{grid-column:2;grid-row:1}
+.journey42 .journey-next42{grid-column:2;grid-row:2}
+.journey42 .journey-next42>div{grid-template-columns:26px 62px minmax(0,1fr) minmax(0,1fr);min-height:31px;padding:4px 7px;gap:5px}
+.journey42 .journey-all42{grid-column:1/-1;grid-template-columns:repeat(31,minmax(0,1fr));gap:3px}
+.journey42 .journey-all42 span{min-height:22px;font-size:10px;border-radius:4px}
+.journey42 .journey-all42 .done{font-size:0}
+.journey-quick-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.journey-quick-actions>button{min-height:88px;text-align:left;padding:14px 17px!important;font-size:15px!important;color:#fff0d0;border:1px solid var(--border66);border-radius:10px;background-color:var(--panel66);background-position:center 44%;background-size:cover;box-shadow:0 6px 12px #030e1c60}
+.journey-quick-actions>button[data-tab="team"]{background-image:linear-gradient(90deg,#101b2ced,#102d30a5 65%,#102d3033),url('assets/scenery/ecos64_bosque.webp')}
+.journey-quick-actions>button[data-tab="bag"]{background-image:linear-gradient(90deg,#101b2ced,#102d30a5 65%,#102d3033),url('assets/scenery/ecos66_mercado.webp')}
+.journey-quick-actions>button[data-act="center"]{background-image:linear-gradient(90deg,#101b2ced,#102d30a5 65%,#102d3033),url('assets/scenery/ecos66_centro_exterior.webp')}
+.market57 .market-hero46{min-height:210px;background:linear-gradient(95deg,#101c2de8,#102536a0 55%,#1426372b),url('assets/scenery/ecos66_mercado.webp') center 47%/cover}
+.mission-hero58{min-height:185px;background:linear-gradient(90deg,#111e2eea,#14263898 55%,#14263825),url('assets/scenery/ecos66_guilda.webp') center 42%/cover}
+.activity-hero49.training49{background:linear-gradient(90deg,#101f31ed,#1a344b7d 70%,#213e3220),url('assets/scenery/ecos66_treino.webp') center 52%/cover}
+.training61 .training-scene{background:linear-gradient(95deg,#102535d9,#19382f70 60%,#24463015),url('assets/scenery/ecos66_treino.webp') center 57%/cover}
+.activity-hero49.daycare49{background:linear-gradient(90deg,#101f31e7,#163e34a5 65%,#183b2730),url('assets/scenery/ecos66_creche.webp') center 43%/cover}
+.nursery61 .nursery-banner{background:linear-gradient(0deg,#153c2a10,transparent 65%),url('assets/scenery/ecos66_creche.webp') center 66%/cover;image-rendering:auto}
+.nursery61 .nursery-banner .nursery-ground,.nursery61 .nursery-banner .nursery-fence{display:none}
+/* Recovery scene — image and ball coordinates share the exact 3:2 box. */
+.center61.center66{max-width:1450px;margin:0 auto;padding:18px!important;border:1px solid var(--border66)!important;background:linear-gradient(145deg,var(--panel2-66),var(--dark66))!important;box-shadow:0 16px 30px #030c1b60}
+.center-header66{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;padding:2px 2px 12px;border-bottom:1px solid var(--border66)}
+.center-header66>div{display:flex;align-items:center;gap:10px;min-width:0}
+.center-header66 h1{font:700 clamp(24px,3vw,34px)/1.2 Georgia,serif;color:var(--ink66);margin:3px 0 0}
+.center-header66 .eyebrow{font-size:10px;color:var(--accent66)}
+.center-free66{display:flex;align-items:center;gap:4px;background:var(--dark66);border:1px solid var(--border66);padding:8px 10px;border-radius:9px;color:var(--muted66);font-weight:700;font-size:12px}
+.center-layout66{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.center-machine66{width:100%;min-width:0;position:relative;aspect-ratio:3/2;isolation:isolate;overflow:hidden;border:1px solid var(--accent66);border-radius:13px;background:var(--dark66);box-shadow:0 9px 22px #0005}
+.center-machine66 .center-background66{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;image-rendering:auto;filter:none;max-width:none;min-height:0}
+.recovery-ball66{position:absolute;left:var(--slot-x);top:var(--slot-y);width:3.25%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;filter:drop-shadow(0 1px 2px #fff);}
+.recovery-ball66 .icon65{width:100%;height:100%;display:block;object-fit:contain}
+.healing66 .recovery-ball66{animation:slot-in66 .56s cubic-bezier(.22,.85,.3,1) var(--delay) both}
+@keyframes slot-in66{0%{opacity:0;transform:translate(-160%,250%) scale(.35)}25%{opacity:1}78%{opacity:1;transform:translate(-50%,-53%) scale(1.05)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.healing-aura66{position:absolute;z-index:3;left:64.5%;top:43.2%;width:22%;height:12%;pointer-events:none;background:radial-gradient(ellipse,#f5ffffad,#7dffff70 35%,#00c9fa30 60%,transparent 75%);mix-blend-mode:screen;opacity:0;transform:scale(.7)}
+.healing66 .healing-aura66{animation:healing-glow66 .85s ease-in-out var(--glow-delay) infinite alternate both}
+.healed66 .healing-aura66{opacity:.7;transform:scale(1.05)}
+@keyframes healing-glow66{0%{opacity:.22;transform:scale(.82)}100%{opacity:.9;transform:scale(1.12)}}
+.machine-wave66{position:absolute;z-index:5;pointer-events:none;left:65%;top:50.7%;width:21%;height:1.2%;border-radius:50%;background:linear-gradient(90deg,transparent,#95fff9,#fff,#95fff9,transparent);box-shadow:0 0 10px 3px #36fff490;opacity:0}
+.healing66 .machine-wave66{animation:wave66 .87s ease-in-out var(--glow-delay) infinite both}
+@keyframes wave66{0%{transform:translateY(0);opacity:0}30%{opacity:.85}90%{transform:translateY(-620%);opacity:.65}100%{opacity:0;transform:translateY(-670%)}}
+.center-phase66{position:absolute;left:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:7px;color:#fff2d9;background:#101c2bd9;padding:9px 13px;border:1px solid #d2b279;border-radius:8px;font-size:13px;box-shadow:0 3px 12px #0005}
+.center-info66{display:grid;gap:13px;min-width:0}
+.recovery-copy66{background:var(--dark66);padding:15px;border:1px solid var(--border66);border-radius:12px}
+.recovery-copy66 h2{font:700 clamp(22px,2.45vw,29px) Georgia,serif;color:var(--ink66);margin:6px 0}
+.recovery-copy66 p{font-size:13px;line-height:1.55;color:var(--muted66);margin:5px 0 13px}
+.center-health66{display:flex;gap:7px;align-items:center;flex-wrap:wrap;color:var(--ink66);font-size:14px}
+.center-health66 span{margin-left:auto;color:var(--muted66);font-size:12px}
+.recovery-progress66{height:9px;margin-top:9px;background:#0b1724;border:1px solid var(--border66);border-radius:10px;overflow:hidden}
+.recovery-progress66 i{height:100%;display:block;width:100%;background:linear-gradient(90deg,#3bac8d,#bce8a8);transform-origin:left;animation:recover-progress66 var(--recovery-time) linear both}
+.healed66 .recovery-progress66 i{animation:none;transform:scaleX(1)}
+@keyframes recover-progress66{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.center66 .center-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.center66 .center-team .itemcard{padding:10px 6px;background:radial-gradient(ellipse at 50% 24%,#769e8270,transparent 63%),var(--panel66);border:1px solid var(--border66);text-align:center;min-width:0}
+.center66 .center-team .itemcard b{font-size:12px;color:var(--ink66);overflow-wrap:anywhere}
+.center66 .center-team .itemcard small{color:var(--muted66);font-size:11px}
+.center66 .center-team .sprite{--s:1.3!important}
+.healed66 .recovery-mon66{box-shadow:inset 0 0 18px #a8efd62a;transition:box-shadow .25s}
+.center-return66{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;border:1px solid var(--border66);padding:11px;font-size:13px;font-weight:700;background:var(--dark66);color:var(--muted66);text-align:center}
+.healed66 .center-return66{color:#d6f6cb;background:#204c42;border-color:#7bc9a6}
+@media(min-width:1350px){.center-layout66{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}}
+.theme-toggle66{white-space:nowrap}
+.theme-panel66{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:0 0 13px;background:var(--panel66)!important;border:1px solid var(--border66)!important}
+.theme-panel66 h2{margin:5px 0;color:var(--ink66)!important}
+.theme-panel66 p{margin:0;color:var(--muted66);font-size:13px}
+.theme-choices66{display:flex;gap:8px;flex-wrap:wrap}
+.theme-choices66 button{display:grid;grid-template-columns:48px 1fr;gap:3px 8px;align-items:center;text-align:left;border:1px solid var(--border66);background:var(--dark66);color:var(--ink66);padding:8px 12px}
+.theme-choices66 button.selected{border-color:var(--accent66);box-shadow:inset 0 0 0 1px var(--accent66)}
+.theme-choices66 small{grid-column:2;color:var(--muted66);font-size:10px}
+.theme-swatch66{display:block;width:47px;height:42px;grid-row:1/3;border:1px solid #c0a67b;border-radius:6px;position:relative;overflow:hidden}
+.theme-swatch66.night{background:linear-gradient(120deg,#111d32 45%,#334c66 45% 73%,#c4ae88 73% 88%,#edf0f3 88%)}
+.theme-swatch66.classic{background:linear-gradient(120deg,#0d2827 45%,#2c5442 45% 73%,#e4be6c 73% 88%,#eee4b9 88%)}
+.journey-live66{display:none;align-items:center;gap:8px;padding:7px max(14px,2vw);background:var(--panel66);border-bottom:1px solid var(--border66);color:var(--ink66);font-size:13px}
+body[data-view]:not([data-view="adventure"]):not([data-view="center"]) .journey-live66{display:flex}
+.journey-live66 img{object-fit:contain;flex:none}
+.journey-live66 span{flex:1;min-width:0}
+.journey-live66 button{flex:none;padding:5px 8px}
+@media(max-width:1250px){.journey42 .journey-all42{grid-template-columns:repeat(16,minmax(0,1fr))}.journey42 .journey-detail42{grid-template-columns:1fr}.journey42 .journey-panorama42,.journey42 .journey-stats42,.journey42 .journey-next42,.journey42 .journey-all42{grid-column:1;grid-row:auto}.journey42 .journey-panorama42{min-height:120px}}
+@media(max-width:700px){
+ body .arena.battle-layout18.arena55.illustrated64,body.focus33 .arena.battle-layout18.arena55.illustrated64{height:clamp(360px,88vw,475px)!important}
+ .journey-panel .journey42{padding:10px}.journey42 .journey-name42 h2{font-size:20px}.journey42 .journey-name42 small{font-size:11px}
+ .journey-quick-actions{grid-template-columns:1fr!important}.journey-quick-actions>button{min-height:58px;font-size:13px!important}
+ .center61.center66{padding:9px!important}.center-header66{flex-wrap:wrap}.center-header66 h1{font-size:22px}
+ .center66 .center-team{grid-template-columns:repeat(3,minmax(0,1fr))}.center66 .center-team .sprite{--s:1.0!important}.center-phase66{bottom:6px;left:6px;font-size:10px;padding:5px 7px}
+ .center-phase66 img{width:18px;height:18px}.theme-choices66{width:100%}.theme-choices66 button{flex:1 1 150px}.journey-live66{padding:6px 8px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.healing66 .recovery-ball66,.healing66 .healing-aura66,.healing66 .machine-wave66{animation:none}.healing66 .recovery-ball66{opacity:1}.healing66 .healing-aura66{opacity:.55}.healing66 .machine-wave66{opacity:.4}.recovery-progress66 i{animation:none;transform:none}}
+/* Keep the existing reduced-effects preference effective in the healing scene. */
+.reduced-fx30 .healing66 .recovery-ball66,.reduced-fx30 .healing66 .healing-aura66,.reduced-fx30 .healing66 .machine-wave66{animation:none}
+.reduced-fx30 .healing66 .recovery-ball66{opacity:1}.reduced-fx30 .healing66 .healing-aura66{opacity:.55}
+.reduced-fx30 .healing66 .machine-wave66{opacity:.35}.reduced-fx30 .recovery-progress66 i{animation:none}

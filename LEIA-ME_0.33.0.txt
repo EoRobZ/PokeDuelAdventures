@@ -1,0 +1,8 @@
+POKÉMON LAÇOS — PATCH 0.33.0
+Base necessária: 0.30.0.
+1. Exporte o save JSON nas configurações.
+2. Feche o jogo.
+3. Extraia este ZIP sobre a pasta onde se encontra o index.html da 0.30.0; preserve os assets existentes.
+4. Abra novamente e recarregue com Ctrl+F5.
+5. Teste Modo foco na aventura e efeitos nas configurações. Os cenários novos aparecem nos desafios de ginásio/Liga, não em todos os encontros selvagens.
+O patch não inclui os sprites existentes. O navegador local não pôde ser validado neste ambiente; confira enquadramento, movimento e fluidez no seu computador.

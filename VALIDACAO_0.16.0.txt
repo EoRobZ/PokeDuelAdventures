@@ -1,0 +1,27 @@
+POKÉMON LAÇOS — RELATÓRIO DE VALIDAÇÃO 0.16.0
+Base: Gameplay Híbrido 0.15.0
+
+TESTES EXECUTADOS
+- Sintaxe de todos os módulos JavaScript do pacote: APROVADA (node --check).
+- Resolvedor de caminhos: candidatos numéricos, três dígitos, nome da espécie, sprites, arenas e treinadores: APROVADO.
+- Biblioteca numérica do pacote-base: 151/151 PNGs presentes em assets/pokemon: APROVADO.
+- Perfil clássico e três cenários-base (floresta, lago e gruta): arquivos presentes no pacote-base.
+- Regra de captura de espécie inédita, mesmo com IV baixo: APROVADA.
+- Regra de captura Shiny prioritária: APROVADA.
+- Repetidos abaixo de IV mínimo: ignorados; no limite configurado: elegíveis: APROVADO.
+- Filtro adicional por CP mínimo: APROVADO.
+- Seleção de Great Ball para Shiny/IV alto e Poké Bola comum nos demais casos: APROVADA.
+- Migração de Shinies existentes em equipe/PC para a Pokédex Shiny: APROVADA.
+- Reposição automática para 20 Poké Bolas e 8 Great Balls, com débito exato do saldo: APROVADA.
+- Preservação do save v1 e adição dos campos shinyCaught, dexNew e captureRules16: APROVADA por inspeção e testes de unidade.
+- Integridade dos caminhos relativos e ausência de dependência da unidade D:: APROVADA por inspeção.
+
+LIMITES
+- A auditoria dos assets copiados pelo usuário será executada localmente na tela Configurações, pois os diretórios extras da captura de tela estão no computador do usuário e não foram enviados como arquivos nesta conversa.
+- A conferência visual final da Pokédex, sprites alternativos e animações deve ser feita no navegador do usuário.
+- Ultra Ball e Master Ball permanecem planejadas, não implementadas.
+
+RESULTADO
+Testes de lógica e sintaxe: APROVADOS.
+Compatibilidade prevista: save schema v1 da versão 0.15.0.
+Entrega: somente patch incremental sobre 0.15.0; sem pacote completo e sem assets duplicados.

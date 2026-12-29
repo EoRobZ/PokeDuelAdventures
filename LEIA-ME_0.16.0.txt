@@ -1,0 +1,21 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.16.0
+PATCH INCREMENTAL SOBRE A VERSÃO 0.15.0
+
+INSTALAÇÃO
+1. Faça backup do save JSON ou exporte-o em Configurações.
+2. Feche o jogo.
+3. Extraia o conteúdo deste ZIP diretamente por cima da pasta da versão 0.15.0 (a pasta que contém index.html).
+4. NÃO apague nem substitua a pasta assets. O patch não contém cópias dos assets.
+5. Abra index.html e, se necessário, pressione Ctrl+F5.
+
+ASSETS
+Os caminhos são relativos ao index.html. A estrutura esperada é assets/pokemon, assets/sprites, assets/trainers, assets/arenas, assets/images, assets/ui, assets/badges, assets/cards, assets/boosters, assets/achievements, assets/profile e assets/scenery.
+O carregador procura sprites por ID numérico (1.png ou 001.png), nome da espécie e pastas alternativas. A tela Configurações faz uma auditoria dos 151 sprites numéricos.
+
+POKÉDEX E CAPTURA
+A Pokédex tem filtros Todos, Vistos, Registrados e Pokédex Shiny. Novos registros ficam sinalizados no menu até a abertura da Pokédex.
+As regras de captura e reposição são configuradas em Configurações. Por padrão: inéditos e Shinies sempre são priorizados; repetidos precisam de IV >= 70%; Great Ball é priorizada para Shinies e IV >= 85%; reposição automática mira 20 Poké Bolas e 8 Great Balls.
+
+IMPORTANTE
+Ultra Ball e Master Ball ainda não fazem parte do inventário desta versão. Não alteramos as probabilidades existentes de Poké Bola/Great Ball.
+O save mantém o schema v1; os novos campos são aditivos.

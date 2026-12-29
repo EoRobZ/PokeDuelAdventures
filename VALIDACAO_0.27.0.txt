@@ -1,0 +1,9 @@
+VALIDAÇÃO 0.27.0
+- Sintaxe JS: todos os módulos carregados pelo index, aprovada.
+- Teste em Node VM com DOM simulado: regressão 0.24 (captura animada, IV, registro shiny, mercado, estoque, venda em lote e recompensas), aprovado.
+- 151 espécies: gênero, natureza, habilidade válidos.
+- Imunidade Levitação; percurso de 31 etapas; persistência de nós; evento lendário com Master Ball; chefe intermediário e prêmio; tesouro; aprovados.
+- Reprodução por gênero, herança dos dois IVs, transferência, nascimento; aprovados.
+- Equipar/desequipar, proteção de venda e evolução por cabo; aprovados.
+- Normalização e inicialização com save persistido, itens e progresso; aprovadas.
+- Abertura visual real: Chromium retornou ERR_BLOCKED_BY_ADMINISTRATOR para file://. Não validada. Teste prolongado pendente.

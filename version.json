@@ -1,0 +1,86 @@
+{
+  "project": "Pokémon Laços — Gameplay Híbrido",
+  "version": "0.66.0",
+  "build": "2026-12-29",
+  "base": "0.65.0",
+  "focus": "Centro Pokémon cinematográfico, jornada contínua, arena proporcional e duas paletas",
+  "saveCompatibility": "Save v1; migração aditiva, sessão de treino anterior preservada.",
+  "arenaProfiles": {
+    "forest": "assets/scenery/ecos64_bosque.webp",
+    "lake": "assets/scenery/ecos64_lago.webp",
+    "cave": "assets/scenery/ecos64_cristais.webp",
+    "brock": "assets/scenery/ecos64_brock.webp",
+    "riverside": "assets/scenery/ecos64_lago.webp",
+    "plain": "assets/scenery/ecos64_planicie.webp",
+    "desert": "assets/scenery/ecos64_deserto.webp",
+    "lab": "assets/scenery/ecos64_laboratorio.webp"
+  },
+  "arenaThemes": [
+    "forest",
+    "water",
+    "rock",
+    "electric",
+    "flora",
+    "poison",
+    "psychic",
+    "volcanic",
+    "earth",
+    "ice",
+    "martial",
+    "ghost",
+    "dragon",
+    "champion"
+  ],
+  "battleLayout": "player-left; opponent-right; water/flying opponent floats higher without changing side",
+  "captureRules": "PV baixo, status, IV/CP, espécie, estoque reservado, limites de tentativas, Ultra Ball",
+  "multiplayer": "deferred",
+  "worldExploration": "separate-project-track",
+  "challengeArenaFiles": {
+    "misty": "assets/scenery/ecos64_misty.webp",
+    "surge": "assets/scenery/ecos64_surge.webp",
+    "erika": "assets/scenery/ecos64_erika.webp",
+    "koga": "assets/scenery/ecos64_koga.webp",
+    "sabrina": "assets/scenery/ecos64_sabrina.webp",
+    "blaine": "assets/scenery/ecos64_blaine.webp",
+    "giovanni": "assets/scenery/ecos64_giovanni.webp",
+    "lorelei": "assets/scenery/arena_lorelei33.png",
+    "bruno": "assets/scenery/arena_bruno33.png",
+    "agatha": "assets/scenery/arena_agatha33.png",
+    "lance": "assets/scenery/arena_lance33.png",
+    "rival": "assets/scenery/arena_rival33.png",
+    "brock": "assets/scenery/ecos64_brock.webp"
+  },
+  "nightArenaProfiles": {
+    "forest": "assets/scenery/ecos64_bosque_noite.webp",
+    "lake": "assets/scenery/ecos64_lago_noite.webp",
+    "plain": "assets/scenery/ecos64_planicie_noite.webp",
+    "riverside": "assets/scenery/ecos64_lago_noite.webp"
+  },
+  "artDirection": "Ilustração original de fantasia, não pixel art; sprites animados mantidos; primeira série de 17 cenários e emblema.",
+  "iconSet": {
+    "folder": "assets/ui/icons65",
+    "count": 99,
+    "format": "WebP 256×256 alpha",
+    "coverage": "navigation, badges, types, items, gameplay, climate, actions"
+  },
+  "theme66": {
+    "default": "night",
+    "alternative": "classic",
+    "persistence": "localStorage independente do save"
+  },
+  "journey66": {
+    "automatic": true,
+    "runsDuringMenu": true,
+    "teamEditing": "finish current battle safely; next encounter resumes when leaving",
+    "captureProtection": "priority stock pause only; resumes after restock",
+    "recovery": "automatic placement and healing, automatic return"
+  },
+  "art66": [
+    "ecos66_centro_maquina.webp",
+    "ecos66_centro_exterior.webp",
+    "ecos66_treino.webp",
+    "ecos66_creche.webp",
+    "ecos66_mercado.webp",
+    "ecos66_guilda.webp"
+  ]
+}

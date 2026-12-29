@@ -1,0 +1,8 @@
+POKÉMON LAÇOS — PATCH 0.27.0
+Base: 0.24.0.
+1. Exporte o save e faça backup da pasta atual.
+2. Feche o jogo; extraia este ZIP na pasta do index.html da 0.24.0.
+3. Substitua apenas os arquivos enviados. Preserve assets e demais pastas.
+4. Abra index.html. Ctrl+F5 se necessário.
+5. Na tela Equipe / PC, use Ficha / itens; na Creche, escolha pais compatíveis; na Aventura, veja os eventos da trilha.
+Não reinstale o jogo nem apague dados do navegador. Novos valores são de balanceamento inicial. Em caso de problema, retorne ao backup da pasta e do save.

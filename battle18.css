@@ -1,0 +1,45 @@
+/* Pokémon Laços 0.18.0 — identidade dos lados e preparação de arenas reutilizáveis. */
+.arena.battle-layout18{height:clamp(430px,37vw,535px);background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+.arena.battle-layout18 .battle-hud{top:62px;bottom:auto;width:min(38%,320px);min-height:98px;}
+.arena.battle-layout18 .ally-hud{left:14px;right:auto;}
+.arena.battle-layout18 .enemy-hud{right:14px;left:auto;}
+.arena.battle-layout18 .ally-hud{border-color:#d7bd7b;}
+.arena.battle-layout18 .enemy-hud{border-color:#d49b85;}
+.arena.battle-layout18 .stage-actor.ally{left:8%;bottom:60px;height:46%;}
+.arena.battle-layout18 .stage-actor.enemy{right:6%;left:auto;top:clamp(165px,34%,200px);bottom:auto;height:46%;justify-content:flex-end;}
+.arena.battle-layout18 .stage-actor.ally .sprite{transform-origin:center bottom;}
+.arena.battle-layout18 .stage-actor.enemy .sprite{transform-origin:center bottom;}
+.arena.battle-layout18 .battle-hud-player18 .hud-top small:before{content:'◆ ';color:#e8c27b;}
+.arena.battle-layout18 .battle-hud-opponent18 .hud-top small:before{content:'⚔ ';color:#d99b83;}
+.arena.battle-layout18[data-arena-night18="1"]:before{background:linear-gradient(180deg,#101b3a66 0%,transparent 44%,#081a2566 100%);}
+.arena.battle-layout18[data-arena-weather18="Chuva"] .weather-layer{opacity:.78;}
+.arena.battle-layout18 .battle-caption{z-index:9;}
+
+@media(max-width:850px){
+  .arena.battle-layout18 .battle-hud{top:56px;bottom:auto;width:45%;padding:8px;}
+  .arena.battle-layout18 .ally-hud{left:8px;right:auto;}
+  .arena.battle-layout18 .enemy-hud{right:8px;left:auto;}
+  .arena.battle-layout18{height:410px;}
+  .arena.battle-layout18 .stage-actor.ally{left:5%;bottom:68px;height:46%;}
+  .arena.battle-layout18 .stage-actor.enemy{right:4%;top:44%;height:34%;}
+}
+@media(max-width:600px){
+  .arena.battle-layout18{height:360px;}
+  .arena.battle-layout18 .battle-hud{top:52px;width:47%;padding:7px;min-height:82px;}
+  .arena.battle-layout18 .ally-hud{left:6px;right:auto;}
+  .arena.battle-layout18 .enemy-hud{right:6px;left:auto;}
+  .arena.battle-layout18 .hud-top{gap:5px;}
+  .arena.battle-layout18 .hud-top b{font-size:12px;}
+  .arena.battle-layout18 .hud-top small{font-size:8px;}
+  .arena.battle-layout18 .hud-level{font-size:10px;}
+  .arena.battle-layout18 .stage-actor.ally{left:2%;bottom:63px;height:46%;}
+  .arena.battle-layout18 .stage-actor.enemy{right:1%;top:43%;height:32%;}
+  .arena.battle-layout18 .stage-actor .sprite{--s:1.75!important;}
+}
+
+.capture-ball-art.master-ball{background:linear-gradient(180deg,#8050b8 0 45%,#14282b 46% 55%,#f3eee0 56% 100%);box-shadow:0 5px 12px #061616aa,0 0 0 2px #d5a8ff66,0 0 14px #a96de588;}
+.capture-ball-art.master-ball:after{content:'★';position:absolute;left:50%;top:3px;transform:translateX(-50%);font-size:12px;line-height:1;color:#f7e5ff;text-shadow:0 1px 3px #3d185e;}
+.capture-ball-art.master-ball .capture-ball-button{background:#e8d8ff;border-color:#3c245b;}
+.capture-success .capture-ball-art.master-ball{filter:drop-shadow(0 0 13px #d4a2ff);}
+
+.rule-number16 input[data-capture-rule="minHpPercent"],.rule-number16 input[data-capture-rule="statusHpPercent"]{max-width:92px;}

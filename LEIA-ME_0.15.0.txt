@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.15.0
+PATCH INCREMENTAL SOBRE A VERSÃO 0.14.0
+
+1. Faça backup do save (Configurações > Exportar save JSON).
+2. Feche a aba do jogo.
+3. Extraia o conteúdo deste ZIP por cima da pasta 0.14.0, mantendo a estrutura.
+4. Não apague nem substitua a pasta assets.
+5. Abra novamente o index.html.
+
+O patch corrige o rótulo do Pokémon adversário e implementa a captura automática de Pokémon selvagens quando chegam a pouca vida. A Poké Bola é lançada com animação de trajetória, impacto, três balanços e resultado. Em falha, o adversário retoma sua ação. A fórmula de captura e os IVs do encontro são preservados.
+
+Pokémon shiny continuam pausados para decisão do jogador; os botões de captura do shiny permanecem disponíveis e também usam a animação. Capturas não são permitidas em batalhas contra treinadores.
+
+Patch somente com arquivos novos/alterados. Nenhum asset precisa ser substituído.

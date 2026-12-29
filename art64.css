@@ -1,0 +1,55 @@
+/* Visual composition — illustrated environments; no interaction changes. */
+.arena.battle-layout18.arena55.illustrated64{
+ image-rendering:auto;background-size:cover;background-position:center 83%;
+ height:auto;aspect-ratio:2.1;min-height:450px;max-height:720px;
+ box-shadow:inset 0 0 35px #10202030,inset 0 -100px 75px #13292540;
+ border-color:#cab477;
+}
+body.focus33 .arena.battle-layout18.arena55.illustrated64{height:auto;aspect-ratio:2.2;min-height:480px;max-height:850px}
+.arena.illustrated64:before{background:linear-gradient(180deg,#061c3334,transparent 27%,transparent 77%,#12291a44)!important}
+.arena.illustrated64[data-illustrated64=night]:before{background:linear-gradient(180deg,#06152e20,transparent 48%,#051b2b20)!important}
+.arena.illustrated64[data-illustrated64=night] .arena-atmosphere19{background:none!important}
+.arena.battle-layout18.illustrated64[data-arena-weather18="Chuva"] .arena-atmosphere19{background:linear-gradient(#2b4a6470,#183d4930)!important}
+.arena.illustrated64 .arena-corner55{opacity:.65}
+.arena.battle-layout18.arena55.illustrated64 .stage-actor.ally{left:8%;width:38%;bottom:77px}
+.arena.battle-layout18.arena55.illustrated64 .stage-actor.enemy{right:8%;width:38%;bottom:77px}
+.arena.battle-layout18.arena55.illustrated64 .stage-actor .sprite{--s:4.2!important;filter:drop-shadow(0 9px 5px #18251c75);image-rendering:pixelated}
+.arena.battle-layout18.arena55.illustrated64 .stage-actor.enemy.arena-floater19{bottom:115px}
+.arena.battle-layout18.arena55.illustrated64 .stage-actor.enemy[data-enemy-types19*="V"]{bottom:132px}
+.arena.battle-layout18.arena55.illustrated64 .actor-shadow{background:#24332775;filter:blur(6px);height:25px}
+.illustrated64 .battle-hud{backdrop-filter:none}
+.journey-panel .journey42{
+ background:linear-gradient(90deg,#081e25f0 0%,#102d2aba 43%,#10272938 100%),var(--journey-art) center 36%/cover;
+}
+.journey42 .journey-panorama42{min-height:145px;background:linear-gradient(90deg,#071e27e8,#10292b76 52%,#10272a17),var(--journey-art) center 42%/cover}
+.team-hero47{background-image:linear-gradient(95deg,#102c2bf0,#133c34b5 50%,#132c2f32),url('assets/scenery/ecos64_bosque.webp')}
+.dex-hero50{background-image:linear-gradient(95deg,#102c2df0,#12382bb5 55%,#162c2f55),url('assets/scenery/ecos64_laboratorio.webp')}
+.dex-hero50.dex-hero-shiny50{background-image:linear-gradient(95deg,#20283de9,#34324eb0 55%,#172c3b40),url('assets/scenery/ecos64_laboratorio.webp')}
+.market57 .market-hero46{background:linear-gradient(95deg,#102c2bed,#123a3299 60%,#15312f33),url('assets/scenery/ecos64_laboratorio.webp') center/cover}
+.mission-hero58{background:linear-gradient(90deg,#102c2bee,#16352f9a 55%,#16302f44),url('assets/scenery/ecos64_lago.webp') center 44%/cover}
+.training61 .training-scene{background:linear-gradient(95deg,#0f322ce8,#19382f78 60%,#24463012),url('assets/scenery/ecos64_planicie.webp') center 65%/cover;image-rendering:auto}
+.nursery61 .nursery-banner{background:linear-gradient(0deg,#153c2a23,transparent 65%),url('assets/scenery/ecos64_lago.webp') center 65%/cover;image-rendering:auto}
+.settings-hero62{background:linear-gradient(95deg,#193b35f0,#214739b5 65%,#18393450),url('assets/scenery/ecos64_laboratorio.webp') center/cover}
+.studio-bg62.bg-forest{background-image:url('assets/scenery/ecos64_bosque.webp')}.studio-bg62.bg-lake{background-image:url('assets/scenery/ecos64_lago.webp')}.studio-bg62.bg-cave{background-image:url('assets/scenery/ecos64_cristais.webp')}
+.atlas60 .atlas-scene60{image-rendering:auto}
+@media(min-width:1400px){.arena.battle-layout18.arena55.illustrated64 .battle-hud{width:min(35%,390px)}}
+@media(max-width:1100px){.arena.battle-layout18.arena55.illustrated64,body.focus33 .arena.battle-layout18.arena55.illustrated64{aspect-ratio:1.8;min-height:415px;max-height:620px}.arena.battle-layout18.arena55.illustrated64 .stage-actor .sprite{--s:3!important}}
+@media(max-width:600px){
+ .arena.battle-layout18.arena55.illustrated64,body.focus33 .arena.battle-layout18.arena55.illustrated64{aspect-ratio:1.05;min-height:360px;max-height:440px;background-position:center 85%}
+ .arena.battle-layout18.arena55.illustrated64 .stage-actor.ally{left:2%;width:46%;bottom:63px}
+ .arena.battle-layout18.arena55.illustrated64 .stage-actor.enemy{right:2%;width:46%;bottom:63px}
+ .arena.battle-layout18.arena55.illustrated64 .stage-actor.enemy.arena-floater19{bottom:87px}
+ .arena.battle-layout18.arena55.illustrated64 .stage-actor.enemy[data-enemy-types19*="V"]{bottom:100px}
+ .arena.battle-layout18.arena55.illustrated64 .stage-actor .sprite{--s:2.15!important}
+ .arena.battle-layout18.arena55.illustrated64 .actor-shadow{height:17px;filter:blur(3px)}
+ .journey42 .journey-panorama42{min-height:115px}
+ .illustrated64 .battle-hud{backdrop-filter:none}
+}
+.game-header55 .brand-mark55 img{width:100%;height:100%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 4px #0008)}
+.game-header55 .brand-mark55{width:55px;height:55px}
+.trainer-portrait.bg-forest{background-image:linear-gradient(0deg,#0b232970,#102b2b22),url('assets/scenery/ecos64_bosque.webp')}
+.trainer-portrait.bg-lake{background-image:linear-gradient(0deg,#0b232970,#102b2b22),url('assets/scenery/ecos64_lago.webp')}
+.trainer-portrait.bg-cave{background-image:linear-gradient(0deg,#0b232970,#102b2b22),url('assets/scenery/ecos64_cristais.webp')}
+.activity-hero49{background:linear-gradient(90deg,#0c292de9 5%,#143c36ad 70%,#213e3250),url('assets/scenery/ecos64_planicie.webp') center/cover}
+.activity-hero49.daycare49{background:linear-gradient(90deg,#0d2b27eb 5%,#163e34b0 65%,#183b2740),url('assets/scenery/ecos64_bosque.webp') center/cover}
+@media(max-width:600px){.game-header55 .brand-mark55{width:38px;height:38px}}

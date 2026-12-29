@@ -1,0 +1,4 @@
+Testes realizados nesta atualização:
+- Node: regressão 0.24–0.42, 151 espécies, migração de save, captura, economia, treinamento, genética, ginásios, Liga, 1200 callbacks automáticos (41 vitórias, 5 derrotas, 0 insígnias; não constitui prova de balanceamento).
+- Chromium, página de teste com código incorporado: preservação da identidade DOM da arena e sprite após alteração de PV/turno; diário compacto; efeito local carregado e fallback com HTTP 404; paginação da Central e largura 372 px em viewport 390 px; sem erros JavaScript observados.
+- O teste de efeitos utilizou uma imagem local de teste, não os arquivos baixados no computador do usuário. Sem benchmark de FPS, teste prolongado em celular físico ou teste visual do acervo real. A melhoria de desempenho deve ser confirmada no ambiente final.
