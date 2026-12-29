@@ -3,8 +3,9 @@
 const TRAIN_KEYS81=Object.freeze(['hp','atk','def','spa','spd','spe']);
 const TRAIN_ICONS81={hp:'hp',atk:'attack',def:'defense',spa:'powerCharm',spd:'guardCharm',spe:'speed'};
 let selectedTraining81='',selectedStat81='atk';
-function ivPrice81(value){return 250+4*value*value;}
+function ivPrice81(value,tier=typeof projectLevel104==="function"?projectLevel104("lab"):0){const base=250+4*value*value;return typeof projectIVPrice104==="function"?projectIVPrice104(base,tier):base;}
 function ivMinutes81(value){return 2+Math.floor(value/3)+Math.floor(value*value/18);}
+function ivDuration81(value,tier=typeof projectLevel104==='function'?projectLevel104('lab'):0){const base=ivMinutes81(value)*60000;return typeof projectIVTime104==='function'?projectIVTime104(base,tier):base;}
 function ivSession81(t=state.training){return !!t&&Object.hasOwn(t,'iv81');}
 function safeTraining81(p,own=false){
  return !!state.team.length&&!!p&&!!DB[p.n]&&state.box.some(q=>q.uid===p.uid)&&!state.team.some(q=>q.uid===p.uid)&&
@@ -13,7 +14,9 @@ function safeTraining81(p,own=false){
 function ivPlan81(t){
  const x=t?.iv81;
  if(!x||!TRAIN_KEYS81.includes(x.stat)||!Number.isInteger(x.from)||x.from<0||x.from>=31)return null;
- if(!Number.isFinite(t.start37)||t.end!==t.start37+ivMinutes81(x.from)*60000||x.cost!==ivPrice81(x.from))return null;
+ const tier=x.projectTier104===undefined?0:x.projectTier104;
+ if(!Number.isInteger(tier)||tier<0||tier>3||tier>(typeof projectLevel104==='function'?projectLevel104('lab'):0))return null;
+ if(!Number.isFinite(t.start37)||t.end!==t.start37+ivDuration81(x.from,tier)||x.cost!==ivPrice81(x.from,tier))return null;
  return x;
 }
 function remainingTraining81(t=state.training){return t?Math.max(0,Math.ceil((t.end-Date.now())/1000)):0;}
@@ -44,7 +47,7 @@ function trainingPage81(){
  if(!p)return '<div class="training-page81">'+hero+'<section class="card training-card81"><h2>Nenhum companheiro disponível</h2><p>Deixe pelo menos um Pokémon livre no PC, sem estar na creche ou separado para troca.</p><button data-tab="team">Abrir Equipe / PC</button></section></div>';
  const ivs=ivsFor73(p);if(ivs[selectedStat81]===31)selectedStat81=TRAIN_KEYS81.find(k=>ivs[k]<31)||'atk';const v=ivs[selectedStat81],full=v===31;
  const options=eligible.map(q=>'<option value="'+esc(q.uid)+'" '+(q.uid===p.uid?'selected':'')+'>'+trainLabel81(q)+' · IV '+ivPercent13(q)+'%</option>').join('');
- return '<div class="training-page81">'+hero+'<div class="training-layout81"><section class="card training-card81 training-mon81"><div class="training-panel-eyebrow81">01 / ESCOLHA O COMPANHEIRO</div><label for="trainMon37">Pokémon livre do PC</label><select id="trainMon37">'+options+'</select><div class="training-mon-art81">'+spr(p,2.8)+'</div><h2>'+trainLabel81(p)+'</h2><div class="training-iv-overview81"><strong>'+ivPercent13(p)+'%</strong><span>Potencial total (IV)</span></div><small>Selecione o atributo que deseja desenvolver.</small></section><section class="card training-card81"><div class="training-panel-eyebrow81">02 / APERFEIÇOAMENTO INDIVIDUAL</div><h2>Treino de IV</h2><p>Um único IV por sessão, em até 31 pontos. O custo e o tempo crescem conforme o potencial.</p><div class="training-stats81">'+TRAIN_KEYS81.map(k=>trainingStatCard81(p,k)).join('')+'</div><div class="training-quote81"><div><small>RESULTADO DA SESSÃO</small><b>'+(full?'Potencial máximo':STAT_LABELS73[selectedStat81]+' · '+v+' → '+(v+1))+'</b></div><div><small>TEMPO</small><b>'+(full?'—':durationTraining81(ivMinutes81(v)*60))+'</b></div><div><small>CUSTO</small><b>'+(full?'—':'₽ '+fmt(ivPrice81(v)))+'</b></div></div><button class="primary training-start81" data-act="startIV81" data-uid="'+esc(p.uid)+'" data-id="'+selectedStat81+'" '+(full||state.money<ivPrice81(v)?'disabled':'')+'>'+(full?'Todos os IVs no máximo':state.money<ivPrice81(v)?'Saldo insuficiente':'Iniciar aperfeiçoamento · +1 IV')+'</button></section></div><section class="card training-card81"><div class="training-panel-eyebrow81">MODALIDADES TRADICIONAIS</div><h2>Experiência e amizade</h2><p>As sessões anteriores continuam disponíveis, sem mudar os IVs.</p><div class="training-old81">'+Object.entries(TRAIN37).map(([k,m])=>'<article>'+icon65(k==='bond'?'favorite':'xp',42)+'<div><b>'+m.name+'</b><small>'+m.minutes+' min · '+m.xp+' EXP · +'+m.bond+' amizade</small></div><button data-act="train37" data-id="'+k+'" '+(state.money<m.cost?'disabled':'')+'>'+(m.cost?'₽ '+m.cost:'Gratuito')+'</button></article>').join('')+'</div></section><p class="training-foot81">Uma sessão por vez. O cronômetro continua com o jogo fechado. Recolha a recompensa quando terminar; não há progresso de batalha offline.</p></div>';
+ return '<div class="training-page81">'+hero+'<div class="training-layout81"><section class="card training-card81 training-mon81"><div class="training-panel-eyebrow81">01 / ESCOLHA O COMPANHEIRO</div><label for="trainMon37">Pokémon livre do PC</label><select id="trainMon37">'+options+'</select><div class="training-mon-art81">'+spr(p,2.8)+'</div><h2>'+trainLabel81(p)+'</h2><div class="training-iv-overview81"><strong>'+ivPercent13(p)+'%</strong><span>Potencial total (IV)</span></div><small>Selecione o atributo que deseja desenvolver.</small></section><section class="card training-card81"><div class="training-panel-eyebrow81">02 / APERFEIÇOAMENTO INDIVIDUAL</div><h2>Treino de IV</h2><p>Um único IV por sessão, em até 31 pontos. O custo e o tempo crescem conforme o potencial.</p><div class="training-stats81">'+TRAIN_KEYS81.map(k=>trainingStatCard81(p,k)).join('')+'</div><div class="training-quote81"><div><small>RESULTADO DA SESSÃO</small><b>'+(full?'Potencial máximo':STAT_LABELS73[selectedStat81]+' · '+v+' → '+(v+1))+'</b></div><div><small>TEMPO</small><b>'+(full?'—':durationTraining81(ivDuration81(v)/1000))+'</b></div><div><small>CUSTO</small><b>'+(full?'—':'₽ '+fmt(ivPrice81(v)))+'</b></div></div><button class="primary training-start81" data-act="startIV81" data-uid="'+esc(p.uid)+'" data-id="'+selectedStat81+'" '+(full||state.money<ivPrice81(v)?'disabled':'')+'>'+(full?'Todos os IVs no máximo':state.money<ivPrice81(v)?'Saldo insuficiente':'Iniciar aperfeiçoamento · +1 IV')+'</button></section></div><section class="card training-card81"><div class="training-panel-eyebrow81">MODALIDADES TRADICIONAIS</div><h2>Experiência e amizade</h2><p>As sessões anteriores continuam disponíveis, sem mudar os IVs.</p><div class="training-old81">'+Object.entries(TRAIN37).map(([k,m])=>'<article>'+icon65(k==='bond'?'favorite':'xp',42)+'<div><b>'+m.name+'</b><small>'+m.minutes+' min · '+m.xp+' EXP · +'+m.bond+' amizade</small></div><button data-act="train37" data-id="'+k+'" '+(state.money<m.cost?'disabled':'')+'>'+(m.cost?'₽ '+m.cost:'Gratuito')+'</button></article>').join('')+'</div></section><p class="training-foot81">Uma sessão por vez. O cronômetro continua com o jogo fechado. Recolha a recompensa quando terminar; não há progresso de batalha offline.</p></div>';
 }
 function fallbackTraining81(error){
  const t=state.training,p=t&&state.box.find(q=>q.uid===t.uid),plan=ivPlan81(t),invalid=t&&(!safeTraining81(p,true)||ivSession81(t)&&(!plan||ivsFor73(p)[plan.stat]!==plan.from)),remaining=remainingTraining81(t);
@@ -57,8 +60,8 @@ function startIVTraining81(uid,k){
  const p=state.box.find(q=>q.uid===uid);
  if(!TRAIN_KEYS81.includes(k)||!safeTraining81(p)){notify('Escolha um Pokémon livre do PC.');return false;}
  ensureStats73(p);const from=p.ivs[k];if(from>=31){notify('Este IV já chegou a 31.');return false;}
- const cost=ivPrice81(from),minutes=ivMinutes81(from);if(state.money<cost){notify('Saldo insuficiente.');return false;}
- state.money-=cost;const now=Date.now();state.training={uid,start37:now,end:now+minutes*60000,mode37:'basic',iv81:{stat:k,from,cost}};
+ const tier=typeof projectLevel104==="function"?projectLevel104("lab"):0,cost=ivPrice81(from,tier),duration=ivDuration81(from,tier);if(state.money<cost){notify('Saldo insuficiente.');return false;}
+ state.money-=cost;const now=Date.now();state.training={uid,start37:now,end:now+duration,mode37:'basic',iv81:{stat:k,from,cost,...(tier?{projectTier104:tier}:{})}};
  notify('Aperfeiçoamento iniciado. A jornada continua.');commitTraining81();return true;
 }
 function claimIVTraining81(){

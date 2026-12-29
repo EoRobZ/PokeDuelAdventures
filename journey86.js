@@ -20,7 +20,8 @@ const ROCKET86=[['Recruta Rocket','rocketgrunt-m'],['Recruta Rocket','rocketgrun
 const LEGENDSAFE86=new Set([144,145,146,150,151]);
 function trainerLevel86(r,d,node,i,size){
  const progress=(node.index||0)/Math.max(1,state.journey.total-1);
- const lower=r.level[0],upper=Math.min(r.level[1]+(d.type==='gym'?0:1),levelCap());
+ const range=journeyRange105(r,d),relief=retryOffset105();
+ const lower=Math.max(1,range[0]-relief),upper=Math.max(lower,Math.min(range[1]+(d.type==='gym'?0:1)-relief,levelCap()));
  return Math.max(1,Math.min(upper,Math.round(lower+(upper-lower)*(progress*.65+(i+1)/size*.28)+rand(-1,1))));
 }
 function naturalStage86(n,lv){
@@ -39,8 +40,11 @@ function routeTrainerMeta86(node,r,d){
  const rank=d.type==='gym'?d.index:d.type==='league'?8+d.index:13;
  const rocket=rank>=2&&rank<=7&&Math.random()<.23;
  const [name,art]=choice(rocket?ROCKET86:TRAINERS86[r.id]||TRAINERS86.forest);
- const min=rank===0?1:rank<=2?2:rank<=5?2:rank<=7?3:4;
- const max=rank===0?2:rank<=2?3:rank<=5?4:rank<=7?5:6;
+ let min=rank===0?1:rank<=2?2:rank<=5?2:rank<=7?3:4;
+ let max=rank===0?2:rank<=2?3:rank<=5?4:rank<=7?5:6;
+ // League corridor is preparation, not a repeated team of six every few steps.
+ if(d.type==='league'){min=node.index/state.journey.total>=.75?4:3;max=node.index/state.journey.total>=.75?5:4;}
+ if(retryDepth105()>=2){min=Math.max(1,min-1);max=Math.max(min,max-1);}
  const size=rand(min,max),pool=(rocket?[19,23,41,52,88,109,96,92]:[...new Set([...r.day,...r.night,...r.rain])]).filter(n=>DB[n]&&!LEGENDSAFE86.has(n));
  const team=[],used=new Set();for(let i=0;i<size;i++){const lv=trainerLevel86(r,d,node,i,size),remaining=pool.filter(n=>!used.has(n)),base=choice(remaining.length?remaining:pool.length?pool:[16,19]);used.add(base);team.push([evolveTrainer86(base,lv,rank),lv]);}
  return {name,art,rocket,team,rank};

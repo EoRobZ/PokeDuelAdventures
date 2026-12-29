@@ -8,7 +8,7 @@ const EVENT68=Object.freeze({
  legend:{label:'Encontro lendário',short:'Lendário',icon:'legend',kind:'rare'},
  coins:{label:'Recompensa em moedas',short:'Moedas',icon:'coins',kind:'gift'},
  supply:{label:'Suprimentos',short:'Suprimentos',icon:'supply',kind:'gift'},
- rest:{label:'Ponto de descanso',short:'Descanso',icon:'rest',kind:'rest'},
+ rest:{label:'Posto de apoio',short:'Apoio',icon:'rest',kind:'rest'},
  cache:{label:'Baú de viagem',short:'Baú',icon:'treasure',kind:'gift'},
  mystery:{label:'Evento surpresa',short:'Surpresa',icon:'mystery',kind:'mystery'},
  treasure:{label:'Tesouro',short:'Tesouro',icon:'treasure',kind:'gift'},

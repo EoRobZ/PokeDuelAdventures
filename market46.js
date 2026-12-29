@@ -1,7 +1,7 @@
 'use strict';
 // 0.46: visual market and safe collection navigation. No new save schema.
 const ITEM_ART46={ball:'poke-ball',great:'great-ball',ultra:'ultra-ball',master:'master-ball',potion:'potion',fireStone:'fire-stone',waterStone:'water-stone',thunderStone:'thunder-stone',leafStone:'leaf-stone',moonStone:'moon-stone',antidote:'antidote',burnHeal:'burn-heal',paralyzeHeal:'paralyze-heal',awakening:'awakening',iceHeal:'ice-heal',fullHeal:'full-heal'};
-const ITEM_GROUPS46=[['Captura','capture',['ball','great','ultra','master']],['Recuperação','heal',['potion','antidote','burnHeal','paralyzeHeal','awakening','iceHeal','fullHeal']],['Evolução','evolution',['fireStone','waterStone','thunderStone','leafStone','moonStone','linkCable']],['Equipamentos','gear',['powerCharm','guardCharm','speedCharm']]];
+const ITEM_GROUPS46=[['Captura','capture',['ball','great','ultra','master']],['Recuperação','heal',['potion','superPotion','hyperPotion','antidote','burnHeal','paralyzeHeal','awakening','iceHeal','fullHeal']],['Evolução','evolution',['fireStone','waterStone','thunderStone','leafStone','moonStone','linkCable']],['Equipamentos','gear',['powerCharm','guardCharm','speedCharm']]];
 let marketFilter46='all',teamReturn46=false,teamReturnTimer46=null;
 function icon46(k){const name=ITEM_ART46[k],fallback=`assets/ui/market46/${name?'generic':k}.svg`;return `<div class="item-art46"><img alt="" width="56" height="56" src="${name?'assets/asset-library/items/'+name+'.png':fallback}" data-item-art46="${fallback}" decoding="async"></div>`;}
 // Fallback for absent optional artwork: no broken image or repeated requests.

@@ -61,6 +61,57 @@ function allocate13(total,weights){
   for(let i=0;i<remain;i++)out[order[i%order.length].i]++;
   return out;
 }
+// Alpha 1.0.5 — progress is durable: ordinary defeat repeats only the current step.
+function journeySupport105(j,s){
+  if(!j||!Array.isArray(j.nodes)||j.balance105===1)return j;
+  const start=Math.min(j.total,Math.max(0,j.progress+(s?.battle?.journeyNode?1:0)));
+  // A planned support point about every six nodes. Keep battle counts, all completed
+  // nodes and an encounter already in progress untouched when migrating old saves.
+  const used=new Set(),spacing=j.stageType==='league'?5:6;
+  for(let target=spacing-1;target<j.total;target+=spacing){
+    if(target<start)continue;
+    const options=j.nodes.filter(n=>n.index>=start&&n.type==='event'&&!used.has(n.index)&&Math.abs(n.index-target)<=2)
+      .sort((a,b)=>(a.event==='rest'?0:1)-(b.event==='rest'?0:1)||Math.abs(a.index-target)-Math.abs(b.index-target));
+    if(options.length){options[0].event='rest';used.add(options[0].index);}
+  }
+  j.balance105=1;return j;
+}
+function retryDepth105(j=state.journey){const r=j?.retry105;return r&&r.index===j.progress&&Number.isInteger(r.count)?Math.min(100,Math.max(0,r.count)):0;}
+function retryOffset105(j=state.journey){return Math.min(4,2*Math.floor(retryDepth105(j)/2));}
+function journeyRange105(r,d){
+  if(d?.type==='league'&&r.id==='victory'){const i=Math.max(0,Math.min(4,d.index));return [79+3*i,84+3*i];}
+  return r.level;
+}
+function fieldRest105(fraction=.42,revive=.25,full=false){
+  let pv=0,revived=0,cured=0;
+  for(const p of state.team){
+    const max=maxhp(p),before=p.hp;
+    if(before<=0){p.hp=full?max:Math.max(1,Math.ceil(max*revive));revived++;}
+    else p.hp=full?max:Math.min(max,before+Math.ceil(max*fraction));
+    pv+=p.hp-before;
+    if(p.status){p.status=null;cured++;}
+  }
+  return {pv,revived,cured};
+}
+function fieldRestText105(r){return r.pv+' PV recuperados'+(r.revived?' · '+r.revived+' reanimados':'')+(r.cured?' · '+r.cured+' condições curadas':'')+'.';}
+function retryJourney105(){
+  const j=ensureJourney14(),count=retryDepth105(j)+1;
+  j.retry105={index:j.progress,count:Math.min(100,count)};j.attempts=(j.attempts||0)+1;
+  j.lastEvent='Derrota na etapa '+(j.progress+1)+'. A enfermeira recuperará a equipe; etapas anteriores preservadas.'+(count>=2?' A próxima patrulha ajustará sua dificuldade.':'');
+  j.paused=false;state.settings.chain=true;return j;
+}
+function leaderRetry105(){
+  const j=ensureJourney14(),d=stageDescriptor13();
+  if(d.type!=='league')return resetJourney13('O líder venceu. O percurso do ginásio recomeça do início após a recuperação.');
+  const checkpoint=Math.min(j.progress,Math.floor(j.total*.75));
+  j.progress=checkpoint;j.nodes.forEach((n,i)=>n.done=i<checkpoint);
+  j.attempts=(j.attempts||0)+1;j.streak=0;delete j.retry105;j.paused=false;state.settings.chain=true;
+  // Preserve earned badge/Liga markers and route wins only for completed steps.
+  for(const id of d.routes)state.routeWins[id]=Math.min(state.routeWins[id]||0,j.nodes.slice(0,checkpoint).filter(n=>n.routeId===id&&n.type==='battle').length);
+  state.route=d.routes[0]||'victory';
+  j.lastEvent='O líder venceu. A Liga retoma do posto de apoio da etapa '+(checkpoint+1)+' após a recuperação.';
+  return j;
+}
 function buildJourneyNodes13(desc){
   const routeCount=desc.routes.length,total=journeyLength86(desc);
   const segmentSizes=allocate13(total,desc.goals);
@@ -91,14 +142,15 @@ function buildJourneyNodes13(desc){
 }
 function freshJourney13(s=state){
   const d=stageDescriptor13(s);
-  return {version:1,stageKey:d.key,stageType:d.type,stageIndex:d.index,label:d.label,progress:0,total:journeyLength86(d),nodes:buildJourneyNodes13(d),attempts:0,paused:false,lastEvent:'O percurso está pronto. A próxima etapa será iniciada automaticamente.',startedAt:Date.now()};
+  return journeySupport105({version:1,stageKey:d.key,stageType:d.type,stageIndex:d.index,label:d.label,progress:0,total:journeyLength86(d),nodes:buildJourneyNodes13(d),attempts:0,paused:false,lastEvent:'O percurso está pronto. A próxima etapa será iniciada automaticamente.',startedAt:Date.now()},s);
 }
 function ensureJourney13(s=state){
   const d=stageDescriptor13(s),j=s.journey;
   if(!j||j.version!==1||j.stageKey!==d.key||!Array.isArray(j.nodes)||j.nodes.length<1||j.nodes.length>100){s.journey=freshJourney13(s);return s.journey}
   j.total=j.nodes.length;j.progress=Math.max(0,Math.min(j.total,Math.floor(Number(j.progress)||0)));j.attempts=Math.max(0,Math.floor(Number(j.attempts)||0));j.paused=!!j.paused;j.label=d.label;
   j.nodes=j.nodes.map((n,i)=>({index:i,type:n?.type==='battle'?'battle':'event',event:typeof n?.event==='string'?n.event:'mystery',routeId:descRoute13(n?.routeId,d.routes),done:i<j.progress}));
-  return j;
+  if(j.retry105?.index!==j.progress||!Number.isInteger(j.retry105?.count)||j.retry105.count<1)delete j.retry105;
+  return journeySupport105(j,s);
 }
 function descRoute13(id,routes){return routes.includes(id)?id:routes[0]}
 function currentNode13(){const j=ensureJourney13();return j.nodes[j.progress]||null}
@@ -119,7 +171,8 @@ function routeForNode13(node){const r=ROUTES.find(x=>x.id===node?.routeId);retur
 function randomPool13(r){const pool=weather()==='Chuva'?r.rain:isNight()?r.night:r.day;return pool?.length?pool:[...r.day,...r.night,...r.rain]}
 function addBattleNode13(node){
   const r=routeForNode13(node),pool=randomPool13(r),isWild=node.event==='wild';
-  const speciesId=choice(pool),level=rand(r.level[0],r.level[1]),shiny=isWild&&Math.random()<1/128;
+  const levels=journeyRange105(r,stageDescriptor13()),relief=retryOffset105();
+  const speciesId=choice(pool),level=rand(Math.max(1,levels[0]-relief),Math.max(1,levels[1]-relief)),shiny=isWild&&Math.random()<1/128;
   const enemy=make(speciesId,level,shiny);
   state.route=r.id;
   state.battle={enemy,kind:'wild',turn:0,lastAllyMove:null,lastEnemyMove:null,paused:!!shiny,weather:weather(),stages:freshBattleStages12(),journeyNode:true,journeyIndex:state.journey.progress,journeyEvent:node.event,journeyTrainer:!isWild,autoSwitchCount:0};
@@ -137,8 +190,8 @@ function eventNode13(node){
     if(Math.random()<.24){state.items.great+=1;message='Um viajante deixou 1 Great Ball para sua equipe.'}
     else{const n=rand(1,2);state.items.ball+=n;message=`Suprimentos encontrados: +${n} Poké Bola(s).`}
   }else if(node.event==='rest'){
-    let healed=0;team.forEach(p=>{const before=p.hp;p.hp=Math.min(maxhp(p),p.hp+Math.max(4,Math.round(maxhp(p)*(.14+Math.random()*.16))));healed+=p.hp-before});
-    message=team.length?`Ponto de descanso: a equipe recuperou ${healed} PV.`:'Ponto de descanso encontrado.';
+    const support=fieldRest105(.45,.30);
+    message='Posto de apoio: '+fieldRestText105(support);
   }else if(node.event==='cache'){
     const item=choice(['ball','ball','great','potion']);state.items[item]++;message=`Baú de suprimentos: ${ITEMS[item].name} +1.`;
   }else{
@@ -156,6 +209,11 @@ function eventNode13(node){
 }
 function startCampaignChallenge13(){
   const d=stageDescriptor13();
+  const ready=d.type==='gym'?GYMS[d.index]&&gymReadyBase13(GYMS[d.index]):d.type==='league'&&leagueReadyBase13();
+  if(ready&&state.tactics39?.prep!==false&&state.team.some(p=>p.hp<maxhp(p)||p.status)){
+    state.journey.lastEvent='Último posto de apoio: recuperação completa antes do líder.';
+    visitCenter(true);return true;
+  }
   if(d.type==='gym'){
     const g=GYMS[d.index];
     if(g&&gymReadyBase13(g)){
@@ -222,7 +280,7 @@ adventure=function(){
   const battleStatus=b?(b.paused?(b.enemy.shiny?'Shiny encontrado · aguardando sua decisão':'Combate pausado'):'Combate automático em andamento'):(j.paused?'Percurso pausado':`Próximo evento em instantes · ${j.progress}/${j.total}`);
   const captureControls=b&&b.kind==='wild'&&!b.journeyTrainer?`<button data-act="capture" data-item="ball" ${busy||!state.items.ball?'disabled':''}>Poké Bola · ${state.items.ball}</button><button data-act="capture" data-item="great" ${busy||!state.items.great?'disabled':''}>Great Ball · ${state.items.great}</button>`:'';
   const pauseLabel=j.paused?'▶ Retomar percurso':'Ⅱ Pausar percurso';
-  const battleCopy=b?(b.enemy.shiny?'Um Pokémon shiny apareceu. Você pode tentar capturá-lo ou retomar o combate automático.':b.journeyTrainer?'O adversário é um treinador: captura indisponível. A equipe escolhe golpes e substituições automaticamente.':'Encontro selvagem: combate automático. A captura é opcional e permanece sob seu controle.'):'O percurso avança sozinho por etapas adaptadas ao desafio. Batalhas, capturas e eventos acontecem automaticamente; se toda a equipe desmaiar, a enfermeira recupera o time e o percurso recomeça.';
+  const battleCopy=b?(b.enemy.shiny?'Um Pokémon shiny apareceu. Você pode tentar capturá-lo ou retomar o combate automático.':b.journeyTrainer?'O adversário é um treinador: captura indisponível. A equipe escolhe golpes e substituições automaticamente.':'Encontro selvagem: combate automático. A captura é opcional e permanece sob seu controle.'):'O percurso avança sozinho por etapas adaptadas ao desafio. Batalhas, capturas e eventos acontecem automaticamente; se toda a equipe desmaiar, a enfermeira recupera o time e a etapa atual será repetida.';
   return title('Jornada automática','Prepare a equipe e acompanhe o percurso. Não é necessário iniciar batalhas manualmente.','PERCURSO')+
     `<div class="journey-panel card">${journeyTrack13()}<div class="journey-summary-row"><div><small>DESAFIO FINAL</small><b>${esc(d.label)}</b></div><div><small>ETAPA ATUAL</small><b>${Math.min(j.progress+1,j.total)} / ${j.total}</b></div><div><small>MOEDAS</small><b>₽ ${fmt(state.money)}</b></div></div></div>`+
     `<div class="card stage-card">${arena()}<div class="battle-toolbar"><div class="switches"><span class="auto-indicator"><i>●</i> 100% AUTOMÁTICO · SEM PP</span>${b&&b.kind==='wild'&&!b.journeyTrainer?`<label class="assist-toggle"><input type="checkbox" data-setting="autoCapture" ${state.settings.autoCapture?'checked':''}> Captura assistida</label>`:''}<button class="mini" data-act="${j.paused?'startExpedition':'pauseExpedition'}">${pauseLabel}</button></div><div class="speed"><small>Velocidade</small>${[1,2,3].map(n=>`<button class="mini ${state.speed===n?'selected':''}" data-act="speed" data-n="${n}">${n}×</button>`).join('')}</div></div><div class="auto-status"><div class="auto-status-copy"><b>${battleStatus}</b><small>${esc(battleCopy)}</small></div><div class="battle-actions">${captureControls}${b?`<button class="mini" data-act="toggleBattlePause">${b.paused?'▶ Retomar combate':'Ⅱ Pausar combate'}</button>`:''}<button class="mini" data-tab="bag">Mercado</button></div></div></div>`+
@@ -291,16 +349,22 @@ endBattle=function(win){
       state.journey.progress=Math.min(state.journey.total,state.journey.progress+1);
       state.journey.nodes[state.journey.progress-1].done=true;
       state.journey.lastEvent=b.journeyTrainer?'Treinador derrotado. A equipe avançou para a próxima etapa.':'Batalha vencida. A equipe avançou para a próxima etapa.';
-      if(b.journeyTrainer){endBattleBase13(true);state.money+=120;addLog('Recompensa de treinador: +₽ 120.');save();render();schedule();return;}
+      if(b.journeyTrainer){
+        endBattleBase13(true);state.money+=120;addLog('Recompensa de treinador: +₽ 120.');
+        const full=(b.routeTrainer86?.team?.length||0)>=5;
+        const recovered=fieldRest105(.40,.25,full);
+        state.journey.lastEvent='Treinador derrotado · cuidado da equipe: '+fieldRestText105(recovered);
+        addLog(state.journey.lastEvent);save();render();schedule();return;
+      }
       endBattleBase13(true);return;
     }
-    resetJourney13('Derrota! A enfermeira vai recuperar a equipe e o percurso recomeçará na etapa 1.');
+    retryJourney105();
     endBattleBase13(false);
     return;
   }
   if(campaignBattle(b)){
     const oldBadges=state.campaign.badges,oldLeague=state.campaign.league;
-    if(!win)resetJourney13('O líder venceu. A equipe será recuperada e o percurso recomeçará do início.');
+    if(!win)leaderRetry105();
     endBattleBase13(win);
     if(win&&(state.campaign.badges!==oldBadges||state.campaign.league!==oldLeague)){
       state.journey=freshJourney13(state);state.journey.paused=(state.campaign.badges===8&&state.campaign.league>=5)||tab==='team';state.settings.chain=!state.journey.paused;if(tab==='center')tab='adventure';state.route=stageDescriptor13().routes[0]||'victory';addLog(state.journey.paused?'Campeão concluído! A campanha principal foi finalizada.':'Novo desafio liberado. Um novo percurso automático foi preparado.');save();render();schedule();
@@ -349,7 +413,7 @@ progression=function(){
 settings=function(){return settingsBase13().replace('Gameplay Híbrido 0.12.0 · combate 100% automático, iniciativa por prioridade e Velocidade, clima fixo por batalha, golpes táticos, críticos e trocas automáticas.','Gameplay Híbrido 0.13.0 · percurso automático com duração adaptada, eventos aleatórios, combate 100% automático, IV individual, CP e coleção filtrável.');};
 
 centerPage=function(){
-  return centerPageBase13().replace('A equipe recuperada!','Equipe recuperada!').replace('Voltar às etapas','Retornar ao percurso').replace('Você escolhe quando iniciar a próxima batalha.','O percurso será retomado automaticamente desde a primeira etapa.');
+  return centerPageBase13().replace('A equipe recuperada!','Equipe recuperada!').replace('Voltar às etapas','Retornar ao percurso').replace('Você escolhe quando iniciar a próxima batalha.','O percurso será retomado automaticamente na etapa guardada.');
 };
 rightPanel=function(){return rightPanelBase13().replace('Selecione o Pokémon líder antes da próxima batalha.','O percurso e as batalhas avançam automaticamente. Você pode pausar para organizar a coleção ou comprar suprimentos.');};
 

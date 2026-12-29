@@ -1,17 +1,67 @@
-POKÉMON LAÇOS — GAMEPLAY HÍBRIDO 0.11.0
+POKÉMON LAÇOS — ALPHA 1.0.5: TRAVESSIA DA LIGA
+Atualização cumulativa: contém todo o código das versões anteriores e as artes
+alteradas. Não é necessário instalar os patches anteriores individualmente.
 
-PATCH CUMULATIVO SOBRE A VERSÃO 0.10.0
+INSTALAR
+Feche o jogo, exporte o JSON de progresso e faça uma cópia da pasta atual.
+Extraia o ZIP por cima da instalação, substitua os arquivos e abra index.html na
+mesma pasta/origem. Ctrl+F5. Preserve seus sprites animados e arquivos locais.
+O ZIP completo é alternativa; não é necessário instalar os dois.
+O save privado utilizado nos testes não está incluído.
 
-Instalação:
-1. Faça backup do save pelo menu Configurações > Exportar save.
-2. Feche o jogo.
-3. Extraia este patch diretamente por cima da pasta da versão 0.10.0, preservando a estrutura.
-4. Não exclua nem substitua a pasta assets.
-5. Abra novamente o index.html.
+RECUPERAÇÃO E CAMINHO DA LIGA
+- Derrota comum: mantém exatamente as etapas concluídas e tenta novamente a etapa
+  atual depois da cura. Após duas derrotas na mesma etapa, a patrulha ajusta
+  discretamente nível (até 4 níveis abaixo) e tamanho do time. Não afeta líderes.
+- Postos de apoio planejados aproximadamente a cada 5 etapas da Liga e 6 das demais
+  rotas. Os postos recuperam 45% dos PV máximos dos vivos, reanimam desmaiados com
+  30% e removem condições. Os nós concluídos e o combate atual do save não mudam.
+- Após vencer um treinador: recuperação de 40% dos PV máximos dos vivos e
+  reanimação a 25%, com remoção de status. Após derrotar time de cinco ou mais,
+  recuperação completa. Não há cura gratuita entre adversários do mesmo duelo.
+- A preparação automática antes do líder (ligada por padrão, pode ser desativada
+  no planejamento da equipe) usa Centro Pokémon para equipe ferida.
+- Derrota ao líder do ginásio reinicia o percurso desse ginásio; derrota ao líder
+  da Liga retorna ao trecho final (75% da rota). Insígnias e membros anteriores
+  da Liga conquistados não são apagados.
+- Treinadores comuns da Liga usam times de 3–4, ou 4–5 no trecho final. Os líderes
+  mantêm suas equipes. Preparação de Lorelei começa em Nv.79–84; Bruno Nv.82–87,
+  crescendo até Nv.91–96 para o Rival. Chefes intermediários são mais fortes.
+- Painel de apoio indica próxima recuperação, etapas preservadas e reintentos.
 
-Este pacote contém somente arquivos novos ou alterados. Não é o jogo completo e não duplica assets.
+CURA PROPORCIONAL E INTELIGENTE
+- Poção: 25 PV ou 10% dos PV máximos (o maior); Super: 60 PV ou 30%;
+  Hiper: 120 PV ou 45%. Não excedem o PV máximo.
+- Cura Total é tratamento de condições de status, NÃO recupera PV.
+- IA considera risco, dano previsto, eficiência e estoque; usar item consome ação.
+  Não usa item quando o ataque garante um resultado melhor. NPC tem estoque
+  finito, sem reabastecimento quando troca Pokémon dentro da batalha.
+- Configurações > Suprimentos automáticos: reposição configurável, ativada por
+  padrão, somente entre lutas; prioriza captura, respeita reservas da creche e
+  reposição, registra o débito no extrato e aplica desconto da Oficina.
+- Produtos disponíveis no Mercado, com novos ícones e preços explicados.
 
-A batalha permanece 100% automática, sem PP e sem seleção manual de golpes.
-O save schema v1 e a chave de armazenamento são preservados.
+PROGRESSÃO E EXP
+- Necessidade deixa de ser linear: cresce com nível e acelera em níveis altos.
+  Oponentes muito abaixo do seu nível fornecem menos XP e a reserva atrasada
+  recebe apoio moderado. O limite da Liga é 95 a 99; 100 após o Campeão.
+- Níveis, IVs, EVs, espécie, itens, amizade e progresso dos saves antigos são
+  mantidos. Barra parcial de EXP migra proporcionalmente uma única vez.
+- Esta é a primeira recalibração da velocidade de crescimento; a duração
+  desejada da temporada será refinada em nova rodada com capítulos próprios e
+  objetivos alternativos, não apenas mais derrotas ou esperas.
 
-Base: 0.10.0 | Destino: 0.11.0
+GUIAS E LABORATÓRIO
+- Nova aba Guias: 14 temas com busca e links reais para as atividades. Jornada,
+  XP, tipos, golpes, genética, captura, cura, creche, treino, missões, raridades,
+  economia, endgame e backup.
+- Nova aba Laboratório: escolha qualquer Pokémon da equipe/PC, simule nível e
+  um IV, compare os seis atributos e CP, sem alterar estado algum. Não prevê
+  evolução de espécie, clima ou status. Centraliza Pesquisa de Campo, Atlas,
+  Sinergia, Treinamento, Creche e Projetos.
+
+VALIDAÇÃO
+Ver VALIDACAO_1.0.5.txt e BALANCEAMENTO_1.0.5.md para metodologia e resultados
+de simulações com motor real, RNG controlado e DOM/cronômetros simulados.
+Não houve teste visual em navegador real neste ambiente; recomendamos conferir
+as novas telas e a experiência com sua instalação.

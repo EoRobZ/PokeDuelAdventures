@@ -31,7 +31,7 @@ geneticEgg27=function(a,b,n,now){
  // Keep rare shiny premium when possible, but never discard actual inherited loci.
  if(shiny)for(let i=0;i<255&&best.total<140;i++){const candidate=rollEggIV93(a,b);if(candidate.total>best.total)best=candidate;}
  const parents=[a,b].map(p=>({uid:p.uid,n:p.n,shiny:!!p.shiny,ivs:{...p.ivs}}));
- return {n,shiny,bond:Math.min(25,Math.floor((a.bond+b.bond)/20)),start:now,end:now+NURSERY_BREED_MS,ivs:best.ivs,evs:evsFor73({}),genetic27:true,nature27:Math.random()<.5?choice([a,b]).nature27:choice(Object.keys(NATURES27)),lineage93:{parents,inherited:best.inherited,birthIVs:{...best.ivs}}};
+ return {n,shiny,bond:Math.min(25,Math.floor((a.bond+b.bond)/20)),start:now,end:now+(typeof projectNurseryTime104==='function'?projectNurseryTime104(NURSERY_BREED_MS):NURSERY_BREED_MS),ivs:best.ivs,evs:evsFor73({}),genetic27:true,nature27:Math.random()<.5?choice([a,b]).nature27:choice(Object.keys(NATURES27)),lineage93:{parents,inherited:best.inherited,birthIVs:{...best.ivs}}};
 };
 function isReservedAuto93(p){
  return !p||state.team.some(q=>q.uid===p.uid)||nurseryHas(p.uid)||state.training?.uid===p.uid||state.progress37?.trade?.includes(p.uid)||state.locked24?.includes(p.uid)||state.favorites?.includes(p.uid)||!!p.held27||!!p.shiny||NURSERY_BANNED.has(p.n)||state.tactics39?.presets?.some(group=>group.includes(p.uid));
@@ -138,4 +138,4 @@ document.addEventListener('change',e=>{
  }
 });
 ensureDaycare93(state);
-setInterval(autoCare93,15000);
+setInterval(()=>autoCare93(),15000);

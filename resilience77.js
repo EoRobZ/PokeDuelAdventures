@@ -20,6 +20,9 @@ function fallbackPage77(page){
 function renderPage77(page){
  const pages={adventure,progression,team,dex,bag,training,quests,settings,center:centerPage,profile:profilePage,daycare:daycarePage};
  if(typeof stylePage96==='function')pages.style=stylePage96;
+ if(typeof projectsPage104==='function')pages.projects=projectsPage104;
+ if(typeof guidesPage105==='function')pages.guides=guidesPage105;
+ if(typeof labPage105==='function')pages.lab=labPage105;
  if(typeof powers79==='function')pages.powers=powers79;
  if(['training','quests'].includes(page)&&!missingActivity101()&&!state.progress37)ensure37(state);
  return renderSection77('tela '+page,pages[page]||adventure,()=>fallbackPage77(page));
@@ -31,7 +34,7 @@ function resumeAllowed77(){
 }
 function navigate77(next){
  if(!state?.team?.length)return false;
- if(!['adventure','progression','team','dex','bag','training','quests','settings','profile','daycare','powers','style'].includes(next))return false;
+ if(!['adventure','progression','team','dex','bag','training','quests','settings','profile','daycare','powers','style','projects','guides','lab'].includes(next))return false;
  if(teamReturn46){teamReturn46=false;clearTimeout(teamReturnTimer46);teamReturnTimer46=null;}
  if(next==='team')return openTeam63();
  tab=(next==='adventure'&&typeof recoveryActive90==='function'&&recoveryActive90())?'center':next;
@@ -110,7 +113,7 @@ function watchRuntime77(){
 }
 setInterval(watchRuntime77,1800);
 const actionBefore77=action;action=function(el){if(el.dataset.act==='retryView77'){const m=$('main');if(m)panelCache30.delete(m);runtime77.lastPaint='';render();schedule();return;}return actionBefore77(el);};
-const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.2 · Pesquisa de Campo e integridade das atividades.');};
+const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.5 · Travessia da Liga.');};
 window.PokemonLacosRuntime77={status:()=>({tab,busy,turn:state?.battle?.turn,protectedCapture:!!state.captureRules16?.awaitingStock,pending:timer!=null||battleActionTimer12!=null||captureTimer15!=null,recoveries:runtime77.recoveries,errors:runtime77.errors.slice()}),check:watchRuntime77};
 bootComplete77=true;
 render();if(state.team.length)schedule();
