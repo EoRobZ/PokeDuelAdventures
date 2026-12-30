@@ -1,4 +1,4 @@
-# Pokémon Laços Alpha 1.0.23
+# Pokémon Laços Alpha 1.0.24
 Abra index.html. Backup completo com fonte, assets disponíveis e testes. Exporte seu save em Configurações antes de atualizar. Preserve sprites e áudios locais.
-Novidade: travessia até cada guardião no treino, cinco dossiês temáticos nos Segredos do Vale, raids significativamente mais difíceis.
-Leia LEIA-ME_1.0.23.txt, VALIDACAO_1.0.23.txt e AUDITORIA_RAIDS_1.0.23.md.
+Novidade: Segredos do Vale com rastros persistentes, travessia real, raid lendária 6 × 1 e chance única de captura após vitória.
+Leia LEIA-ME_1.0.24.txt e VALIDACAO_1.0.24.txt. O treino continua disponível em Treinamento.
