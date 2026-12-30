@@ -59,20 +59,21 @@ function centerPage66(){
 }
 centerPage=centerPage66;
 let theme66='night';
-try{const saved=localStorage.getItem('pokemon-lacos-theme66');if(saved==='classic'||saved==='night')theme66=saved;}catch(_){}
+try{const saved=localStorage.getItem('pokemon-lacos-theme66');if(['classic','night','crimson'].includes(saved))theme66=saved;}catch(_){}
 function applyTheme66(){
  document.body.dataset.theme66=theme66;
  const sheet=$('themeSheet66');if(sheet&&sheet.disabled!==(theme66!=='night'))sheet.disabled=theme66!=='night';
- const button=$('themeToggle66');if(button)button.textContent=theme66==='night'?'Tema: Azul':'Tema: Verde';
+ const red=$('themeSheet152');if(red&&red.disabled!==(theme66!=='crimson'))red.disabled=theme66!=='crimson';
+ const button=$('themeToggle66');if(button){const label={night:'Azul',classic:'Verde',crimson:'Rubi'}[theme66];button.textContent='Tema: '+label;button.title='Alternar tema visual · '+label;button.setAttribute?.('aria-label','Tema atual: '+label+'. Alternar tema visual');}
 }
-function setTheme66(choice){if(!['night','classic'].includes(choice))return;theme66=choice;try{localStorage.setItem('pokemon-lacos-theme66',choice);}catch(_){}applyTheme66();render();}
+function setTheme66(choice){if(!['night','classic','crimson'].includes(choice))return;theme66=choice;try{localStorage.setItem('pokemon-lacos-theme66',choice);}catch(_){}applyTheme66();render();}
 const settingsBase66=settings;settings=function(){
- return '<section class="card theme-panel66"><div><span class="eyebrow">IDENTIDADE VISUAL</span><h2>Escolha seu ambiente</h2><p>Mesmas ilustrações e ícones. Escolha a paleta que combina com a sua jornada.</p></div><div class="theme-choices66"><button data-act="themeChoice66" data-id="night" aria-pressed="'+(theme66==='night')+'" class="'+(theme66==='night'?'selected':'')+'"><span class="theme-swatch66 night"></span><b>Azul noturno</b><small>Azul profundo · ouro suave</small></button><button data-act="themeChoice66" data-id="classic" aria-pressed="'+(theme66==='classic')+'" class="'+(theme66==='classic'?'selected':'')+'"><span class="theme-swatch66 classic"></span><b>Verde clássico</b><small>Verde-petróleo · dourado</small></button></div></section>'+settingsBase66().replace(/Gameplay Híbrido 0\.65\.0[^<]*/,'Gameplay Híbrido 0.76.0 · atributos, dano, estratégia e atlas de tipos.');
+ return '<section class="card theme-panel66"><div><span class="eyebrow">IDENTIDADE VISUAL</span><h2>Escolha seu ambiente</h2><p>Mesmas ilustrações e ícones. Escolha a paleta que combina com a sua jornada.</p></div><div class="theme-choices66"><button data-act="themeChoice66" data-id="night" aria-pressed="'+(theme66==='night')+'" class="'+(theme66==='night'?'selected':'')+'"><span class="theme-swatch66 night"></span><b>Azul noturno</b><small>Azul profundo · ouro suave</small></button><button data-act="themeChoice66" data-id="classic" aria-pressed="'+(theme66==='classic')+'" class="'+(theme66==='classic'?'selected':'')+'"><span class="theme-swatch66 classic"></span><b>Verde clássico</b><small>Verde-petróleo · dourado</small></button><button data-act="themeChoice66" data-id="crimson" aria-pressed="'+(theme66==='crimson')+'" class="'+(theme66==='crimson'?'selected':'')+'"><span class="theme-swatch66 crimson"></span><b>Rubi imperial</b><small>Vermelho profundo · dourado</small></button></div></section>'+settingsBase66().replace(/Gameplay Híbrido 0\.65\.0[^<]*/,'Gameplay Híbrido 0.76.0 · atributos, dano, estratégia e atlas de tipos.');
 };
 const actionBase66=action;action=function(el){
  const a=el.dataset.act;
  if(a==='themeChoice66'){setTheme66(el.dataset.id);return;}
- if(a==='themeCycle66'){setTheme66(theme66==='night'?'classic':'night');return;}
+ if(a==='themeCycle66'){setTheme66(({night:'classic',classic:'crimson',crimson:'night'})[theme66]);return;}
  if(['startExpedition','pauseExpedition','toggleBattlePause'].includes(a)){resumeJourney66();save();render();schedule();return;}
  return actionBase66(el);
 };

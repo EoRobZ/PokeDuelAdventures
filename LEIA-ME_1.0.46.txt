@@ -1,0 +1,8 @@
+ALPHA 1.0.46 — A Pokébola faz parte da história
+- Capturas bem-sucedidas registram permanentemente a bola real usada (Poké Bola, Great, Ultra ou Master).
+- Cada exemplar tem sua própria Pokébola no canto do retrato em Equipe/PC e na ficha individual. Evoluções preservam sua origem.
+- O HUD da aventura e a Pokédex indicam a última captura documentada daquele tipo de espécie (normal ou Shiny). O registro permanece após vender um exemplar ou após o diário ultrapassar 200 entradas.
+- Captura antiga: recupera a bola apenas quando encontra o UID exato no diário; registros sem evidência aparecem com marca de registrado, não uma Poké Bola inventada.
+- Não registrados usam marca neutra na arena; adversários de treinador têm ícone de duelo. Ovos, fósseis, parceiros iniciais e de expedição não recebem bola fictícia.
+- Mantém o tema Rubi Imperial e o cabeçalho da 1.0.45.
+- Sem alteração nas chances de captura, gasto de bola, regras de batalha ou evolução. O novo campo é aditivo e não muda o formato-base do save.

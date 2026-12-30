@@ -1,0 +1,18 @@
+/* Compact indicator; no overlay over combatants or catalogue text. */
+.capture-badge153{display:inline-grid;place-items:center;flex:none;color:var(--gold,#e9c78a);line-height:1;vertical-align:middle}
+.capture-badge153>.icon65{width:100%;height:100%;object-fit:contain;max-width:100%}
+.mon-portrait{position:relative}
+.mon-capture153{position:absolute;z-index:4;bottom:5px;left:6px;width:27px;height:27px;padding:2px;border:1px solid #c7a46c88;border-radius:7px;background:#12171ee8;pointer-events:auto}
+.dex-capture153{position:absolute;right:7px;top:6px;width:25px;height:25px;padding:2px;border:1px solid #c7a46c66;border-radius:7px;background:#151722dc;pointer-events:auto}
+.capture-proof153{display:flex;align-items:center;gap:9px;padding:9px 12px;margin:8px 0 12px;border:1px solid var(--border66,#78927b);background:var(--panel66,#123335);border-radius:9px;color:var(--ink66,#f3e3c0);font-size:13px}
+.capture-proof153 .capture-badge153{width:29px;height:29px}
+.capture-proof153 small{display:block;color:var(--muted66,#c3d6ce);font-size:9px;letter-spacing:.08em}
+.capture-hud153{width:27px;height:27px;flex:0 0 27px}
+.capture-empty153{font-size:19px;font-weight:800;opacity:.7;color:#c4bca9}
+@media(max-width:900px),(max-width:1200px) and (max-height:600px) and (orientation:landscape){
+ body[data-mobile-hud121="simple"] .arena55 .hud-top .capture-hud153{display:inline-grid!important;width:15px!important;height:15px!important;flex:0 0 15px!important}
+ body[data-mobile-hud121="simple"] .arena55 .hud-top .capture-hud153 .icon65{width:15px!important;height:15px!important}
+ body[data-mobile-hud121="simple"] .arena55 .hud-top .capture-empty153{font-size:13px}
+ .mon-capture153{bottom:3px;left:3px;width:21px;height:21px}
+ .dex-capture153{right:3px;top:3px;width:20px;height:20px}
+}

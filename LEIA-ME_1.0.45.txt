@@ -1,0 +1,8 @@
+ALPHA 1.0.45 — Rubi Imperial
+Base: 1.0.44. Patch incremental (substituir somente os arquivos incluídos).
+- Azul noturno e Verde clássico intactos; novo Rubi Imperial (vinho e ouro), alternável no cabeçalho ou Configurações. A escolha continua após recarregar.
+- Marca vira um botão acessível para a Jornada automática. ALPHA ao lado do título.
+- Removida apenas a contagem de Pokébolas do cabeçalho; mochila, radar de captura, estoque, reabastecimento e regras continuam.
+- Cabeçalho mobile reorganizado, sem o espaço vazio da contagem antiga. Dia/clima no desktop, como no tema antigo.
+- Não altera save, saldo, inventário, combate, tempo de pesquisa, nem os níveis do laboratório.
+- O roteiro de expansão do laboratório acompanha o pacote como documentação, não como novas mecânicas.

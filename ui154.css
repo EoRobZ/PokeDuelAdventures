@@ -1,0 +1,81 @@
+/* Progressive disclosure: details are reachable, never forced into the primary view. */
+.ui-content154[hidden]{display:none!important}
+.ui-content154:not([hidden]){min-width:0}
+.ui-smallcall154{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border66,#63768a);border-radius:9px;background:var(--panel66,#1b2940);color:var(--ink66,#f1e4cb);min-width:0}
+.ui-smallcall154>span{display:inline-flex;align-items:center;gap:6px;min-width:0}.ui-smallcall154 button{flex:none}
+.dex-focus154{display:grid;gap:9px;min-width:0}
+.dex-focus154 .dex-compact154{display:block;min-height:0!important;padding:15px 18px!important;margin:0!important;background:linear-gradient(135deg,var(--panel2-66,#25364d),var(--dark66,#101a2b))!important;border:1px solid var(--border66,#63768a)}
+.dex-compact154 .dex154-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dex154-head>div:first-child{display:flex;align-items:center;gap:11px;min-width:0}
+.dex-compact154 .dex154-head h1{font:700 clamp(21px,3vw,32px)/1.1 Georgia,serif;margin:0 0 4px;color:var(--ink66,#f3e3c0)}
+.dex-compact154 .dex154-head small{display:block;color:var(--muted66,#c3d6ce);font-size:11px}
+.dex-compact154 .dex154-total{text-align:right;flex:none}
+.dex-compact154 .dex154-total strong{font:700 clamp(22px,3vw,34px)/1 Georgia,serif;color:var(--gold,#e9c78a)}
+.dex-compact154 .dex154-total strong small{display:inline;font-size:0.48em;margin-left:2px}
+.dex-compact154 .dex-progress50{margin:9px 0 0;height:8px;max-width:none;width:100%}
+.dex154-access{border:1px solid var(--border66,#63768a);border-radius:9px;background:var(--dark66,#101a2b);overflow:hidden}
+.dex154-access-line,.market-extra154{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;min-width:0}
+.dex154-access-line>span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted66,#c3d6ce)}
+.dex-more-actions154{display:flex;flex-wrap:wrap;gap:6px;padding:0 9px 9px}.dex-more-actions154 button{flex:1 1 140px;min-height:34px}
+.dex154-scanner{padding:0 9px 8px}.dex154-scanner .scanner-notice119{margin:0}
+.dex-focus154 #dexBulletin154{padding:0 9px 9px}
+.dex-focus154 .dex-content50{padding:0!important}
+.dex-focus154 .dex-overview24{padding:10px!important;margin:0!important}
+.dex-focus154 .dex-overview24>.controls{margin:5px 0!important}
+.dex-focus154 .dex-notice24{padding:5px 8px!important;margin:0 0 6px!important}
+.dex-focus154 .dex-notice24 small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-archive154{display:grid;gap:9px}.ui-archive154>.card{margin:0}
+.market-focus154{gap:10px}
+.market-focus154 .market-hero46{min-height:0;padding:13px 16px;gap:8px;background:linear-gradient(135deg,var(--panel2-66,#25364d),var(--dark66,#101a2b));border-color:var(--border66,#63768a);box-shadow:none}
+.market-focus154 .market-hero46 .eyebrow{display:none}
+.market-focus154 .market-hero46 h1{font-size:clamp(23px,3vw,31px);margin:0 0 3px}
+.market-focus154 .market-hero46 p{font-size:12px}
+.market-quantity154{display:grid;justify-items:end;flex:none}.market-quantity154 b{font:700 25px Georgia,serif;color:var(--gold,#ecd192)}.market-quantity154 small{color:var(--muted66,#c3d6ce);font-size:10px}
+.market-extra154{padding:6px 8px;border:1px solid var(--border66,#63768a);background:var(--dark66,#101a2b);border-radius:9px;font-size:12px}
+.market-extra154>div{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.market-focus154 #marketFinance154:not([hidden]){display:grid;gap:9px}
+.market-focus154 .market-auto46{padding:8px 10px;min-height:0}.market-focus154 .market-auto46>div small{display:none}
+.lab-compact154{gap:9px}
+.lab-compact154 .lab-nav154{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:0}
+.lab-nav154 button{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 5px;min-height:39px;min-width:0;border-radius:8px;background:var(--panel66,#1b2940);border-color:var(--border66,#63768a);color:var(--ink66,#f1e4cb);font-size:12px}
+.lab-nav154 button .icon65{width:21px;height:21px;flex:none}
+.lab-nav154 button.selected{background:linear-gradient(125deg,#ebcc91,#c99a56);border-color:#ffe0a0;color:#261b19;font-weight:800}
+.lab-compact154 .lab-job117{padding:7px 10px}.lab-compact154 .lab-job117.empty{min-height:36px}.lab-compact154 .lab-job117.empty b{font:700 12px system-ui,sans-serif}.lab-compact154 .lab-job117.empty>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.lab-compact154 .lab-job117.empty small{font-size:11px}
+.lab-compact154 .npc135-guide.npc135-pertile{min-height:0;display:flex;align-items:center;padding:6px 10px;gap:10px;max-height:none}
+.lab-compact154 .npc135-portrait{width:73px!important;height:84px!important;min-height:0!important;max-height:none!important;object-fit:contain!important;align-self:center}
+.lab-compact154 .npc135-copy{padding:0!important;min-width:0;flex:1}.lab-compact154 .npc135-copy h2{font:700 15px Georgia,serif;margin:0 0 3px}.lab-compact154 .npc135-kicker,.lab-compact154 .npc135-speech>small,.lab-compact154 .npc135-speech>b{display:none}
+.lab-compact154 .npc135-speech{padding:6px 9px!important;margin:0!important}.lab-compact154 .npc135-speech p{font-size:12px;line-height:1.35;margin:0}
+.lab-ball-overview154{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.lab-ball-overview154 .ball-room118{width:100%;max-width:560px;margin:0 auto}
+.lab-ball-overview154 .ball-room118>header h2{font-size:clamp(14px,2vw,22px)}
+.lab-ball-overview154 .ball-room118>header p{display:none}
+.lab-ball-overview154 .ball-prop118>b{font-size:clamp(8px,1vw,11px);padding:3px 4px}
+.lab-ball-summary154{display:grid;gap:8px;min-width:0}
+.lab-ball-summary154 .lab-grid117{grid-template-columns:1fr}
+.lab-disclose154{min-width:0;border:1px solid var(--border66,#63768a);border-radius:9px;background:var(--dark66,#101a2b);overflow:hidden}
+.lab-disclosure154{width:100%;min-height:39px;display:flex;justify-content:space-between;align-items:center;gap:5px;padding:8px 10px;background:var(--panel66,#1b2940);border:0;color:var(--ink66,#f1e4cb);text-align:left;font-size:13px}
+.lab-disclose154 .ui-content154:not([hidden]){padding:8px;display:grid;gap:7px}
+.lab-compact154 .lab-room117{width:min(100%,620px);margin:0 auto}
+.lab-compact154 .lab-resource117.material-grid154{grid-template-columns:repeat(3,minmax(0,1fr))}
+.material-grid154 article{align-items:start}.material-grid154 article p{font-size:11px;color:var(--muted66,#c3d6ce);margin:3px 0}
+@media(max-width:950px){.lab-compact154 .lab-nav154{grid-template-columns:repeat(4,minmax(0,1fr))}.lab-nav154 button{min-height:39px;font-size:11px}.lab-nav154 button .icon65{width:16px;height:16px}}
+@media(max-width:600px){
+ .dex-focus154 .dex-compact154{padding:10px!important}.dex-compact154 .dex154-head>div:first-child{gap:7px}.dex154-head>div:first-child>.icon65{width:27px;height:27px}
+ .dex-focus154 .dex-overview24>.controls{display:flex;flex-wrap:wrap;gap:5px}.dex-focus154 .dex-overview24>.controls button{flex:1 1 auto;min-height:37px}.dex-focus154 .dex-overview24 #dexSearch{flex:1 1 145px;min-width:0}.dex-focus154 .dex-overview24 #dexStatus24{flex:1 1 100px;min-width:0}
+ .market-extra154>span{display:none}.market-extra154>div{width:100%;justify-content:stretch}.market-extra154 button{flex:1 1 auto}
+ .lab-ball-overview154{display:flex;flex-direction:column;gap:8px}.lab-ball-summary154{order:-1;width:100%}
+ .lab-ball-overview154 .ball-room118{max-width:440px}.lab-compact154 .lab-resource117.material-grid154{grid-template-columns:1fr}
+ .lab-compact154 .npc135-portrait{width:55px!important;height:66px!important}
+ .lab-compact154 .npc135-speech p{font-size:11px}.lab-nav154 button{padding:6px 3px;gap:3px;min-height:37px}
+}
+
+/* Keep the variant switch and filters on one row whenever the viewport permits. */
+.dex-focus154 .dex-controls154{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dex-focus154 .dex-controls154 button{min-height:36px}
+.dex-focus154 .dex-controls154 #dexSearch{flex:1 1 160px;min-width:0}
+.dex-focus154 .dex-controls154 #dexStatus24{flex:0 1 150px;min-width:90px}
+.lab-compact154 .npc135-guide.npc135-pertile{margin:0}
+.lab-compact154 .npc135-guide>.npc135-copy{gap:4px}
+
+.lab-ball-overview154 .ball-room118{max-width:460px}
+@media(max-width:600px){.lab-ball-overview154 .ball-room118{max-width:330px}}

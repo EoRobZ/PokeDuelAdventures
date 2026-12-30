@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.44",
+  "version": "1.0.47",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Efeitos de golpes em Canvas, 149 coreografias na arena real",
+  "focus": "Laboratório, Pokédex e mochila com hierarquia simples",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -291,5 +291,8 @@
   "adventure142": "Resultados de raids, Torre liberada, cena narrativa opcional e rastreio de lendário reunidos em Diário do Vale recolhido por padrão, abaixo da arena. Alertas urgentes e partidas agendadas continuam visíveis. Busca Shiny compacta com os mesmos três contadores, cronômetro, progresso guardado e retorno. Ícones nas páginas Minigames e Patrulhas e em menu Patrulhas.",
   "habitats143": "Nove espécies narrativas bloqueadas para capturas de campo até acolher recompensa; próprio inicial já está adquirido. Famílias iniciais (inclui Raichu) também protegidas. Encontros raros em habitats, revisitas e boletins Shiny desbloqueados, captura com origem verificada. Preserva exemplares e encontros existentes, não bloqueia evolução ou creche.",
   "fx147": "149 receitas da prévia aprovada, atlas de 171 texturas, Canvas responsivo ancorado nos sprites reais; um ciclo por ação, orçamento de 610 ms a 1x (proporcional a 2x/3x), fallback vetorial; sem mudanças em timers de jogo, dados, dano, captura ou saves.",
-  "npc147": "Bruno com chapéu de campo, identidade e pose preservadas. Bruno, Pertile, IA e Carvalho disponíveis no cartão; seis retratos de treinadores de rota desbloqueiam com a conquista Treinador. Lia, Caio e Nara conservam seus critérios."
+  "npc147": "Bruno com chapéu de campo, identidade e pose preservadas. Bruno, Pertile, IA e Carvalho disponíveis no cartão; seis retratos de treinadores de rota desbloqueiam com a conquista Treinador. Lia, Caio e Nara conservam seus critérios.",
+  "theme152": "Terceira paleta vermelho vinho e dourado persistente, seletor de temas, versão junto à marca, botão acessível de retorno à aventura. Contagem de bolas permanece no inventário e radar. Somente apresentação.",
+  "captureBall153": "Registro permanente por UID e última captura por espécie/variante; ícone em equipe, PC, ficha, Pokédex e HUD. Reconstituição de antigas capturas apenas por UID de diário existente. Sem alteração de chances, estoque, timers ou progressão.",
+  "ui154": "Visão compacta; recursos secundários sob demanda, sem retirar nenhuma função. Lab: uma navegação, sem saldo duplicado, materiais contextualizados, fila no topo, acesso direto à fabricação e visual do ambiente compacto. Pokédex: resumo variante, busca, filtros e cards; guia, pesquisa, boletim e acervo em Mais recursos. Mochila: itens primeiro, economia e extrato sob demanda, sem saldo duplicado."
 }
