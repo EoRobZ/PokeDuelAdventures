@@ -52,10 +52,10 @@ function stagesDamage74(p,opts,role){const b=state?.battle;if(opts?.[role+'Stage
 function stageD74(n){n=Math.max(-6,Math.min(6,Math.trunc(Number(n)||0)));return n>=0?(2+n)/2:2/(2-n);}
 function moveAccuracyD74(a,e,m,opts={}){if(m?.accuracy===true||m?.alwaysHit)return 1;let base=Number(m?.accuracy??1);if(!Number.isFinite(base))base=1;if(base>1)base/=100;
  const delta=Math.max(-6,Math.min(6,(Number(stagesDamage74(a,opts,'attacker').acc)||0)-(Number(stagesDamage74(e,opts,'defender').eva)||0)));
- return Math.max(0,Math.min(1,base*(delta>=0?(3+delta)/3:3/(3-delta))));
+ const gear=m?.category!=='status'&&!m?.fixedDamage74&&movePower74(m)>0?((typeof HELD27==='object'?HELD27[a?.held27]?.accuracy:1)||1):1;return Math.max(0,Math.min(1,base*(delta>=0?(3+delta)/3:3/(3-delta))*gear));
 }
 moveAccuracy11=function(a,e,m){return moveAccuracyD74(a,e,m);};
-function critChance74(a,m,opts={}){if(m?.fixedDamage74||m?.category==='status'||movePower74(m)<=0)return 0;const stage=Math.max(0,Math.min(3,Math.trunc((Number(stagesDamage74(a,opts,'attacker').crit)||0)+(Number(m?.critStage??0)||0))));return [1/24,1/8,1/2,1][stage];}
+function critChance74(a,m,opts={}){if(m?.fixedDamage74||m?.category==='status'||movePower74(m)<=0)return 0;const stage=Math.max(0,Math.min(3,Math.trunc((Number(stagesDamage74(a,opts,'attacker').crit)||0)+(Number(m?.critStage??0)||0))));return Math.min(1,[1/24,1/8,1/2,1][stage]+((typeof HELD27==='object'?HELD27[a?.held27]?.critAdd:0)||0));}
 function weatherD74(t,w){return (w==='Sol'?(t==='F'?1.5:t==='W'?.5:1):w==='Chuva'?(t==='W'?1.5:t==='F'?.5:1):1);}
 function modifiersDamage74(a,e,t,m,opts={}){const special=m?.category==='special',attAbility=abilityKey74(a),defAbility=abilityKey74(e),attMax=maxhp(a),defMax=maxhp(e);let ability=1,held=1,campaign=1;
  if(Number(a.hp)*3<=attMax&&({overgrow:'G',blaze:'F',torrent:'W',swarm:'B'})[attAbility]===t)ability*=1.25;
@@ -63,7 +63,13 @@ function modifiersDamage74(a,e,t,m,opts={}){const special=m?.category==='special
  if(defAbility==='sturdy'&&Number(e.hp)>=defMax*.9)ability*=.9;
  if(defAbility==='intimidate'&&!special)ability*=.9;
  if(defAbility==='coldGuard'&&t==='I')ability*=.8;
- if(typeof HELD27==='object'){if(!special)held*=HELD27[a.held27]?.atk||1;held*=HELD27[e.held27]?.guard||1;}
+ if(typeof HELD27==='object'){
+  const atkGear=HELD27[a.held27]||{},defGear=HELD27[e.held27]||{};
+  held*=special?(atkGear.spa||1):(atkGear.atk||1);
+  if(atkGear.typeBoost===t)held*=atkGear.typeFactor||1;
+  if(atkGear.expert&&mult(t,e)>1)held*=atkGear.expert;
+  held*=defGear.guard||1;held*=special?(defGear.specialGuard||1):(defGear.physGuard||1);
+ }
  const b=state?.battle;if(!opts.ignoreCampaign&&typeof campaignBattle==='function'&&campaignBattle(b)&&b.enemy===a&&typeof challengeMeta30==='function')campaign=challengeMeta30(b.kind,b.stage)[2];
  return {weather:weatherD74(t,opts.weather??b?.weather??weather()),ability,held,campaign,burn:(a.status?.kind==='burn'&&!special)?0.5:1,stab:DB[a.n].code.includes(t)?1.5:1};
 }

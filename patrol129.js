@@ -3,32 +3,42 @@
 const PATROL_TRAILS129=Object.freeze({
  materials:Object.freeze({id:'materials',name:'Trilha dos recursos',tag:'COLETA DE CAMPO',badge:1,ms:6*60000,cost:450,art:'ecos64_bosque.webp',description:'Busque amostras para as pesquisas do Laboratório dos Laços.',reward:'1 liga metálica + 1 resina; após 3 insígnias, chance base de 15% de um núcleo cristalino (aumenta com especialização e afinidade).'}),
  dome:Object.freeze({id:'dome',name:'Escavação da Cúpula',tag:'RASTRO FÓSSIL',badge:3,ms:18*60000,cost:1800,art:'ecos106_caverna.webp',description:'Investigue estratos sedimentares e depósitos minerais. Uma escavação pode revelar um Fóssil Domo.',chance:.24,reward:'Fóssil Domo · usado na restauração de Kabuto.'}),
- amber:Object.freeze({id:'amber',name:'Expedição ao Âmbar',tag:'RASTRO FÓSSIL',badge:5,ms:30*60000,cost:4200,art:'ecos64_cristais.webp',description:'Explore fendas antigas em busca de resina fossilizada preservada.',chance:.18,reward:'Âmbar Antigo · usado na restauração de Aerodactyl.'})
+ amber:Object.freeze({id:'amber',name:'Expedição ao Âmbar',tag:'RASTRO FÓSSIL',badge:5,ms:30*60000,cost:4200,art:'ecos64_cristais.webp',description:'Explore fendas antigas em busca de resina fossilizada preservada.',chance:.18,reward:'Âmbar Antigo · restauração de Aerodactyl.'}),
+ forest:Object.freeze({id:'forest',name:'Bosque das Resinas',tag:'COLETA VEGETAL',badge:2,ms:12*60000,cost:900,art:'ecos64_bosque_noite.webp',description:'Localize árvores antigas e colete resina para a oficina.',yield:{alloy:0,resin:2,core:0},extra:'resin',chance:.25,reward:'2 resinas do Vale + chance de 1 extra'}),
+ mine:Object.freeze({id:'mine',name:'Minas da Serra',tag:'COLETA MINERAL',badge:3,ms:15*60000,cost:1400,art:'ecos64_deserto.webp',description:'Vasculhe veios de minério para fabricar equipamentos.',yield:{alloy:2,resin:0,core:0},extra:'alloy',chance:.25,reward:'2 ligas metálicas + chance de 1 extra'}),
+ crystal:Object.freeze({id:'crystal',name:'Gruta dos Cristais',tag:'COLETA RARA',badge:5,ms:25*60000,cost:3000,art:'ecos64_cristais.webp',description:'Explore cristais energizados usados nas pesquisas de Pertile.',yield:{alloy:0,resin:0,core:1},extra:'core',chance:.15,reward:'1 núcleo cristalino + chance de 1 extra'})
+
 });
 const PATROL_LIMIT129=9999,PATROL_PITY129=4,PATROL_HISTORY129=12;
 // Progress is earned on a confirmed receipt, not on a roll or a launch.
 const PATROL_RANKS139=Object.freeze([{at:0,name:'Aprendiz'},{at:5,name:'Batedor'},{at:15,name:'Veterano'},{at:35,name:'Especialista'}]);
-const PATROL_AFFINITY139=Object.freeze({materials:'GV',dome:'TR',amber:'BR'});
+const PATROL_AFFINITY139=Object.freeze({materials:'GV',dome:'TR',amber:'BR',forest:'GB',mine:'TRM',crystal:'SER'});
 function patrolRank139(key,s=state){const count=patrolInt129(s.patrol129?.mastery?.[key]);let rank=0;while(rank+1<PATROL_RANKS139.length&&count>=PATROL_RANKS139[rank+1].at)rank++;return {count,rank,name:PATROL_RANKS139[rank].name,next:PATROL_RANKS139[rank+1]?.at??null};}
 function patrolAffinity139(key,p){return !!p&&p.lv>=20&&[...(DB[p.n]?.code||'')].some(c=>(PATROL_AFFINITY139[key]||'').includes(c));}
-function patrolChance139(key,p,s=state){const t=patrolTrail129(key);if(!t)return 0;const {rank}=patrolRank139(key,s),affinity=patrolAffinity139(key,p)?5:0;
+function patrolChance139(key,p,s=state){const t=patrolTrail129(key);if(!t)return 0;const {rank}=patrolRank139(key,s),affinity=Math.min(3,(Array.isArray(p)?p:[p]).filter(q=>patrolAffinity139(key,q)).length)*5;
  if(key==='materials')return (s.campaign?.badges||0)>=3?(15+rank*5+affinity)/100:0;
+ if(t.yield)return (Math.round(t.chance*100)+rank*5+affinity)/100;
  return (s.patrol129?.misses?.[key]||0)>=PATROL_PITY129-1?1:(Math.round(t.chance*100)+rank*3+affinity)/100;
 }
-function patrolChanceText139(key,p,s=state){const chance=patrolChance139(key,p,s);return key==='materials'?(chance?Math.round(chance*100)+'% de chance de núcleo cristalino':'Núcleo cristalino liberado na 3ª insígnia'):chance===1?'Fóssil garantido nesta busca':Math.round(chance*100)+'% de chance de fóssil';}
-function patrolRankMarkup139(t,s=state){const r=patrolRank139(t.id,s),from=PATROL_RANKS139[r.rank].at,pct=r.next===null?100:100*(r.count-from)/(r.next-from),bonus=r.rank*(t.id==='materials'?5:3);return '<div class="patrol139-rank"><div><b>'+r.name+'</b><small>'+r.count+' concluídas</small></div><div class="progress" role="progressbar" aria-label="Progresso de especialização" aria-valuenow="'+Math.round(pct)+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><small>'+(r.next===null?'Especialização máxima':(r.next-r.count)+' até '+PATROL_RANKS139[r.rank+1].name)+' · bônus atual +'+bonus+' p.p.</small><small>Afinidade Nv. 20+: '+[...PATROL_AFFINITY139[t.id]].map(c=>types[c]).join(' / ')+' (+5 p.p.)</small></div>';}
+function patrolChanceText139(key,p,s=state){const chance=patrolChance139(key,p,s);const t=patrolTrail129(key);if(t?.yield)return Math.round(chance*100)+'% de chance de '+({alloy:'liga metálica',resin:'resina',core:'núcleo cristalino'}[t.extra])+' extra';return key==='materials'?(chance?Math.round(chance*100)+'% de chance de núcleo cristalino':'Núcleo cristalino liberado na 3ª insígnia'):chance===1?'Fóssil garantido nesta busca':Math.round(chance*100)+'% de chance de fóssil';}
+function patrolRankMarkup139(t,s=state){const r=patrolRank139(t.id,s),from=PATROL_RANKS139[r.rank].at,pct=r.next===null?100:100*(r.count-from)/(r.next-from),bonus=r.rank*(patrolIsMaterial157(t.id)?5:3);return '<div class="patrol139-rank"><div><b>'+r.name+'</b><small>'+r.count+' concluídas</small></div><div class="progress" role="progressbar" aria-label="Progresso de especialização" aria-valuenow="'+Math.round(pct)+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><small>'+(r.next===null?'Especialização máxima':(r.next-r.count)+' até '+PATROL_RANKS139[r.rank+1].name)+' · bônus atual +'+bonus+' p.p.</small><small>Afinidade Nv. 20+: '+[...PATROL_AFFINITY139[t.id]].map(c=>types[c]).join(' / ')+' (+5 p.p.)</small></div>';}
 function patrolRecommendations139(key,s=state){return patrolPool129(s).filter(p=>patrolAffinity139(key,p)).sort((a,b)=>b.lv-a.lv||ivPercent13(b)-ivPercent13(a)||DB[a.n].name.localeCompare(DB[b.n].name,'pt-BR')).slice(0,3);}
 function patrolAdvice139(t,p){const picks=patrolRecommendations139(t.id);return '<div class="patrol139-advice"><b>Bruno recomenda</b><small>Tipos de afinidade, a partir do Nv. 20, aumentam em 5 pontos percentuais a chance do achado raro. Não é obrigatório; qualquer Pokémon elegível pode viajar.</small>'+(p?'<strong>'+esc(patrolChanceText139(t.id,p))+(patrolAffinity139(t.id,p)?' · Afinidade ativa':'')+'</strong>':'')+(picks.length?'<div class="patrol139-picks">'+picks.map(q=>'<button type="button" data-act="patrolSuggest139" data-id="'+esc(q.uid)+'" aria-pressed="'+(p?.uid===q.uid)+'">'+spr(q,.8)+'<span>'+esc(monName88(q))+'<small>Nv. '+q.lv+' · IV '+ivPercent13(q)+'%</small></span></button>').join('')+'</div>':'<small>Nenhum especialista livre no PC neste momento.</small>')+'</div>';}
 
 function patrolTrail129(key){return typeof key==='string'&&Object.hasOwn(PATROL_TRAILS129,key)?PATROL_TRAILS129[key]:null;}
+function patrolIsMaterial157(key){return key==='materials'||!!patrolTrail129(key)?.yield;}
+function patrolUIDs157(j){return Array.isArray(j?.uids)?j.uids:[j?.uid];}
+function patrolMaterialResult157(t,r){if(!r||Object.keys(r).length!==3)return false;const base=t.yield||{alloy:1,resin:1,core:0},extra=t.extra||'core';return Object.keys(base).every(k=>Number.isSafeInteger(r[k])&&(k===extra?[base[k],base[k]+1].includes(r[k]):r[k]===base[k]));}
 function patrolInt129(v,cap=PATROL_LIMIT129){return Number.isSafeInteger(v)?Math.max(0,Math.min(cap,v)):0;}
 function patrolSlots129(s=state){return (s.campaign?.league||0)>=5?3:(s.campaign?.badges||0)>=4?2:(s.campaign?.badges||0)>=1?1:0;}
-function freshPatrol129(){return {schema:1,nextId:1,stock:{dome:0,amber:0},misses:{dome:0,amber:0},mastery:{materials:0,dome:0,amber:0},jobs:[],history:[]};}
+function freshPatrol129(){return {schema:1,nextId:1,stock:{dome:0,amber:0},misses:{dome:0,amber:0},mastery:{materials:0,dome:0,amber:0,forest:0,mine:0,crystal:0},jobs:[],history:[]};}
 function patrolJobValid129(j,s){
  const t=patrolTrail129(j?.trail);
  if(!t||!Number.isSafeInteger(j.id)||j.id<1||j.id>=Number.MAX_SAFE_INTEGER||typeof j.uid!=='string'||!s.box?.some(p=>p.uid===j.uid)||s.team?.some(p=>p.uid===j.uid)||!Number.isInteger(j.n)||!DB[j.n]||
  !Number.isSafeInteger(j.start)||!Number.isSafeInteger(j.end)||j.start<0||j.end-j.start!==t.ms||j.cost!==t.cost)return false;
- if(t.id==='materials')return j.result?.alloy===1&&j.result?.resin===1&&[0,1].includes(j.result?.core);
+ const members=patrolUIDs157(j);
+ if(members.length<1||members.length>3||members[0]!==j.uid||new Set(members).size!==members.length||members.some(uid=>typeof uid!=='string'||!s.box?.some(p=>p.uid===uid)||s.team?.some(p=>p.uid===uid)))return false;
+ if(patrolIsMaterial157(t.id))return patrolMaterialResult157(t,j.result);
  return typeof j.result?.found==='boolean'&&typeof j.guaranteed==='boolean'&&(!j.guaranteed||j.result.found);
 }
 function normalizePatrol129(s){
@@ -36,13 +46,13 @@ function normalizePatrol129(s){
  for(const k of ['dome','amber']){d.stock[k]=patrolInt129(raw.stock?.[k]);d.misses[k]=patrolInt129(raw.misses?.[k],PATROL_PITY129-1);}
  const ids=new Set(),uids=new Set(),trails=new Set();
  for(const j of Array.isArray(raw.jobs)?raw.jobs:[]){
-  if(d.jobs.length===3||!patrolJobValid129(j,s)||ids.has(j.id)||uids.has(j.uid)||(j.trail!=='materials'&&trails.has(j.trail)))continue;
-  ids.add(j.id);uids.add(j.uid);trails.add(j.trail);
-  d.jobs.push({id:j.id,uid:j.uid,n:j.n,trail:j.trail,start:j.start,end:j.end,cost:j.cost,guaranteed:!!j.guaranteed,result:j.trail==='materials'?{alloy:1,resin:1,core:j.result.core}:{found:j.result.found}});
+  if(d.jobs.length===3||!patrolJobValid129(j,s)||ids.has(j.id)||patrolUIDs157(j).some(uid=>uids.has(uid))||(!patrolIsMaterial157(j.trail)&&trails.has(j.trail)))continue;
+  ids.add(j.id);patrolUIDs157(j).forEach(uid=>uids.add(uid));trails.add(j.trail);
+  d.jobs.push({id:j.id,uid:j.uid,n:j.n,trail:j.trail,start:j.start,end:j.end,cost:j.cost,guaranteed:!!j.guaranteed,result:patrolIsMaterial157(j.trail)?{alloy:j.result.alloy,resin:j.result.resin,core:j.result.core}:{found:j.result.found},...(Array.isArray(j.uids)?{uids:j.uids.slice()}: {})});
  }
  for(const h of Array.isArray(raw.history)?raw.history.slice(-PATROL_HISTORY129):[]){
   if(!patrolTrail129(h?.trail)||!DB[h.n]||!Number.isSafeInteger(h.id)||h.id<1||h.id>=Number.MAX_SAFE_INTEGER||ids.has(h.id)||!Number.isSafeInteger(h.at)||h.at<0||typeof h.found!=='boolean')continue;
-  ids.add(h.id);d.history.push({id:h.id,trail:h.trail,n:h.n,at:h.at,found:h.found});
+  ids.add(h.id);d.history.push({id:h.id,trail:h.trail,n:h.n,at:h.at,found:h.found,...(patrolIsMaterial157(h.trail)&&patrolMaterialResult157(patrolTrail129(h.trail),h.result)?{result:{alloy:h.result.alloy,resin:h.result.resin,core:h.result.core}}:{})});
  }
  for(const k of Object.keys(PATROL_TRAILS129))d.mastery[k]=Math.max(patrolInt129(raw.mastery?.[k]),d.history.filter(h=>h.trail===k).length);
  d.nextId=Math.max(1,Number.isSafeInteger(raw.nextId)&&raw.nextId>0?raw.nextId:1,...[...ids].map(n=>n+1));
@@ -57,7 +67,7 @@ function patrolState129(s=state){
  return d;
 }
 function patrolStock129(s=state){return patrolState129(s).stock;}
-function patrolBusy129(uid,s=state){return !!uid&&Array.isArray(s?.patrol129?.jobs)&&s.patrol129.jobs.some(j=>j.uid===uid);}
+function patrolBusy129(uid,s=state){return !!uid&&Array.isArray(s?.patrol129?.jobs)&&s.patrol129.jobs.some(j=>patrolUIDs157(j).includes(uid));}
 const patrolNormalizeBase129=normalize,patrolBlankBase129=blank;
 normalize=function(s){return normalizePatrol129(patrolNormalizeBase129(s));};
 blank=function(){return normalizePatrol129(patrolBlankBase129());};
@@ -76,8 +86,8 @@ function patrolReasons129(key,uid='',s=state){
  if(!t)return ['Trilha desconhecida'];
  if((s.campaign?.badges||0)<t.badge)reasons.push(t.badge+' insígnia(s)');
  if(d.jobs.length>=patrolSlots129(s))reasons.push('Todos os espaços estão ocupados');
- if(t.id!=='materials'&&d.jobs.some(j=>j.trail===t.id))reasons.push('Já há uma busca nesta trilha');
- if(t.id!=='materials'&&d.stock[t.id]>=PATROL_LIMIT129)reasons.push('Estoque fóssil cheio');
+ if(!patrolIsMaterial157(t.id)&&d.jobs.some(j=>j.trail===t.id))reasons.push('Já há uma busca nesta trilha');
+ if(!patrolIsMaterial157(t.id)&&d.stock[t.id]>=PATROL_LIMIT129)reasons.push('Estoque fóssil cheio');
  if(s.money<t.cost)reasons.push('Saldo insuficiente');
  if(uid&&!patrolEligible129(s.box.find(p=>p.uid===uid),s))reasons.push('Pokémon indisponível ou protegido');
  if(!uid&&!patrolPool129(s).length)reasons.push('Nenhum Pokémon livre do PC');
@@ -101,14 +111,16 @@ function patrolTransaction129(mutate,verify){
   notify('Não foi possível confirmar o save. Recursos e patrulha foram preservados.');return false;
  }
 }
-function patrolLaunch129(key,uid){
- const t=patrolTrail129(key),d=patrolState129(),p=state.box.find(x=>x.uid===uid);
- if(!t||!uid||patrolReasons129(key,uid).length||!p)return false;
- const now=Date.now(),id=d.nextId,guaranteed=t.id!=='materials'&&d.misses[t.id]>=PATROL_PITY129-1;
- // Roll once at launch. Crystal specimens require three badges. The pity counter
- // advances only when a resolved unsuccessful fossil trip is actually claimed.
- const result=t.id==='materials'?{alloy:1,resin:1,core:state.campaign.badges>=3&&Math.random()<patrolChance139(key,p)?1:0}:{found:guaranteed||Math.random()<patrolChance139(key,p)};
- const job={id,uid,n:p.n,trail:key,start:now,end:now+t.ms,cost:t.cost,guaranteed,result};
+function patrolLaunch129(key,uid){return patrolLaunchTeam157(key,[uid],false);}
+function patrolLaunchTeam157(key,uids,group=true){
+ const t=patrolTrail129(key),d=patrolState129();
+ if(!t||!Array.isArray(uids)||uids.length===0||uids.length>3||new Set(uids).size!==uids.length||uids.some(uid=>!uid||patrolReasons129(key,uid).length))return false;
+ const members=uids.map(uid=>state.box.find(x=>x.uid===uid)),p=members[0],now=Date.now(),id=d.nextId,material=patrolIsMaterial157(key),guaranteed=!material&&d.misses[key]>=PATROL_PITY129-1;
+ const chance=patrolChance139(key,members);
+ let result;
+ if(material){result={...(t.yield||{alloy:1,resin:1,core:0})};if(chance>0&&Math.random()<chance)result[t.extra||'core']++;}
+ else result={found:guaranteed||Math.random()<chance};
+ const job={id,uid:p.uid,n:p.n,trail:key,start:now,end:now+t.ms,cost:t.cost,guaranteed,result,...(group?{uids:uids.slice()}: {})};
  if(!patrolTransaction129(()=>{state.money-=t.cost;d.nextId++;d.jobs.push(job);},s=>s.patrol129?.nextId===id+1&&s.patrol129.jobs.some(j=>JSON.stringify(j)===JSON.stringify(job))))return false;
  notify('Patrulha enviada! A campanha segue automaticamente.');render();return true;
 }
@@ -116,17 +128,17 @@ function patrolClaim129(id){
  const d=patrolState129(),j=d.jobs.find(x=>x.id===id),t=patrolTrail129(j?.trail);
  if(!j||!t||Date.now()<j.end)return false;
  const materials=state.lab117?.stock;
- if(j.trail==='materials'&&(!materials||Object.entries(j.result).some(([k,v])=>!Number.isSafeInteger(materials[k])||materials[k]+v>PATROL_LIMIT129))){notify('Libere espaço para os materiais no laboratório antes de receber a patrulha.');return false;}
- if(j.trail!=='materials'&&j.result.found&&d.stock[j.trail]>=PATROL_LIMIT129){notify('Libere espaço no estoque de fósseis.');return false;}
- const expected=j.trail==='materials'?Object.fromEntries(Object.entries(j.result).map(([k,v])=>[k,materials[k]+v])):d.stock[j.trail]+(j.result.found?1:0);
- const miss=j.trail==='materials'?null:j.result.found?0:Math.min(PATROL_PITY129-1,d.misses[j.trail]+1),at=Date.now(),rankBefore=patrolRank139(j.trail),mastery=Math.min(PATROL_LIMIT129,rankBefore.count+1);
+ if(patrolIsMaterial157(j.trail)&&(!materials||Object.entries(j.result).some(([k,v])=>!Number.isSafeInteger(materials[k])||materials[k]+v>PATROL_LIMIT129))){notify('Libere espaço para os materiais no laboratório antes de receber a patrulha.');return false;}
+ if(!patrolIsMaterial157(j.trail)&&j.result.found&&d.stock[j.trail]>=PATROL_LIMIT129){notify('Libere espaço no estoque de fósseis.');return false;}
+ const expected=patrolIsMaterial157(j.trail)?Object.fromEntries(Object.entries(j.result).map(([k,v])=>[k,materials[k]+v])):d.stock[j.trail]+(j.result.found?1:0);
+ const miss=patrolIsMaterial157(j.trail)?null:j.result.found?0:Math.min(PATROL_PITY129-1,d.misses[j.trail]+1),at=Date.now(),rankBefore=patrolRank139(j.trail),mastery=Math.min(PATROL_LIMIT129,rankBefore.count+1);
  if(!patrolTransaction129(()=>{
-  if(j.trail==='materials')for(const [k,v] of Object.entries(j.result))materials[k]+=v;
+  if(patrolIsMaterial157(j.trail))for(const [k,v] of Object.entries(j.result))materials[k]+=v;
   else{d.stock[j.trail]=expected;d.misses[j.trail]=miss;}
-  d.mastery[j.trail]=mastery;d.jobs=d.jobs.filter(x=>x.id!==id);d.history.push({id,trail:j.trail,n:j.n,at,found:j.trail==='materials'||j.result.found});d.history=d.history.slice(-PATROL_HISTORY129);
+  d.mastery[j.trail]=mastery;d.jobs=d.jobs.filter(x=>x.id!==id);d.history.push({id,trail:j.trail,n:j.n,at,found:patrolIsMaterial157(j.trail)||j.result.found,...(patrolIsMaterial157(j.trail)?{result:copy(j.result)}:{})});d.history=d.history.slice(-PATROL_HISTORY129);
  },s=>!s.patrol129.jobs.some(x=>x.id===id)&&s.patrol129.history.some(h=>h.id===id)&&s.patrol129.mastery?.[j.trail]===mastery&&
- (j.trail==='materials'?Object.entries(expected).every(([k,v])=>s.lab117?.stock?.[k]===v):s.patrol129.stock[j.trail]===expected&&s.patrol129.misses[j.trail]===miss)))return false;
- notify((j.trail==='materials'?'Patrulha concluída. Materiais enviados ao laboratório.':j.result.found?'Descoberta histórica! Fóssil enviado ao laboratório.':'Busca concluída sem fóssil. O rastro avançou para a próxima tentativa.')+(patrolRank139(j.trail).rank>rankBefore.rank?' Novo grau: '+patrolRank139(j.trail).name+'!':''));render();return true;
+ (patrolIsMaterial157(j.trail)?Object.entries(expected).every(([k,v])=>s.lab117?.stock?.[k]===v):s.patrol129.stock[j.trail]===expected&&s.patrol129.misses[j.trail]===miss)))return false;
+ notify((patrolIsMaterial157(j.trail)?'Patrulha concluída: '+patrolReceipt157(j.result)+' enviado(s) ao laboratório.':j.result.found?'Descoberta histórica! Fóssil enviado ao laboratório.':'Busca concluída sem fóssil. O rastro avançou para a próxima tentativa.')+(patrolRank139(j.trail).rank>rankBefore.rank?' Novo grau: '+patrolRank139(j.trail).name+'!':''));render();return true;
 }
 let patrolSelectedTrail129='materials',patrolSelectedUid129='',patrolPending129=null;
 function patrolDuration129(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+(m?m+'min ':'')+(s%60||(!h&&!m)?s%60+'s':'');}
@@ -138,23 +150,49 @@ function patrolPreview129(key,uid){
 }
 function patrolJobMarkup129(j){
  const t=PATROL_TRAILS129[j.trail],p=state.box.find(x=>x.uid===j.uid),ready=Date.now()>=j.end,pct=Math.max(0,Math.min(100,(Date.now()-j.start)/(j.end-j.start)*100));
- return '<article class="patrol129-job '+(ready?'ready':'')+'"><img src="assets/scenery/'+t.art+'" alt=""><div><span class="eyebrow">'+(ready?'PRONTO PARA RECEBER':'EM CAMPO')+'</span><h3>'+t.name+'</h3><div class="patrol129-resident">'+(p?spr(p,.9):'')+'<b>'+esc(p?monName88(p):DB[j.n].name)+'</b></div><div class="progress"><i data-patrol-progress129="'+j.start+'" data-patrol-end129="'+j.end+'" style="width:'+pct+'%"></i></div><small data-patrol-clock129="'+j.end+'">'+(ready?'Expedição concluída':patrolDuration129(j.end-Date.now()))+'</small><button class="primary" data-act="patrolClaim129" data-id="'+j.id+'" data-patrol-claim129="'+j.end+'" '+(ready?'':'disabled')+'>Receber patrulha</button></div></article>';
+ return '<article class="patrol129-job '+(ready?'ready':'')+'"><img src="assets/scenery/'+t.art+'" alt=""><div><span class="eyebrow">'+(ready?'PRONTO PARA RECEBER':'EM CAMPO')+'</span><h3>'+t.name+'</h3><div class="patrol129-resident">'+patrolUIDs157(j).map(uid=>state.box.find(x=>x.uid===uid)).filter(Boolean).map(q=>'<span class="patrol157-member">'+spr(q,.7)+'<small>'+esc(monName88(q))+'</small></span>').join('')+'</div><div class="progress"><i data-patrol-progress129="'+j.start+'" data-patrol-end129="'+j.end+'" style="width:'+pct+'%"></i></div><small data-patrol-clock129="'+j.end+'">'+(ready?'Expedição concluída':patrolDuration129(j.end-Date.now()))+'</small><button class="primary" data-act="patrolClaim129" data-id="'+j.id+'" data-patrol-claim129="'+j.end+'" '+(ready?'':'disabled')+'>Receber patrulha</button></div></article>';
+}
+// A recommended team is a draft only; nothing is reserved or spent until dispatch.
+let patrolCustom157=null,patrolManual157=false,patrolOwner157=null;
+function patrolRecommendTeam157(key,s=state){
+ return patrolPool129(s).sort((a,b)=>Number(patrolAffinity139(key,b))-Number(patrolAffinity139(key,a))||Number([...(DB[b.n]?.code||'')].some(c=>PATROL_AFFINITY139[key].includes(c)))-Number([...(DB[a.n]?.code||'')].some(c=>PATROL_AFFINITY139[key].includes(c)))||b.lv-a.lv||ivPercent13(b)-ivPercent13(a)||String(a.uid).localeCompare(String(b.uid))).slice(0,3);
+}
+function patrolDraft157(key,pool=patrolPool129()){
+ if(patrolOwner157!==state){patrolOwner157=state;patrolCustom157=null;patrolManual157=false;patrolSelectedUid129='';}
+ if(patrolCustom157!==null)return patrolCustom157.map(uid=>pool.find(p=>p.uid===uid)).filter(Boolean);
+ if(patrolSelectedUid129){const p=pool.find(q=>q.uid===patrolSelectedUid129);if(p)return [p];}
+ return patrolRecommendTeam157(key);
+}
+function patrolReceipt157(result){return Object.entries(result||{}).filter(([k,v])=>v>0&&['alloy','resin','core'].includes(k)).map(([k,v])=>v+' '+({alloy:'liga(s)',resin:'resina(s)',core:'núcleo(s)'}[k])).join(' · ');}
+function patrolReward157(t){
+ if(t.id==='materials')return '1 liga + 1 resina · chance de núcleo a partir da 3ª insígnia';
+ return t.reward;
 }
 function patrolTrailMarkup129(t,d){
- const locked=(state.campaign?.badges||0)<t.badge,miss=t.id==='materials'?0:d.misses[t.id],guaranteed=miss>=PATROL_PITY129-1;
- const reasons=patrolReasons129(t.id),selected=patrolSelectedTrail129===t.id;
- return '<article class="patrol129-trail '+(selected?'selected':'')+' '+(locked?'locked':'')+'"><img src="assets/scenery/'+t.art+'" alt=""><div><span class="eyebrow">'+t.tag+'</span><h3>'+t.name+'</h3><p>'+t.description+'</p><small>'+t.reward+'</small>'+(t.id==='materials'?'<small class="patrol139-current">'+esc(patrolChanceText139(t.id,null))+' · sem afinidade</small>':'')+patrolRankMarkup139(t)+(t.chance?'<div class="patrol129-pity"><b>'+(guaranteed?'Próxima busca garantida':Math.round(patrolChance139(t.id,null)*100)+'% sem afinidade')+'</b><div class="patrol129-pips">'+Array.from({length:PATROL_PITY129},(_,i)=>'<span class="'+(i<miss?'filled':'')+'">'+(i===PATROL_PITY129-1?'✓':i+1)+'</span>').join('')+'</div><small>'+miss+' de '+(PATROL_PITY129-1)+' buscas sem fóssil. Garantia na '+PATROL_PITY129+'ª.</small></div>':'')+'<div class="patrol129-cost"><span>₽ '+fmt(t.cost)+'</span><span>'+patrolDuration129(t.ms)+'</span></div><button data-act="patrolTrail129" data-id="'+t.id+'" aria-pressed="'+selected+'" '+(locked?'disabled':'')+'>'+(locked?'Requer '+t.badge+' insígnias':selected?'Trilha selecionada':'Selecionar trilha')+'</button>'+(reasons.length&&!locked?'<small>'+esc(reasons.join(' · '))+'</small>':'')+'</div></article>';
+ const locked=(state.campaign?.badges||0)<t.badge,selected=patrolSelectedTrail129===t.id,active=d.jobs.filter(j=>j.trail===t.id).length;
+ return '<button type="button" class="patrol157-dest '+(selected?'selected':'')+' '+(locked?'locked':'')+'" data-act="patrolTrail129" data-id="'+t.id+'" aria-pressed="'+selected+'" '+(locked?'disabled':'')+'><img src="assets/scenery/'+t.art+'" alt="" loading="lazy"><span><b>'+esc(t.name)+'</b><small>'+esc(patrolReward157(t))+'</small><small>'+(locked?'🔒 '+t.badge+' insígnias':patrolDuration129(t.ms)+' · ₽ '+fmt(t.cost)+(active?' · '+active+' em campo':''))+'</small></span><i aria-hidden="true">'+(selected?'✓':'›')+'</i></button>';
+}
+function patrolMember157(p,key){const specialist=patrolAffinity139(key,p);return '<article class="patrol157-member-card '+(specialist?'specialist':'')+'">'+spr(p,.95)+'<div><b>'+esc(monName88(p))+'</b><small>Nv. '+p.lv+' · '+[...DB[p.n].code].map(c=>types[c]).join(' / ')+'</small><span>'+(specialist?(key==='materials'&&state.campaign.badges<3?'★ Afinidade a partir da 3ª insígnia':'★ Afinidade +5 p.p.'):'Apoio')+'</span></div></article>';}
+function patrolPlan157(t,d,pool){
+ const picks=patrolDraft157(t.id,pool),reasons=patrolReasons129(t.id),specialists=picks.filter(p=>patrolAffinity139(t.id,p)).length,rank=patrolRank139(t.id),chance=patrolChance139(t.id,picks),fossil=!patrolIsMaterial157(t.id),encoded=esc(JSON.stringify(picks.map(p=>p.uid)));
+ const options=(i)=>'<select id="'+(i===0?'patrolMon129':'patrolMember157-'+i)+'" data-patrol-index157="'+i+'" aria-label="Companheiro '+(i+1)+'"><option value="">Vaga livre</option>'+pool.filter(p=>!picks.some((q,j)=>j!==i&&q.uid===p.uid)).map(p=>'<option value="'+esc(p.uid)+'" '+(picks[i]?.uid===p.uid?'selected':'')+'>'+esc(monName88(p))+' · Nv. '+p.lv+(patrolAffinity139(t.id,p)?' ★':'')+'</option>').join('')+'</select>';
+ return '<section class="patrol157-plan" id="patrolPlan157"><div class="patrol157-scene" style="background-image:linear-gradient(0deg,#101d30f5,#10253622),url(assets/scenery/'+t.art+')"><span class="eyebrow">'+esc(t.tag)+'</span><h2>'+esc(t.name)+'</h2><p>'+esc(t.description)+'</p></div><div class="patrol157-plan-body"><button class="patrol157-back" data-act="patrolBack157">↑ Trocar destino</button><div class="patrol157-reward"><b>O que buscar</b><span>'+esc(patrolReward157(t))+'</span></div><header><h3>Bruno recomenda</h3><small>'+picks.length+'/3 companheiros</small></header><small>Tipos favoráveis: '+[...PATROL_AFFINITY139[t.id]].map(c=>types[c]).join(' · ')+' (Nv. 20+)</small><div class="patrol157-team">'+(picks.length?picks.map(p=>patrolMember157(p,t.id)).join(''):'<p>Nenhum companheiro livre no PC. Capture mais Pokémon para formar uma patrulha.</p>')+'</div><div class="patrol157-outcome"><strong>'+esc(patrolChanceText139(t.id,picks))+'</strong><small>'+(specialists?specialists+' especialista(s) · '+(t.id==='materials'&&state.campaign.badges<3?'bônus liberado na 3ª insígnia':'+'+specialists*5+' p.p. de afinidade'):'Sem especialista nesta equipe; companheiros de apoio podem partir normalmente.')+(fossil?' · '+(d.misses[t.id]||0)+'/3 buscas sem fóssil; 4ª garantida':'')+'</small></div><button class="primary patrol157-go" data-act="patrolSend157" data-id="'+t.id+'" data-uids="'+encoded+'" '+(!picks.length||reasons.length?'disabled':'')+'>Enviar patrulha · ₽ '+fmt(t.cost)+' <span>'+patrolDuration129(t.ms)+'</span></button>'+(reasons.length?'<small class="patrol157-block">'+esc(reasons.join(' · '))+'</small>':'')+'<div class="patrol157-links"><button data-act="patrolManual157" aria-expanded="'+patrolManual157+'">'+(patrolManual157?'Fechar ajustes':'Ajustar equipe')+'</button><button data-act="patrolAuto157">Recomendar equipe</button></div><div class="patrol129-pick patrol157-manual" '+(patrolManual157?'':'hidden')+'><small>Até 3 Pokémon livres do PC. Favoritos, Shinies, equipados e protegidos ficam fora da seleção.</small>'+[0,1,2].map(options).join('')+'</div><details class="patrol157-detail"><summary>'+esc(rank.name)+' · '+rank.count+' patrulhas · ver especialização</summary>'+patrolRankMarkup139(t)+'</details></div></section>';
 }
 function patrolPage129(){
- const d=patrolState129(),slots=patrolSlots129(),pool=patrolPool129(),t=PATROL_TRAILS129[patrolSelectedTrail129]||PATROL_TRAILS129.materials,p=pool.find(x=>x.uid===patrolSelectedUid129),reasons=patrolReasons129(t.id,p?.uid||'');
- return title('Patrulha do Vale','Envie companheiros do PC em expedições independentes.','EXPLORAÇÃO')+'<div class="patrol129"><section class="patrol129-hero npc135-guide npc135-bruno"><img class="npc135-portrait" src="assets/ui/npc135/bruno.webp" alt="Bruno, patrulheiro e arqueólogo" decoding="async"><div class="npc135-copy"><span class="npc135-kicker">CENTRAL DE EXPLORAÇÃO · VALE DOS ECOS</span><h2>Bruno · Patrulheiro arqueólogo</h2><div class="npc135-speech"><b>Bruno</b><p>“Olá, '+esc(state.profile?.name||'treinador')+'! Há segredos enterrados por todo o Vale. Preciso da sua ajuda: envie Pokémon livres do PC em patrulhas e escavações para descobrir materiais, fósseis e relíquias.”</p><small>Sua equipe principal continua a jornada. Os fósseis encontrados podem ser estudados por Pertile no laboratório.</small></div><div class="patrol129-stats"><div><b>'+d.jobs.length+'/'+slots+'</b><small>Patrulhas em campo</small></div><div><img src="assets/ui/fossil129/dome.webp" alt=""><b>'+d.stock.dome+'</b><small>Fóssil Domo</small></div><div><img src="assets/ui/fossil129/amber.webp" alt=""><b>'+d.stock.amber+'</b><small>Âmbar Antigo</small></div></div></div></section><section class="patrol129-section"><header><h2>Em campo</h2><small>1ª insígnia: 1 vaga · 4ª: 2 vagas · Liga: 3 vagas</small></header>'+(d.jobs.length?'<div class="patrol129-jobs">'+d.jobs.map(patrolJobMarkup129).join('')+'</div>':'<div class="patrol129-empty">'+icon65('search',42)+'<div><b>'+(slots?'Nenhuma patrulha em andamento':'Primeiro, conquiste uma insígnia')+'</b><small>'+(slots?'Escolha um destino para iniciar uma expedição.':'As patrulhas serão liberadas ao vencer Brock.')+'</small></div></div>')+'</section><section class="patrol129-section"><header><h2>Escolha um destino</h2><small>O investimento cobre a viagem, não a compra de Pokémon.</small></header><div class="patrol129-trails">'+Object.values(PATROL_TRAILS129).map(t=>patrolTrailMarkup129(t,d)).join('')+'</div></section><section class="patrol129-section"><header><h2>Companheiro da patrulha</h2><small>'+pool.length+' elegíveis</small></header><p>Somente Pokémon livres do PC. Favoritos, Shinies, equipamento, bloqueados, equipes salvas e companheiros de outras atividades não são sugeridos ou enviados.</p><div class="patrol129-pick"><label for="patrolMon129">Selecione manualmente</label><select id="patrolMon129"><option value="">Escolha um Pokémon…</option>'+pool.map(x=>'<option value="'+esc(x.uid)+'" '+(p?.uid===x.uid?'selected':'')+'>'+esc(monName88(x))+' · Nv. '+x.lv+' · IV '+ivPercent13(x)+'%</option>').join('')+'</select>'+(p?'<div class="patrol129-resident">'+spr(p,1.2)+'<b>'+esc(monName88(p))+'</b></div>':'')+patrolAdvice139(t,p)+'<button class="primary" data-act="patrolPreview129" '+(!p||reasons.length?'disabled':'')+'>Revisar envio · '+t.name+'</button>'+(reasons.length?'<small>'+esc(reasons.join(' · '))+'</small>':'')+'</div></section><section class="patrol129-section"><header><h2>Achados e relatório</h2><button data-tab="lab">Abrir laboratório</button></header><p>Bruno registra os achados de cada patrulha. Leve os fósseis a Pertile no laboratório para pesquisar e restaurar os espécimes. Kabuto e Aerodactyl exigem os respectivos fósseis.</p>'+(d.history.length?'<div class="patrol129-history">'+d.history.slice().reverse().map(h=>'<div><b>'+esc(PATROL_TRAILS129[h.trail].name)+'</b><small>'+esc(DB[h.n].name)+'</small><span class="'+(h.found?'found':'')+'">'+(h.trail==='materials'?'Materiais coletados':h.found?'Fóssil encontrado':'Sem achado · rastro avançou')+'</span></div>').join('')+'</div>':'<small>Nenhuma expedição registrada. Seus achados aparecerão aqui.</small>')+'</section></div>';
+ const d=patrolState129(),slots=patrolSlots129(),pool=patrolPool129(),t=patrolTrail129(patrolSelectedTrail129)||PATROL_TRAILS129.materials,stock=state.lab117?.stock||{};
+ const jobs=d.jobs.slice().sort((a,b)=>a.end-b.end);
+ return title('Patrulha do Vale','Destinos, companheiros e descobertas de Bruno.','EXPLORAÇÃO')+'<div class="patrol129 patrol157"><section class="patrol157-intro"><img src="assets/ui/npc135/bruno.webp" alt="Bruno"><div><span class="eyebrow">Bruno · Patrulheiro arqueólogo</span><p>“'+esc(state.profile?.name||'Treinador')+', escolha um destino. Eu encontro os melhores companheiros livres no PC para a tarefa!”</p><small>Sua equipe de batalha continua a jornada. Materiais e fósseis vão para Pertile no laboratório.</small></div><span class="patrol157-slots"><b>'+d.jobs.length+'/'+slots+'</b><small>em campo</small></span></section>'+(jobs.length?'<section class="patrol129-section patrol157-active" id="patrolActive157"><header><h2>Em campo</h2><small>Receba os achados ao retornar</small></header><div class="patrol129-jobs">'+jobs.map(patrolJobMarkup129).join('')+'</div></section>':!slots?'<div class="patrol129-empty"><b>Primeiro, conquiste uma insígnia.</b></div>':'')+'<div class="patrol157-work"><section class="patrol157-destinations" id="patrolDest157"><header><h2>1. Escolha um destino</h2><small>'+Object.values(PATROL_TRAILS129).filter(q=>q.badge<=(state.campaign?.badges||0)).length+' disponíveis</small></header>'+Object.values(PATROL_TRAILS129).sort((a,b)=>a.badge-b.badge).map(q=>patrolTrailMarkup129(q,d)).join('')+'</section><div class="patrol157-depart"><h2>2. Prepare e envie</h2>'+patrolPlan157(t,d,pool)+'</div></div><details class="patrol157-detail patrol157-history"><summary>Achados, estoque e histórico · '+d.history.length+' registros</summary><div class="patrol157-stock"><span>Liga metálica <b>'+(stock.alloy||0)+'</b></span><span>Resina <b>'+(stock.resin||0)+'</b></span><span>Núcleo <b>'+(stock.core||0)+'</b></span><span>Fóssil Domo <b>'+d.stock.dome+'</b></span><span>Âmbar Antigo <b>'+d.stock.amber+'</b></span></div><button data-tab="lab">Abrir laboratório</button><small>1ª insígnia: 1 patrulha simultânea · 4ª: 2 · Liga: 3. Cada grupo tem até 3 membros; nenhum ocupa sua equipe de combate.</small>'+(d.history.length?'<div class="patrol129-history">'+d.history.slice().reverse().map(h=>'<div><b>'+esc(PATROL_TRAILS129[h.trail].name)+'</b><small>'+esc(DB[h.n].name)+'</small><span class="'+(h.found?'found':'')+'">'+(patrolIsMaterial157(h.trail)?(patrolReceipt157(h.result)||'Materiais coletados'):h.found?'Fóssil encontrado':'Sem achado · rastro avançou')+'</span></div>').join('')+'</div>':'<small>Nenhum registro ainda.</small>')+'</details></div>';
 }
 const patrolActionBase129=action;
 action=function(el){
  const a=el?.dataset?.act;
- if(a==='patrolSupply139'){const t=patrolTrail129(el.dataset.id);if(!t)return false;patrolSelectedTrail129=t.id;patrolSelectedUid129='';return navigate77('patrols');}
- if(a==='patrolSuggest139'){const p=patrolRecommendations139(patrolSelectedTrail129).find(x=>x.uid===el.dataset.id);if(p){patrolSelectedUid129=p.uid;render();}return;}
- if(a==='patrolTrail129'){const t=patrolTrail129(el.dataset.id);if(t&&(state.campaign?.badges||0)>=t.badge){patrolSelectedTrail129=t.id;render();}return;}
+ if(a==='patrolSend157'){let uids;try{uids=JSON.parse(el.dataset.uids)}catch(_){return false;}if(el.dataset.id!==patrolSelectedTrail129||JSON.stringify(uids)!==JSON.stringify(patrolDraft157(el.dataset.id).map(q=>q.uid))){notify('Equipe alterada. Confira a recomendação atualizada.');render();return false;}if(!patrolLaunchTeam157(el.dataset.id,uids)){notify('Não foi possível enviar. Confira saldo, vagas e disponibilidade; tente após o turno.');return false;}patrolCustom157=null;patrolSelectedUid129='';render();if(typeof matchMedia==='function'&&matchMedia('(max-width: 850px)').matches)$('patrolActive157')?.scrollIntoView?.({block:'start',behavior:'auto'});return true;}
+ if(a==='patrolBack157'){$('patrolDest157')?.scrollIntoView?.({block:'start',behavior:'auto'});return;}
+ if(a==='patrolManual157'){patrolManual157=!patrolManual157;render();return;}
+ if(a==='patrolAuto157'){patrolCustom157=null;patrolSelectedUid129='';render();return;}
+ if(a==='patrolSupply139'){patrolCustom157=null;patrolManual157=false;const t=patrolTrail129(el.dataset.id);if(!t)return false;patrolSelectedTrail129=t.id;patrolSelectedUid129='';return navigate77('patrols');}
+ if(a==='patrolSuggest139'){const p=patrolRecommendations139(patrolSelectedTrail129).find(x=>x.uid===el.dataset.id);if(p){patrolCustom157=null;patrolSelectedUid129=p.uid;render();}return;}
+ if(a==='patrolTrail129'){const t=patrolTrail129(el.dataset.id);if(t&&(state.campaign?.badges||0)>=t.badge){patrolSelectedTrail129=t.id;patrolCustom157=null;patrolSelectedUid129='';patrolManual157=false;render();if(typeof matchMedia==='function'&&matchMedia('(max-width: 850px)').matches) $('patrolPlan157')?.scrollIntoView?.({block:'start',behavior:'auto'});}return;}
  if(a==='patrolPreview129')return patrolPreview129(patrolSelectedTrail129,patrolSelectedUid129);
  if(a==='patrolCancel129'){patrolPending129=null;closeModal();return;}
  if(a==='patrolConfirm129'){
@@ -164,7 +202,7 @@ action=function(el){
  if(a==='patrolClaim129')return patrolClaim129(Number(el.dataset.id));
  return patrolActionBase129(el);
 };
-document.addEventListener('change',e=>{if(e.target?.id==='patrolMon129'){patrolSelectedUid129=e.target.value;e.target.blur?.();if(tab==='patrols')render();}});
+document.addEventListener('change',e=>{const target=e.target,idx=target?.dataset?.patrolIndex157??(target?.id==='patrolMon129'?'0':null);if(idx===null||tab!=='patrols')return;const i=Number(idx);if(!Number.isInteger(i)||i<0||i>2)return;const old=patrolDraft157(patrolSelectedTrail129).map(p=>p.uid);if(target.value&&!patrolPool129().some(p=>p.uid===target.value))return;if(target.value&&old.some((uid,j)=>uid===target.value&&j!==i))return;old[i]=target.value;patrolCustom157=old.filter(Boolean);patrolSelectedUid129=patrolCustom157[0]||'';target.blur?.();render();});
 if(typeof selectorKind127==='function'){
  const patrolKindBase129=selectorKind127,patrolRefreshBase129=refreshSelectors127;
  selectorKind127=function(el){return el?.id==='patrolMon129'?['patrol','Patrulha']:patrolKindBase129(el);};
