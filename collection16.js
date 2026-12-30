@@ -58,11 +58,11 @@ function allowedBalls24(enemy){
 }
 function chooseCaptureBall16(enemy){return enemy?allowedBalls24(enemy).find(k=>state.items[k]>0)||null:null;}
 function totalBalls16(){return ['ball','great','ultra'].reduce((s,k)=>s+Math.max(0,Number(state?.items?.[k])||0),0);}
-function buyUpTo16(item,target){
+function buyUpTo16(item,target,beforeDebit=null){
  const price=ITEMS[item]?.cost||0;if(!price||!state.items||!['ball','great','ultra'].includes(item))return 0;
  const need=Math.max(0,Math.floor(target-(Number(state.items[item])||0)));
  const affordable=Math.floor(Math.max(0,state.money-(state.captureRules16?.restockReserve||0))/price),qty=Math.min(need,affordable);
- if(qty>0){state.items[item]=(Number(state.items[item])||0)+qty;state.money-=qty*price;}return qty;
+ if(qty>0){if(beforeDebit)beforeDebit();state.items[item]=(Number(state.items[item])||0)+qty;state.money-=qty*price;}return qty;
 }
 function pauseForStock16(message){
  clearTimeout(timer);timer=null;if(state.battle)state.battle.paused=true;if(state.journey)state.journey.paused=true;state.settings.chain=false;
@@ -71,8 +71,8 @@ function pauseForStock16(message){
 function restockItems24(keys,urgent=false){
  const r=state.captureRules16;if(!r.autoRestock)return 0;let count=0;const detail=[];
  for(const item of keys){const cap=item==='ball'?'Ball':item==='great'?'Great':'Ultra',target=r['restock'+cap+'Target'],trigger=r['restock'+cap+'Trigger'];
- if(target>0&&(urgent||state.items[item]<=trigger)){const n=buyUpTo16(item,target);if(n){count+=n;detail.push(n+' × '+ITEMS[item].name);}}if(urgent&&state.items[item]>0)break;}
- if(count){addLog('Mercado automático: '+detail.join(' · ')+'.');save();}return count;
+ if(target>0&&(urgent||state.items[item]<=trigger)){const n=buyUpTo16(item,target,count?null:()=>{if(typeof ledgerBeforeAutoDebit173==='function')ledgerBeforeAutoDebit173();});if(n){count+=n;detail.push(n+' × '+ITEMS[item].name);}}if(urgent&&state.items[item]>0)break;}
+ if(count){addLog('Mercado automático: '+detail.join(' · ')+'.');if(typeof ledgerWith103==='function')ledgerWith103('Reposição automática',()=>save(),'capture',detail.join(' · '));else save();}return count;
 }
 function tryAutoRestock16(){
  if(!state?.team?.length||!canRunJourney66()||busy||restockBusy16)return false;

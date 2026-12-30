@@ -17,3 +17,14 @@
 .economy-basket103{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:11px;padding:9px 12px;background:#9ab7d010;border:1px solid #a5b4ca3a;border-radius:8px;font-size:.82rem}.economy-basket103 strong{color:#f5d790;font-variant-numeric:tabular-nums}
 .ledger103{border:1px solid #82a8ab66;border-radius:12px;padding:13px;margin:12px 0;background:linear-gradient(120deg,#163746,#192936);color:#e4edf1}.ledger103 header{display:flex;align-items:center;justify-content:space-between;gap:12px}.ledger103 header>div{display:flex;align-items:center;gap:10px}.ledger103 h2{margin:2px 0;color:#f2ddad;font-size:19px}.ledger103 header small{font-size:11px;color:#b8cfd6}.ledger-stats103{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.ledger-stats103 article{display:grid;gap:5px;padding:10px;background:#102b39;border:1px solid #638a9a53;border-radius:10px;min-width:0}.ledger-stats103 small{font-size:11px;color:#bcdae0}.ledger-stats103 b{font-size:19px;overflow-wrap:anywhere}.ledger103 .positive{color:#8adcb1}.ledger103 .negative{color:#f2b09e}.ledger-list103{display:grid;gap:6px;margin:10px 0}.ledger-list103 article{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;border:1px solid #60858b48;padding:8px;border-radius:8px;background:#162b3c}.ledger-list103 article>div{display:grid;gap:4px}.ledger-list103 article b{font-size:12px;color:#f0debc}.ledger-list103 article small{font-size:10px;color:#b7d0da}.ledger-list103 article strong{font-size:13px}@media(max-width:560px){.ledger-stats103{grid-template-columns:1fr}.ledger-list103 article{grid-template-columns:1fr auto}.ledger-list103 article>small{grid-column:1/3}}
 .ledger-reserve103{margin-top:12px;padding:10px;border:1px solid #a1c3b64f;border-radius:10px;background:#183b3f88;display:grid;gap:6px}.ledger-reserve103>div:first-child{display:grid;gap:4px}.ledger-reserve103 b{color:#efd5a3}.ledger-reserve103 small{font-size:11px;color:#bed7da}.ledger-reserve103 .controls{display:flex;flex-wrap:wrap;gap:7px}
+
+/* 1.0.66 · diagnóstico compacto dentro do extrato expandido */
+.ledger-spend173{display:grid;gap:6px;padding:10px;border:1px solid #a1c3b64f;border-radius:9px;background:#183639;margin-top:10px}
+.ledger-spend173>b{color:#f2ddad;font-size:13px}
+.ledger-spend173>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ledger-spend173 span{display:grid;gap:4px;background:#102b39;border-radius:6px;padding:8px;min-width:0;font-size:11px;color:#c7d9de}
+.ledger-spend173 strong{font-size:14px;color:#f2b09e;overflow-wrap:anywhere}
+.ledger-spend173 small{color:#b9cfd5;font-size:11px}
+@media(max-width:480px){.ledger-spend173>div{grid-template-columns:1fr}.ledger-spend173 span{display:flex;justify-content:space-between}}
+
+.ledger-eco173{display:grid;gap:5px;margin-top:6px;padding-top:8px;border-top:1px solid #a1c3b638}.ledger-eco173 button{justify-self:start;max-width:100%;white-space:normal}

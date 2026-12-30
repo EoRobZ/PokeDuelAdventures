@@ -1,0 +1,9 @@
+POKÉMON LAÇOS ALPHA 1.0.67 — HUD COMPACTO
+
+A proposta HTML aprovada foi integrada às batalhas reais. Até seis companheiros aparecem em pequenos retratos no lado esquerdo da arena, com PV atual, estado e indicação do Pokémon em campo. Os nomes e barras dos combatentes ficam compactos. O painel lateral duplicado da equipe fica oculto enquanto a arena compacta está ativa; acessos de captura, atividades, diário e demais controles continuam. O modo Detalhes no mobile permite retornar à leitura completa. As raids conservam sua apresentação específica de seis contra um. Não altera sprites principais, animações, dificuldade, raridade, captura ou motor de combate.
+
+Preparação: após tentativas repetidas no trecho final, o conselho permite abrir diretamente o planejamento de equipe. A sugestão considera a força real (CP), golpes individuais equipados, cobertura contra o adversário e saúde; não troca automaticamente e não sacrifica um Pokémon muito mais forte apenas para diversificar tipos. A opção Aplicar sugestão continua voluntária. O jogador pode escolher qualquer equipe legal.
+
+A validação integral de Kanto continua: Pikachu e Squirtle completaram a campanha com formação automática e ações legítimas; Charmander completou com evolução por item e duas trocas de PC realmente conquistadas. Bulbasaur completou nova simulação integral com a sugestão de equipe aprimorada, incluindo primeiro circuito pós-Liga, 17.912 callbacks sem erros. Assim, os quatro iniciais concluíram a história e um circuito pós-Liga em simulações reais do motor (nas versões 1.0.65–1.0.67). Continua pendente a verificação visual no navegador publicado e o feedback dos jogadores. Johto permanece fechado.
+
+Exporte seu save antes de atualizar; extraia na raiz do jogo e recarregue com Ctrl+F5.

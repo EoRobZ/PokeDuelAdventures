@@ -1,0 +1,164 @@
+/* Compact standard arena only; the actual raid-panel, lobby, Centro and
+   other activities keep their existing presentations. */
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55{
+ --hud-edge174:10px;--hud-top174:52px;--hud-party-top174:116px;--hud-tile174:43px;--hud-party-gap174:4px;
+ --hud-ink174:#122934ed;--hud-face-bg174:#19394ae0;--hud-border174:#a4b5ad94;--hud-hl174:#eed095;
+ --hud-alley174:62px;
+}
+body[data-theme66="crimson"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55{
+ --hud-ink174:#321c29ed;--hud-face-bg174:#472a38e0;--hud-border174:#d0a79894;--hud-hl174:#ffdc98
+}
+/* Keep the canonical HP, name, status and capture-ball markup. Only redundant
+   combat labels and CP/IV/EXP presentation are collapsed in the compact view. */
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud{
+ top:var(--hud-top174)!important;bottom:auto!important;transform:none!important;
+ width:min(43%,265px)!important;min-height:0!important;max-width:none!important;height:auto!important;
+ padding:7px 9px!important;border:1px solid var(--hud-border174)!important;border-radius:8px!important;
+ background:var(--hud-ink174)!important;box-shadow:0 2px 10px #09131c5c!important;
+ z-index:8!important;gap:3px!important;overflow:hidden
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud-player18{
+ left:var(--hud-edge174)!important;right:auto!important;border-left:3px solid #90ccb2!important;border-bottom-width:1px!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud-opponent18{
+ right:var(--hud-edge174)!important;left:auto!important;border-left:3px solid #dea789!important;border-bottom-width:1px!important
+}
+body .arena.hud-compact174.encounter69[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud-opponent18{border-color:var(--rare-accent69)!important;box-shadow:0 0 12px #e0c9a626!important}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top{
+ display:flex!important;align-items:center!important;gap:5px!important;justify-content:space-between!important;min-width:0!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top>div{display:block!important;flex:1 1 auto!important;min-width:0!important}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top>div>small,
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-xp{
+ display:none!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top b{
+ display:block!important;color:#fff5df!important;line-height:1.15!important;white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important;overflow-wrap:normal!important;
+ font:700 clamp(13px,1.65cqw,18px)/1.15 Georgia,serif!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-level{
+ font-size:10px!important;line-height:1.15!important;white-space:nowrap!important;flex:none!important;color:#ead3a2!important;display:inline-flex!important;align-items:center!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-level .status-chip{font-size:8px!important;padding:1px 3px!important;margin-left:3px!important}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-ball{
+ display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;width:21px!important;height:21px!important;min-width:0!important;background:none!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-ball .icon65{width:20px!important;height:20px!important}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-health{
+ display:flex!important;align-items:center!important;gap:5px!important;margin:4px 0 0!important;line-height:1!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-health .hp{
+ height:6px!important;min-width:14px!important;border:0!important;box-shadow:none!important;margin:0!important;flex:1 1 auto!important;border-radius:8px!important;overflow:hidden!important;background:#08131bc9!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-health small{
+ color:#ebf1eb!important;font-variant-numeric:tabular-nums;font-size:10px!important;white-space:nowrap!important;line-height:1.1!important;flex:none!important
+}
+/* Read-only party icons: static existing spritesheet fronts, shiny preserved,
+   empty positions distinct, actual HP and fainting status. */
+.arena.hud-compact174 .arena-party174{
+ position:absolute;top:var(--hud-party-top174);left:var(--hud-edge174);z-index:8;
+ display:grid;gap:3px;padding:4px;margin:0;background:var(--hud-ink174);border:1px solid var(--hud-border174);border-radius:8px;width:max-content;max-width:100%;box-sizing:border-box
+}
+.arena.hud-compact174 .compact-party-label174{font:800 8px/1 system-ui,sans-serif;text-align:center;color:#f3e1b5;letter-spacing:.45px}
+.arena.hud-compact174 .arena-party174 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:var(--hud-party-gap174)}
+.arena.hud-compact174 .compact-slot174{
+ display:grid;position:relative;grid-template-rows:minmax(0,1fr) 4px;align-items:center;justify-items:center;
+ padding:3px;gap:2px;width:var(--hud-tile174);height:var(--hud-tile174);border:1px solid #8ba4ae91;
+ background:var(--hud-face-bg174);border-radius:6px;overflow:hidden;box-sizing:border-box
+}
+.arena.hud-compact174 .compact-face174{display:block;width:auto;max-width:100%;height:100%;max-height:100%;aspect-ratio:1;justify-self:center;margin:auto;background-size:400% 100%;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 1px #07131b55)}
+.arena.hud-compact174 .compact-slot174.current174{border:1px solid var(--hud-hl174);background:linear-gradient(145deg,#b8a26a65,var(--hud-face-bg174));box-shadow:inset 0 0 0 1px #f5d48e32}
+.arena.hud-compact174 .compact-state174{position:absolute;top:2px;right:3px;line-height:1;font-size:8px;text-shadow:0 1px 2px #000;color:#ffdda8}
+.arena.hud-compact174 .compact-slot174.down174 .compact-face174{filter:saturate(0) brightness(.55)}
+.arena.hud-compact174 .compact-slot174.down174 .compact-state174{color:#ffb2a6;font-size:11px;font-weight:900}
+.arena.hud-compact174 .compact-slot174.shiny174:not(.current174){border-color:#d9b7f099}
+.arena.hud-compact174 .compact-condition174{position:absolute;left:2px;top:2px;width:5px;height:5px;border-radius:50%;background:#efc47c;border:1px solid #f7e3b7;box-shadow:0 1px 3px #0007}
+.arena.hud-compact174 .compact-pv174{display:block;width:100%;height:4px;border-radius:5px;background:#05121b;overflow:hidden}
+.arena.hud-compact174 .compact-pv174>i{display:block;height:100%;border-radius:4px;background:#91d7a5;transition:width .18s ease}
+.arena.hud-compact174 .compact-pv174>i[data-health174="warning"]{background:#f0c47c}
+.arena.hud-compact174 .compact-pv174>i[data-health174="danger"]{background:#eb8e7b}
+.arena.hud-compact174 .compact-slot174.empty174{display:grid;place-items:center;border:1px dashed #859aa66b;color:#c5d7d766;background:#0d1e2a88}
+.arena.hud-compact174 .compact-slot174.empty174>span{grid-row:1/-1;font-size:15px;line-height:1}
+/* Reserve the rail in the ally's slot, not by mirroring/replacing the sprite.
+   Scale89 observes this real geometry and keeps its shared species proportions. */
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .stage-actor.ally{
+ left:calc(var(--hud-edge174) + var(--hud-alley174))!important;right:auto!important;width:calc(50% - var(--hud-edge174) - var(--hud-alley174))!important
+}
+body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .stage-actor.enemy{
+ left:auto!important;right:4%!important;width:42%!important
+}
+/* The sole duplicated team panel is suppressed while the real compact
+   standard arena exists in the DOM; all supplies/guide/encounter drawers stay. */
+body[data-view="adventure"]:has(#main .arena.hud-compact174[data-hud174]) #right .party-panel55{display:none!important}
+/* One concise feedback bar: when a resolved move is visible, that existing
+   decision caption takes the standard caption's place; effect actors remain. */
+body .arena.hud-compact174:has(>.arena-feedback112)>.battle-caption55{visibility:hidden!important}
+body .arena.hud-compact174>.arena-feedback112{
+ left:var(--hud-edge174)!important;right:var(--hud-edge174)!important;bottom:8px!important;width:auto!important;max-width:none!important;
+ transform:none!important;animation:none!important;min-height:34px;justify-content:flex-start!important;
+ gap:6px!important;font-size:11px!important;padding:6px 9px!important;border-radius:7px!important
+}
+body .arena.hud-compact174>.arena-feedback112 b{max-width:none!important;white-space:normal!important;overflow-wrap:anywhere}
+body .arena.hud-compact174>.arena-feedback112 small{display:none!important}
+body .arena.hud-compact174>.arena-feedback112 span{margin-left:auto;flex:none;max-width:48%;overflow-wrap:anywhere}
+body .arena.hud-compact174>.battle-caption55{left:var(--hud-edge174)!important;right:var(--hud-edge174)!important;bottom:8px!important;min-height:34px!important;padding:6px 9px!important;font-size:11px!important}
+
+@container (max-width:680px){
+ body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55{
+  --hud-edge174:7px;--hud-tile174:34px;--hud-party-gap174:3px;--hud-alley174:48px
+ }
+}
+@media(max-width:900px), (max-width:1200px) and (max-height:600px) and (orientation:landscape){
+ /* The existing explicit mobile Detalhes button remains useful. In that
+    mode show original details and the original support drawer's team. */
+ body[data-mobile-hud121="detail"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud{
+  top:43px!important;width:47.6%!important;padding:6px!important;border-radius:7px!important
+ }
+ body[data-mobile-hud121="detail"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top>div>small,
+ body[data-mobile-hud121="detail"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-xp{display:block!important}
+ body[data-mobile-hud121="detail"] .arena.hud-compact174 .arena-party174{display:none!important}
+ body[data-mobile-hud121="detail"][data-view="adventure"]:has(#main .arena.hud-compact174[data-hud174]) #right .party-panel55{display:block!important}
+ body[data-mobile-hud121="detail"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .stage-actor.ally{left:2%!important;width:46%!important}
+ body[data-mobile-hud121="detail"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .stage-actor.enemy{right:2%!important;width:46%!important}
+ body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top b{font-size:13px!important}
+ body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-level,
+ body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-health small{font-size:9px!important}
+ body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-ball{width:18px!important;height:18px!important}
+ body .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-ball .icon65{width:17px!important;height:17px!important}
+}
+@media(max-width:900px) and (orientation:portrait){
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55{
+  height:clamp(390px,109vw,485px)!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  --hud-edge174:6px;--hud-top174:45px;--hud-party-top174:98px;--hud-tile174:32px;--hud-party-gap174:3px;--hud-alley174:43px;--ground89:60px!important
+ }
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud{width:46%!important;padding:5px 6px!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .stage-actor.ally{width:44%!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-health .hp{height:5px!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .arena-top55 .arena-tag{max-width:28%!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .arena-top55 .arena-title{max-width:45%!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .arena-top55 .arena-region-progress{
+  display:block!important;max-width:26%!important;font-size:8px!important;white-space:nowrap!important
+ }
+ body .arena.hud-compact174 .compact-slot174{grid-template-rows:minmax(0,1fr) 3px;padding:2px;gap:1px}
+ body .arena.hud-compact174 .compact-pv174{height:3px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55{--hud-tile174:28px;--hud-party-top174:98px;--hud-alley174:37px}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top{gap:3px!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-top b{font-size:12px!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-level .status-chip{padding:1px!important;font-size:7px!important;margin-left:1px!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .hud-level .status-chip img{display:none!important}
+}
+@media(max-width:1200px) and (max-height:600px) and (orientation:landscape){
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55{
+  height:clamp(230px,calc(100svh - 37px - var(--safe-top120) - var(--safe-bottom120)),400px)!important;
+  --hud-edge174:6px;--hud-top174:38px;--hud-party-top174:87px;--hud-tile174:26px;--hud-party-gap174:3px;--hud-alley174:70px;--ground89:48px!important
+ }
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud{width:min(40%,200px)!important;padding:5px 6px!important}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174 .arena-party174 ul{grid-template-columns:repeat(2,1fr)}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174 .compact-slot174{grid-template-rows:minmax(0,1fr) 3px;padding:2px;gap:1px}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174 .compact-pv174{height:3px}
+ body[data-mobile-hud121="simple"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .arena-top55 .arena-region-progress{display:block!important}
+ body[data-mobile-hud121="detail"] .arena.hud-compact174[data-hud174][data-scale-stage89].battle-layout18.arena55 .battle-hud{top:36px!important;width:38%!important}
+}
+@media(prefers-reduced-motion:reduce){.arena.hud-compact174 .compact-pv174>i{transition:none}}

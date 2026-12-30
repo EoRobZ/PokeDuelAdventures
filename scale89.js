@@ -57,7 +57,8 @@ function applyScale89(stage){
  // The tighter of the two battle slots defines a shared scale for BOTH combatants.
  // Ground and hovering creatures of equal size remain comparable instead of shrinking flyers independently.
  let shared=320;
- const compact=typeof window.PokemonLacosMobile120?.simple==='function'&&window.PokemonLacosMobile120.simple();
+ // The new arena keeps its compact HUDs anchored to the top, not to sprite positions.
+ const compact=typeof window.PokemonLacosMobile120?.simple==='function'&&window.PokemonLacosMobile120.simple()&&!stage.classList?.contains?.('hud-compact174');
  const actorsInfo=[];
  for(const actor of actors){
   const rect=actor.getBoundingClientRect?.();

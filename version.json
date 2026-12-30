@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.65",
+  "version": "1.0.67",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Evolução por item: orientação, uso em qualquer nível e correção dos controles da box shiny",
+  "focus": "Arena compacta aprovada e sugestões de equipe mais criteriosas",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -311,5 +311,10 @@
   "campus166": "Preserva 9 níveis clássicos e prêmio Patrono. Três novas áreas de 5 níveis: Patrulhas (até −15% tempo), Academia (até −20% EXP), Ateliê (até −15% equipamento/TM). Obras temporizadas, checkpoints atômicos e tarifas congeladas das sessões pagas; Master Ball, IV, chances e recompensas inalterados.",
   "arcade167": "Minigames pontuam por desempenho: 1–10 Memória/Voo, 1–8 Lanche, 1–6 Corrida e 1–7 Defesa. 12 rodadas diárias nos Rolos e 20 s entre rodadas; pagamentos anteriores preservados, saldo real e 12 s entre ingressos de habilidade. 24 prêmios categorizados, 4 cosméticos inéditos, resgate atômico e recompensas persistidas.",
   "evolution172": "Atalho compacto de evolução por item na equipe/box; painel com destino, estoque, loja e condições; preserva vínculo, UID, IV, EV e shiny.",
-  "shinybox172": "Controles em grade, venda protegida no menu Mais, número de exemplares separado por variante normal e shiny."
+  "shinybox172": "Controles em grade, venda protegida no menu Mais, número de exemplares separado por variante normal e shiny.",
+  "economy173": "Extrato discrimina captura/cura automáticas e cuidado da creche; previsão dos custos de reposição; modo econômico voluntário; preços, regras padrão e compras manuais preservadas.",
+  "context173": "Orientação contextual nos dez pontos de decisão, acesso direto ao guia de obtenção, conselho condicional perto do desafio em caso de repetidas tentativas, sem alterar mecânicas.",
+  "endgame173": "Varia retrato do treinador em visitas sucessivas ao mesmo habitat; encontros, equipes, raridades, recompensas e dificuldade preservados.",
+  "hud174": "Equipe de até seis retratos na arena, barras de PV e nomes compactos; controles e art existentes; modo Detalhes mobile preservado; raid exclusiva conserva sua apresentação.",
+  "recommend174": "Sugestão voluntária considera CP relativo, golpes individuais equipados, vantagem de tipos, cobertura e saúde; sem substituição extrema só por cobertura."
 }

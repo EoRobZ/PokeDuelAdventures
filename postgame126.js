@@ -6,7 +6,11 @@ const postChampion126=s=>s?.campaign?.badges===8&&s?.campaign?.league===5;
 function postHistory126(s=state){
  const h=s.postgame126&&typeof s.postgame126==='object'?s.postgame126:{};
  const ids=v=>Array.isArray(v)?v.filter(n=>Number.isInteger(n)&&DB[n]&&!LEGENDARY_IDS_13.has(n)&&n!==149).slice(-24):[];
- return s.postgame126={wild:ids(h.wild).slice(-6),trainers:ids(h.trainers)};
+ // One appearance per habitat is enough to alternate its two established
+ // portraits. Sanitize old saves without touching the species history.
+ const appearances={};
+ for(const id of CIRCUIT126){const art=h.appearances?.[id];if(TRAINERS86[id]?.some(x=>x[1]===art))appearances[id]=art;}
+ return s.postgame126={wild:ids(h.wild).slice(-6),trainers:ids(h.trainers),appearances};
 }
 const stageBase126=stageDescriptor13;
 stageDescriptor13=function(s=state){
@@ -57,7 +61,16 @@ ensureJourney13=function(s=state){
  return j;
 };
 const normCircuitBase126=normalize;
-normalize=function(s){const out=normCircuitBase126(s);postHistory126(out);return out;};
+normalize=function(s){
+ const out=normCircuitBase126(s),h=postHistory126(out),b=out?.battle;
+ // Migration can recover the appearance of the active main-circuit trainer;
+ // never rewrite that opponent, its roster or the journey's completed nodes.
+ if(postChampion126(out)&&out.journey?.stageKey==='postgame:0'&&b?.journeyNode&&b.routeTrainer86){
+  const id=out.journey.nodes?.[b.journeyIndex]?.routeId,art=b.routeTrainer86.art;
+  if(TRAINERS86[id]?.some(x=>x[1]===art))h.appearances[id]=art;
+ }
+ return out;
+};
 postHistory126(state);
 if(postChampion126(state))ensureJourney13(state);
 const routeNodeBase126=routeForNode13;
@@ -92,7 +105,15 @@ const trainerMetaBase126=routeTrainerMeta86;
 routeTrainerMeta86=function(node,r,d){
  const m=trainerMetaBase126(node,r,d);
  if(d?.type!=='postgame')return m;
- const history=postHistory126().trainers,used=[];
+ const h=postHistory126(),history=h.trainers,used=[];
+ // Retain the original base roll (and RNG consumption) and switch only
+ // an already-seen portrait to the other existing local trainer class.
+ // This also works when two trainers occupy the same eight-node habitat.
+ const appearances=TRAINERS86[r.id]||[],last=h.appearances[r.id];
+ if(appearances.length>1&&m.art===last){
+  const next=appearances.find(x=>x[1]!==last);
+  if(next){m.name=next[0];m.art=next[1];}
+ }
  // A local trainer draws from the entire habitat, including evolved forms.
  // No repeats within a roster. Prefer species absent from the last four teams.
  const local=safePool126([...r.day,...r.night,...r.rain]);
@@ -117,7 +138,11 @@ addBattleNode13=function(node){
  const result=spawnCircuitBase126(node),b=state.battle;
  if(post&&b?.journeyNode&&b.journeyIndex===state.journey.progress){
   const h=postHistory126();
-  if(b.routeTrainer86)h.trainers=[...h.trainers,...b.routeTrainer86.team.map(x=>x[0])].slice(-24);
+  if(b.routeTrainer86){
+   h.trainers=[...h.trainers,...b.routeTrainer86.team.map(x=>x[0])].slice(-24);
+   const id=node.routeId,art=b.routeTrainer86.art;
+   if(TRAINERS86[id]?.some(x=>x[1]===art))h.appearances[id]=art;
+  }
   else if(!b.events85&&!b.journeyTrainer)h.wild=[...h.wild,b.enemy.n].slice(-6);
   save();
  }

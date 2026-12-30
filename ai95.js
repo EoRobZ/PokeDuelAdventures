@@ -208,9 +208,10 @@ function healingRestock105(){
   // Top up to the chosen target once, never buy an unneeded extra unit.
   const qty=Math.min(need,affordable);
   if(qty<=0)continue;
+  if(!count&&typeof ledgerBeforeAutoDebit173==='function')ledgerBeforeAutoDebit173();
   state.items[key]=have+qty;state.money-=qty*price;count+=qty;spent+=qty*price;detail.push(qty+' × '+ITEMS[key].name);
  }
- if(count){addLog('Reposição de cura: '+detail.join(' · ')+' · ₽ '+fmt(spent)+'. Saldo reservado: ₽ '+fmt(reserve)+'.');if(typeof ledgerWith103==='function')ledgerWith103('Reposição automática',()=>save());else save();}
+ if(count){addLog('Reposição de cura: '+detail.join(' · ')+' · ₽ '+fmt(spent)+'. Saldo reservado: ₽ '+fmt(reserve)+'.');if(typeof ledgerWith103==='function')ledgerWith103('Reposição automática',()=>save(),'healing',detail.join(' · '));else save();}
  return count;
 }
 const healingScheduleBase105=schedule;

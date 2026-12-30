@@ -1,0 +1,6 @@
+/* Reuse the existing Pokédex toolbar: two actions, no extra banner. */
+.dex154-access-line .context-guide173 {display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:normal;text-align:left;line-height:1.25;min-height:36px;}
+.dex154-access-line .context-guide173 span {min-width:0;overflow-wrap:normal;word-break:normal;}
+@media(max-width:500px){.dex154-access-line .context-guide173{min-height:40px;flex:1 1 auto;}.dex154-access-line .ui-toggle154{flex:0 0 auto;}}
+
+.context-advice173{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 10px;padding:5px 0;color:var(--gold,#eed39e);font-size:12px;line-height:1.35}.context-advice173 span{flex:1 1 160px;min-width:0}.context-advice173 button{flex:none;min-height:35px;white-space:normal}
