@@ -1,12 +1,13 @@
 'use strict';
 // Expedições opcionais. Usa os mesmos combates/capturas e protege a etapa principal.
 const EXPEDITIONS106=Object.freeze([
- {id:'safari',name:'Safari da Aurora',tag:'RESERVA NATURAL',route:'grove',badges:2,registered:8,levels:[17,29],limit:10,discovery:4,capture:2,color:'#8be398',description:'Pradarias e lagoas protegidas, com espécies de manada e criaturas difíceis de avistar.',day:[84,102,108,114,115,123,127,128],night:[48,96,108,113,115,128],rain:[43,46,69,102,114,115],prize:450,balls:2,item:'great'},
+ {id:'safari',name:'Safari da Aurora',tag:'RESERVA NATURAL',route:'grove',badges:2,registered:8,levels:[17,29],limit:10,discovery:4,capture:2,color:'#8be398',description:'Pradarias e lagoas protegidas, com espécies de manada e criaturas difíceis de avistar.',day:[29,32,84,102,108,114,115,123,127,128],night:[29,32,48,96,108,113,115,128],rain:[29,32,43,46,69,102,114,115],prize:450,balls:2,item:'great'},
  {id:'caverna',name:'Caverna Âmbar',tag:'PATRIMÔNIO FÓSSIL',route:'granite',badges:3,registered:14,levels:[25,38],limit:12,discovery:4,capture:3,color:'#e8b16b',description:'Galerias minerais e fósseis vivos. A fauna subterrânea oferece encontros incomuns.',day:[27,41,50,66,74,95,104,138,140],night:[41,42,50,74,95,104,138,140],rain:[27,50,74,95,104,138,140],prize:650,balls:2,item:'great'},
  {id:'usina',name:'Usina dos Ecos',tag:'CORREDOR ELÉTRICO',route:'port',badges:4,registered:20,levels:[35,46],limit:14,discovery:5,capture:3,color:'#f6d76d',description:'Geradores abandonados atraem Pokémon elétricos e raras formas artificiais.',day:[25,26,81,82,100,101,125,137],night:[25,81,82,100,125,137],rain:[25,26,81,82,100,101,125,137],prize:900,balls:2,item:'ultra'},
  {id:'arquipelago',name:'Arquipélago das Brumas',tag:'EXPEDIÇÃO MARINHA',route:'celeste',badges:6,registered:28,levels:[55,67],limit:16,discovery:5,capture:4,color:'#70d5e8',description:'Ilhas de gelo, recifes e águas profundas. A neblina abriga espécies aquáticas especiais.',day:[86,87,90,91,116,117,120,121,124,131],night:[86,87,90,116,120,124,131],rain:[86,87,90,91,116,117,120,121,131],prize:1300,balls:3,item:'ultra'}
 ]);
-const expArea106=id=>EXPEDITIONS106.find(a=>a.id===id),expCount106=(v,max=100000)=>Math.min(max,Math.max(0,Math.floor(Number(v)||0)));
+const allExpeditions136=[...EXPEDITIONS106,...COMPANION_EXP136];
+const expArea106=id=>allExpeditions136.find(a=>a.id===id),expCount106=(v,max=100000)=>Math.min(max,Math.max(0,Math.floor(Number(v)||0)));
 function expSpecies106(a){return [...new Set([...a.day,...a.night,...a.rain])].filter(n=>DB[n]);}
 function expState106(s=state){
  if(!s.expedition106||s.expedition106.version!==1||!s.expedition106.records||typeof s.expedition106.records!=='object')s.expedition106={version:1,records:{},queued:null,active:null,last:null};
@@ -24,7 +25,7 @@ function expRestore106(s,x){
 }
 function normalizeExp106(s){
  const d=expState106(s);
- for(const a of EXPEDITIONS106)expRecord106(a,s);
+ for(const a of allExpeditions136)expRecord106(a,s);
  if(!expArea106(d.queued))d.queued=null;
  const x=d.active,a=expArea106(x?.id),b=s.battle,tag=b?.expedition106;
  const valid=!!(x&&a&&Number.isInteger(x.visit)&&x.visit>0&&x.visit===d.records[a.id].visits&&Number.isInteger(x.resolved)&&x.resolved>=0&&x.resolved<=a.limit&&Number.isInteger(x.encounters)&&x.encounters>=x.resolved&&x.encounters<=Math.min(a.limit,x.resolved+1)&&ROUTES.some(r=>r.id===x.snapshot?.route)&&typeof x.snapshot?.chain==='boolean'&&typeof x.snapshot?.paused==='boolean'&&((!b&&x.encounters===x.resolved)||tag&&tag.id===x.id&&tag.visit===x.visit&&tag.slot===x.encounters&&x.encounters===x.resolved+1&&b.kind==='wild'&&!b.journeyNode&&!b.journeyTrainer&&expSpecies106(a).includes(b.enemy?.n)));
@@ -42,7 +43,7 @@ const blankPrevious106=blank;blank=function(){return normalizeExp106(blankPrevio
 const normPrevious106=normalize;normalize=function(s){return normalizeExp106(normPrevious106(s));};
 normalizeExp106(state);
 const expeditionActive106=()=>expState106().active,expSelected106=()=>!!(expState106().queued||expeditionActive106());
-function expUnlocked106(a,s=state){return !!a&&(s.campaign?.badges||0)>=a.badges&&(s.caught||[]).length>=a.registered;}
+function expUnlocked106(a,s=state){return !!a&&companionEligible136(a,s)&&(s.campaign?.badges||0)>=a.badges&&(s.caught||[]).length>=a.registered;}
 function expConflict106(){return !!(investigation91()||towerRun100()||towerState100().queued||rematchRun103()||rematchState103().queued!==null||state.battle?.storyFinal97||state.captureRules16?.awaitingStock);}
 const expBoundary106=safeBoundary97;
 safeBoundary97=function(){return !expSelected106()&&expBoundary106();};
@@ -138,7 +139,7 @@ schedule=function(){
  },Math.max(180,Math.round(550/state.speed)));
 };
 function claimExp106(id,kind){
- const a=expArea106(id);if(!expUnlocked106(a))return false;
+ const a=expArea106(id);if(a?.story||!expUnlocked106(a))return false;
  const r=expRecord106(a),survey=kind==='survey',capture=kind==='capture';
  if(survey&&r.completions>0&&r.observed.length>=a.discovery&&!r.surveyClaimed){r.surveyClaimed=true;state.money+=a.prize;}
  else if(capture&&r.captured.length>=a.capture&&!r.captureClaimed){r.captureClaimed=true;state.items[a.item]=(state.items[a.item]||0)+a.balls;}
@@ -150,11 +151,11 @@ function claimExp106(id,kind){
  save();render();return true;
 }
 const expArena106=arena;arena=function(...args){const h=expArena106(...args),a=expArea106(expeditionActive106()?.id);return a?h.replace(/(<span class="arena-title">)[^<]*/, '$1'+esc('Expedição · '+a.name)):h;};
-const expScene106=arenaScene20;arenaScene20=function(){const a=expArea106(expeditionActive106()?.id);return a?{key:'expedition106-'+a.id,path:'assets/scenery/ecos106_'+a.id+'.webp',label:a.name,routeId:a.route,indoor:a.id==='caverna'||a.id==='usina'}:expScene106();};
+const expScene106=arenaScene20;arenaScene20=function(){const a=expArea106(expeditionActive106()?.id);return a?{key:'expedition106-'+a.id,path:expArt136(a),label:a.name,routeId:a.route,indoor:['caverna','usina','chama136','luz136','observatorio136'].includes(a.id)}:expScene106();};
 function expBar106(v,total){return '<div class="exp106-progress"><i style="width:'+Math.min(100,Math.round(100*v/total))+'%"></i></div>';}
 function expHUD106(x){
  const a=expArea106(x.id);
- return '<section class="exp106-hud" style="--ex-color:'+a.color+';--ex-art:url(assets/scenery/ecos106_'+a.id+'.webp)"><span class="eyebrow">EXPEDIÇÃO OPCIONAL · '+a.tag+'</span><h2>'+esc(a.name)+'</h2><p>Campanha guardada · etapa '+(Number(x.snapshot.progress)+1)+' · sem avanço de insígnias durante a visita.</p><div class="exp106-hud-stats"><span><b>'+x.resolved+'/'+a.limit+'</b> encontros resolvidos</span><span><b>'+x.captures+'</b> capturas nesta visita</span></div>'+expBar106(x.resolved,a.limit)+'<div class="exp106-actions"><button data-tab="expeditions">Ver diário de campo</button><button data-act="exp106Return" '+(x.returnRequested?'disabled':'')+'>'+ (x.returnRequested?'Retornando após encontro…':'Voltar após o encontro')+'</button></div></section>';
+ return '<section class="exp106-hud" style="--ex-color:'+a.color+';--ex-art:url('+expArt136(a)+')"><span class="eyebrow">EXPEDIÇÃO OPCIONAL · '+a.tag+'</span><h2>'+esc(a.name)+'</h2><p>Campanha guardada · etapa '+(Number(x.snapshot.progress)+1)+' · sem avanço de insígnias durante a visita.</p><div class="exp106-hud-stats"><span><b>'+x.resolved+'/'+a.limit+'</b> encontros resolvidos</span><span><b>'+x.captures+'</b> capturas nesta visita</span></div>'+expBar106(x.resolved,a.limit)+'<div class="exp106-actions"><button data-tab="expeditions">Ver diário de campo</button><button data-act="exp106Return" '+(x.returnRequested?'disabled':'')+'>'+ (x.returnRequested?'Retornando após encontro…':'Voltar após o encontro')+'</button></div></section>';
 }
 const expTrack106=journeyTrack13;journeyTrack13=function(){const x=expeditionActive106();return x?expHUD106(x):expTrack106();};
 const expNews106=newsHero91;newsHero91=function(fromDex=false){return expSelected106()&&!fromDex?'':expNews106(fromDex);};

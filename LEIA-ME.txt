@@ -1,73 +1,10 @@
-POKÉMON LAÇOS — ALPHA 1.0.6: HORIZONTES DO VALE
-Atualização cumulativa com as melhorias anteriores, expedições opcionais,
-travessias mais extensas, arte e correções nas cenas da história.
+POKÉMON LAÇOS — ALPHA 1.0.38
+MODO PAISAGEM · MINIGAMES DE REFLEXO
 
-INSTALAÇÃO
-Feche o jogo, exporte seu progresso JSON e faça uma cópia da pasta atual.
-Extraia o ZIP cumulativo inteiro por cima da pasta existente, aceite substituir
-os arquivos e abra index.html na mesma origem; Ctrl+F5. Preserve sua biblioteca
-local de sprites animados e arquivos de assets. Você não precisa instalar
-atualizações anteriores nem baixar os dois pacotes. O save pessoal utilizado
-nos testes não está incluído.
+Atualização cumulativa inclui 1.0.37 (151/151 caminhos de obtenção, guia, nove expedições narrativas) e versões anteriores. Exporte save em Configurações, extraia na raiz atual, aceite substituir e recarregue com Ctrl+F5.
 
-EXPEDIÇÕES — NOVA ABA
-Quatro habitats opcionais com artes próprias, requisitos e objetivos exclusivos:
-• Safari da Aurora — 2 insígnias e 8 espécies registradas. 10 encontros/visita.
-  Levantamento: concluir visita e observar 4 espécies; registro: capturar 2
-  espécies diferentes no Safari.
-• Caverna Âmbar — 3 insígnias e 14 espécies registradas. 12 encontros/visita.
-  Levantamento: 4 observações distintas e conclusão; registro: 3 capturas distintas.
-• Usina dos Ecos — 4 insígnias e 20 espécies registradas. 14 encontros/visita.
-  Levantamento: 5 observações distintas e conclusão; registro: 3 capturas distintas.
-• Arquipélago das Brumas — 6 insígnias e 28 espécies registradas. 16 encontros/visita.
-  Levantamento: 5 observações distintas e conclusão; registro: 4 capturas distintas.
-
-Escolha um destino; termina o combate corrente antes de partir. O percurso
-principal, nós concluídos, insígnias e vitórias da rota ficam guardados.
-Encontros, capturas, desgaste, cura, XP, gasto e reposição são reais. As condições
-dia/noite/chuva alteram a fauna disponível. Nem todas as espécies são absolutamente
-exclusivas de um habitat: alguns encontros são raros ou não aparecem nas listas
-comuns de rotas; outras fontes de captura/evolução também podem existir.
-Conclua a visita ou solicite retorno seguro. A campanha retoma a partir do
-checkpoint, nunca se sobrepõe a investigações Shiny, Torre, Revanches ou final
-narrativo. Vitória/derrota/fuga/captura e save/reload não duplicam a progressão.
-Não é exploração com personagem caminhando: os combates seguem automáticos.
-
-OBJETIVOS E COLEÇÃO
-Cada área tem diário próprio de avistamentos, espécies capturadas e visitas.
-Prêmios de levantamento e registro são únicos. Quatro cenários de retrato
-liberados pelo levantamento de cada habitat. Uma moldura relíquia secreta
-recompensa os oito objetivos de exploração. Cosméticos não afetam combate.
-O mapa/progresso mostra um atalho para as expedições. As fichas da Pokédex e
-Pesquisa de Campo indicam habitats opcionais relacionados à espécie e seus
-requisitos reais. Agora há 15 guias internos, incluindo Expedições.
-
-RITMO DA CAMPANHA
-Novos capítulos: 48–94 etapas de ginásio; 72–96 na Liga; trechos de exploração,
-preparação e ascensão, mais eventos, descanso a cada 5–6 etapas, raros/chefes.
-A EXP da rota de novos capítulos de ginásio é moderada, sem perder níveis já
-obtidos; o líder vencendo retorna ao trecho final, derrota comum preserva nós.
-Percursos já ativos mantêm seus nós, tamanho, etapa e regra de checkpoint
-histórica; este conteúdo entra quando a próxima rota é gerada.
-A intenção é prolongar o desafio com conteúdo e escolhas, não impor bloqueios
-por relógio. Ainda precisamos aferir a duração em jogadas reais, não prometer
-dois dias até a terceira insígnia.
-
-CENAS NARRATIVAS
-O prólogo mostra Charizard e Blastoise voltados um para o outro, depois saindo
-em direções opostas. A separação do companheiro não repete a transmissão mundial.
-Carvalho agora usa a arte de apresentação existente do projeto, enquadrada
-como retrato; Lia e Caio preservam seus retratos. Giovanni usa sprite de treinador
-local quando disponível, com emblema alternativo; Mewtwo usa o sprite existente.
-A abertura usa a arena ilustrada anterior e sprites de batalha animados pela
-cena. Não foram gerados novos retratos personalizados de todos os personagens
-nesta rodada. Layout cinematográfico, transições suaves, redução de movimento,
-rolagem em telas estreitas e fallback em falta de asset. História e save
-permanecem intactos, inclusive modo livre e companheiro temporariamente ausente.
-
-VALIDAÇÃO
-Suítes automatizadas de regressão, testes reais dos scripts do jogo com DOM e
-cronômetros simulados, teste da cópia do progresso e dos ZIPs extraídos.
-Veja VALIDACAO_1.0.6.txt. Ilustrações e emblemas foram conferidos separadamente.
-O executável Chromium não está disponível neste ambiente; conferir visual e
-performance na instalação do jogador continua recomendado.
+• Duelo da Fortaleza em telas horizontais curtas: arena proporcional de 760×420 à esquerda, indicadores de Metapod/Kakuna e controle Endurecer/Pausar ao lado. O botão de toque tem altura mínima de 44px. Dicas e resultados compactados.
+• Corrida dos Rattata: pista proporcional de 960×460 à esquerda; placar, ritmo e botão Pular de pelo menos 52px à direita. Não é necessário buscar os comandos abaixo da pista.
+• Cabeçalho, informações de ingresso e apresentação de IA otimizados nesses dois jogos, sem mudar resolução interna da simulação, física, preço, ficha, recordes ou sprites.
+• Regra CSS isolada para paisagem, 540px ou mais de largura e até 550px de altura. Layout retrato, outras páginas e minigames não são modificados.
+• A versão não altera o save ou o GitHub automaticamente.

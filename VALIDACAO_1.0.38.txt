@@ -1,0 +1,7 @@
+82 suítes do índice efetivo passaram (81 anteriores e teste de isolamento/geometria 138).
+• Preservação dos 151 caminhos, nove expedições, saves, campanha e demais módulos.
+• Teste matemático de espaço para 568×320, 667×375, 844×390, 915×412, 1024×550. Canvas proporcional e área separada de comandos.
+• Montagem nativa e lógica da corrida passaram; animações distintas e limpeza dos eventos preservadas.
+• Duelo nativo e mecânica de resistência: 100 sementes, timing ideal vence 100, segurar sempre perde 100; retrato, pausas e resgate verificados.
+• A validação final de geometria renderizada precisa do navegador público após publicação. Não afirmamos screenshots desta versão ainda.
+• Nenhuma ROM ou áudio extraído incluído; nenhuma publicação automatizada.

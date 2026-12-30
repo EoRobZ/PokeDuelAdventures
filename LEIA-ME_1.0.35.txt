@@ -1,0 +1,12 @@
+POKÉMON LAÇOS — ALPHA 1.0.35
+BRUNO E PERTILE · GUIAS DO VALE
+
+ATUALIZAÇÃO CUMULATIVA. Extraia o ZIP na raiz do jogo anterior (1.0.34 ou 1.0.33 ou outra base compatível), permita substituir os arquivos. Não precisa aplicar os hotfixes anteriores separadamente. Preserve o progresso local e os assets originais; Ctrl+F5 depois de publicar.
+
+• Bruno, patrulheiro arqueólogo: retrato aprovado na Central da Patrulha, boas-vindas com nome do jogador e orientação para enviar Pokémon do PC, investigar fósseis e entregar achados ao laboratório.
+• Pertile, cientista inventor: retrato em todos os sete setores do laboratório, com explicações específicas de captura, scanner, instalações, pesquisa, fabricação, projeto Master Ball e genética. O Professor Carvalho preserva a missão original; Pertile é o inventor do scanner.
+• Diálogos são informativos, não adicionam bloqueios, taxas ou dados ao save. Custos, filas, capturas e recompensas anteriores permanecem.
+• Reúne os hotfixes 1.0.34: linha central da roleta alinhada, pilares ilustrados do voo, texto integral da Clefairy, Rattata 3D no card e corrida, layout do Duelo da Fortaleza isolado da arena da campanha.
+• Os frames 3D são renderizados da cópia do Stadium 2 fornecida pelo usuário. Não inclui ROM original nem áudio extraído. Antes de publicar esses recursos, confira as permissões de uso correspondentes.
+
+Não houve alteração automática no GitHub.

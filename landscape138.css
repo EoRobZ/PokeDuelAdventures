@@ -1,0 +1,76 @@
+/* In landscape, reserve vertical room for game input instead of stacking the arena and controls.
+   Only the two reflex games are affected; other minigames and portrait stay untouched. */
+@media (orientation:landscape) and (min-width:540px) and (max-height:550px){
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]){padding:4px;place-items:center;overflow:auto}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-dialog{width:min(100%,1050px);max-height:calc(100dvh - 8px);padding:7px;box-sizing:border-box;border-radius:10px}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-header{margin:0 0 4px;gap:6px}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-header>div{display:flex;align-items:baseline;gap:10px;min-width:0}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-header .eyebrow{display:none}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-header h2{font-size:clamp(18px,2.8vw,24px);line-height:1.15}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-header button{min-height:38px;padding:5px 11px;font-size:12px}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-tally{margin-bottom:5px;padding:4px 7px;gap:5px;font-size:11px;line-height:1.15}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini132-result{padding:4px 5px;font-size:10px;line-height:1.2}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini133-intro{padding:6px;align-items:center}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini133-intro-card{padding:8px 10px;gap:5px;max-height:100%;overflow:auto}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini133-intro-guide .arcade-guide132{grid-template-columns:65px minmax(0,1fr);gap:6px}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini133-intro-guide .arcade-guide132 img{width:65px;height:75px}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini133-intro-guide .arcade-speech132 p{font-size:11px!important}
+ .mini132-overlay:is([data-mini-id="defense"],[data-mini-id="runner"]) .mini133-intro-card>button{min-height:40px;font-size:12px}
+ /* Arena left, complete fighter information and hold button right. No canvas stretching. */
+ .mini132-overlay[data-mini-id="defense"] .def134{padding:5px;display:grid;grid-template-columns:minmax(0,1fr) minmax(165px,27%);grid-template-areas:"stage status" "stage controls";column-gap:8px;row-gap:4px;align-items:start;overflow:visible}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-stage{grid-area:stage;align-self:center;justify-self:center;width:min(100%,calc((100dvh - 122px) * 1.8095238));height:auto;aspect-ratio:760/420;min-width:0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-match{grid-area:status;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0;align-items:stretch}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-fighter{padding:4px 6px;border-radius:7px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-fighter-head{flex-wrap:nowrap;gap:4px;margin-bottom:2px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-fighter-head h2{font-size:15px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-fighter-head small{font-size:8px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-fighter .def134-row{grid-template-columns:28px minmax(0,1fr) 36px;margin:3px 0;gap:3px;font-size:9px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-bar{height:6px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-metrics{margin-top:3px;padding-top:3px;gap:5px;font-size:8px;white-space:nowrap}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-vs{display:flex;justify-content:center;align-items:center;gap:7px;font-size:9px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-vs>span{font-size:14px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-vs b{font-size:10px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-bottom{grid-area:controls;grid-template-columns:minmax(0,1fr) 57px;gap:5px;margin:0;align-items:stretch}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-tip{grid-column:1/-1;min-height:0;padding:0;text-align:center;font-size:10px;line-height:1.15}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-tip b{display:none}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-hold{grid-column:1;min-height:44px;padding:3px 4px;font-size:13px;place-content:center}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-hold small{font-size:8px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-secondary{min-height:44px;height:auto;padding:3px;font-size:10px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-note-row{display:none}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-overlay{padding:5px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-story{width:98%;grid-template-columns:64px minmax(0,1fr);padding:7px;gap:6px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-portrait{max-height:75px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-story h2{font-size:17px;line-height:1.1;margin:2px 0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-story p{font-size:10px;line-height:1.2}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-story .def134-speaker{padding:5px 7px;margin:3px 0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-primary{min-height:38px;padding:4px 7px;font-size:12px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-story .def134-micro{font-size:8px;margin:3px 0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-summary{padding:8px;max-height:100%;overflow:auto}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-summary h2{font-size:19px;margin:3px 0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-summary p{font-size:10px;margin:4px 0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-summary .def134-tally{font-size:20px}.mini132-overlay[data-mini-id="defense"] .def134 .def134-rewards{padding:4px;margin:4px 0}
+ /* Runner preserves its 960:460 canvas, places the 52px jump control in a fixed side column. */
+ .mini132-overlay[data-mini-id="runner"] .runner132{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,23%);grid-template-areas:"stage hud" "stage pace" "stage tip";align-items:start;gap:5px 8px}
+ .mini132-overlay[data-mini-id="runner"] .runner-stage132{grid-area:stage;justify-self:center;align-self:center;width:min(100%,calc((100dvh - 115px) * 2.0869565));min-width:0}
+ .mini132-overlay[data-mini-id="runner"] .runner-stage132 canvas{width:100%;height:auto;aspect-ratio:960/460}
+ .mini132-overlay[data-mini-id="runner"] .runner-hud132{grid-area:hud;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+ .mini132-overlay[data-mini-id="runner"] .runner-hud132>div{padding:5px 6px;min-width:0}
+ .mini132-overlay[data-mini-id="runner"] .runner-hud132 strong{font-size:16px}
+ .mini132-overlay[data-mini-id="runner"] .runner-hud132 small{font-size:8px;letter-spacing:0}
+ .mini132-overlay[data-mini-id="runner"] .runner132 .runner-jump132{grid-column:1/-1;min-height:52px;padding:5px;font-size:16px}
+ .mini132-overlay[data-mini-id="runner"] .runner-pace132{grid-area:pace;grid-template-columns:1fr;gap:4px;padding:6px}
+ .mini132-overlay[data-mini-id="runner"] .runner-pace132 strong{font-size:12px}
+ .mini132-overlay[data-mini-id="runner"] .runner-speed132{display:none}
+ .mini132-overlay[data-mini-id="runner"] .runner-tip132{grid-area:tip;font-size:10px;line-height:1.25}
+ .mini132-overlay[data-mini-id="runner"] .runner-overlay132{padding:7px;gap:5px}
+ .mini132-overlay[data-mini-id="runner"] .runner-overlay132 h2{font-size:clamp(18px,3vw,27px)}
+ .mini132-overlay[data-mini-id="runner"] .runner-overlay132 p{font-size:11px;line-height:1.2}
+ .mini132-overlay[data-mini-id="runner"] .runner-start132{min-height:40px;padding:5px 10px;font-size:12px}
+}
+@media (orientation:landscape) and (min-width:540px) and (max-height:350px){
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-metrics{font-size:8px;line-height:1;margin-top:2px;padding-top:2px}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-fighter-head{margin:0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-fighter .def134-row{margin:2px 0}
+ .mini132-overlay[data-mini-id="defense"] .def134 .def134-tip{font-size:9px}
+ .mini132-overlay[data-mini-id="runner"] .runner-tip132{font-size:9px}
+}

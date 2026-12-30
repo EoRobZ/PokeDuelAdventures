@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — ALPHA 1.0.36
+EXPEDIÇÕES DE LAÇOS · PESQUISA DE CAMPO
+
+Atualização cumulativa: exporte o save em Configurações antes de atualizar. Extraia sobre a raiz existente, substitua os arquivos, preserve a pasta assets e recarregue com Ctrl+F5. Nenhum save é reiniciado. Não é necessário aplicar hotfixes anteriores separadamente.
+
+NOVA SEÇÃO EM EXPEDIÇÕES
+• O Guardião do Bosque (Bulbasaur, 1 insígnia), A Última Chama (Charmander, 2), Patrulha das Águas (Squirtle, 2), A Luz na Escuridão (Pikachu, 3), O Canto Perdido (Lapras, 5), O Gigante Faminto (Snorlax, 6) e O Mistério do Observatório (Gengar, 7).
+• A missão do inicial original não aparece nem pode ser iniciada, independentemente de evolução, PC, ausência narrativa ou recarga. No save antigo sem origem recuperável, ocultamos as famílias de iniciais já registradas para evitar entrega duplicada.
+• Cada expedição apresenta um breve chamado, percurso automático de 8–14 encontros, objetivos de campo, e três falas ilustradas com cenário e sprite já existentes. A campanha retorna ao exato checkpoint.
+• Após completar, abra o desfecho e acolha o Pokémon (equipe se houver espaço, senão PC); recompensa normal e única, sem consumir Poké Bola nem cobrar moedas pelo acolhimento. Se estiver cheio ou o save indisponível, o resgate permanece pendente. É possível revisitar e rever, sem repetir o parceiro. Caterpie e Dragonite mantêm regras anteriores.
+• As quatro expedições regulares e suas recompensas permanecem independentes. Lapras, Snorlax, Gengar e Pikachu mantêm as fontes existentes; a crônica fornece uma oportunidade adicional garantida. Iniciais antes inacessíveis podem agora ser conquistados por história.
+• Pesquisa de Campo: ganhou duas evidências legítimas (Nv. 20, 50 laços), persistidas por espécie. A meta permanece seis pontos; permitem concluir pesquisa de espécies nascidas na creche ou restauradas sem falsificar avistamentos.
+
+Bruno, Pertile e hotfixes 1.0.35 preservados. Não publicado automaticamente.

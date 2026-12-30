@@ -4,7 +4,7 @@ const EXTRA_ROUTES=[
  {id:'grove',name:'Etapa 04',num:'ETAPA 04',desc:'Combates de Nv. 12–16 · espécies de bosque',level:[12,16],day:[17,25,44,47,56,69],night:[42,44,49,96],rain:[25,44,60,61],unlock:11,biome:'forest'},
  {id:'granite',name:'Etapa 05',num:'ETAPA 05',desc:'Combates de Nv. 15–19 · espécies resistentes',level:[15,19],day:[27,28,51,67,75,95],night:[42,51,75,105],rain:[75,95,111,81],unlock:14,biome:'cave'},
  {id:'celeste',name:'Etapa 06',num:'ETAPA 06',desc:'Combates de Nv. 21–27 · espécies aquáticas',level:[21,27],day:[55,61,73,79,99,120],night:[55,79,93,120],rain:[61,73,119,121],badge:1,biome:'lake'},
- {id:'port',name:'Etapa 07',num:'ETAPA 07',desc:'Combates de Nv. 31–37 · espécies elétricas',level:[31,37],day:[25,26,82,100,101,125],night:[82,93,97,100],rain:[25,26,82,125],badge:2,biome:'forest'},
+ {id:'port',name:'Etapa 07',num:'ETAPA 07',desc:'Combates de Nv. 31–37 · espécies elétricas',level:[31,37],day:[25,26,82,100,101,125],night:[52,82,93,97,100],rain:[25,26,82,125],badge:2,biome:'forest'},
  {id:'petals',name:'Etapa 08',num:'ETAPA 08',desc:'Combates de Nv. 41–47 · espécies de planta',level:[41,47],day:[45,47,70,71,102,114],night:[44,48,96,114],rain:[45,60,70,102],badge:3,biome:'forest'},
  {id:'marsh',name:'Etapa 09',num:'ETAPA 09',desc:'Combates de Nv. 51–57 · espécies venenosas',level:[51,57],day:[24,49,73,89,110,123],night:[42,93,94,97,110],rain:[73,89,110,119],badge:4,biome:'lake'},
  {id:'temple',name:'Etapa 10',num:'ETAPA 10',desc:'Combates de Nv. 61–67 · espécies psíquicas',level:[61,67],day:[65,97,103,122,124,137],night:[93,94,97,105,124],rain:[80,97,122,137],badge:5,biome:'cave'},
