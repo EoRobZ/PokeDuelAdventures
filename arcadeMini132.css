@@ -11,3 +11,5 @@
 .mini133-intro-card>small{text-align:center;font-size:10px;color:#bcc9d8}
 @media(max-width:550px){.mini133-intro{padding:7px}.mini133-intro-card{padding:12px 8px;gap:8px}.mini133-intro-guide .arcade-guide132{grid-template-columns:72px minmax(0,1fr);gap:9px}.mini133-intro-guide .arcade-guide132 img{width:72px;height:96px}.mini133-intro-guide .arcade-speech132 p{font-size:12px!important}}
 @media(max-height:480px) and (orientation:landscape){.mini133-intro{align-items:flex-start}.mini133-intro-guide .arcade-guide132 img{height:94px}}
+/* A decisão de ingresso fica acima da arena, inclusive em telas curtas. */
+.arcade-funds165{font-size:12px;line-height:1.4;color:var(--muted,#d8cdb9);padding:6px 9px;margin:0 0 7px;border:1px solid #c9ad7955;border-radius:7px;background:#172537}.arcade-funds165.blocked165{color:#ffddae;background:#513025;border-color:#cf9d56}.mini132-result:not(:empty){margin:0 0 8px;padding:8px 10px;border:1px solid #a4d5c273;border-radius:8px;background:#142e37;font-weight:700;color:#e6f8ef}.arcade-machine130 .arcade-funds165{margin:9px 0;text-align:center}

@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.57",
+  "version": "1.0.58",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Pátio com movimentos individuais e Enfermeira do Vale",
+  "focus": "Correção de acesso aos minigames e confirmação clara do ingresso",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -306,5 +306,6 @@
   "training162": "Treino de nível com EXP para próximo nível, cap da campanha e evolução real no PC; preço e duração progressivos. IV aprofundado com preço e duração quadráticos e sessões antigas preservadas. Finalização automática opcional e escrita transacional. Simulações recolhidas.",
   "creche163": "Pátio animado com residentes e visitante individual real do PC (não reservado); brincadeira +3 laços por 30 min global, confirmação e persistência; reprodução e incubação antigas mantidas; redução de movimento.",
   "creche164": "Movimento em envelopes individuais sem espelhar o sprite; 1–5 atores separados no pátio, direção original preservada, pausas naturais.",
-  "center164": "Enfermeira original em anime, ao lado da máquina de recuperação, fala contextual; tempo, PV, status e jornada não modificados."
+  "center164": "Enfermeira original em anime, ao lado da máquina de recuperação, fala contextual; tempo, PV, status e jornada não modificados.",
+  "arcade165": "Reserva de economia protege somente automações; compras manuais usam saldo real. Confirmação no próximo checkpoint, cancelamento seguro, avisos visíveis acima da arena e junto à alavanca."
 }

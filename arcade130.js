@@ -62,22 +62,36 @@ const ARCADE_TICKET132=1000,ARCADE_REWARD_QUEUE132=KEY+'-arcade-reward-pending13
 let arcadeEntry132=null,arcadeEntryTimer132=null,arcadeRewardTimer132=null;
 function arcadeTicketId132(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);}
 function arcadeRewardAmount134(kind,amount=1){if(!['flight','memory','snack','fishing','runner','aim','defense'].includes(kind)||!Number.isSafeInteger(amount)||amount<1||amount>(kind==='defense'?3:1))return 0;return amount;}
-function arcadeTicketCan132(kind=''){const reserved=arcadePendingRewards132().filter(x=>x.owner===state?.profile?.id&&!arcadeState130().flightClaims.includes(x.id)).reduce((sum,x)=>sum+arcadeRewardAmount134(x.kind,x.amount??1),0);return !!state?.team?.length&&!SAVE99.blocked&&state.money-ARCADE_TICKET132>=arcadeReserve130()&&arcadeState130().tokens+reserved+(kind==='defense'?3:1)<=ARCADE_CAP130;}
+// A meta de economia é exclusiva das compras automáticas (mesma regra do extrato).
+// Um ingresso voluntário deve respeitar apenas o saldo real; a reserva permanece informativa.
+function arcadeTicketReason165(kind=''){
+ if(!state?.team?.length)return 'Inicie sua jornada antes de jogar.';
+ if(SAVE99.blocked)return 'Seu save está protegido. Confira Configurações; nenhum ingresso foi cobrado.';
+ if(state.money<ARCADE_TICKET132)return 'Saldo insuficiente: disponível ₽ '+fmt(state.money)+', ingresso ₽ '+fmt(ARCADE_TICKET132)+'. Faltam ₽ '+fmt(ARCADE_TICKET132-state.money)+'.';
+ const reserved=arcadePendingRewards132().filter(x=>x.owner===state?.profile?.id&&!arcadeState130().flightClaims.includes(x.id)).reduce((sum,x)=>sum+arcadeRewardAmount134(x.kind,x.amount??1),0);
+ if(arcadeState130().tokens+reserved+(kind==='defense'?3:1)>ARCADE_CAP130)return 'Limite de fichas atingido. Resgate um prêmio antes de jogar.';
+ return '';
+}
+function arcadeTicketCan132(kind=''){return !arcadeTicketReason165(kind);}
+function arcadeFunds165(cost){const available=Math.max(0,state.money),reserve=arcadeReserve130();return 'Saldo: ₽ '+fmt(available)+' · Ingresso: ₽ '+fmt(cost)+(available>=cost&&available-cost<reserve?' · Compra manual abaixo da meta de economia (₽ '+fmt(reserve)+').':'');}
+
 function arcadeCancelEntry132(){if(arcadeEntryTimer132!==null)clearTimeout(arcadeEntryTimer132);arcadeEntryTimer132=null;arcadeEntry132=null;}
 function arcadeBuyTicket132(kind,id,guard,start,denied=()=>{}){
- if(!['flight','memory','snack','fishing','runner','aim','defense'].includes(kind)||typeof id!=='string'||!guard()||arcadeEntry132||!arcadeTicketCan132(kind)){denied('Saldo insuficiente ou reserva protegida.');return false;}
- const owner=state,q={kind,id,owner,guard,start,denied,until:Date.now()+8000};arcadeEntry132=q;
+ if(!['flight','memory','snack','fishing','runner','aim','defense'].includes(kind)||typeof id!=='string'||!guard()){denied('Partida não iniciada; nenhum recurso foi gasto.');return false;}
+ if(arcadeEntry132){denied('Aguarde a confirmação do ingresso anterior; nenhum novo débito.');return false;}
+ const reason=arcadeTicketReason165(kind);if(reason){denied(reason);return false;}
+ const owner=state,q={kind,id,owner,guard,start,denied,until:Date.now()+20000};arcadeEntry132=q;
  function attempt(){
   if(arcadeEntry132!==q)return;
-  if(state!==owner||!guard()||tab!=='minigames'||Date.now()>=q.until){arcadeCancelEntry132();if(guard())denied('Partida não iniciada; nenhuma moeda gasta.');return;}
-  if(!arcadeTicketCan132(kind)){arcadeCancelEntry132();denied('Saldo insuficiente; nenhuma moeda gasta.');return;}
+  if(state!==owner||!guard()||tab!=='minigames'||Date.now()>=q.until){arcadeCancelEntry132();if(guard())denied('O turno da aventura ainda não terminou. Tente novamente; nenhuma moeda gasta.');return;}
+  const reason=arcadeTicketReason165(kind);if(reason){arcadeCancelEntry132();denied(reason);return;}
   if(!arcadeCanSave130()){arcadeEntryTimer132=setTimeout(attempt,100);return;}
   const d=arcadeState130(),balance=state.money-ARCADE_TICKET132;
   if(d.tickets.some(x=>x.id===id)){arcadeCancelEntry132();denied('Ingresso já utilizado.');return;}
   const ok=arcadeTransaction130(()=>{state.money=balance;d.spent=Math.min(Number.MAX_SAFE_INTEGER,d.spent+ARCADE_TICKET132);d.tickets.push({id,kind});d.tickets=d.tickets.slice(-256);},s=>s.money===balance&&s.arcade130?.tickets?.some(x=>x.id===id&&x.kind===kind));
   arcadeCancelEntry132();if(ok)start();else denied('Não foi possível salvar. Nenhuma moeda gasta.');
  }
- attempt();return true;
+ q.attempt=attempt;attempt();return true;
 }
 function arcadePendingRewards132(){try{const r=JSON.parse(localStorage.getItem(ARCADE_REWARD_QUEUE132)||'[]');return Array.isArray(r)?r.filter(x=>x&&typeof x.id==='string'&&/^[a-zA-Z0-9_-]{1,120}$/.test(x.id)&&typeof x.owner==='string'&&arcadeRewardAmount134(x.kind,x.amount??1)).slice(-128):[];}catch(_){return [];}}
 function arcadeWriteRewards132(rows){try{const raw=JSON.stringify(rows);localStorage.setItem(ARCADE_REWARD_QUEUE132,raw);return localStorage.getItem(ARCADE_REWARD_QUEUE132)===raw;}catch(_){return false;}}
@@ -118,7 +132,15 @@ window.arcadeBuyTicket132=arcadeBuyTicket132;window.arcadeTicketId132=arcadeTick
 setInterval(()=>{if(arcadeRewardTimer132===null&&arcadePendingRewards132().some(x=>x.owner===state?.profile?.id)&&!SAVE99.blocked&&arcadeState130().tokens<ARCADE_CAP130)arcadeFlush132();},3000);
 
 function arcadeReserve130(){return Math.max(0,careReserve93());}
-function arcadeCanSpin130(s=state){return (s.campaign?.badges||0)>=1&&s.money-ARCADE_COST130>=arcadeReserve130()&&arcadeState130(s).tokens<=ARCADE_CAP130-100;}
+function arcadeSpinReason165(s=state){
+ if(!s?.team?.length)return 'Inicie sua jornada antes de jogar.';
+ if(SAVE99.blocked)return 'Seu save está protegido. Confira Configurações; nenhuma moeda foi gasta.';
+ if((s.campaign?.badges||0)<1)return 'Disponível após a primeira insígnia.';
+ if(s.money<ARCADE_COST130)return 'Saldo insuficiente: faltam ₽ '+fmt(ARCADE_COST130-s.money)+' para girar (rodada ₽ '+fmt(ARCADE_COST130)+').';
+ if(arcadeState130(s).tokens>ARCADE_CAP130-100)return 'Resgate fichas antes de jogar: limite de segurança.';
+ return '';
+}
+function arcadeCanSpin130(s=state){return !arcadeSpinReason165(s);}
 function arcadeSpin130(rng=Math.random){
  if(arcadeAnimating130||!arcadeCanSpin130()||!arcadeCanSave130())return false;
  const draw=arcadeDraw130(rng),before=arcadeState130().tokens,spins=arcadeState130().spins;
@@ -141,25 +163,25 @@ function arcadeCancelQueue130(){if(arcadeQueue130!==null)clearTimeout(arcadeQueu
 function arcadeLeave130(){window.arcadeLeverLeave134?.();arcadeCancelQueue130();arcadeCancelEntry132();if(typeof window.flightLeave130==='function')window.flightLeave130(false);if(typeof window.arcadeMiniLeave132==='function')window.arcadeMiniLeave132(false);}
 function arcadeRequest130(kind,id){
  if(arcadePending130||arcadeAnimating130)return false;
- if(kind==='spin'&&!arcadeCanSpin130()){notify('Confira a insígnia, o saldo e a reserva de suprimentos.');return false;}
+ if(kind==='spin'&&!arcadeCanSpin130()){notify(arcadeSpinReason165());return false;}
  if(kind==='prize'){const p=arcadePrize130(id);if(!p||arcadeOwned130(p)||arcadeState130().tokens<p.cost)return false;}
  if(arcadeCanSave130())return kind==='spin'?arcadeSpin130():arcadeRedeem130(id);
  // One explicit click buys one play, only at a complete combat checkpoint.
  if(SAVE99.blocked)return false;
- arcadePending130={kind,id,owner:state,until:Date.now()+8000};render();
+ arcadePending130={kind,id,owner:state,until:Date.now()+20000};render();
  const check=()=>{const q=arcadePending130;if(!q)return;
   if(q.owner!==state||tab!=='minigames'||Date.now()>=q.until){arcadeCancelQueue130();if(tab==='minigames'){notify('Turno em andamento. Tente novamente; nenhum recurso foi gasto.');render();}return;}
   if(!arcadeCanSave130()){arcadeQueue130=setTimeout(check,100);return;}
   arcadeCancelQueue130();const ok=q.kind==='spin'?arcadeSpin130():arcadeRedeem130(q.id);if(!ok){notify('Ação não concluída; confira os recursos.');render();}
- };arcadeQueue130=setTimeout(check,100);return true;
+ };arcadePending130.check=check;arcadeQueue130=setTimeout(check,100);return true;
 }
 function arcadeIcon130(id,cls=''){const x=arcadeSymbol130(id);return '<img class="'+cls+'" src="assets/ui/icons65/'+x.id+'.webp" alt="'+x.label+'" draggable="false">';}
 function arcadeVisualTokens130(){const d=arcadeState130();return arcadeAnimating130?Math.max(0,d.tokens-(d.last?.pay||0)):d.tokens;}
 function arcadeSlots130(){
  const d=arcadeState130(),r=d.last?.row||['berry','ball','moon'],anim=arcadeAnimating130,can=arcadeCanSpin130(),waiting=!!arcadePending130;
- const reason=(state.campaign?.badges||0)<1?'Disponível após a primeira insígnia.':state.money-ARCADE_COST130<arcadeReserve130()?'Saldo insuficiente considerando sua reserva de suprimentos.':d.tokens>ARCADE_CAP130-100?'Resgate fichas antes de jogar.':'Uma partida por toque. Fichas não podem ser trocadas por dinheiro.';
+ const blockedReason=arcadeSpinReason165(),reason=blockedReason||'Uma partida por toque. Fichas não podem ser trocadas por dinheiro.';
  const outcome=anim?'Sorteando os rolos…':waiting?'Aguardando checkpoint da aventura · nada foi debitado':!d.last?'Alinhe os símbolos na linha central':d.last.pay?'Resultado: +'+d.last.pay+' '+(d.last.pay===1?'ficha':'fichas')+(d.last.pay===1?' · participação':''):'Resultado anterior · sem combinação';
- return '<div class="arcade-floor130"><div class="arcade-machine130"><div class="arcade-lights130"></div><div class="arcade-marquee130"><span>✦ CENTRAL DE MINIGAMES ✦</span><h2>Rolos do Vale</h2><div class="arcade-dials130"><div><small>SALDO DA JORNADA</small><b>₽ '+fmt(state.money)+'</b></div><div><small>FICHAS</small><b>'+icon65('trophy',25)+' '+fmt(arcadeVisualTokens130())+'</b></div></div></div><div class="arcade-machine-guide133">'+arcadeTip132('Puxe a alavanca ao lado dos rolos. Confira os três símbolos da linha central; até sem combinação você ganha uma ficha.')+'</div><div class="arcade-machine-bay133"><div class="arcade-reels130 '+(anim?'rolling130':'')+'" aria-label="Três rolos, linha central válida">'+r.map((id,i)=>{const k=ARCADE_SYMBOLS130.findIndex(x=>x.id===id);return '<div class="arcade-reel130" style="--delay130:'+(i*100)+'ms"><div class="arcade-strip130">'+arcadeIcon130(ARCADE_SYMBOLS130[(k+5)%6].id,'arcade-side130')+arcadeIcon130(id,'arcade-center130')+arcadeIcon130(ARCADE_SYMBOLS130[(k+1)%6].id,'arcade-side130')+'</div></div>';}).join('')+'<div class="arcade-payline130" aria-hidden="true"></div></div>'+(window.arcadeLeverMarkup134?window.arcadeLeverMarkup134({disabled:!can||anim||waiting,anim,waiting,cost:ARCADE_COST130}):'<button type="button" class="arcade-lever133 '+(anim?'pulled133':'')+'" data-act="arcadeSpin130" aria-label="Puxar alavanca · ₽ '+fmt(ARCADE_COST130)+'" title="Puxar alavanca" '+(!can||anim||waiting?'disabled':'')+'><span class="arcade-lever-socket133"><span class="arcade-lever-arm133"><i></i></span></span><span class="arcade-lever-label133">PUXAR</span></button>')+'</div><div class="arcade-result130 '+(!anim&&!waiting&&d.last?.pay?'success130':'')+'" role="status">'+esc(outcome)+'</div>'+(window.arcadeLeverMarkup134?'':'<div class="arcade-price133"><span>VALOR DA RODADA</span><strong>₽ '+fmt(ARCADE_COST130)+'</strong></div>')+'<p class="arcade-rule130">'+esc(reason)+'</p></div><aside class="arcade-payout130"><span class="eyebrow">GUIA DE COMBINAÇÕES</span><h3>Tabela de fichas</h3><p>Apenas a linha central conta. Cada combinação rende a quantidade indicada.</p>'+ARCADE_SYMBOLS130.slice().reverse().map(s=>'<div class="arcade-payrow130"><span class="arcade-payicons130">'+arcadeIcon130(s.id)+arcadeIcon130(s.id)+arcadeIcon130(s.id)+'</span><b>+'+s.triple+' <small>fichas</small></b></div>').join('')+'<div class="arcade-payrow130"><span>Dois símbolos iguais</span><b>+2 <small>fichas</small></b></div><p class="muted">Sem combinação: +1 ficha de participação. Somente moedas do jogo; não há dinheiro real, compra de fichas nem conversão em moedas.</p></aside></div>';
+ return '<div class="arcade-floor130"><div class="arcade-machine130"><div class="arcade-lights130"></div><div class="arcade-marquee130"><span>✦ CENTRAL DE MINIGAMES ✦</span><h2>Rolos do Vale</h2><div class="arcade-dials130"><div><small>SALDO DA JORNADA</small><b>₽ '+fmt(state.money)+'</b></div><div><small>FICHAS</small><b>'+icon65('trophy',25)+' '+fmt(arcadeVisualTokens130())+'</b></div></div></div><div class="arcade-machine-guide133">'+arcadeTip132('Puxe a alavanca ao lado dos rolos. Confira os três símbolos da linha central; até sem combinação você ganha uma ficha.')+'</div><div class="arcade-machine-bay133"><div class="arcade-reels130 '+(anim?'rolling130':'')+'" aria-label="Três rolos, linha central válida">'+r.map((id,i)=>{const k=ARCADE_SYMBOLS130.findIndex(x=>x.id===id);return '<div class="arcade-reel130" style="--delay130:'+(i*100)+'ms"><div class="arcade-strip130">'+arcadeIcon130(ARCADE_SYMBOLS130[(k+5)%6].id,'arcade-side130')+arcadeIcon130(id,'arcade-center130')+arcadeIcon130(ARCADE_SYMBOLS130[(k+1)%6].id,'arcade-side130')+'</div></div>';}).join('')+'<div class="arcade-payline130" aria-hidden="true"></div></div>'+(window.arcadeLeverMarkup134?window.arcadeLeverMarkup134({disabled:!can||anim||waiting,anim,waiting,cost:ARCADE_COST130}):'<button type="button" class="arcade-lever133 '+(anim?'pulled133':'')+'" data-act="arcadeSpin130" aria-label="Puxar alavanca · ₽ '+fmt(ARCADE_COST130)+'" title="Puxar alavanca" '+(!can||anim||waiting?'disabled':'')+'><span class="arcade-lever-socket133"><span class="arcade-lever-arm133"><i></i></span></span><span class="arcade-lever-label133">PUXAR</span></button>')+'</div><div class="arcade-funds165 '+(blockedReason?'blocked165':'')+'" role="status">'+esc(blockedReason||arcadeFunds165(ARCADE_COST130))+'</div><div class="arcade-result130 '+(!anim&&!waiting&&d.last?.pay?'success130':'')+'" role="status">'+esc(outcome)+'</div>'+(window.arcadeLeverMarkup134?'':'<div class="arcade-price133"><span>VALOR DA RODADA</span><strong>₽ '+fmt(ARCADE_COST130)+'</strong></div>')+'<p class="arcade-rule130">'+esc(reason)+'</p></div><aside class="arcade-payout130"><span class="eyebrow">GUIA DE COMBINAÇÕES</span><h3>Tabela de fichas</h3><p>Apenas a linha central conta. Cada combinação rende a quantidade indicada.</p>'+ARCADE_SYMBOLS130.slice().reverse().map(s=>'<div class="arcade-payrow130"><span class="arcade-payicons130">'+arcadeIcon130(s.id)+arcadeIcon130(s.id)+arcadeIcon130(s.id)+'</span><b>+'+s.triple+' <small>fichas</small></b></div>').join('')+'<div class="arcade-payrow130"><span>Dois símbolos iguais</span><b>+2 <small>fichas</small></b></div><p class="muted">Sem combinação: +1 ficha de participação. Somente moedas do jogo; não há dinheiro real, compra de fichas nem conversão em moedas.</p></aside></div>';
 }
 function arcadePrizes130(){
  const d=arcadeState130(),renderPrize=p=>{
@@ -186,7 +208,7 @@ window.arcadeReturnHub132=function(){if(tab==='minigames'){arcadeCancelQueue130(
 const arcadePaintBase130=updatePanel30;
 updatePanel30=function(el,html,cache=true){
  if(el?.id==='main'&&tab==='minigames'&&arcadeSection130==='slots'&&((arcadeAnimating130&&el.querySelector?.('.arcade-reels130.rolling130'))||window.arcadeLeverDragging134?.()))return;
- const result=arcadePaintBase130(el,html,cache);if(el?.id==='main'&&tab==='minigames'&&arcadeSection130==='slots')window.arcadeLeverBind134?.();return result;
+ const result=arcadePaintBase130(el,html,cache);if(el?.id==='main'&&tab==='minigames'){if(arcadeSection130==='slots')window.arcadeLeverBind134?.();window.arcadeMiniFunds165?.();}return result;
 };
 window.arcadeLeverTrigger134=el=>tab==='minigames'&&arcadeSection130==='slots'&&arcadeRequest130('spin');
 const arcadeActionBase130=action;
@@ -203,3 +225,9 @@ action=function(el){
 const arcadeNavBase130=navigate77;
 navigate77=function(next){if(next!=='minigames'){arcadeLeave130();arcadeSection130='hub';}return arcadeNavBase130(next);};
 window.PokemonLacosArcade130={draw:arcadeDraw130,pay:arcadePay130,spin:arcadeSpin130,redeem:arcadeRedeem130,page:minigamesPage130,prizes:ARCADE_PRIZES130,symbols:ARCADE_SYMBOLS130};
+
+// Wake requests immediately after a real safe checkpoint; polling remains a fallback.
+const arcadeSave165=save;save=function(...args){const r=arcadeSave165(...args);if((arcadeEntry132||arcadePending130)&&arcadeCanSave130()){
+ if(arcadeEntry132?.attempt){clearTimeout(arcadeEntryTimer132);arcadeEntryTimer132=setTimeout(arcadeEntry132.attempt,0);}
+ if(arcadePending130?.check){clearTimeout(arcadeQueue130);arcadeQueue130=setTimeout(arcadePending130.check,0);}
+ }return r;};

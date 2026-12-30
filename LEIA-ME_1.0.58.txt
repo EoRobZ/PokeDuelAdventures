@@ -1,0 +1,2 @@
+POKÉMON LAÇOS ALPHA 1.0.58 — HOTFIX DE MINIGAMES
+A reserva de economia configurada pelo jogador estava impedindo compras manuais, apesar de ser uma regra de automação. A partida de ₽ 1.000 e a roleta de ₽ 2.500 são liberadas pelo saldo real. A reserva continua protegendo sistemas automáticos, sem alteração de valor. O jogo mostra saldo, custo, motivo do bloqueio e espera de confirmação acima da arena e próximo da alavanca. O primeiro turno seguro dispara a entrada; fechar o jogo cancela pedido não cobrado. Saldo, fichas e progresso já existentes preservados.
