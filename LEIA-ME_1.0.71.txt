@@ -1,0 +1,7 @@
+POKÉMON LAÇOS ALPHA 1.0.71 — ECONOMIA DOS INICIANTES
+Patch cumulativo: 1.0.44 a 1.0.71. Antes de atualizar, exporte o progresso em Configurações.
+Extraia por cima da pasta existente (mantenha os demais assets), publique e recarregue com Ctrl+F5. Não é necessário reiniciar nem importar o save para instalar.
+Novo padrão: a compra automática de remédios de cura começa desligada em novos jogos. A IA ainda pode usar os itens que o jogador possui; o Centro Pokémon gratuito e as compras manuais funcionam normalmente. Reposição automática de Pokébolas e captura não mudaram.
+Jogadores existentes mantêm a preferência de compra de cura registrada. Se detectado gasto relevante com saldo baixo, aparece aviso contextual na aventura com botão para desligar. Também pode desligar ou reativar em Mochila e Loja > Economia e extrato, ou Configurações > Suprimentos automáticos.
+A renda por combate, preços, chances de captura, regras de cura e recompensas não mudaram. A diferença é deixar o jogador decidir quando gastar ouro com suprimentos de cura.
+Treino offline da 1.0.70 continua disponível, sem crédito retroativo. Johto e outras regiões continuam separadas.

@@ -2,7 +2,7 @@
 // Local currency statement: record actual net changes between save checkpoints; never alter balance.
 const LEDGER_CATEGORIES103=['Jornada e eventos','Mercado manual','Reposição automática','Ateliê','Treinamento','Creche','Creche automática','Recompensas','Vendas','Combate','Projetos do Vale','Minigames'];
 const LEDGER_LIMIT103=120;
-let ledgerContext103='Jornada e eventos',ledgerSource173='',ledgerDetail173='',ledgerObject103=null,ledgerOpen103=false;
+let ledgerContext103='Jornada e eventos',ledgerSource173='',ledgerDetail173='',ledgerObject103=null,ledgerOpen103=false,healDismiss178=null;
 const LEDGER_SOURCES173=['capture','healing'];
 function ledgerExtra173(source,detail){return LEDGER_SOURCES173.includes(source)?{source,detail:typeof detail==='string'?detail.slice(0,240):''}:{};}
 function ledgerLabel173(row){return row.category==='Reposição automática'&&row.source==='capture'?'Reposição de captura':row.category==='Reposição automática'&&row.source==='healing'?'Reposição de cura':row.category;}
@@ -47,6 +47,13 @@ const ledgerCare103=autoCare93;autoCare93=function(...args){return ledgerWith103
 const ledgerEnd103=endBattle;endBattle=function(...args){return ledgerWith103('Combate',()=>ledgerEnd103(...args));};
 const ledgerAction103=action;action=function(el){
  const a=el?.dataset?.act;
+ if(a==='healPurchaseStop178'){
+  if(!state.aiItems95?.autoRestock)return;
+  return ledgerAction103({dataset:{act:'aiHealRestock105'}});
+ }
+ if(a==='healWarningDismiss178'){
+  healDismiss178={owner:state,until:Date.now()+30*60*1000};render();return;
+ }
  if(a==='ledgerToggle103'){ledgerOpen103=!ledgerOpen103;render();return;}
  if(a==='ledgerEco173'){
   if(busy){notify('Aguarde a próxima ação antes de alterar os suprimentos.');return;}
@@ -76,9 +83,32 @@ function ledgerReservePanel103(){
  const reserve=Math.max(0,Number(state.captureRules16?.restockReserve)||0),eco=ecoPlan173();
  return '<div class="ledger-reserve103"><div><b>Meta de economia</b><small>Reserva atual: ₽ '+fmt(reserve)+'. Protege o saldo somente da reposição e do cuidado automático; compras manuais continuam disponíveis.</small></div><div class="controls">'+[1000,35000,150000,500000].map(n=>'<button class="mini '+(reserve===n?'primary':'')+'" data-act="ledgerReserve103" data-n="'+n+'" aria-pressed="'+(reserve===n)+'">₽ '+fmt(n)+'</button>').join('')+'</div><small>Se o saldo estiver abaixo da meta, a reposição pode aguardar. Altere em Configurações quando desejar.</small><div class="ledger-eco173"><b>Modo econômico (opcional)</b><small>Reserva de ₽ '+fmt(eco.reserve)+'; reposição de bolas até '+eco.ball+' Poké / '+eco.great+' Great / '+eco.ultra+' Ultra (quando restarem '+eco.ballTrigger+' Poké, ou nenhuma Great/Ultra). Usa até '+eco.maxHeal+' item de cura por combate; compra automática de cura desligada. Capturas prioritárias e regras de captura não mudam.</small><button class="mini" data-act="ledgerEco173">Aplicar modo econômico</button><small>Não é automático. Se faltar estoque e saldo acima da reserva, uma captura prioritária pode aguardar; use o Centro Pokémon gratuitamente. Alterável em Configurações.</small></div></div>';
 }
+function healingSpendAlert178(){
+ if(!state.team?.length||!state.aiItems95?.enabled||!state.aiItems95.autoRestock)return 0;
+ const amount=ledgerSpend173(state.ledger103?.rows||[]).healing;
+ // Do not infer spending from legacy unidentified rows. Show only when
+ // purchases materially depleted a low wallet; clear on recovery/disable.
+ return amount>=1000&&state.money<=Math.max(3000,amount/2)?amount:0;
+}
+function healingSpendNotice178(){
+ const amount=healingSpendAlert178();
+ if(!amount||healDismiss178?.owner===state&&Date.now()<healDismiss178.until)return '';
+ return '<aside class="heal-notice178"><div><b>Ouro usado em cura automática: ₽ '+fmt(amount)+'</b><small>Nos movimentos recentes. Você pode parar estas compras; a IA continua usando os itens do estoque e o Centro Pokémon é gratuito.</small></div><div><button class="mini" data-act="healPurchaseStop178">Parar compras automáticas de cura</button><button class="mini" data-act="healWarningDismiss178" aria-label="Dispensar aviso por 30 minutos">Agora não</button></div></aside>';
+}
+function healingEconomy178(){
+ const c=state.aiItems95||{},amount=ledgerSpend173(state.ledger103?.rows||[]).healing;
+ return '<div class="heal-economy178"><b>Compras automáticas de cura: '+(c.autoRestock?'ativadas':'desativadas')+'</b><small>'+ (amount?'Gasto de cura automática nos movimentos recentes: ₽ '+fmt(amount)+'. ':'')+'A IA usa os itens que você já possui; a recuperação no Centro Pokémon é gratuita. As compras de Pokébolas têm controle separado.</small><button class="mini" data-act="'+(c.autoRestock?'healPurchaseStop178':'aiHealRestock105')+'">'+(c.autoRestock?'Parar compras automáticas de cura':'Ativar compras automáticas de cura')+'</button></div>';
+}
+const healNoticeAdventure178=adventure;
+adventure=function(...args){
+ const h=healNoticeAdventure178(...args),hint=healingSpendNotice178();
+ if(!hint)return h;
+ const at=h.indexOf('<section class="card journey-dock33"');
+ return at>=0?h.slice(0,at)+hint+h.slice(at):hint+h;
+};
 function ledgerPanel103(){
  const d=ledgerState103(),rows=d.rows,positive=rows.reduce((n,x)=>n+Math.max(0,x.delta),0),negative=rows.reduce((n,x)=>n+Math.max(0,-x.delta),0),net=positive-negative;
- return '<section class="ledger103"><header><div>'+icon65('coins',32)+'<div><span class="eyebrow">CONTABILIDADE DA JORNADA · LOCAL</span><h2>Extrato de moedas</h2><small>Últimos '+rows.length+' movimentos líquidos registrados (até '+LEDGER_LIMIT103+'). Não inventa gastos anteriores.</small></div></div><button class="mini" data-act="ledgerToggle103" aria-expanded="'+ledgerOpen103+'">'+(ledgerOpen103?'Recolher':'Ver extrato')+'</button></header><div class="ledger-stats103"><article><small>Entradas registradas</small><b class="positive">+₽ '+fmt(positive)+'</b></article><article><small>Saídas registradas</small><b class="negative">−₽ '+fmt(negative)+'</b></article><article><small>Variação líquida</small><b class="'+(net<0?'negative':'positive')+'">'+(net<0?'−':'+')+'₽ '+fmt(Math.abs(net))+'</b></article></div>'+ledgerReservePanel103()+(ledgerOpen103?ledgerAutoSpendHTML173(rows)+'<div class="ledger-list103">'+(rows.length?rows.slice(-12).reverse().map(x=>'<article><div><b>'+esc(ledgerLabel173(x))+'</b>'+(x.detail?'<small>'+esc(x.detail)+'</small>':'')+'<small>'+new Date(x.at).toLocaleString('pt-BR')+'</small></div><strong class="'+(x.delta<0?'negative':'positive')+'">'+(x.delta<0?'−':'+')+'₽ '+fmt(Math.abs(x.delta))+'</strong><small>Saldo ₽ '+fmt(x.balance)+'</small></article>').join(''):'<p>Nenhum movimento registrado ainda.</p>')+'</div><p class="muted small">Registra a diferença entre checkpoints válidos; uma compra e uma recompensa na mesma gravação podem aparecer juntas. Importações e mudanças de arquivo não contam como renda.</p><button class="mini" data-act="ledgerExport103" '+(!rows.length?'disabled':'')+'>Baixar extrato JSON</button>':'')+'</section>';
+ return '<section class="ledger103"><header><div>'+icon65('coins',32)+'<div><span class="eyebrow">CONTABILIDADE DA JORNADA · LOCAL</span><h2>Extrato de moedas</h2><small>Últimos '+rows.length+' movimentos líquidos registrados (até '+LEDGER_LIMIT103+'). Não inventa gastos anteriores.</small></div></div><button class="mini" data-act="ledgerToggle103" aria-expanded="'+ledgerOpen103+'">'+(ledgerOpen103?'Recolher':'Ver extrato')+'</button></header><div class="ledger-stats103"><article><small>Entradas registradas</small><b class="positive">+₽ '+fmt(positive)+'</b></article><article><small>Saídas registradas</small><b class="negative">−₽ '+fmt(negative)+'</b></article><article><small>Variação líquida</small><b class="'+(net<0?'negative':'positive')+'">'+(net<0?'−':'+')+'₽ '+fmt(Math.abs(net))+'</b></article></div>'+healingEconomy178()+ledgerReservePanel103()+(ledgerOpen103?ledgerAutoSpendHTML173(rows)+'<div class="ledger-list103">'+(rows.length?rows.slice(-12).reverse().map(x=>'<article><div><b>'+esc(ledgerLabel173(x))+'</b>'+(x.detail?'<small>'+esc(x.detail)+'</small>':'')+'<small>'+new Date(x.at).toLocaleString('pt-BR')+'</small></div><strong class="'+(x.delta<0?'negative':'positive')+'">'+(x.delta<0?'−':'+')+'₽ '+fmt(Math.abs(x.delta))+'</strong><small>Saldo ₽ '+fmt(x.balance)+'</small></article>').join(''):'<p>Nenhum movimento registrado ainda.</p>')+'</div><p class="muted small">Registra a diferença entre checkpoints válidos; uma compra e uma recompensa na mesma gravação podem aparecer juntas. Importações e mudanças de arquivo não contam como renda.</p><button class="mini" data-act="ledgerExport103" '+(!rows.length?'disabled':'')+'>Baixar extrato JSON</button>':'')+'</section>';
 }
 const ledgerEconomy103=economyPanel103;economyPanel103=function(){return ledgerEconomy103()+ledgerPanel103();};
 window.PokemonLacosLedger103={snapshot:()=>JSON.parse(JSON.stringify(ledgerState103()))};

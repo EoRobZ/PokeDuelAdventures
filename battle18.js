@@ -222,13 +222,6 @@ settings=function(){
   return settingsBase18().replace(/Gameplay Híbrido 0\.17\.0[^<]*/,'Gameplay Híbrido 0.18.0 · painéis alinhados aos Pokémon, captura por HP, proteção de alvos elegíveis e Master Ball exclusiva para lendários.');
 };
 
-// Saves importados após a inicialização também recebem os novos campos e a recompensa retroativa.
-document.addEventListener('change',e=>{
-  if(e.target?.id==='importFile')setTimeout(()=>{
-    ensureMasterBallState18(state);
-    save();render();schedule();
-  },220);
-});
-
+// A normalização acima já cobre importações. Não execute gravações atrasadas após uma importação recusada.
 if(state){ensureMasterBallState18(state);save();render();}
 window.PokemonLacosBattle18={captureHpLimit:captureHpLimit18,captureHpReady:captureHpReady18,masterBallEligible:masterBallEligible18,arenaProfile:arenaProfile18};

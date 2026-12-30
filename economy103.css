@@ -28,3 +28,16 @@
 @media(max-width:480px){.ledger-spend173>div{grid-template-columns:1fr}.ledger-spend173 span{display:flex;justify-content:space-between}}
 
 .ledger-eco173{display:grid;gap:5px;margin-top:6px;padding-top:8px;border-top:1px solid #a1c3b638}.ledger-eco173 button{justify-self:start;max-width:100%;white-space:normal}
+
+/* 1.0.71 · compact and contextual purchase warning; no permanent interruption. */
+.heal-notice178,.heal-economy178{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #bda36788;border-radius:10px;background:#21363e;color:#e2edf1}
+.heal-notice178{margin:8px 0}
+.heal-notice178>div:first-child,.heal-economy178{min-width:0}
+.heal-notice178>div:first-child{display:grid;gap:4px}
+.heal-notice178 b,.heal-economy178 b{color:#f1d09b;font-size:.83rem}
+.heal-notice178 small,.heal-economy178 small{display:block;color:#c1d3db;font-size:.73rem;line-height:1.35}
+.heal-notice178>div:last-child{display:flex;flex-wrap:wrap;gap:5px}
+.heal-notice178 button,.heal-economy178 button{white-space:normal;min-width:0;max-width:100%;font-size:.72rem}
+.heal-economy178{margin-top:10px;flex-wrap:wrap}
+.heal-economy178 small{flex:1 1 100%}
+@media(max-width:620px){.heal-notice178{align-items:stretch;flex-direction:column}.heal-notice178>div:last-child{flex-wrap:wrap}}
