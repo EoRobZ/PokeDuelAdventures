@@ -14,7 +14,7 @@ const run=s=>vm.runInContext(s,ctx);
 
 
 
-run('Math.random=()=>.5;state=blank();state.team=[make(143,100)];state.active=state.team[0].uid;state.campaign.badges=8;state.campaign.league=5;state.journey=freshJourney13(state);state.settings.chain=true;state.journey.paused=false;state.story97.mode="journal";state.story97.finalWon=true;state.money=60000;state.items.ball=3;state.items.great=1;state.items.ultra=0;state.items.potion=0;state.items.superPotion=0;state.items.hyperPotion=0;state.items.fullHeal=0;busy=false;centerVisit=null;tab="adventure";save();');
+run('Math.random=()=>.5;state=blank();state.aiItems95.autoRestock=true;state.team=[make(143,100)];state.active=state.team[0].uid;state.campaign.badges=8;state.campaign.league=5;state.journey=freshJourney13(state);state.settings.chain=true;state.journey.paused=false;state.story97.mode="journal";state.story97.finalWon=true;state.money=60000;state.items.ball=3;state.items.great=1;state.items.ultra=0;state.items.potion=0;state.items.superPotion=0;state.items.hyperPotion=0;state.items.fullHeal=0;busy=false;centerVisit=null;tab="adventure";save();');
 assert.equal(run('captureBudget105()'),20280);
 assert.equal(run('healingBudget173()'),8460);
 assert(run('economyPanel103().includes("20.280")&&economyPanel103().includes("8.460")&&economyPanel103().includes("Centro Pokémon é gratuita")'));

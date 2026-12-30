@@ -1,0 +1,8 @@
+1 heal-off 0
+25 heal-off 0
+4 heal-off 0
+7 heal-off 0
+1 heal-limit 0
+4 heal-limit 0
+7 heal-limit 0
+25 heal-limit 0

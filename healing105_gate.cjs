@@ -11,7 +11,7 @@ ctx.global=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
 const scripts=[...fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
 for(const f of scripts)vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
 const run=s=>vm.runInContext(s,ctx);
-run('Math.random=()=>.5;state=blank();state.team=[make(143,100)];state.active=state.team[0].uid;state.campaign.badges=8;state.campaign.league=1;state.journey=freshJourney13(state);state.settings.chain=false;state.settings.autoCapture=false;state.money=590956;state.items.potion=32;state.items.superPotion=2;state.items.hyperPotion=2;state.items.fullHeal=1;busy=false;tab="adventure";');
+run('Math.random=()=>.5;state=blank();state.aiItems95.autoRestock=true;state.team=[make(143,100)];state.active=state.team[0].uid;state.campaign.badges=8;state.campaign.league=1;state.journey=freshJourney13(state);state.settings.chain=false;state.settings.autoCapture=false;state.money=590956;state.items.potion=32;state.items.superPotion=2;state.items.hyperPotion=2;state.items.fullHeal=1;busy=false;tab="adventure";');
 assert(run('healAmount105(current(),"potion")>=25&&healAmount105(current(),"superPotion")>=60&&healAmount105(current(),"hyperPotion")>=120'));
 assert(run('ITEMS.hyperPotion.cost===2400&&ITEMS.superPotion.cost===1300&&ITEMS.potion.cost===600&&marketItem46("hyperPotion").includes("Hiper Poção")&&bag().includes("Super Poção")'));
 console.log('Lv100 Snorlax:',run('JSON.stringify({max:maxhp(current()),basic:healAmount105(current(),"potion"),super:healAmount105(current(),"superPotion"),hyper:healAmount105(current(),"hyperPotion")})'));

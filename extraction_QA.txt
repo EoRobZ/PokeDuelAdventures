@@ -1,0 +1,2 @@
+Kanto reference: exact alpha 151 / 151 mean visible RGBA 100.0
+100 unique sheets, 400 transparent frames and 100 Gen3 stats rows verified from user-provided ROM

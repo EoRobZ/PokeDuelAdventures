@@ -1,4 +1,4 @@
-1 1223 {"wins":51,"defeats":5,"badges":2,"captures":12,"team":[["Ivysaur",28],["Raticate",24],["Golbat",26],["Krabby",24],["Psyduck",24],["Graveler",25]],"progress":0,"errors":0}
-4 2306 {"wins":62,"defeats":17,"badges":2,"captures":10,"team":[["Charmeleon",27],["Golbat",30],["Raticate",25],["Slowpoke",25],["Graveler",27],["Gloom",27]],"progress":0,"errors":0}
-7 2485 {"wins":61,"defeats":22,"badges":2,"captures":14,"team":[["Wartortle",28],["Raticate",26],["Gloom",26],["Golbat",27],["Ditto",25],["Psyduck",25]],"progress":0,"errors":0}
-25 1238 {"wins":54,"defeats":5,"badges":2,"captures":10,"team":[["Pikachu",27],["Gloom",25],["Golbat",24],["Slowpoke",25],["Psyduck",24],["Cubone",25]],"progress":0,"errors":0}
+1 1549 {"wins":63,"defeats":11,"badges":2,"captures":12,"team":[["Ivysaur",26],["Raticate",26],["Gloom",28],["Psyduck",27],["Dugtrio",28],["Cubone",26]],"progress":0,"errors":0}
+4 2724 {"wins":82,"defeats":38,"badges":2,"captures":12,"team":[["Charmeleon",29],["Golbat",28],["Ditto",28],["Dratini",27],["Haunter",30],["Marowak",28]],"progress":0,"errors":0}
+7 1843 {"wins":62,"defeats":15,"badges":2,"captures":12,"team":[["Wartortle",26],["Raticate",27],["Golbat",27],["Gloom",24],["Krabby",27],["Dratini",25]],"progress":0,"errors":0}
+25 1287 {"wins":60,"defeats":8,"badges":2,"captures":14,"team":[["Pikachu",28],["Gloom",25],["Golbat",26],["Ditto",25],["Krabby",26],["Dugtrio",27]],"progress":0,"errors":0}

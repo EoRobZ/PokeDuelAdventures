@@ -1,0 +1,5311 @@
+{
+  "schemaVersion": 1,
+  "region": "Johto",
+  "pokedexRange": [
+    152,
+    251
+  ],
+  "statOrder": [
+    "HP",
+    "Atk",
+    "Def",
+    "SpA",
+    "SpD",
+    "Spe"
+  ],
+  "dataSource": [
+    "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_stats.csv",
+    "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
+    "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
+    "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
+  ],
+  "dataChecked": "2026-12-30",
+  "spritesSource": "FireRed revision 1 ROM provided by owner; four static 64px battle poses (normal / shiny, front / back), same format as Kanto",
+  "testedKantoComparator": "151/151 exactly match alpha and visible RGB when extracted from same ROM",
+  "integration": "OFFLINE DATA ONLY; not a game patch",
+  "pokemon": [
+    {
+      "id": 152,
+      "name": "Chikorita",
+      "slug": "chikorita",
+      "typeCode": "G",
+      "types": [
+        "Planta"
+      ],
+      "baseStats": [
+        45,
+        49,
+        65,
+        49,
+        65,
+        45
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 9,
+      "weightHg": 64,
+      "baseExperience": 64,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 79,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/152.png",
+      "spriteSHA256": "b0c7010fdfffbda744ceea1d0b77e4cc6b5e94d11ae042a86ce52e9cf367c2a8",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Expedição de vínculo exclusiva para Chikorita; após conclusão, encontros no habitat correspondente",
+      "acquisitionKind": "Companheiro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 153,
+      "name": "Bayleef",
+      "slug": "bayleef",
+      "typeCode": "G",
+      "types": [
+        "Planta"
+      ],
+      "baseStats": [
+        60,
+        62,
+        80,
+        63,
+        80,
+        60
+      ],
+      "evYield": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 12,
+      "weightHg": 158,
+      "baseExperience": 142,
+      "evolvesFromSpeciesId": 152,
+      "evolutionChainId": 79,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/153.png",
+      "spriteSHA256": "40cf1c2bf06876295487248062c003c92606b5de1aaef150a28f6b71c8482508",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Chikorita → Nv. 16 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 154,
+      "name": "Meganium",
+      "slug": "meganium",
+      "typeCode": "G",
+      "types": [
+        "Planta"
+      ],
+      "baseStats": [
+        80,
+        82,
+        100,
+        83,
+        100,
+        80
+      ],
+      "evYield": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 18,
+      "weightHg": 1005,
+      "baseExperience": 236,
+      "evolvesFromSpeciesId": 153,
+      "evolutionChainId": 79,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/154.png",
+      "spriteSHA256": "67bf30e126612a50c79831837f809263a26889cdbcb22e2efcd2b4a3aa1d074f",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bayleef → Nv. 32 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 155,
+      "name": "Cyndaquil",
+      "slug": "cyndaquil",
+      "typeCode": "F",
+      "types": [
+        "Fogo"
+      ],
+      "baseStats": [
+        39,
+        52,
+        43,
+        60,
+        50,
+        65
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 45,
+      "heightDm": 5,
+      "weightHg": 79,
+      "baseExperience": 62,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 80,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/155.png",
+      "spriteSHA256": "fe63053828d174cb73d3d2fa3c33418894f21c202e85fd896366254a12ce60fc",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Expedição de vínculo exclusiva para Cyndaquil; após conclusão, encontros no habitat correspondente",
+      "acquisitionKind": "Companheiro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 156,
+      "name": "Quilava",
+      "slug": "quilava",
+      "typeCode": "F",
+      "types": [
+        "Fogo"
+      ],
+      "baseStats": [
+        58,
+        64,
+        58,
+        80,
+        65,
+        80
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "captureRate": 45,
+      "heightDm": 9,
+      "weightHg": 190,
+      "baseExperience": 142,
+      "evolvesFromSpeciesId": 155,
+      "evolutionChainId": 80,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/156.png",
+      "spriteSHA256": "1caeaaad6cd5532ce3450f517b15fd985ef4a76c3f3db1f84f7cf5cc06e09272",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cyndaquil → Nv. 14 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 157,
+      "name": "Typhlosion",
+      "slug": "typhlosion",
+      "typeCode": "F",
+      "types": [
+        "Fogo"
+      ],
+      "baseStats": [
+        78,
+        84,
+        78,
+        109,
+        85,
+        100
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 17,
+      "weightHg": 795,
+      "baseExperience": 240,
+      "evolvesFromSpeciesId": 156,
+      "evolutionChainId": 80,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/157.png",
+      "spriteSHA256": "2f61679a2dae1c99e113f76ae78d60f5cdd00b476f1b37102b1c9392ce884f89",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Quilava → Nv. 36 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 158,
+      "name": "Totodile",
+      "slug": "totodile",
+      "typeCode": "W",
+      "types": [
+        "Água"
+      ],
+      "baseStats": [
+        50,
+        65,
+        64,
+        44,
+        48,
+        43
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 6,
+      "weightHg": 95,
+      "baseExperience": 63,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 81,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/158.png",
+      "spriteSHA256": "222f582bf4e954087120baaab8bbfe549efb28344215a6ed38604a7eebf98745",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Expedição de vínculo exclusiva para Totodile; após conclusão, encontros no habitat correspondente",
+      "acquisitionKind": "Companheiro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 159,
+      "name": "Croconaw",
+      "slug": "croconaw",
+      "typeCode": "W",
+      "types": [
+        "Água"
+      ],
+      "baseStats": [
+        65,
+        80,
+        80,
+        59,
+        63,
+        58
+      ],
+      "evYield": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 11,
+      "weightHg": 250,
+      "baseExperience": 142,
+      "evolvesFromSpeciesId": 158,
+      "evolutionChainId": 81,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/159.png",
+      "spriteSHA256": "9da38c976dc1b22c06a1bed220178f092cf079fe5a13ebe950f685d54bd1c966",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Totodile → Nv. 18 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 160,
+      "name": "Feraligatr",
+      "slug": "feraligatr",
+      "typeCode": "W",
+      "types": [
+        "Água"
+      ],
+      "baseStats": [
+        85,
+        105,
+        100,
+        79,
+        83,
+        78
+      ],
+      "evYield": [
+        0,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 23,
+      "weightHg": 888,
+      "baseExperience": 239,
+      "evolvesFromSpeciesId": 159,
+      "evolutionChainId": 81,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/160.png",
+      "spriteSHA256": "8ae958772b397e97d6a92f308827b0e23f2c0f4fe8a1b29702948f4207f32aa4",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Croconaw → Nv. 30 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 161,
+      "name": "Sentret",
+      "slug": "sentret",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        35,
+        46,
+        34,
+        35,
+        45,
+        20
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 255,
+      "heightDm": 8,
+      "weightHg": 60,
+      "baseExperience": 43,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 82,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/161.png",
+      "spriteSHA256": "fff3d890cb78c80122d7e1c0b1d3f7e378daee0e7ac55b9d2cb2b9040fe6bb57",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Campos de New Bark",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 162,
+      "name": "Furret",
+      "slug": "furret",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        85,
+        76,
+        64,
+        45,
+        55,
+        90
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "captureRate": 90,
+      "heightDm": 18,
+      "weightHg": 325,
+      "baseExperience": 145,
+      "evolvesFromSpeciesId": 161,
+      "evolutionChainId": 82,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/162.png",
+      "spriteSHA256": "f1d1c7f455ce4ceaa4e3dc4607c19e0c2b6f22dccb77a3e01380edf0970182e1",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Sentret → Nv. 15 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 163,
+      "name": "Hoothoot",
+      "slug": "hoothoot",
+      "typeCode": "NV",
+      "types": [
+        "Normal",
+        "Voador"
+      ],
+      "baseStats": [
+        60,
+        30,
+        30,
+        36,
+        56,
+        50
+      ],
+      "evYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 255,
+      "heightDm": 7,
+      "weightHg": 212,
+      "baseExperience": 52,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 83,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/163.png",
+      "spriteSHA256": "bb2c8e10b540dd8b220be53bb86d76e48bb4e30e74a4a0d3aadd70741f168b62",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bosque de Violet · noite",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 164,
+      "name": "Noctowl",
+      "slug": "noctowl",
+      "typeCode": "NV",
+      "types": [
+        "Normal",
+        "Voador"
+      ],
+      "baseStats": [
+        100,
+        50,
+        50,
+        86,
+        96,
+        70
+      ],
+      "evYield": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 90,
+      "heightDm": 16,
+      "weightHg": 408,
+      "baseExperience": 158,
+      "evolvesFromSpeciesId": 163,
+      "evolutionChainId": 83,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/164.png",
+      "spriteSHA256": "a23bb892dab85085937d92d9b43816d326882853667994a7a9a76d3022268d84",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Hoothoot → Nv. 20 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 165,
+      "name": "Ledyba",
+      "slug": "ledyba",
+      "typeCode": "BV",
+      "types": [
+        "Inseto",
+        "Voador"
+      ],
+      "baseStats": [
+        40,
+        20,
+        30,
+        40,
+        80,
+        55
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 255,
+      "heightDm": 10,
+      "weightHg": 108,
+      "baseExperience": 53,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 84,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/165.png",
+      "spriteSHA256": "65999b63dbab3839c974ff2e4a1680bf4fbc4f95bb2f4c90d0ae5b1baff10828",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bosque de Violet · dia",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 166,
+      "name": "Ledian",
+      "slug": "ledian",
+      "typeCode": "BV",
+      "types": [
+        "Inseto",
+        "Voador"
+      ],
+      "baseStats": [
+        55,
+        35,
+        50,
+        55,
+        110,
+        85
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 90,
+      "heightDm": 14,
+      "weightHg": 356,
+      "baseExperience": 137,
+      "evolvesFromSpeciesId": 165,
+      "evolutionChainId": 84,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/166.png",
+      "spriteSHA256": "c827fd87451786f0d4796efb989e6656584367fc86a8f7dd6a2bed83b6ab3848",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ledyba → Nv. 18 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 167,
+      "name": "Spinarak",
+      "slug": "spinarak",
+      "typeCode": "BP",
+      "types": [
+        "Inseto",
+        "Venenoso"
+      ],
+      "baseStats": [
+        40,
+        60,
+        40,
+        40,
+        40,
+        30
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 255,
+      "heightDm": 5,
+      "weightHg": 85,
+      "baseExperience": 50,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 85,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/167.png",
+      "spriteSHA256": "1e871918c8dd101338bc2a79e42b9c30da85a2fbc446da58c70c9ac8a065bbfe",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bosque de Violet · noite",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 168,
+      "name": "Ariados",
+      "slug": "ariados",
+      "typeCode": "BP",
+      "types": [
+        "Inseto",
+        "Venenoso"
+      ],
+      "baseStats": [
+        70,
+        90,
+        70,
+        60,
+        70,
+        40
+      ],
+      "evYield": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 90,
+      "heightDm": 11,
+      "weightHg": 335,
+      "baseExperience": 140,
+      "evolvesFromSpeciesId": 167,
+      "evolutionChainId": 85,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/168.png",
+      "spriteSHA256": "4259f938f7017a28c5a8ddc763655f0b2881109559d53a5f74e6ef0a6dc5d2b6",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Spinarak → Nv. 22 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 169,
+      "name": "Crobat",
+      "slug": "crobat",
+      "typeCode": "PV",
+      "types": [
+        "Venenoso",
+        "Voador"
+      ],
+      "baseStats": [
+        85,
+        90,
+        80,
+        70,
+        80,
+        130
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "captureRate": 90,
+      "heightDm": 18,
+      "weightHg": 750,
+      "baseExperience": 241,
+      "evolvesFromSpeciesId": 42,
+      "evolutionChainId": 17,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/169.png",
+      "spriteSHA256": "f08d8b39057960d62512d4fb0699e1470f15b8aa207a1bb45042ac15bb61c500",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Laços suficientes; evoluir Golbat em Johto",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 170,
+      "name": "Chinchou",
+      "slug": "chinchou",
+      "typeCode": "WE",
+      "types": [
+        "Água",
+        "Elétrico"
+      ],
+      "baseStats": [
+        75,
+        38,
+        38,
+        56,
+        56,
+        67
+      ],
+      "evYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 5,
+      "weightHg": 120,
+      "baseExperience": 66,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 86,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/170.png",
+      "spriteSHA256": "ed26da315d072dd93ede0838869aa0c87a7780827ced69a57b351fdebe75d62b",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Costa de Olivine · pesca",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 171,
+      "name": "Lanturn",
+      "slug": "lanturn",
+      "typeCode": "WE",
+      "types": [
+        "Água",
+        "Elétrico"
+      ],
+      "baseStats": [
+        125,
+        58,
+        58,
+        76,
+        76,
+        67
+      ],
+      "evYield": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 12,
+      "weightHg": 225,
+      "baseExperience": 161,
+      "evolvesFromSpeciesId": 170,
+      "evolutionChainId": 86,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/171.png",
+      "spriteSHA256": "d77591809a9225ffeb0af683295bf95794344168a9c0d8bdf7d0bda50430e594",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Chinchou → Nv. 27 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 172,
+      "name": "Pichu",
+      "slug": "pichu",
+      "typeCode": "E",
+      "types": [
+        "Elétrico"
+      ],
+      "baseStats": [
+        20,
+        40,
+        15,
+        35,
+        35,
+        60
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 190,
+      "heightDm": 3,
+      "weightHg": 20,
+      "baseExperience": 41,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 10,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/172.png",
+      "spriteSHA256": "2d243f0d0dfe84a216efc17fc0bea3ecab1244c014dee78247d99e9d3732f417",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Pichu; fonte sugerida: Pikachu ou Raichu",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 173,
+      "name": "Cleffa",
+      "slug": "cleffa",
+      "typeCode": "Y",
+      "types": [
+        "Fada"
+      ],
+      "baseStats": [
+        50,
+        25,
+        28,
+        45,
+        55,
+        15
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 150,
+      "heightDm": 3,
+      "weightHg": 30,
+      "baseExperience": 44,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 14,
+      "genderRate": 6,
+      "baseHappiness": 140,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/173.png",
+      "spriteSHA256": "5505fb3e6e0167a1c799ef15d79f322e9bee4c8a48b5fc10b967490f83f6fee8",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Cleffa; fonte sugerida: Clefairy ou Clefable",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 174,
+      "name": "Igglybuff",
+      "slug": "igglybuff",
+      "typeCode": "NY",
+      "types": [
+        "Normal",
+        "Fada"
+      ],
+      "baseStats": [
+        90,
+        30,
+        15,
+        40,
+        20,
+        15
+      ],
+      "evYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 170,
+      "heightDm": 3,
+      "weightHg": 10,
+      "baseExperience": 42,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 16,
+      "genderRate": 6,
+      "baseHappiness": 70,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/174.png",
+      "spriteSHA256": "a6dcf814f0e10356c2e7fcf5de3f30e409603874e34e68bbc89f3c22d3d193af",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Igglybuff; fonte sugerida: Jigglypuff ou Wigglytuff",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 175,
+      "name": "Togepi",
+      "slug": "togepi",
+      "typeCode": "Y",
+      "types": [
+        "Fada"
+      ],
+      "baseStats": [
+        35,
+        20,
+        65,
+        40,
+        65,
+        20
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 3,
+      "weightHg": 15,
+      "baseExperience": 49,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 87,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/175.png",
+      "spriteSHA256": "bdbf2106629c01760b2dc3567c9e62ec9c9b49d73b9d4efe46626cc169ac67b7",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Togepi; fonte sugerida: Ovo de Togepi (história) ou Togetic",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 176,
+      "name": "Togetic",
+      "slug": "togetic",
+      "typeCode": "YV",
+      "types": [
+        "Fada",
+        "Voador"
+      ],
+      "baseStats": [
+        55,
+        40,
+        85,
+        80,
+        105,
+        40
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 6,
+      "weightHg": 32,
+      "baseExperience": 142,
+      "evolvesFromSpeciesId": 175,
+      "evolutionChainId": 87,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/176.png",
+      "spriteSHA256": "bb4f825a192ca1b080bba54a38a006572a58be28a9fc867d8686cc95bab87269",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Laços suficientes; evoluir Togepi",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 177,
+      "name": "Natu",
+      "slug": "natu",
+      "typeCode": "SV",
+      "types": [
+        "Psíquico",
+        "Voador"
+      ],
+      "baseStats": [
+        40,
+        50,
+        45,
+        70,
+        45,
+        70
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 2,
+      "weightHg": 20,
+      "baseExperience": 64,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 88,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/177.png",
+      "spriteSHA256": "21ac622815a73640451c0bc0a926ac10b2f01bb3f6f2b96c83064dc8371c1cce",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ruínas de Alph",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 178,
+      "name": "Xatu",
+      "slug": "xatu",
+      "typeCode": "SV",
+      "types": [
+        "Psíquico",
+        "Voador"
+      ],
+      "baseStats": [
+        65,
+        75,
+        70,
+        95,
+        70,
+        95
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "captureRate": 75,
+      "heightDm": 15,
+      "weightHg": 150,
+      "baseExperience": 165,
+      "evolvesFromSpeciesId": 177,
+      "evolutionChainId": 88,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/178.png",
+      "spriteSHA256": "94d0dc6d3f2f582d6d5d6ab90372fa1743d92490469b67af16ab1e0786134ee8",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Natu → Nv. 25 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 179,
+      "name": "Mareep",
+      "slug": "mareep",
+      "typeCode": "E",
+      "types": [
+        "Elétrico"
+      ],
+      "baseStats": [
+        55,
+        40,
+        40,
+        65,
+        45,
+        35
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 235,
+      "heightDm": 6,
+      "weightHg": 78,
+      "baseExperience": 56,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 89,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/179.png",
+      "spriteSHA256": "28349ce9aa5edfd4cf4b07ddb42e0e7596f0f90033497b62ee8181424344b2b6",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Campos de Violet",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 180,
+      "name": "Flaaffy",
+      "slug": "flaaffy",
+      "typeCode": "E",
+      "types": [
+        "Elétrico"
+      ],
+      "baseStats": [
+        70,
+        55,
+        55,
+        80,
+        60,
+        45
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "captureRate": 120,
+      "heightDm": 8,
+      "weightHg": 133,
+      "baseExperience": 128,
+      "evolvesFromSpeciesId": 179,
+      "evolutionChainId": 89,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/180.png",
+      "spriteSHA256": "4e0b3a319d475685cb42f17c0f6aba161173d54368ad6105c81eb9bc68e12b1c",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Mareep → Nv. 15 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 181,
+      "name": "Ampharos",
+      "slug": "ampharos",
+      "typeCode": "E",
+      "types": [
+        "Elétrico"
+      ],
+      "baseStats": [
+        90,
+        75,
+        85,
+        115,
+        90,
+        55
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 14,
+      "weightHg": 615,
+      "baseExperience": 230,
+      "evolvesFromSpeciesId": 180,
+      "evolutionChainId": 89,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/181.png",
+      "spriteSHA256": "d27d6d32c6f31754110135d33691d6307951cf33d4b1901818e2b0316cdee1c9",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Flaaffy → Nv. 30 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 182,
+      "name": "Bellossom",
+      "slug": "bellossom",
+      "typeCode": "G",
+      "types": [
+        "Planta"
+      ],
+      "baseStats": [
+        75,
+        80,
+        95,
+        90,
+        100,
+        50
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 4,
+      "weightHg": 58,
+      "baseExperience": 221,
+      "evolvesFromSpeciesId": 44,
+      "evolutionChainId": 18,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/182.png",
+      "spriteSHA256": "7823cb245f7fce4b50e02ef701ec41fa3aff98e01b752032c467035e94f20a5f",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Pedra Solar; alternativa a Vileplume",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 183,
+      "name": "Marill",
+      "slug": "marill",
+      "typeCode": "WY",
+      "types": [
+        "Água",
+        "Fada"
+      ],
+      "baseStats": [
+        70,
+        20,
+        50,
+        20,
+        50,
+        40
+      ],
+      "evYield": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 4,
+      "weightHg": 85,
+      "baseExperience": 88,
+      "evolvesFromSpeciesId": 298,
+      "evolutionChainId": 90,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/183.png",
+      "spriteSHA256": "ddc370d27967421cb493fe8ff99fa4c9cd06b08d5a048a18c1b8b9a1c666d235",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Lago dos Ecos · manhã",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 184,
+      "name": "Azumarill",
+      "slug": "azumarill",
+      "typeCode": "WY",
+      "types": [
+        "Água",
+        "Fada"
+      ],
+      "baseStats": [
+        100,
+        50,
+        80,
+        60,
+        80,
+        50
+      ],
+      "evYield": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 8,
+      "weightHg": 285,
+      "baseExperience": 189,
+      "evolvesFromSpeciesId": 183,
+      "evolutionChainId": 90,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/184.png",
+      "spriteSHA256": "fce829a937f17a7c62700670eb52b74f995dd8a6a4e9144facc4110477f3305f",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Marill → Nv. 18 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 185,
+      "name": "Sudowoodo",
+      "slug": "sudowoodo",
+      "typeCode": "R",
+      "types": [
+        "Pedra"
+      ],
+      "baseStats": [
+        70,
+        100,
+        115,
+        30,
+        65,
+        30
+      ],
+      "evYield": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 65,
+      "heightDm": 12,
+      "weightHg": 380,
+      "baseExperience": 144,
+      "evolvesFromSpeciesId": 438,
+      "evolutionChainId": 91,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/185.png",
+      "spriteSHA256": "c2c7aa27ec1afe285f95c9c4249579993c2808d4e7fe970e6f500cd7d2496eb1",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Trilha de Goldenrod · evento da árvore",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 186,
+      "name": "Politoed",
+      "slug": "politoed",
+      "typeCode": "W",
+      "types": [
+        "Água"
+      ],
+      "baseStats": [
+        90,
+        75,
+        75,
+        90,
+        100,
+        70
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 11,
+      "weightHg": 339,
+      "baseExperience": 225,
+      "evolvesFromSpeciesId": 61,
+      "evolutionChainId": 26,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/186.png",
+      "spriteSHA256": "85187e09a8cd78ee3ac80c179576417a7d1a8fd58c417e95745b6f48076ba56d",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cabo de ligação + Rocha do Rei; alternativa a Poliwrath",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 187,
+      "name": "Hoppip",
+      "slug": "hoppip",
+      "typeCode": "GV",
+      "types": [
+        "Planta",
+        "Voador"
+      ],
+      "baseStats": [
+        35,
+        35,
+        40,
+        35,
+        55,
+        50
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 255,
+      "heightDm": 4,
+      "weightHg": 5,
+      "baseExperience": 50,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 92,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/187.png",
+      "spriteSHA256": "dfad1d1f1a7c421fa2db1e926f36a8c8d3d1f66970770ad67079ab5b30b7c09c",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Prados de Azalea",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 188,
+      "name": "Skiploom",
+      "slug": "skiploom",
+      "typeCode": "GV",
+      "types": [
+        "Planta",
+        "Voador"
+      ],
+      "baseStats": [
+        55,
+        45,
+        50,
+        45,
+        65,
+        80
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "captureRate": 120,
+      "heightDm": 6,
+      "weightHg": 10,
+      "baseExperience": 119,
+      "evolvesFromSpeciesId": 187,
+      "evolutionChainId": 92,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/188.png",
+      "spriteSHA256": "a8c2f9a0a8b7205fefa3f1b37df16a0d0a5890374e328c2a98c8e9839f1b7e78",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Hoppip → Nv. 18 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 189,
+      "name": "Jumpluff",
+      "slug": "jumpluff",
+      "typeCode": "GV",
+      "types": [
+        "Planta",
+        "Voador"
+      ],
+      "baseStats": [
+        75,
+        55,
+        70,
+        55,
+        95,
+        110
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "captureRate": 45,
+      "heightDm": 8,
+      "weightHg": 30,
+      "baseExperience": 207,
+      "evolvesFromSpeciesId": 188,
+      "evolutionChainId": 92,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/189.png",
+      "spriteSHA256": "bd5e44a2f625e85d68839fefa28c6e61a18fa4f0edc763c53ee9e2ae4d238c0e",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Skiploom → Nv. 27 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 190,
+      "name": "Aipom",
+      "slug": "aipom",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        55,
+        70,
+        55,
+        40,
+        55,
+        85
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 45,
+      "heightDm": 8,
+      "weightHg": 115,
+      "baseExperience": 72,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 93,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/190.png",
+      "spriteSHA256": "a87d219aa2a6516f3ab1f2024ab3bcd63055741c4bc5f3786e4dc52055c15825",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bosque de Ilex",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 191,
+      "name": "Sunkern",
+      "slug": "sunkern",
+      "typeCode": "G",
+      "types": [
+        "Planta"
+      ],
+      "baseStats": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 235,
+      "heightDm": 3,
+      "weightHg": 18,
+      "baseExperience": 36,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 94,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/191.png",
+      "spriteSHA256": "7cdaaa66b07b47c8de72bbaa6d311724e3eb1fde14cbf57323c1d95f6833ca3f",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Prados de Goldenrod",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 192,
+      "name": "Sunflora",
+      "slug": "sunflora",
+      "typeCode": "G",
+      "types": [
+        "Planta"
+      ],
+      "baseStats": [
+        75,
+        75,
+        55,
+        105,
+        85,
+        30
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "captureRate": 120,
+      "heightDm": 8,
+      "weightHg": 85,
+      "baseExperience": 149,
+      "evolvesFromSpeciesId": 191,
+      "evolutionChainId": 94,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/192.png",
+      "spriteSHA256": "d25ab327130ef6faf563e6fc3f5ac30e6d2b95874c021d79517865c6144146b7",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Pedra Solar",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 193,
+      "name": "Yanma",
+      "slug": "yanma",
+      "typeCode": "BV",
+      "types": [
+        "Inseto",
+        "Voador"
+      ],
+      "baseStats": [
+        65,
+        65,
+        45,
+        75,
+        45,
+        95
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 75,
+      "heightDm": 12,
+      "weightHg": 380,
+      "baseExperience": 78,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 95,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/193.png",
+      "spriteSHA256": "5aaf98d7940efcdb85032c62d361e82b0b65f9162b1a6714504fd901257364c1",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Campos de Goldenrod",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 194,
+      "name": "Wooper",
+      "slug": "wooper",
+      "typeCode": "WT",
+      "types": [
+        "Água",
+        "Terrestre"
+      ],
+      "baseStats": [
+        55,
+        45,
+        45,
+        25,
+        25,
+        15
+      ],
+      "evYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 255,
+      "heightDm": 4,
+      "weightHg": 85,
+      "baseExperience": 42,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 96,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/194.png",
+      "spriteSHA256": "5ec0dfb7116a850f6dd1f64f63244311967067293844ed055494af2a93783a99",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Lago dos Ecos",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 195,
+      "name": "Quagsire",
+      "slug": "quagsire",
+      "typeCode": "WT",
+      "types": [
+        "Água",
+        "Terrestre"
+      ],
+      "baseStats": [
+        95,
+        85,
+        85,
+        65,
+        65,
+        35
+      ],
+      "evYield": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 90,
+      "heightDm": 14,
+      "weightHg": 750,
+      "baseExperience": 151,
+      "evolvesFromSpeciesId": 194,
+      "evolutionChainId": 96,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/195.png",
+      "spriteSHA256": "aac21d66c138b97a1dd45a5cf41197121e55295b3b0c03ea30fec65fd0ffeee1",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Wooper → Nv. 20 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 196,
+      "name": "Espeon",
+      "slug": "espeon",
+      "typeCode": "S",
+      "types": [
+        "Psíquico"
+      ],
+      "baseStats": [
+        65,
+        65,
+        60,
+        130,
+        95,
+        110
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 9,
+      "weightHg": 265,
+      "baseExperience": 184,
+      "evolvesFromSpeciesId": 133,
+      "evolutionChainId": 67,
+      "genderRate": 1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/196.png",
+      "spriteSHA256": "188e9bf37af822fb66b19545d09bb30d1ef5d61e3b4601d6258f5cc006eeaa02",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Laços suficientes + dia; alternativa de Eevee",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 197,
+      "name": "Umbreon",
+      "slug": "umbreon",
+      "typeCode": "K",
+      "types": [
+        "Sombrio"
+      ],
+      "baseStats": [
+        95,
+        65,
+        110,
+        60,
+        130,
+        65
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 10,
+      "weightHg": 270,
+      "baseExperience": 184,
+      "evolvesFromSpeciesId": 133,
+      "evolutionChainId": 67,
+      "genderRate": 1,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/197.png",
+      "spriteSHA256": "8b121603f2c0681edf75f86398830fae4b111603fcd67e8075dddfc4c4773f3b",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Laços suficientes + noite; alternativa de Eevee",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 198,
+      "name": "Murkrow",
+      "slug": "murkrow",
+      "typeCode": "KV",
+      "types": [
+        "Sombrio",
+        "Voador"
+      ],
+      "baseStats": [
+        60,
+        85,
+        42,
+        85,
+        42,
+        91
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 30,
+      "heightDm": 5,
+      "weightHg": 21,
+      "baseExperience": 81,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 97,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/198.png",
+      "spriteSHA256": "f41f6d9d7f02c0faf011acd580062d748da03d56c22d9b5ccf21d3f37869cc4a",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bosque de Ecruteak · noite",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 199,
+      "name": "Slowking",
+      "slug": "slowking",
+      "typeCode": "WS",
+      "types": [
+        "Água",
+        "Psíquico"
+      ],
+      "baseStats": [
+        95,
+        75,
+        80,
+        100,
+        110,
+        30
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 70,
+      "heightDm": 20,
+      "weightHg": 795,
+      "baseExperience": 172,
+      "evolvesFromSpeciesId": 79,
+      "evolutionChainId": 33,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/199.png",
+      "spriteSHA256": "e6c2dc8d20fb9fb9899ee90f6e4ecf993263806c53830f2d03f1571e9c4c0791",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cabo de ligação + Rocha do Rei; alternativa a Slowbro",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 200,
+      "name": "Misdreavus",
+      "slug": "misdreavus",
+      "typeCode": "H",
+      "types": [
+        "Fantasma"
+      ],
+      "baseStats": [
+        60,
+        60,
+        60,
+        85,
+        85,
+        85
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 7,
+      "weightHg": 10,
+      "baseExperience": 87,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 98,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/200.png",
+      "spriteSHA256": "79a7933066ef761bfc43e27a88846de25436845b4e001a8478a0827869995a9f",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Torre Queimada · noite",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 201,
+      "name": "Unown",
+      "slug": "unown",
+      "typeCode": "S",
+      "types": [
+        "Psíquico"
+      ],
+      "baseStats": [
+        48,
+        72,
+        48,
+        72,
+        48,
+        48
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 225,
+      "heightDm": 5,
+      "weightHg": 50,
+      "baseExperience": 118,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 99,
+      "genderRate": -1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/201.png",
+      "spriteSHA256": "855c22ed7b035b26d11606a154cafd8a077f056ce90f3974df74e1482048c5c7",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ruínas de Alph · investigação",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 202,
+      "name": "Wobbuffet",
+      "slug": "wobbuffet",
+      "typeCode": "S",
+      "types": [
+        "Psíquico"
+      ],
+      "baseStats": [
+        190,
+        33,
+        58,
+        33,
+        58,
+        33
+      ],
+      "evYield": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 13,
+      "weightHg": 285,
+      "baseExperience": 142,
+      "evolvesFromSpeciesId": 360,
+      "evolutionChainId": 100,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/202.png",
+      "spriteSHA256": "253de230372213c96e6c1295cc00ae771f2acbd3b7c8e540ace09fc391f6d79b",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cavernas de Blackthorn",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 203,
+      "name": "Girafarig",
+      "slug": "girafarig",
+      "typeCode": "NS",
+      "types": [
+        "Normal",
+        "Psíquico"
+      ],
+      "baseStats": [
+        70,
+        80,
+        65,
+        90,
+        65,
+        85
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "captureRate": 60,
+      "heightDm": 15,
+      "weightHg": 415,
+      "baseExperience": 159,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 101,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/203.png",
+      "spriteSHA256": "4fcfc268c74b8eab89edd6bbef257f443938276763e8cbe71d431199f37cf1dc",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Prados de Mahogany",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 204,
+      "name": "Pineco",
+      "slug": "pineco",
+      "typeCode": "B",
+      "types": [
+        "Inseto"
+      ],
+      "baseStats": [
+        50,
+        65,
+        90,
+        35,
+        35,
+        15
+      ],
+      "evYield": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 6,
+      "weightHg": 72,
+      "baseExperience": 58,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 102,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/204.png",
+      "spriteSHA256": "74c525c9357b95ab7ccc1446b6fcda477eed1ba06a1e0cf02d302b7fbc2d9e28",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bosque de Ilex",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 205,
+      "name": "Forretress",
+      "slug": "forretress",
+      "typeCode": "BM",
+      "types": [
+        "Inseto",
+        "Aço"
+      ],
+      "baseStats": [
+        75,
+        90,
+        140,
+        60,
+        60,
+        40
+      ],
+      "evYield": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 12,
+      "weightHg": 1258,
+      "baseExperience": 163,
+      "evolvesFromSpeciesId": 204,
+      "evolutionChainId": 102,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/205.png",
+      "spriteSHA256": "49cc299b6136fbd32159442313799fa28eff37b50e21625ecc1784ba4a607378",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Pineco → Nv. 31 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 206,
+      "name": "Dunsparce",
+      "slug": "dunsparce",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        100,
+        70,
+        70,
+        65,
+        65,
+        45
+      ],
+      "evYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 15,
+      "weightHg": 140,
+      "baseExperience": 145,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 103,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/206.png",
+      "spriteSHA256": "3bf82a120a0893166cb9ff95ff57403245ea1fa837d40a70983bbce57a37fdb6",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Caverna Escura",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 207,
+      "name": "Gligar",
+      "slug": "gligar",
+      "typeCode": "TV",
+      "types": [
+        "Terrestre",
+        "Voador"
+      ],
+      "baseStats": [
+        65,
+        75,
+        105,
+        35,
+        65,
+        85
+      ],
+      "evYield": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 60,
+      "heightDm": 11,
+      "weightHg": 648,
+      "baseExperience": 86,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 104,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/207.png",
+      "spriteSHA256": "86b27f1230f0db524cb26ab3ee12d368cd08c49d52e98fc117fcad9c6d49283f",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Desfiladeiro de Blackthorn",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 208,
+      "name": "Steelix",
+      "slug": "steelix",
+      "typeCode": "MT",
+      "types": [
+        "Aço",
+        "Terrestre"
+      ],
+      "baseStats": [
+        75,
+        85,
+        200,
+        55,
+        65,
+        30
+      ],
+      "evYield": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 25,
+      "heightDm": 92,
+      "weightHg": 4000,
+      "baseExperience": 179,
+      "evolvesFromSpeciesId": 95,
+      "evolutionChainId": 41,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/208.png",
+      "spriteSHA256": "2c9854d91f1008b7338605e40f16addc3697900ecff43e2be9396a9391be9cfb",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cabo de ligação + Revestimento Metálico",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 209,
+      "name": "Snubbull",
+      "slug": "snubbull",
+      "typeCode": "Y",
+      "types": [
+        "Fada"
+      ],
+      "baseStats": [
+        60,
+        80,
+        50,
+        40,
+        40,
+        30
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 6,
+      "weightHg": 78,
+      "baseExperience": 60,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 105,
+      "genderRate": 6,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/209.png",
+      "spriteSHA256": "709b6f80be0593703812e19b0a4c06390dc34b2280f2ab7a6e7e032f55bb4711",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Prados de Goldenrod",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 210,
+      "name": "Granbull",
+      "slug": "granbull",
+      "typeCode": "Y",
+      "types": [
+        "Fada"
+      ],
+      "baseStats": [
+        90,
+        120,
+        75,
+        60,
+        60,
+        45
+      ],
+      "evYield": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 14,
+      "weightHg": 487,
+      "baseExperience": 158,
+      "evolvesFromSpeciesId": 209,
+      "evolutionChainId": 105,
+      "genderRate": 6,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/210.png",
+      "spriteSHA256": "535e4d593d122151810b08ae06718327a4f1fd5264497771b27e5e2f04c34508",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Snubbull → Nv. 23 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 211,
+      "name": "Qwilfish",
+      "slug": "qwilfish",
+      "typeCode": "WP",
+      "types": [
+        "Água",
+        "Venenoso"
+      ],
+      "baseStats": [
+        65,
+        95,
+        85,
+        55,
+        55,
+        85
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 5,
+      "weightHg": 39,
+      "baseExperience": 88,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 106,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/211.png",
+      "spriteSHA256": "e137581b72347464c95ff975279a3e8ac7257ef41e771bd8071b59efbbc932a4",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Costa de Olivine · pesca",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 212,
+      "name": "Scizor",
+      "slug": "scizor",
+      "typeCode": "BM",
+      "types": [
+        "Inseto",
+        "Aço"
+      ],
+      "baseStats": [
+        70,
+        130,
+        100,
+        55,
+        80,
+        65
+      ],
+      "evYield": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 25,
+      "heightDm": 18,
+      "weightHg": 1180,
+      "baseExperience": 175,
+      "evolvesFromSpeciesId": 123,
+      "evolutionChainId": 58,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/212.png",
+      "spriteSHA256": "7497a87b3b637f8a820742a7e59e291c201d11b09e62e400c536cacf9c0aff90",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cabo de ligação + Revestimento Metálico",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 213,
+      "name": "Shuckle",
+      "slug": "shuckle",
+      "typeCode": "BR",
+      "types": [
+        "Inseto",
+        "Pedra"
+      ],
+      "baseStats": [
+        20,
+        10,
+        230,
+        10,
+        230,
+        5
+      ],
+      "evYield": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 6,
+      "weightHg": 205,
+      "baseExperience": 177,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 107,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/213.png",
+      "spriteSHA256": "ad120068f169762994f63f2765175712eec2f72f0e737a5a75747b1c2ba1fc23",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ilhas de Cianwood · rochas",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 214,
+      "name": "Heracross",
+      "slug": "heracross",
+      "typeCode": "BL",
+      "types": [
+        "Inseto",
+        "Lutador"
+      ],
+      "baseStats": [
+        80,
+        125,
+        75,
+        40,
+        95,
+        85
+      ],
+      "evYield": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 15,
+      "weightHg": 540,
+      "baseExperience": 175,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 108,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/214.png",
+      "spriteSHA256": "fd1619225ecb34bc013074a47f19467791041f67628a60a95e7edfe24cd7de96",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Bosque de Ilex · árvore",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 215,
+      "name": "Sneasel",
+      "slug": "sneasel",
+      "typeCode": "KI",
+      "types": [
+        "Sombrio",
+        "Gelo"
+      ],
+      "baseStats": [
+        55,
+        95,
+        55,
+        35,
+        75,
+        115
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 60,
+      "heightDm": 9,
+      "weightHg": 280,
+      "baseExperience": 86,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 109,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/215.png",
+      "spriteSHA256": "cd5c8a88aa9b44b56da788fee61f57139ad30c6a64b23db8c9cea3063d9de95a",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Trilha de Gelo · noite",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 216,
+      "name": "Teddiursa",
+      "slug": "teddiursa",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        60,
+        80,
+        50,
+        50,
+        50,
+        40
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 120,
+      "heightDm": 6,
+      "weightHg": 88,
+      "baseExperience": 66,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 110,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/216.png",
+      "spriteSHA256": "cd5fe771bf5ed04d44f08f613ab576c7f8e1efad47c259e64ba55904b93fff45",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Montanhas de Blackthorn",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 217,
+      "name": "Ursaring",
+      "slug": "ursaring",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        90,
+        130,
+        75,
+        75,
+        75,
+        55
+      ],
+      "evYield": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 60,
+      "heightDm": 18,
+      "weightHg": 1258,
+      "baseExperience": 175,
+      "evolvesFromSpeciesId": 216,
+      "evolutionChainId": 110,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/217.png",
+      "spriteSHA256": "975d471412135f860fbb2d089fe14827a2bff1094aee69ae4c48b8ad9a454f52",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Teddiursa → Nv. 30 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 218,
+      "name": "Slugma",
+      "slug": "slugma",
+      "typeCode": "F",
+      "types": [
+        "Fogo"
+      ],
+      "baseStats": [
+        40,
+        40,
+        40,
+        70,
+        40,
+        20
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 7,
+      "weightHg": 350,
+      "baseExperience": 50,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 111,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/218.png",
+      "spriteSHA256": "e61ab5dd8f2b605a8a8ae0da84e812ea4ad2ab4c190522ab8fe02d26503c1201",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cavernas de Blackthorn · área quente",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 219,
+      "name": "Magcargo",
+      "slug": "magcargo",
+      "typeCode": "FR",
+      "types": [
+        "Fogo",
+        "Pedra"
+      ],
+      "baseStats": [
+        60,
+        50,
+        120,
+        90,
+        80,
+        30
+      ],
+      "evYield": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 8,
+      "weightHg": 550,
+      "baseExperience": 151,
+      "evolvesFromSpeciesId": 218,
+      "evolutionChainId": 111,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/219.png",
+      "spriteSHA256": "96e0f4cab4963ded2048aea4e64e5879b37bb6b2511a56e468a261a53c8896cb",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Slugma → Nv. 38 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 220,
+      "name": "Swinub",
+      "slug": "swinub",
+      "typeCode": "IT",
+      "types": [
+        "Gelo",
+        "Terrestre"
+      ],
+      "baseStats": [
+        50,
+        50,
+        40,
+        30,
+        30,
+        50
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 225,
+      "heightDm": 4,
+      "weightHg": 65,
+      "baseExperience": 50,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 112,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/220.png",
+      "spriteSHA256": "5cd01f47ac6e34cf409f1712ae7aee0faeddb3a5e8f63a3c80be1bbc874a2692",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Trilha de Gelo",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 221,
+      "name": "Piloswine",
+      "slug": "piloswine",
+      "typeCode": "IT",
+      "types": [
+        "Gelo",
+        "Terrestre"
+      ],
+      "baseStats": [
+        100,
+        100,
+        80,
+        60,
+        60,
+        50
+      ],
+      "evYield": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 11,
+      "weightHg": 558,
+      "baseExperience": 158,
+      "evolvesFromSpeciesId": 220,
+      "evolutionChainId": 112,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/221.png",
+      "spriteSHA256": "837edc972224c31fb9f0a64caf36e45ae532bfaeedb1dac5b8291c40237d1c37",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Swinub → Nv. 33 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 222,
+      "name": "Corsola",
+      "slug": "corsola",
+      "typeCode": "WR",
+      "types": [
+        "Água",
+        "Pedra"
+      ],
+      "baseStats": [
+        65,
+        55,
+        95,
+        65,
+        95,
+        35
+      ],
+      "evYield": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "captureRate": 60,
+      "heightDm": 6,
+      "weightHg": 50,
+      "baseExperience": 144,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 113,
+      "genderRate": 6,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/222.png",
+      "spriteSHA256": "41402f8a83fcd1cb70d4cac9e7d75eedc7123599d46e412ce8c53cb1d5167514",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Costa de Olivine · recifes",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 223,
+      "name": "Remoraid",
+      "slug": "remoraid",
+      "typeCode": "W",
+      "types": [
+        "Água"
+      ],
+      "baseStats": [
+        35,
+        65,
+        35,
+        65,
+        35,
+        65
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 190,
+      "heightDm": 6,
+      "weightHg": 120,
+      "baseExperience": 60,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 114,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/223.png",
+      "spriteSHA256": "eb800d4429ab979e81bbb2ae1d2c711c5864a086b7120b59d98681f77b521058",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Costa de Olivine · pesca",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 224,
+      "name": "Octillery",
+      "slug": "octillery",
+      "typeCode": "W",
+      "types": [
+        "Água"
+      ],
+      "baseStats": [
+        75,
+        105,
+        75,
+        105,
+        75,
+        45
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 9,
+      "weightHg": 285,
+      "baseExperience": 168,
+      "evolvesFromSpeciesId": 223,
+      "evolutionChainId": 114,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/224.png",
+      "spriteSHA256": "b844179670c7d5286fad11f374097075c65ace714bbd24434297c2262e79d8b3",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Remoraid → Nv. 25 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 225,
+      "name": "Delibird",
+      "slug": "delibird",
+      "typeCode": "IV",
+      "types": [
+        "Gelo",
+        "Voador"
+      ],
+      "baseStats": [
+        45,
+        55,
+        45,
+        65,
+        45,
+        75
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 45,
+      "heightDm": 9,
+      "weightHg": 160,
+      "baseExperience": 116,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 115,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/225.png",
+      "spriteSHA256": "dbe60ae0feb2383038ce2007aa1970efc65d324d22ff0c811ec168ee9f527486",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Trilha de Gelo",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 226,
+      "name": "Mantine",
+      "slug": "mantine",
+      "typeCode": "WV",
+      "types": [
+        "Água",
+        "Voador"
+      ],
+      "baseStats": [
+        85,
+        40,
+        70,
+        80,
+        140,
+        70
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 25,
+      "heightDm": 21,
+      "weightHg": 2200,
+      "baseExperience": 170,
+      "evolvesFromSpeciesId": 458,
+      "evolutionChainId": 116,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/226.png",
+      "spriteSHA256": "2f7b35043521cc39df9ce64becdd52bf91193e7c17a9bd2ec2be78154be2c202",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ilhas de Cianwood",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 227,
+      "name": "Skarmory",
+      "slug": "skarmory",
+      "typeCode": "MV",
+      "types": [
+        "Aço",
+        "Voador"
+      ],
+      "baseStats": [
+        65,
+        80,
+        140,
+        40,
+        70,
+        70
+      ],
+      "evYield": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 25,
+      "heightDm": 17,
+      "weightHg": 505,
+      "baseExperience": 163,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 117,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/227.png",
+      "spriteSHA256": "bef3d28a7aa15b7b4a7f0cc5c99d0eafc0115776a58e7944809bcfe0ff509273",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Desfiladeiro de Blackthorn",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 228,
+      "name": "Houndour",
+      "slug": "houndour",
+      "typeCode": "KF",
+      "types": [
+        "Sombrio",
+        "Fogo"
+      ],
+      "baseStats": [
+        45,
+        60,
+        30,
+        80,
+        50,
+        65
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 120,
+      "heightDm": 6,
+      "weightHg": 108,
+      "baseExperience": 66,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 118,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/228.png",
+      "spriteSHA256": "f0ac68c5645e047463ad856c5ffc7b3a297b921108427cc3738f35f27b78acb6",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Montanhas de Blackthorn · noite",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 229,
+      "name": "Houndoom",
+      "slug": "houndoom",
+      "typeCode": "KF",
+      "types": [
+        "Sombrio",
+        "Fogo"
+      ],
+      "baseStats": [
+        75,
+        90,
+        50,
+        110,
+        80,
+        95
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 14,
+      "weightHg": 350,
+      "baseExperience": 175,
+      "evolvesFromSpeciesId": 228,
+      "evolutionChainId": 118,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/229.png",
+      "spriteSHA256": "06887038c007d7a640f5061f742660f77d92c87d275664abbc32f89f5b1f0b20",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Houndour → Nv. 24 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 230,
+      "name": "Kingdra",
+      "slug": "kingdra",
+      "typeCode": "WD",
+      "types": [
+        "Água",
+        "Dragão"
+      ],
+      "baseStats": [
+        75,
+        95,
+        95,
+        95,
+        95,
+        85
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 18,
+      "weightHg": 1520,
+      "baseExperience": 243,
+      "evolvesFromSpeciesId": 117,
+      "evolutionChainId": 54,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/230.png",
+      "spriteSHA256": "17d8848bbac9d5551b1e31c21db19d0c9e0b6249b18502d4b4eca6e686b2cf45",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cabo de ligação + Escama de Dragão",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 231,
+      "name": "Phanpy",
+      "slug": "phanpy",
+      "typeCode": "T",
+      "types": [
+        "Terrestre"
+      ],
+      "baseStats": [
+        90,
+        60,
+        60,
+        40,
+        40,
+        40
+      ],
+      "evYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 120,
+      "heightDm": 5,
+      "weightHg": 335,
+      "baseExperience": 66,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 119,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/231.png",
+      "spriteSHA256": "0a7bb65b1a7f227bb094350257277e459bb25a18229bd7b38c8193a1852c3d69",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Prados de Mahogany",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 232,
+      "name": "Donphan",
+      "slug": "donphan",
+      "typeCode": "T",
+      "types": [
+        "Terrestre"
+      ],
+      "baseStats": [
+        90,
+        120,
+        120,
+        60,
+        60,
+        50
+      ],
+      "evYield": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 60,
+      "heightDm": 11,
+      "weightHg": 1200,
+      "baseExperience": 175,
+      "evolvesFromSpeciesId": 231,
+      "evolutionChainId": 119,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/232.png",
+      "spriteSHA256": "4a75ee3265b01bab85b41b55928168c55813348d57f63edc925e3e462c87620c",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Phanpy → Nv. 25 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 233,
+      "name": "Porygon2",
+      "slug": "porygon2",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        85,
+        80,
+        90,
+        105,
+        95,
+        60
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 6,
+      "weightHg": 325,
+      "baseExperience": 180,
+      "evolvesFromSpeciesId": 137,
+      "evolutionChainId": 68,
+      "genderRate": -1,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/233.png",
+      "spriteSHA256": "1fa237e75cba03462fe10fef687e84169fe6434447c2c767b279b10e15d938db",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Cabo de ligação + Upgrade",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 234,
+      "name": "Stantler",
+      "slug": "stantler",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        73,
+        95,
+        62,
+        85,
+        65,
+        85
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 14,
+      "weightHg": 712,
+      "baseExperience": 163,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 120,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/234.png",
+      "spriteSHA256": "98db1003b9bc13524a52de3d36ded9c79dc6c79792d370356145d9e683e87b2d",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Prados de Ecruteak",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 235,
+      "name": "Smeargle",
+      "slug": "smeargle",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        55,
+        20,
+        35,
+        20,
+        45,
+        75
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 45,
+      "heightDm": 12,
+      "weightHg": 580,
+      "baseExperience": 88,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 121,
+      "genderRate": 4,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/235.png",
+      "spriteSHA256": "6915937849cb11d80d346bf81f4839aab86c26861121b5d1047cf91346219196",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ruínas de Alph · raro",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 236,
+      "name": "Tyrogue",
+      "slug": "tyrogue",
+      "typeCode": "L",
+      "types": [
+        "Lutador"
+      ],
+      "baseStats": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 75,
+      "heightDm": 7,
+      "weightHg": 210,
+      "baseExperience": 42,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 47,
+      "genderRate": 0,
+      "baseHappiness": 70,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/236.png",
+      "spriteSHA256": "9c1d2993087598c2466e9ffee526ad8371d7c87d4a19d66b76c8c744ba2c2196",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Tyrogue; fonte sugerida: Hitmonlee, Hitmonchan ou Hitmontop",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 237,
+      "name": "Hitmontop",
+      "slug": "hitmontop",
+      "typeCode": "L",
+      "types": [
+        "Lutador"
+      ],
+      "baseStats": [
+        50,
+        95,
+        95,
+        35,
+        110,
+        70
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 14,
+      "weightHg": 480,
+      "baseExperience": 159,
+      "evolvesFromSpeciesId": 236,
+      "evolutionChainId": 47,
+      "genderRate": 0,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/237.png",
+      "spriteSHA256": "380d012b0561ba5b48050687ac47f5e4f6c349ece55816156d790a2195d4f8b6",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ataque e Defesa iguais ao atingir o nível 20; alternativa de evolução",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 238,
+      "name": "Smoochum",
+      "slug": "smoochum",
+      "typeCode": "IS",
+      "types": [
+        "Gelo",
+        "Psíquico"
+      ],
+      "baseStats": [
+        45,
+        30,
+        15,
+        85,
+        65,
+        65
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 4,
+      "weightHg": 60,
+      "baseExperience": 61,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 59,
+      "genderRate": 8,
+      "baseHappiness": 70,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/238.png",
+      "spriteSHA256": "b5ac7d23548c22c5f44ec2c83b8f9b27335965d7123b03f86d090a7df44f1b15",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Smoochum; fonte sugerida: Jynx",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 239,
+      "name": "Elekid",
+      "slug": "elekid",
+      "typeCode": "E",
+      "types": [
+        "Elétrico"
+      ],
+      "baseStats": [
+        45,
+        63,
+        37,
+        65,
+        55,
+        95
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 45,
+      "heightDm": 6,
+      "weightHg": 235,
+      "baseExperience": 72,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 60,
+      "genderRate": 2,
+      "baseHappiness": 70,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/239.png",
+      "spriteSHA256": "63a6a60aae9aa63b962211698989511f40647615dc953df13bc21c72ed56052a",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Elekid; fonte sugerida: Electabuzz",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 240,
+      "name": "Magby",
+      "slug": "magby",
+      "typeCode": "F",
+      "types": [
+        "Fogo"
+      ],
+      "baseStats": [
+        45,
+        75,
+        37,
+        70,
+        55,
+        83
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "captureRate": 45,
+      "heightDm": 7,
+      "weightHg": 214,
+      "baseExperience": 73,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 61,
+      "genderRate": 2,
+      "baseHappiness": 70,
+      "isBaby": true,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/240.png",
+      "spriteSHA256": "670952fb914a6d8bd54a23da9274fb0f2664e0ffd00905c799323f8677697fac",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ovo de Magby; fonte sugerida: Magmar",
+      "acquisitionKind": "Creche / ovo",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 241,
+      "name": "Miltank",
+      "slug": "miltank",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        95,
+        80,
+        105,
+        40,
+        70,
+        100
+      ],
+      "evYield": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 12,
+      "weightHg": 755,
+      "baseExperience": 172,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 122,
+      "genderRate": 8,
+      "baseHappiness": 70,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/241.png",
+      "spriteSHA256": "61b245883adaa36e5d3324b5231ae347aa92cefa6613671fcf1ac55a7967285d",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Fazenda dos Ecos",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 242,
+      "name": "Blissey",
+      "slug": "blissey",
+      "typeCode": "N",
+      "types": [
+        "Normal"
+      ],
+      "baseStats": [
+        255,
+        10,
+        10,
+        75,
+        135,
+        55
+      ],
+      "evYield": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 30,
+      "heightDm": 15,
+      "weightHg": 468,
+      "baseExperience": 608,
+      "evolvesFromSpeciesId": 113,
+      "evolutionChainId": 51,
+      "genderRate": 8,
+      "baseHappiness": 140,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/242.png",
+      "spriteSHA256": "76d1edb34b909bbe48c86318e6a61e2872fe6b0ab150e66a6bd108ec2887aa29",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Laços suficientes; evoluir Chansey em Johto",
+      "acquisitionKind": "Evolução especial",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 243,
+      "name": "Raikou",
+      "slug": "raikou",
+      "typeCode": "E",
+      "types": [
+        "Elétrico"
+      ],
+      "baseStats": [
+        90,
+        85,
+        75,
+        115,
+        100,
+        115
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "captureRate": 3,
+      "heightDm": 19,
+      "weightHg": 1780,
+      "baseExperience": 261,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 123,
+      "genderRate": -1,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "sprite": "sprites/243.png",
+      "spriteSHA256": "bf6289ab9359473d3d1dc5eb0f9f4e6abcb0c1f47fb18c508187d6380d59601c",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Raikou · rastros de relâmpagos · travessia + confronto + captura permitida",
+      "acquisitionKind": "Investigação / raid",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 244,
+      "name": "Entei",
+      "slug": "entei",
+      "typeCode": "F",
+      "types": [
+        "Fogo"
+      ],
+      "baseStats": [
+        115,
+        115,
+        85,
+        90,
+        75,
+        100
+      ],
+      "evYield": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 3,
+      "heightDm": 21,
+      "weightHg": 1980,
+      "baseExperience": 261,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 124,
+      "genderRate": -1,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "sprite": "sprites/244.png",
+      "spriteSHA256": "e9ee61b3000f9124b2fc4f2f1096547eb7418dab1437b1918e14ecebdec26afa",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Entei · rastros de cinzas · travessia + confronto + captura permitida",
+      "acquisitionKind": "Investigação / raid",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 245,
+      "name": "Suicune",
+      "slug": "suicune",
+      "typeCode": "W",
+      "types": [
+        "Água"
+      ],
+      "baseStats": [
+        100,
+        75,
+        115,
+        90,
+        115,
+        85
+      ],
+      "evYield": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "captureRate": 3,
+      "heightDm": 20,
+      "weightHg": 1870,
+      "baseExperience": 261,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 125,
+      "genderRate": -1,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "sprite": "sprites/245.png",
+      "spriteSHA256": "7e0e82591a42c9c79ad734aa517207d6e823fc87fc8125bbd746a7e6010a6ffd",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Suicune · rastros de água pura · travessia + confronto + captura permitida",
+      "acquisitionKind": "Investigação / raid",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 246,
+      "name": "Larvitar",
+      "slug": "larvitar",
+      "typeCode": "RT",
+      "types": [
+        "Pedra",
+        "Terrestre"
+      ],
+      "baseStats": [
+        50,
+        64,
+        50,
+        45,
+        50,
+        41
+      ],
+      "evYield": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 6,
+      "weightHg": 720,
+      "baseExperience": 60,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 126,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/246.png",
+      "spriteSHA256": "81045f07d46bf8769f05321bffd5ad5e2615137fc3edc4c746f55dcbc0a55162",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Monte Prateado · raro",
+      "acquisitionKind": "Encontro",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 247,
+      "name": "Pupitar",
+      "slug": "pupitar",
+      "typeCode": "RT",
+      "types": [
+        "Pedra",
+        "Terrestre"
+      ],
+      "baseStats": [
+        70,
+        84,
+        70,
+        65,
+        70,
+        51
+      ],
+      "evYield": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 12,
+      "weightHg": 1520,
+      "baseExperience": 144,
+      "evolvesFromSpeciesId": 246,
+      "evolutionChainId": 126,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/247.png",
+      "spriteSHA256": "4c703f1e2d70a4f8da797293ebfffbb6eb4c2165a224b42d3bf175446d9ab8d1",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Larvitar → Nv. 30 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 248,
+      "name": "Tyranitar",
+      "slug": "tyranitar",
+      "typeCode": "RK",
+      "types": [
+        "Pedra",
+        "Sombrio"
+      ],
+      "baseStats": [
+        100,
+        134,
+        110,
+        95,
+        100,
+        61
+      ],
+      "evYield": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 20,
+      "weightHg": 2020,
+      "baseExperience": 270,
+      "evolvesFromSpeciesId": 247,
+      "evolutionChainId": 126,
+      "genderRate": 4,
+      "baseHappiness": 35,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": false,
+      "sprite": "sprites/248.png",
+      "spriteSHA256": "159f7be1c2ab86399a55edcac27359ed6aa5bee532c1fad17b42028a3961c850",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Pupitar → Nv. 55 (nível proposto)",
+      "acquisitionKind": "Evolução por nível",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 249,
+      "name": "Lugia",
+      "slug": "lugia",
+      "typeCode": "SV",
+      "types": [
+        "Psíquico",
+        "Voador"
+      ],
+      "baseStats": [
+        106,
+        90,
+        130,
+        90,
+        154,
+        110
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "captureRate": 3,
+      "heightDm": 52,
+      "weightHg": 2160,
+      "baseExperience": 306,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 127,
+      "genderRate": -1,
+      "baseHappiness": 0,
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "sprite": "sprites/249.png",
+      "spriteSHA256": "142be09967255a517871fe8c312c64f58bd6178b620174564fe773c1e46c5d65",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Lugia · abismo das Ilhas Redemoinho · travessia + confronto + captura permitida",
+      "acquisitionKind": "Investigação / raid",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 250,
+      "name": "Ho-Oh",
+      "slug": "ho-oh",
+      "typeCode": "FV",
+      "types": [
+        "Fogo",
+        "Voador"
+      ],
+      "baseStats": [
+        106,
+        130,
+        90,
+        110,
+        154,
+        90
+      ],
+      "evYield": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "captureRate": 3,
+      "heightDm": 38,
+      "weightHg": 1990,
+      "baseExperience": 306,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 128,
+      "genderRate": -1,
+      "baseHappiness": 0,
+      "isBaby": false,
+      "isLegendary": true,
+      "isMythical": false,
+      "sprite": "sprites/250.png",
+      "spriteSHA256": "ef80f9105c9f295f4ee08eca993af55458b8b7e8cdcb41c66eee70498efe3d8e",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Ho-Oh · torre e vínculo restaurado · travessia + confronto + captura permitida",
+      "acquisitionKind": "Investigação / raid",
+      "acquisitionImplemented": false
+    },
+    {
+      "id": 251,
+      "name": "Celebi",
+      "slug": "celebi",
+      "typeCode": "SG",
+      "types": [
+        "Psíquico",
+        "Planta"
+      ],
+      "baseStats": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "evYield": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "captureRate": 45,
+      "heightDm": 6,
+      "weightHg": 50,
+      "baseExperience": 270,
+      "evolvesFromSpeciesId": null,
+      "evolutionChainId": 129,
+      "genderRate": -1,
+      "baseHappiness": 100,
+      "isBaby": false,
+      "isLegendary": false,
+      "isMythical": true,
+      "sprite": "sprites/251.png",
+      "spriteSHA256": "94827741bdc126f77963b009b86a8e3f5c36b8df98c0e281c239a65e9df2cf52",
+      "frameOrder": [
+        "front-normal",
+        "back-normal",
+        "front-shiny",
+        "back-shiny"
+      ],
+      "acquisitionProposal": "Celebi · bosque temporal e segredos do Vale · travessia + confronto + captura permitida",
+      "acquisitionKind": "Investigação / raid",
+      "acquisitionImplemented": false
+    }
+  ],
+  "modernChangesVsGen3": [
+    {
+      "id": 164,
+      "name": "Noctowl",
+      "oldStats": [
+        100,
+        50,
+        50,
+        76,
+        96,
+        70
+      ],
+      "modernStats": [
+        100,
+        50,
+        50,
+        86,
+        96,
+        70
+      ],
+      "oldEV": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modernEV": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldCatch": 90,
+      "modernCatch": 90
+    },
+    {
+      "id": 168,
+      "name": "Ariados",
+      "oldStats": [
+        70,
+        90,
+        70,
+        60,
+        60,
+        40
+      ],
+      "modernStats": [
+        70,
+        90,
+        70,
+        60,
+        70,
+        40
+      ],
+      "oldEV": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modernEV": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldCatch": 90,
+      "modernCatch": 90
+    },
+    {
+      "id": 181,
+      "name": "Ampharos",
+      "oldStats": [
+        90,
+        75,
+        75,
+        115,
+        90,
+        55
+      ],
+      "modernStats": [
+        90,
+        75,
+        85,
+        115,
+        90,
+        55
+      ],
+      "oldEV": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "modernEV": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "oldCatch": 45,
+      "modernCatch": 45
+    },
+    {
+      "id": 182,
+      "name": "Bellossom",
+      "oldStats": [
+        75,
+        80,
+        85,
+        90,
+        100,
+        50
+      ],
+      "modernStats": [
+        75,
+        80,
+        95,
+        90,
+        100,
+        50
+      ],
+      "oldEV": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "modernEV": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "oldCatch": 45,
+      "modernCatch": 45
+    },
+    {
+      "id": 184,
+      "name": "Azumarill",
+      "oldStats": [
+        100,
+        50,
+        80,
+        50,
+        80,
+        50
+      ],
+      "modernStats": [
+        100,
+        50,
+        80,
+        60,
+        80,
+        50
+      ],
+      "oldEV": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modernEV": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldCatch": 75,
+      "modernCatch": 75
+    },
+    {
+      "id": 189,
+      "name": "Jumpluff",
+      "oldStats": [
+        75,
+        55,
+        70,
+        55,
+        85,
+        110
+      ],
+      "modernStats": [
+        75,
+        55,
+        70,
+        55,
+        95,
+        110
+      ],
+      "oldEV": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "modernEV": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "oldCatch": 45,
+      "modernCatch": 45
+    },
+    {
+      "id": 193,
+      "name": "Yanma",
+      "oldStats": [
+        65,
+        65,
+        45,
+        75,
+        45,
+        95
+      ],
+      "modernStats": [
+        65,
+        65,
+        45,
+        75,
+        45,
+        95
+      ],
+      "oldEV": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "modernEV": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "oldCatch": 75,
+      "modernCatch": 75
+    },
+    {
+      "id": 199,
+      "name": "Slowking",
+      "oldStats": [
+        95,
+        75,
+        80,
+        100,
+        110,
+        30
+      ],
+      "modernStats": [
+        95,
+        75,
+        80,
+        100,
+        110,
+        30
+      ],
+      "oldEV": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "modernEV": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "oldCatch": 70,
+      "modernCatch": 70
+    },
+    {
+      "id": 200,
+      "name": "Misdreavus",
+      "oldStats": [
+        60,
+        60,
+        60,
+        85,
+        85,
+        85
+      ],
+      "modernStats": [
+        60,
+        60,
+        60,
+        85,
+        85,
+        85
+      ],
+      "oldEV": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "modernEV": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "oldCatch": 45,
+      "modernCatch": 45
+    },
+    {
+      "id": 211,
+      "name": "Qwilfish",
+      "oldStats": [
+        65,
+        95,
+        75,
+        55,
+        55,
+        85
+      ],
+      "modernStats": [
+        65,
+        95,
+        85,
+        55,
+        55,
+        85
+      ],
+      "oldEV": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modernEV": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldCatch": 45,
+      "modernCatch": 45
+    },
+    {
+      "id": 219,
+      "name": "Magcargo",
+      "oldStats": [
+        50,
+        50,
+        120,
+        80,
+        80,
+        30
+      ],
+      "modernStats": [
+        60,
+        50,
+        120,
+        90,
+        80,
+        30
+      ],
+      "oldEV": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "modernEV": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "oldCatch": 75,
+      "modernCatch": 75
+    },
+    {
+      "id": 222,
+      "name": "Corsola",
+      "oldStats": [
+        55,
+        55,
+        85,
+        65,
+        85,
+        35
+      ],
+      "modernStats": [
+        65,
+        55,
+        95,
+        65,
+        95,
+        35
+      ],
+      "oldEV": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "modernEV": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "oldCatch": 60,
+      "modernCatch": 60
+    },
+    {
+      "id": 226,
+      "name": "Mantine",
+      "oldStats": [
+        65,
+        40,
+        70,
+        80,
+        140,
+        70
+      ],
+      "modernStats": [
+        85,
+        40,
+        70,
+        80,
+        140,
+        70
+      ],
+      "oldEV": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "modernEV": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "oldCatch": 25,
+      "modernCatch": 25
+    },
+    {
+      "id": 242,
+      "name": "Blissey",
+      "oldStats": [
+        255,
+        10,
+        10,
+        75,
+        135,
+        55
+      ],
+      "modernStats": [
+        255,
+        10,
+        10,
+        75,
+        135,
+        55
+      ],
+      "oldEV": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modernEV": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldCatch": 30,
+      "modernCatch": 30
+    }
+  ]
+}

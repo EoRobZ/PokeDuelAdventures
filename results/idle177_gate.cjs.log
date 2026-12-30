@@ -10,6 +10,7 @@ PASS artificial day/night clock controls do not earn offline credit
 PASS opt-out does not accrue or back-credit
 PASS unknown/rare-only route does not generate simulated encounters
 PASS selected legendary tracker alone permits training; no track/capture/raid generated
+PASS real new starter/scheduler: 68 real callbacks before close; 1h returned +160 EXP and +₽ 204, no actual route advance/capture
 PASS unavailable clock journal prevents unverified reward
 PASS quota failure leaves previous save intact and cannot replay a reserved time window
 PASS actual file-input import of earlier stamped save resets absence clock; old period cannot pay twice

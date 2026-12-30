@@ -1,12 +1,14 @@
-POKÉMON LAÇOS — ALPHA 1.0.43
-LAÇOS E HABITATS · PRIMEIRO A HISTÓRIA, DEPOIS A BUSCA
-
-Atualização cumulativa, incluindo as versões anteriores. Exporte o progresso em Configurações, extraia por cima da pasta atual, aceite substituir e recarregue com Ctrl+F5.
-
-• As nove espécies de expedições narrativas (Bulbasaur, Charmander, Squirtle, Pikachu, Lapras, Snorlax, Gengar, Hitmonlee, Hitmonchan) não aparecem mais em novos encontros selvagens antes da recompensa narrativa ser recebida. As famílias dos quatro iniciais também seguem essa regra, incluindo Raichu. O próprio inicial escolhido já vale como recebido: sua missão não existe.
-• Ao completar a expedição e acolher o Pokémon, os encontros raros de seus habitats serão liberados, incluindo depois da Liga. Você também pode revisitar a expedição para buscar exemplares selvagens e vê-los aparecer em futuros boletins Shiny.
-• Capturas usam as mesmas probabilidades e Pokébolas normais, IVs e variações Shiny. Cada novo Pokémon mantém a identidade própria de captura do treinador. O companheiro da história continua único, sem repetir a recompensa.
-• Guia de obtenção e cartões das expedições mostram o bloqueio e os caminhos futuros. O registro de obtenção não é apagado ao vender ou mover exemplares.
-• Preservação de saves: Pokémon já adquiridos e o encontro aberto não são removidos. Uma investigação antiga de espécie agora bloqueada retorna ao percurso depois de terminar o confronto atual; novos boletins não anunciam espécies bloqueadas. Saves antigos sem identidade recuperável do inicial mantêm o acesso anterior das famílias iniciais já registradas cujas missões estavam ocultas.
-• Evoluções e a creche continuam funcionando normalmente; Gengar não pode ser capturado selvagem antes de sua missão, mas Gastly e Haunter continuam disponíveis e podem evoluir. Treinadores adversários podem ter esses Pokémon; suas equipes não são capturáveis.
-• Sem mudanças de preço, ritmo da batalha, chances de Shiny e captura já existentes, raids lendárias ou fósseis.
+POKÉMON LAÇOS — JOHTO, ACERVO VISUAL E CATÁLOGO RPG
+Material pré-produzido para o proprietário do projeto; NÃO é patch ou desbloqueio de temporada. Nenhuma alteração à base Alpha 1.0.70 ou aos saves.
+100 espécies #152–251. 100 PNGs de 256x64 com quatro poses: frente normal, costas normal, frente shiny, costas shiny. São poses estáticas, não animações quadro a quadro, como as folhas de quatro poses do acervo Kanto; a animação de combate é feita pelo motor.
+Origem dos sprites: cópia Pokémon FireRed inglesa fornecida pelo usuário. O cabeçalho e os ponteiros confirmam revisão 1 (apesar do nome original dizer 1.0). Decodificação local de quatro tabelas GBA LZ77, sem áudio. O conversor reproduziu 151/151 sprites existentes de Kanto com exatamente a mesma máscara alpha e 100% dos pixels RGBA visíveis. Os 100 novos arquivos têm quatro poses transparentes e hashes distintos. O ROM NÃO está incluído; acervo pessoal, não implica autorização para distribuição pública.
+Dados modernos: 600 atributos e EV yields obtidos do PokeAPI CSV, 149 entradas de tipos, 100 alturas/pesos e 100 registros de espécie (ID, taxa-base captura, cadeia, etc.). 14 espécies possuem diferença em stats/EV/taxa frente ao ROM Gen3; o catálogo de jogo proposto usa dados modernos para manter consistência com Kanto. Taxa-base é fato da fonte, não chance nova de captura do Laços.
+Fontes (conferidas 2026-12-30):
+https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_stats.csv
+https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv
+https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv
+https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv
+Estrutura de tabelas de sprite: https://github.com/pret/pokefirered/blob/master/include/data.h
+Estrutura atributos: https://github.com/pret/pokefirered/blob/master/include/pokemon.h
+Abra Johto_Catalogo_RPG_Previa.html para visualizar 100 sprites e alternar as quatro poses, no navegador. Filtro e cards autocontidos. HTML estrutura/tag/data, JS sintaxe verificados; o navegador local da máquina de produção estava indisponível.
+Rotas e métodos de obtenção continuam proposta; não foram testados no motor. A lista de golpes RPG/learnsets, arquitetura regional, balanceamento, histórias, cenários e testes de compatibilidade ainda são pendentes antes de liberar Johto.
