@@ -32,7 +32,7 @@ hit=function(a,e,t,power,name,move,...rest){
  const result=hitBaseBattle67.call(this,a,e,t,power,name,move,...rest);
  if(result&&b&&moveFx33?.b===b){
  frame={b,enemy:b.enemy,allyUid:(source==='ally'?a:e)?.uid,seq:moveFx33.seq45,source,target:moveFx33.target,type:t in palette?t:'N',category:move?.category||'',
- moveId:move?.id||'',drain:Number(move?.drain)||0,d:Number(result.d)||0,m:Number(result.m),critical:!!result.critical,tactical:!!moveFx33.tactical,heal:(Number(a?.hp)||0)>before,typeName:name||move?.name||'',until:moveFx33.until};
+ moveId:move?.id||'',drain:Number(move?.drain)||0,d:Number(result.d)||0,m:Number(result.m),critical:!!result.critical,tactical:!!moveFx33.tactical,heal:(Number(a?.hp)||0)>before,typeName:name||move?.name||'',until:Math.max(moveFx33.until,Date.now()+Math.round(610/Math.max(1,Math.min(3,Number(state.speed)||1))))};
  }
  return result;
 };
@@ -68,13 +68,14 @@ function actualPoint(stage,side){
  const actor=stage.querySelector('.stage-actor.'+side),sprite=actor?.querySelector('.sprite[data-pokemon-asset]')||actor?.querySelector('img.sprite')||actor?.querySelector('img')||actor;
  const box=sprite?.getBoundingClientRect(),s=stage.getBoundingClientRect();
  if(!box||box.width<5||box.height<5||s.width<5)return null;
- return {actor,x:box.left-s.left+box.width*.5,y:box.top-s.top+box.height*.54,w:box.width,h:box.height};
+ return {actor,sprite,x:box.left-s.left+box.width*.5,y:box.top-s.top+box.height*.54,w:box.width,h:box.height};
 }
 function animateHit(f){
  const stage=document.querySelector('.arena .combat-art67')?.parentElement;
  if(!stage)return;
  const overlay=stage.querySelector('.combat-art67'),svg=overlay?.querySelector('svg');
  if(!svg||overlay===lastPaint)return;
+ if(typeof BattleFX147!=='undefined')BattleFX147.stop(false);
  const a=actualPoint(stage,f.source),b=actualPoint(stage,f.target),s=stage.getBoundingClientRect();
  if(!a||!b||!s.width||!s.height)return;
  lastPaint=overlay;
@@ -86,6 +87,8 @@ function animateHit(f){
  svg.querySelector('.source-pos67')?.setAttribute('transform','translate('+a.x+' '+a.y+') scale('+sc+')');
  svg.querySelector('.target-pos67')?.setAttribute('transform','translate('+b.x+' '+b.y+') scale('+sc+')');
  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(typeof BattleFX147!=='undefined'&&BattleFX147.mount(overlay,stage,{...f,speed:state.speed},a,b,()=>premium()&&state.battle===f.b&&f.b.enemy===f.enemy&&(!f.allyUid||current()?.uid===f.allyUid)&&Date.now()<f.until&&tab==='adventure'))return;
+
  const motion=Math.max(120, Math.min(220,220/(state.speed||1))),sign=f.source==='ally'?1:-1;
  if(f.tactical){a.actor?.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.17)'},{filter:'brightness(1)'}],{duration:motion,easing:'ease-out'});return;}
  if(f.m!==0){

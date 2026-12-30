@@ -1,0 +1,8 @@
+POKÉMON LAÇOS · VALIDAÇÃO 1.0.44
+
+87 suítes de regressão existentes: todas aprovadas após alterações finais de código.
+2 suítes específicas adicionadas:
+- 149 receitas Canvas, 47 famílias, 149 quadros distintos; renderização real via Canvas nativo, ambos os sentidos, geometria de desktop 1000×465, retrato 390×310 e paisagem 844×280 a 1×/2×/3×. Verificação de ciclo único, cancelamento de ação obsoleta, imunidade, movimento reduzido, ausência de renderização quando o overlay sai do DOM e cache limitado.
+- Quatro retratos de NPC e seis de treinadores de rota, desbloqueio e persistência em recarga; dinheiro, UID, identidade e companheiro do retrato não alterados; Lia, Caio e Nara preservados.
+
+As regressões executam os scripts reais do jogo em ambiente de DOM simulado; a nova arte de combate também foi renderizada com Canvas nativo. Teste visual de navegador público após a publicação ainda pendente. Nenhum script de gameplay ou timer de combate alterado; alteração no jogo.js restrita ao catálogo cosmético. Arquivos e paths validados no ZIP cumulativo e backup.

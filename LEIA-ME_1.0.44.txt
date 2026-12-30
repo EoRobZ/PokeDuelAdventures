@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — ALPHA 1.0.44
+ARENA DE GOLPES E PERSONAGENS DO VALE
+
+Atualização cumulativa (inclui as anteriores). Antes de atualizar, exporte o progresso em Configurações. Extraia na pasta atual, substitua arquivos existentes e recarregue com Ctrl+F5.
+
+• As 149 habilidades jogáveis receberam as receitas de animação da arena aprovada, com 47 famílias de coreografia, texturas e efeitos procedurais, trajetória, impacto, movimento e orientação real dos combatentes. O motor usa Canvas transparente sobre os sprites, sem copiar cenários ou modelos.
+• A animação cabe na janela visual do combate (até 610 ms a 1×, proporcional a 2×/3×). Não foi adicionado tempo de espera de batalha nem alterada nenhuma fórmula de dano, ordem de ação, captura, recompensas, velocidade ou progresso.
+• O banco visual usa um único atlas local PNG (171 texturas), sem ROM ou áudio. A camada é opcional: modo econômico, redução de movimentos, desativação dos efeitos, recurso indisponível ou falha de renderização preservam o comportamento anterior e o efeito vetorial quando aplicável. Não há animação incorreta de um golpe imune.
+• A animação alinha-se às posições reais dos Pokémon em desktop, retrato e paisagem. O Canvas tem limite de resolução e de taxa de quadros no mobile, um único ciclo por golpe e cache de tintas limitado. Batalhas substituídas, telas ocultas e mudanças de rota cancelam efeitos antigos.
+• Bruno, o patrulheiro arqueólogo, ganhou chapéu de campo mantendo o traço, rosto, mochila e mapa. A arte atualizada é usada na Patrulha, no laboratório e no Cartão do Treinador.
+• Bruno, Pertile, IA e Professor Carvalho estão disponíveis no Ateliê. Seis retratos dos treinadores de rota ficam disponíveis com a conquista Treinador. Lia, Caio, Nara e todos os retratos anteriores mantêm seus critérios originais.
+• Saves anteriores, apelido, identidade, companheiro permanente, composição e conquistas são preservados. Nenhuma captura ou progressão foi modificada em relação à 1.0.43.
+
+A arte extraída de Stadium 2 fornecida pelo usuário é usada como material visual experimental; não constitui licença de redistribuição pública. Não foi incluída ROM ou trilha sonora original. A versão está pronta para teste local; a publicação deve ser avaliada quanto aos direitos dos assets.
