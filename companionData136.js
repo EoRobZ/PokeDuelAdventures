@@ -16,7 +16,7 @@ function initialRoot136(n){return [1,2,3].includes(n)?1:[4,5,6].includes(n)?4:[7
 function initialChoice136(s=state){
  const saved=s.companion136?.initial;if([1,4,7,25].includes(saved))return saved;
  const p=starterMon97(s);if(initialRoot136(p?.n))return initialRoot136(p.n);
- const candidates=historyOwned108(s).filter(m=>m.origin108?.method==='initial'&&initialRoot136(m.n));
+ const candidates=(typeof historyOwned108==='function'?historyOwned108(s):[...(s.team||[]),...(s.box||[])]).filter(m=>m.origin108?.method==='initial'&&initialRoot136(m.n));
  return candidates.length===1?initialRoot136(candidates[0].n):0;
 }
 function companionEligible136(a,s=state){
@@ -27,3 +27,29 @@ function companionEligible136(a,s=state){
  return initial?initial!==a.n:!(s.caught||[]).some(n=>initialRoot136(n)===a.n);
 }
 function expArt136(a){return 'assets/scenery/'+(a.art||('ecos106_'+a.id+'.webp'));}
+
+// A companion is first acquired through the selected starter or its narrative
+// expedition; field sightings become available only once that receipt exists.
+// Gengar itself is gated, not Gastly/Haunter or their ordinary evolution.
+const STORY_HABITATS143=Object.freeze({1:['forest','grove','petals'],4:['granite','cave','volcano'],7:['lake','celeste','marsh'],25:['forest','grove','port'],131:['lake','celeste','victory','hidden'],143:['petals','grove','victory','hidden'],94:['temple','marsh','volcano','victory'],106:['granite','earth','victory'],107:['earth','granite','victory']});
+function storyRoot143(n){const root=initialRoot136(Number(n));return root||Object.hasOwn(STORY_HABITATS143,n)&&Number(n)||0;}
+function storyArea143(n){return COMPANION_EXP136.find(a=>a.n===storyRoot143(n))||null;}
+function storyWildUnlocked143(n,s=state){
+ const a=storyArea143(n);if(!a)return true;
+ if(s.companion136?.claimed?.[a.id]?.n===a.n)return true;
+ if(a.initial){
+  const initial=initialChoice136(s);
+  if(initial===a.n)return true;
+  // A legacy save without provenance already hid these missions for caught
+  // initial families. Preserve that grandfathered path, never infer a new capture.
+  if(!initial&&!companionEligible136(a,s))return true;
+ }
+ return false;
+}
+function storyFilter143(pool,s=state){return pool.filter(n=>storyWildUnlocked143(n,s));}
+function storyRareCandidates143(r,s=state,includeLocked=false){
+ return COMPANION_EXP136.filter(a=>STORY_HABITATS143[a.n]?.includes(r?.id)&&(includeLocked||storyWildUnlocked143(a.n,s))).map(a=>a.n);
+}
+function storyNewsPool143(r,s=state){
+ return [...new Set(storyFilter143([...r.day,...r.night,...r.rain],s).concat(storyRareCandidates143(r,s)))].filter(n=>DB[n]&&!LEGENDARY_IDS_13.has(n)&&n!==149&&(typeof isPatrolFossil129!=='function'||!isPatrolFossil129(n)));
+}

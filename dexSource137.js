@@ -5,21 +5,26 @@
  function catalogue(s=state){
   const map=Object.fromEntries(Object.keys(DB).map(n=>[n,[]]));
   const add=(n,kind,text,from=0)=>{if(!map[n]||map[n].some(x=>x.kind===kind&&x.text===text))return;map[n].push({kind,text,from});};
+  const field=(n,kind,text)=>{
+   const a=typeof storyArea143==='function'?storyArea143(n):null;
+   const locked=a&&!storyWildUnlocked143(n,s);
+   add(n,kind,text+(locked?' · após receber '+DB[a.n].name+' em '+a.name:''),locked?a.n:0);
+  };
   const initial=initialChoice136(s);
   if(initial)add(initial,'initial','Companheiro inicial desta jornada');
   for(const r of ROUTES){
    for(const n of new Set([...r.day,...r.night,...r.rain])){
     if(isPatrolFossil129(n)||LEGENDARY_IDS_13.has(n)||n===149)continue;
     const time=[r.day.includes(n)?'dia':'',r.night.includes(n)?'noite':'',r.rain.includes(n)?'chuva':''].filter(Boolean).join(', ');
-    add(n,'route',routeTitle85(r.id)+' · '+time+' · Nv. '+r.level.join('–'));
+    field(n,'route',routeTitle85(r.id)+' · '+time+' · Nv. '+r.level.join('–'));
    }
-   for(const n of rarePool85(r))add(n,'rare',routeTitle85(r.id)+' · etapa rara');
+   for(const n of (typeof storyPotentialRare143==='function'?storyPotentialRare143(r):rarePool85(r)))field(n,'rare',routeTitle85(r.id)+' · etapa rara');
   }
   for(const a of EXPEDITIONS106)for(const n of filterFossils129(expSpecies106(a))){
    const conditions=[a.day.includes(n)?'dia':'',a.night.includes(n)?'noite':'',a.rain.includes(n)?'chuva':''].filter(Boolean).join(', ');
-   add(n,'exp',a.name+' · '+a.badges+' insígnia'+(a.badges===1?'':'s')+' · '+conditions);
+   field(n,'exp',a.name+' · '+a.badges+' insígnia'+(a.badges===1?'':'s')+' · '+conditions);
   }
-  for(const a of COMPANION_EXP136)if(companionEligible136(a,s))add(a.n,'story',a.name+' · '+a.badges+' insígnia'+(a.badges===1?'':'s')+' · recompensa única');
+  for(const a of COMPANION_EXP136)if(companionEligible136(a,s)){add(a.n,'story',a.name+' · '+a.badges+' insígnia'+(a.badges===1?'':'s')+' · recompensa única');field(a.n,'exp','Revisita a '+a.name+' · encontro selvagem');}
   for(const q of EVENT_QUESTS85)add(q.n,'legend',q.title+' · '+q.badge+' insígnia'+(q.badge===1?'':'s')+(q.league?' · Liga concluída':'')+' · Segredos do Vale');
   add(140,'fossil','Escavação da Cúpula · Fóssil Domo · 3 insígnias · Laboratório');
   add(142,'fossil','Expedição ao Âmbar · Âmbar Antigo · 5 insígnias · Laboratório');

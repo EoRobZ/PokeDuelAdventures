@@ -1,0 +1,12 @@
+POKÉMON LAÇOS — ALPHA 1.0.43
+LAÇOS E HABITATS · PRIMEIRO A HISTÓRIA, DEPOIS A BUSCA
+
+Atualização cumulativa, incluindo as versões anteriores. Exporte o progresso em Configurações, extraia por cima da pasta atual, aceite substituir e recarregue com Ctrl+F5.
+
+• As nove espécies de expedições narrativas (Bulbasaur, Charmander, Squirtle, Pikachu, Lapras, Snorlax, Gengar, Hitmonlee, Hitmonchan) não aparecem mais em novos encontros selvagens antes da recompensa narrativa ser recebida. As famílias dos quatro iniciais também seguem essa regra, incluindo Raichu. O próprio inicial escolhido já vale como recebido: sua missão não existe.
+• Ao completar a expedição e acolher o Pokémon, os encontros raros de seus habitats serão liberados, incluindo depois da Liga. Você também pode revisitar a expedição para buscar exemplares selvagens e vê-los aparecer em futuros boletins Shiny.
+• Capturas usam as mesmas probabilidades e Pokébolas normais, IVs e variações Shiny. Cada novo Pokémon mantém a identidade própria de captura do treinador. O companheiro da história continua único, sem repetir a recompensa.
+• Guia de obtenção e cartões das expedições mostram o bloqueio e os caminhos futuros. O registro de obtenção não é apagado ao vender ou mover exemplares.
+• Preservação de saves: Pokémon já adquiridos e o encontro aberto não são removidos. Uma investigação antiga de espécie agora bloqueada retorna ao percurso depois de terminar o confronto atual; novos boletins não anunciam espécies bloqueadas. Saves antigos sem identidade recuperável do inicial mantêm o acesso anterior das famílias iniciais já registradas cujas missões estavam ocultas.
+• Evoluções e a creche continuam funcionando normalmente; Gengar não pode ser capturado selvagem antes de sua missão, mas Gastly e Haunter continuam disponíveis e podem evoluir. Treinadores adversários podem ter esses Pokémon; suas equipes não são capturáveis.
+• Sem mudanças de preço, ritmo da batalha, chances de Shiny e captura já existentes, raids lendárias ou fósseis.

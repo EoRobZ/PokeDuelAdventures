@@ -39,9 +39,9 @@ function questLocation85(q,s=state){return s.campaign?.badges===8&&s.campaign?.l
 function routeTitle85(id){const r=ROUTES.find(r=>r.id===id),key=typeof worldKey42==='function'?worldKey42({routeId:id,index:0},id):null;return (r?.name||id)+(key&&WORLD_ART42[key]?' · '+WORLD_ART42[key][1]:'');}
 function newsReport85(s=state,now=Date.now()){
  const e=initEvents85(s,now);const period=Math.max(0,Math.floor((now-e.epoch)/EVENT_NEWS_PERIOD85)),starts=e.epoch+period*EVENT_NEWS_PERIOD85;
- if(e.news?.period!==period){
+ if(e.news?.period!==period||typeof storyWildUnlocked143==='function'&&!storyWildUnlocked143(e.news?.n,s)){
   const accessible=ROUTES.filter(r=>r.badge!==undefined?(s.campaign?.badges||0)>=r.badge&&(s.campaign?.league||0)>=(r.league||0):(s.stats?.wins||0)>=(r.unlock||0)).map(r=>r.id);const ids=accessible.length?accessible:phaseRoutes85(s),rng=hash85(e.seed+period),id=ids[rng%Math.max(1,ids.length)]||'forest';
-  const r=ROUTES.find(r=>r.id===id)||ROUTES[0],pool=[...new Set([...r.day,...r.night,...r.rain])].filter(n=>DB[n]&&!LEGENDARY_IDS_13.has(n)&&n!==149);
+  const r=ROUTES.find(r=>r.id===id)||ROUTES[0],pool=typeof storyNewsPool143==='function'?storyNewsPool143(r,s):[...new Set([...r.day,...r.night,...r.rain])].filter(n=>DB[n]&&!LEGENDARY_IDS_13.has(n)&&n!==149);
   e.news={period,route:id,n:pool[hash85(rng+1)%pool.length]||16};
   if(s===state&&s.team?.length)save();
  }

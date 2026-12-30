@@ -1,0 +1,7 @@
+87 suítes automatizadas do índice efetivo passaram (86 anteriores + habitats narrativos 143).
+• Para todos os nove parceiros: bloqueio em campanhas, expedições comuns e boletins; conclusão sem resgate ainda não libera; resgate real libera; prova da ocorrência de um Shiny em uma etapa rara de campanha e captura efetiva com Ultra Ball, identificação do treinador e método captura verificado. Recompensa narrativa original preservada, UID diferente, sem duplicar recibo.
+• Após remover o parceiro original do PC, reload preserva a liberação. Inicial escolhido e evoluído continuam válidos; outros iniciais e evoluções bloqueados antes da expedição. Expedição revisitada produz encontro selvagem do parceiro e reload preserva a batalha ativa.
+• Boletim antigo de espécie bloqueada não volta a anunciar a espécie. Investigações antigas retornam pelo checkpoint seguro, e partidas antigas bloqueadas são canceladas sem mexer no percurso.
+• Guia da Pokédex: caminhos condicionais antes do resgate e disponíveis depois; cobertura teórica 151/151 para os quatro iniciais continua aprovada. Fósseis, raid, creche, história, oficina, patrulha, save e minigames preservados.
+• Simulações de quatro jornadas novas (modo clássico e canônico) alcançam a segunda insígnia sem erros. Verificação automatizada do JavaScript real e DOM de teste, não testagem visual da publicação.
+• Nenhum áudio novo ou alterado, nenhuma ROM/modelo bruto. Publicação manual.

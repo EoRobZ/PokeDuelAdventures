@@ -1,10 +1,12 @@
-POKÉMON LAÇOS — ALPHA 1.0.42
-AVENTURA LIMPA · DIÁRIO DO VALE E ÍCONES
+POKÉMON LAÇOS — ALPHA 1.0.43
+LAÇOS E HABITATS · PRIMEIRO A HISTÓRIA, DEPOIS A BUSCA
 
-Atualização cumulativa, incluindo 1.0.41, 1.0.40 e versões anteriores. Exporte o progresso em Configurações, extraia sobre a pasta atual e recarregue com Ctrl+F5.
+Atualização cumulativa, incluindo as versões anteriores. Exporte o progresso em Configurações, extraia por cima da pasta atual, aceite substituir e recarregue com Ctrl+F5.
 
-• Os quatro avisos secundários vistos no print — resultado de raid, Torre dos Ecos disponível, cena opcional do Caderno e investigação lendária — foram reunidos no Diário do Vale, recolhido por padrão. Fica abaixo da arena e há um atalho compacto junto ao título no desktop. Os botões originais continuam disponíveis ao abrir. O painel lembra se está aberto durante as atualizações dos turnos.
-• Alertas de checkpoint, rareza/captura, raid com ação pendente, saída agendada, proteção do companheiro e boletim temporal não são recolhidos automaticamente. Nenhuma missão é perdida ou cancelada.
-• Caçada Shiny reduzida a faixa de status com criatura, cronômetro, encontros, ocorrências-alvo, capturas, etapa guardada e Voltar à campanha. Layout horizontal largo, compacto em duas linhas e responsivo no celular. Não altera chances, progresso, tempo ou retorno.
-• Ícones restaurados nos títulos de Minigames e Patrulhas, em ambos os temas. Patrulhas ganhou brasão próprio de exploração com bússola, ferramenta e fóssil; usado também no menu. A Central utiliza seu brasão de jogos já existente.
-• Nenhuma alteração em batalha, economia, save, conteúdos desbloqueados ou recompensas. O pacote inclui correção do treinador piscando e etiquetas do PC.
+• As nove espécies de expedições narrativas (Bulbasaur, Charmander, Squirtle, Pikachu, Lapras, Snorlax, Gengar, Hitmonlee, Hitmonchan) não aparecem mais em novos encontros selvagens antes da recompensa narrativa ser recebida. As famílias dos quatro iniciais também seguem essa regra, incluindo Raichu. O próprio inicial escolhido já vale como recebido: sua missão não existe.
+• Ao completar a expedição e acolher o Pokémon, os encontros raros de seus habitats serão liberados, incluindo depois da Liga. Você também pode revisitar a expedição para buscar exemplares selvagens e vê-los aparecer em futuros boletins Shiny.
+• Capturas usam as mesmas probabilidades e Pokébolas normais, IVs e variações Shiny. Cada novo Pokémon mantém a identidade própria de captura do treinador. O companheiro da história continua único, sem repetir a recompensa.
+• Guia de obtenção e cartões das expedições mostram o bloqueio e os caminhos futuros. O registro de obtenção não é apagado ao vender ou mover exemplares.
+• Preservação de saves: Pokémon já adquiridos e o encontro aberto não são removidos. Uma investigação antiga de espécie agora bloqueada retorna ao percurso depois de terminar o confronto atual; novos boletins não anunciam espécies bloqueadas. Saves antigos sem identidade recuperável do inicial mantêm o acesso anterior das famílias iniciais já registradas cujas missões estavam ocultas.
+• Evoluções e a creche continuam funcionando normalmente; Gengar não pode ser capturado selvagem antes de sua missão, mas Gastly e Haunter continuam disponíveis e podem evoluir. Treinadores adversários podem ter esses Pokémon; suas equipes não são capturáveis.
+• Sem mudanças de preço, ritmo da batalha, chances de Shiny e captura já existentes, raids lendárias ou fósseis.
