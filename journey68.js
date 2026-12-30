@@ -32,7 +32,7 @@ function journeyStatus68(n,s){
  return 'upcoming';
 }
 function journeyStateLabel68(status){return status==='done'?'Concluída':status==='current'?'Agora':'A seguir';}
-function journeyTitle68(d){return d.type==='postgame'?'Expedição especial':d.type==='league'?'Liga Pokémon · '+d.leader:'Caminho até '+d.leader;}
+function journeyTitle68(d){return d.type==='postgame'?'Circuito do Campeão':d.type==='league'?'Liga Pokémon · '+d.leader:'Caminho até '+d.leader;}
 function journeyActivity68(s){
  if(state.captureRules16?.awaitingStock)return {kind:'protect',label:'Captura protegida'};
  if(postgameStop66())return {kind:'stop',label:'Campanha concluída'};

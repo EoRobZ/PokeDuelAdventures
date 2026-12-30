@@ -302,3 +302,10 @@ Os encontros lendários especiais de Articuno, Zapdos, Moltres, Mewtwo e Mew ago
 
 ### 1.0.25 — correção de impasse (Chansey)
 Recuperação direta com limite de 2 por exemplar, combate comum com limite de 80 rodadas por adversário e IA que evita repetir status após 16 rodadas. Potions permanecem com estoque finito. Migração de batalhas antigas prolongadas, sem perda de save. PP geral segue fora do escopo; avaliar em uma simulação própria antes de qualquer mudança.
+
+### 1.0.26 — Circuito do Campeão (feedback de jogadores)
+- [x] 14 habitats, seis por travessia de 48 etapas; rotação pós-Liga;
+- [x] 95–100, formações locais e diversidade entre equipes; memória persistente de encontros;
+- [x] investigações lendárias continuam possíveis em todo circuito, com odds, cooldown e raids preservados;
+- [x] migração sem descartar batalha, progressão ou Pokémon; 68 suítes automatizadas.
+- [ ] Observar relatos reais após publicação e ajustar frequência de espécies se necessário.

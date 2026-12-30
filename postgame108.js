@@ -27,7 +27,7 @@ startCampaignChallenge13=function(){
  state.polish30.postRuns=Math.max(0,Number(state.polish30.postRuns)||0)+1;
  state.polish30.postPaid=true;
  state.journey=freshJourney13(state);
- state.journey.paused=false;state.settings.chain=true;state.route=d.routes[0]||'hidden';
+ state.journey.paused=false;state.settings.chain=true;state.route=state.journey.nodes[0]?.routeId||d.routes[0]||'hidden';
  state.journey.lastEvent='Expedição '+state.polish30.postRuns+' concluída. Nova travessia automática iniciada.';
  addLog(state.journey.lastEvent);save();render();schedule();return true;
 };

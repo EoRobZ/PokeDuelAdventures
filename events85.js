@@ -35,6 +35,7 @@ function phaseRoutes85(s=state){return stageDescriptor13(s).routes.filter(id=>RO
 function questRoute85(q,s=state){
  const ids=phaseRoutes85(s);return ids.includes(q.route)?q.route:(ids.at(-1)||q.route);
 }
+function questLocation85(q,s=state){return s.campaign?.badges===8&&s.campaign?.league===5?'Circuito do Campeão · todos os habitats':routeTitle85(questRoute85(q,s));}
 function routeTitle85(id){const r=ROUTES.find(r=>r.id===id),key=typeof worldKey42==='function'?worldKey42({routeId:id,index:0},id):null;return (r?.name||id)+(key&&WORLD_ART42[key]?' · '+WORLD_ART42[key][1]:'');}
 function newsReport85(s=state,now=Date.now()){
  const e=initEvents85(s,now);const period=Math.max(0,Math.floor((now-e.epoch)/EVENT_NEWS_PERIOD85)),starts=e.epoch+period*EVENT_NEWS_PERIOD85;
@@ -50,7 +51,7 @@ function activeReport85(n,routeId,s=state,now=Date.now()){const a=newsReport85(s
 function shinyChance85(n,routeId,s=state,now=Date.now()){return LEGENDARY_IDS_13.has(n)?EVENT_LEGEND_SHINY85:activeReport85(n,routeId,s,now)?EVENT_SHINY_NEWS85:EVENT_SHINY_BASE85;}
 function questChance85(q,node,s=state,now=Date.now()){
  if(!q)return 0;const e=initEvents85(s,now),r=record85(q.n,s);
- if(!q||!eligible85(q,s)||e.active!==q.n||r.coolUntil>now||!['wild','rare'].includes(node.event)||node.routeId!==questRoute85(q,s))return 0;
+ if(!q||!eligible85(q,s)||e.active!==q.n||r.coolUntil>now||!['wild','rare'].includes(node.event)||!(s.campaign?.badges===8&&s.campaign?.league===5?phaseRoutes85(s).includes(node.routeId):node.routeId===questRoute85(q,s)))return 0;
  return q.rate; // never guaranteed, even on a rare slot
 }
 function questActivate85(n,s=state){
@@ -117,9 +118,9 @@ function newsPanel85(){
 }
 function legendPanel85(){
  const e=initEvents85(state),now=Date.now();
- return '<section class="card events-board85"><div class="events-head85"><span class="eyebrow">GUILDA DO VALE · INVESTIGAÇÕES ESPECIAIS</span><h2>Segredos do Vale</h2><p>Ative uma missão de investigação por vez. O Pokémon só pode aparecer nos encontros selvagens da etapa indicada, por uma chance pequena e sem garantia. A jornada continua automaticamente. No pós-Liga, use uma expedição especial em Aventura para continuar investigando.</p></div><div class="events-grid85">'+EVENT_QUESTS85.map(q=>{
+ return '<section class="card events-board85"><div class="events-head85"><span class="eyebrow">GUILDA DO VALE · INVESTIGAÇÕES ESPECIAIS</span><h2>Segredos do Vale</h2><p>Ative uma missão de investigação por vez. O Pokémon só pode aparecer nos encontros selvagens da etapa indicada, por uma chance pequena e sem garantia. A jornada continua automaticamente. No pós-Liga, a investigação permanece ativa em todos os habitats do Circuito do Campeão (encontros selvagens e raros).</p></div><div class="events-grid85">'+EVENT_QUESTS85.map(q=>{
   const r=record85(q.n),open=eligible85(q),active=e.active===q.n,cool=r.coolUntil>now,owned=state.caught.includes(q.n),name=DB[q.n].name;
-  return '<article class="event-tile85 '+(active?'event-selected85':'')+(open?'':' event-locked85')+'"><div class="event-top85"><span class="event-mon85">'+(open||owned?spr({n:q.n,shiny:false},1.25):'<span class="event-silhouette85">'+spr({n:q.n,shiny:false},1.25)+'</span>')+'</span><div><span class="eyebrow">'+(q.n===149?'DRAGÃO ANCESTRAL':'ENCONTRO LENDÁRIO')+'</span><h3>'+esc(q.title)+'</h3><b>'+esc(name)+'</b></div><span class="event-chip85">'+(active?'EM BUSCA':owned?'REGISTRADO':open?'DISPONÍVEL':'BLOQUEADO')+'</span></div><p>'+esc(q.hint)+'</p><small>'+q.badge+' insígnia(s) · '+q.seen+' espécies vistas'+(q.league?' · Liga concluída':'')+'</small>'+(open?'<div class="event-details85"><span>'+esc(routeTitle85(questRoute85(q)))+'</span><span>1 em '+Math.round(1/q.rate)+'</span><span>'+r.found+' encontro(s)</span></div><small class="event-cool85">'+(cool?'Novo rastreio em '+time85(r.coolUntil-now):'Rastreio disponível')+'</small>':'')+'<button type="button" class="'+(active?'primary':'')+'" data-act="eventsQuest85" data-id="'+q.n+'" '+(!open?'disabled':'')+'>'+ (active?'Encerrar investigação':open?'Iniciar investigação':'Requisitos pendentes')+'</button></article>';
+  return '<article class="event-tile85 '+(active?'event-selected85':'')+(open?'':' event-locked85')+'"><div class="event-top85"><span class="event-mon85">'+(open||owned?spr({n:q.n,shiny:false},1.25):'<span class="event-silhouette85">'+spr({n:q.n,shiny:false},1.25)+'</span>')+'</span><div><span class="eyebrow">'+(q.n===149?'DRAGÃO ANCESTRAL':'ENCONTRO LENDÁRIO')+'</span><h3>'+esc(q.title)+'</h3><b>'+esc(name)+'</b></div><span class="event-chip85">'+(active?'EM BUSCA':owned?'REGISTRADO':open?'DISPONÍVEL':'BLOQUEADO')+'</span></div><p>'+esc(q.hint)+'</p><small>'+q.badge+' insígnia(s) · '+q.seen+' espécies vistas'+(q.league?' · Liga concluída':'')+'</small>'+(open?'<div class="event-details85"><span>'+esc(questLocation85(q))+'</span><span>1 em '+Math.round(1/q.rate)+'</span><span>'+r.found+' encontro(s)</span></div><small class="event-cool85">'+(cool?'Novo rastreio em '+time85(r.coolUntil-now):'Rastreio disponível')+'</small>':'')+'<button type="button" class="'+(active?'primary':'')+'" data-act="eventsQuest85" data-id="'+q.n+'" '+(!open?'disabled':'')+'>'+ (active?'Encerrar investigação':open?'Iniciar investigação':'Requisitos pendentes')+'</button></article>';
  }).join('')+'</div><small class="muted">Após cada encontro especial, a mesma investigação entra em descanso de 30 min, capturado ou não. Shiny lendário: 1 em 1024 encontros lendários. Poké Bolas comuns continuam possíveis conforme suas regras de captura.</small></section>';
 }
 // Investigations have their own tab in the mission guild (quests80).
@@ -127,7 +128,7 @@ const dexBase85=dex;dex=function(){return newsPanel85()+dexBase85();};
 const actionBase85=action;action=function(el){if(el?.dataset?.act==='openEvents85'){questPage80='events';if(typeof navigate77==='function')return navigate77('quests');tab='quests';render();schedule();return;}if(el?.dataset?.act==='eventsQuest85'){if(questActivate85(Number(el.dataset.id))){save();render();}return;}return actionBase85(el);};
 const adventureBase85=adventure;adventure=function(){const h=adventureBase85(),e=initEvents85(state),q=EVENT_QUEST_MAP85.get(e.active),a=newsReport85();
  let p='';
- if(q){const r=record85(q.n),now=Date.now();p+='<div class="event-tracker85"><span>'+icon65('quests',26)+'</span><div><b>'+esc(q.title)+'</b><small>'+esc(routeTitle85(questRoute85(q)))+' · '+(r.coolUntil>now?'Rastreio em '+time85(r.coolUntil-now):'Investigação ativa')+'</small></div><button data-act="openEvents85">Investigações</button></div>';}
+ if(q){const r=record85(q.n),now=Date.now();p+='<div class="event-tracker85"><span>'+icon65('quests',26)+'</span><div><b>'+esc(q.title)+'</b><small>'+esc(questLocation85(q))+' · '+(r.coolUntil>now?'Rastreio em '+time85(r.coolUntil-now):'Investigação ativa')+'</small></div><button data-act="openEvents85">Investigações</button></div>';}
  if(a.active&&a.route===route().id)p+='<div class="event-tracker85 report85"><span>'+icon65('shiny',24)+'</span><div><b>Avistamento Shiny: '+esc(DB[a.n].name)+'</b><small>Boletim ativo nesta etapa · '+time85(a.ends-Date.now())+'</small></div><button data-tab="dex">Pokédex</button></div>';
  return p+h;
 };
