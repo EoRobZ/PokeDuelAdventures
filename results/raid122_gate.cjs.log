@@ -2,7 +2,7 @@ PASS raid122: six distinct actual-team clones, boss HP and five presets, battle 
   {
     id: '144',
     result: 'Derrota',
-    round: 9,
+    round: 7,
     phase: 2,
     pulse: true,
     damage: true
@@ -10,7 +10,7 @@ PASS raid122: six distinct actual-team clones, boss HP and five presets, battle 
   {
     id: '145',
     result: 'Derrota',
-    round: 9,
+    round: 8,
     phase: 3,
     pulse: true,
     damage: true

@@ -1,7 +1,7 @@
 Circuit: {
   habitats: 14,
-  species: 100,
-  wild: 43,
+  species: 101,
+  wild: 50,
   trainerNames: 23,
   trainerDuels: 64,
   uniqueRosters: 64,

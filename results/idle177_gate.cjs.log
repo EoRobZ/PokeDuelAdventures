@@ -1,0 +1,16 @@
+BEGINNER {"elapsed":36000000,"used":28800000,"practices":160,"completed":160,"xp":1220,"coins":2242,"levels":4,"team":[[1,13],[16,13]],"stamp":{"version":1,"owner":"REY28633","at":1798747200000,"eligible":true,"route":"forest","stage":"gym:0","reason":""}}
+PASS one receipt per period/reload, acknowledged receipt remains in history
+PASS earlier imported save does not collect previous offline window
+PASS backward clock/reload and simulated day offset exclusion
+ENDGAME {"elapsed":28800000,"used":28800000,"attempts":160,"completed":32,"xp":0,"coins":6466,"levels":0}
+PASS priority encounter protected (no reward / no lost encounter)
+PASS hidden/frozen tab catch-up once and no duplicate visibility credit
+PASS ordinary trainer continues intact; queue survives refresh before real fight ends, only one earned receipt
+PASS artificial day/night clock controls do not earn offline credit
+PASS opt-out does not accrue or back-credit
+PASS unknown/rare-only route does not generate simulated encounters
+PASS selected legendary tracker alone permits training; no track/capture/raid generated
+PASS unavailable clock journal prevents unverified reward
+PASS quota failure leaves previous save intact and cannot replay a reserved time window
+PASS actual file-input import of earlier stamped save resets absence clock; old period cannot pay twice
+PASS previous-version save starts offline tracking on upgrade, no historical award

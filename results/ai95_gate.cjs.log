@@ -7,7 +7,7 @@ player scenario {
     reason: 'Evitar nocaute',
     score: 4.6,
     healSaves: true,
-    uid: 'myaomwpoi1',
+    uid: 'myapgygki1',
     turn: 3
   },
   atk: {
@@ -24,10 +24,10 @@ player scenario {
       basePower: 55,
       critStage: 1
     },
-    d: 28.210546875,
+    d: 30.110546874999997,
     acc: 0.95,
-    hit: 27.9375,
-    high: 46,
+    hit: 29.75,
+    high: 50,
     effect: 1
   },
   threat: {
@@ -58,7 +58,7 @@ npc scenario {
     reason: 'Evitar nocaute',
     score: 4.6,
     healSaves: true,
-    uid: 'myaomwv7i3',
+    uid: 'myapgykci3',
     turn: 3
   },
   npc: { potion: 1 }
