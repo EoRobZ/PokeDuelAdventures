@@ -2,6 +2,10 @@
 // Ateliê do Vale — pure cosmetics. No ITEMS entries, stats or combat effects.
 const stylePath96='assets/ui/style96/';
 const style96Items=[
+ {id:'arcadeNara132',kind:'look',art:'nara132',name:'Nara · anfitriã do Vale',rarity:'Central de Minigames',painted:true,path:'assets/ui/arcade132/nara.webp',color:'#d9b3f5',scene:'ecos130_arcade.webp',goal:'Resgate na Central de Minigames por 60 fichas.',earned:s=>Array.isArray(s.arcade130?.redeemed)&&s.arcade130.redeemed.includes('nara'),desc:'Traje alegre, estrelas e fichas do Vale.'},
+ {id:'arcadeWing132',kind:'frame',art:'wing132',name:'Brisa Estelar',rarity:'Central de Minigames',color:'#a5dfd8',scene:'ecos106_arquipelago.webp',goal:'Resgate na Central de Minigames por 45 fichas.',earned:s=>Array.isArray(s.arcade130?.redeemed)&&s.arcade130.redeemed.includes('wing'),desc:'Asas de prata e turquesa gravadas na borda.'},
+ {id:'arcadeFrame130',kind:'frame',art:'arcade130',name:'Constelação Dourada',rarity:'Salão dos Astros',color:'#f6d495',scene:'ecos130_arcade.webp',goal:'Resgate na Central de Minigames por 35 fichas.',earned:s=>Array.isArray(s.arcade130?.redeemed)&&s.arcade130.redeemed.includes('frame'),desc:'Filigranas de ouro, ametista e pequenos astros iluminados.'},
+ {id:'arcadeRoom130',kind:'background',name:'Salão dos Astros',rarity:'Salão dos Astros',color:'#c7acee',scene:'ecos130_arcade.webp',goal:'Resgate na Central de Minigames por 20 fichas.',earned:s=>Array.isArray(s.arcade130?.redeemed)&&s.arcade130.redeemed.includes('scene'),desc:'Luzes de ametista e dourado numa noite de jogos.'},
  {id:'ember96',kind:'frame',art:'ember',name:'Brasa Imperial',rarity:'Ateliê',color:'#f9a16c',scene:'ecos64_blaine.webp',price:2800,desc:'Metal de cobre, chamas lapidadas e brasões de fogo.'},
  {id:'tide96',kind:'frame',art:'tide',name:'Maré de Safira',rarity:'Ateliê',color:'#80d5ec',scene:'ecos64_lago.webp',price:2800,desc:'Ondas de madrepérola entre trilhos de safira.'},
  {id:'grove96',kind:'frame',art:'grove',name:'Coroa Silvestre',rarity:'Ateliê',color:'#a9e69c',scene:'ecos64_bosque.webp',price:3500,desc:'Ramos de bronze e esmeralda protegem seu retrato.'},

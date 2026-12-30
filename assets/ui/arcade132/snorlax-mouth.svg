@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="200" viewBox="0 0 210 200">
+<defs>
+  <linearGradient id="fur" x1=".15" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#6aa39a"/><stop offset=".5" stop-color="#417b79"/><stop offset="1" stop-color="#28545d"/>
+  </linearGradient>
+  <linearGradient id="cream" x1=".12" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#fff3ce"/><stop offset=".52" stop-color="#f3dbad"/><stop offset="1" stop-color="#d8b98b"/>
+  </linearGradient>
+  <linearGradient id="mouth" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#3a2532"/><stop offset="1" stop-color="#100f19"/>
+  </linearGradient>
+  <linearGradient id="tongue" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#e88e95"/><stop offset="1" stop-color="#b35366"/>
+  </linearGradient>
+  <clipPath id="cavity"><ellipse cx="105" cy="58" rx="32" ry="17"/></clipPath>
+</defs>
+<!-- Round, seated shape: heavy painterly outlines and warm, subtle highlights. -->
+<g stroke="#153b43" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="url(#fur)" d="M64 83c-20 2-34 17-43 35C9 142 8 164 26 167c12 2 24-9 33-25l13-31zm82 0c20 2 34 17 43 35 12 24 13 46-5 49-12 2-24-9-33-25l-13-31z"/>
+ <path fill="url(#fur)" d="M105 69c46 0 77 28 81 68 3 32-9 51-37 55-12 2-28 0-44 0-16 0-32 2-44 0-28-4-40-23-37-55C28 97 59 69 105 69z"/>
+ <path fill="url(#cream)" d="M105 99c-34 0-58 25-58 53 0 25 18 35 58 35s58-10 58-35c0-28-24-53-58-53z"/>
+ <path fill="none" stroke="#fff4d8" stroke-width="3" opacity=".6" d="M61 139c7-13 16-21 30-25"/>
+ <path fill="url(#cream)" d="M43 170c-18 0-28 10-28 18 0 10 19 10 35 10 13 0 21-5 21-12 0-8-12-16-28-16zM167 170c18 0 28 10 28 18 0 10-19 10-35 10-13 0-21-5-21-12 0-8 12-16 28-16z"/>
+ <path fill="#fff5d2" stroke-width="2" d="M26 183l-2-7 9 4m8-2 3-8 5 8m135 5 2-7-9 4m-8-2-3-8-5 8"/>
+ <path fill="url(#fur)" d="M48 38 42 6c7-1 18 3 29 16 10-6 21-9 34-9s24 3 34 9c11-13 22-17 29-16l-6 32c8 10 13 21 13 32 0 25-24 37-70 37S35 95 35 70c0-11 5-22 13-32z"/>
+ <path fill="#89b6a8" stroke="none" opacity=".43" d="m47 11 5 20 10-8c-4-5-9-10-15-12zm116 0-5 20-10-8c4-5 9-10 15-12z"/>
+ <path fill="url(#cream)" stroke-width="2.6" d="M46 62c1-18 14-32 30-34 13-2 21 5 29 10 8-5 16-12 29-10 16 2 29 16 30 34 2 24-17 37-59 37S44 86 46 62z"/>
+ <!-- A happy closed-eye expression, broad opening and two tiny fangs. -->
+ <path d="M58 46q8-8 17 0m60 0q8-8 17 0" fill="none" stroke="#28515a" stroke-width="3.2"/>
+ <ellipse cx="67" cy="59" rx="8" ry="3.2" fill="#e9ad9e" stroke="none" opacity=".58"/>
+ <ellipse cx="143" cy="59" rx="8" ry="3.2" fill="#e9ad9e" stroke="none" opacity=".58"/>
+ <ellipse cx="105" cy="58" rx="33.5" ry="18.5" fill="#132a31" stroke="#253b42" stroke-width="2.8"/>
+ <ellipse cx="105" cy="58" rx="32" ry="17" fill="url(#mouth)" stroke="none"/>
+ <g clip-path="url(#cavity)" stroke="none">
+  <ellipse cx="105" cy="70" rx="21" ry="8.5" fill="url(#tongue)"/>
+  <path d="M82 42h8l-5 8zm38 0h8l-3 8z" fill="#fff2d2"/>
+  <path d="M95 70q10-5 20 0" fill="none" stroke="#f4a4aa" stroke-width="1.4" opacity=".65"/>
+ </g>
+ <path fill="none" stroke="#fff4df" opacity=".7" stroke-width="2" d="M92 85q13 3 26 0"/>
+</g>
+</svg>

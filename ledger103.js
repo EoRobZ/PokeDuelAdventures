@@ -1,6 +1,6 @@
 'use strict';
 // Local currency statement: record actual net changes between save checkpoints; never alter balance.
-const LEDGER_CATEGORIES103=['Jornada e eventos','Mercado manual','Reposição automática','Ateliê','Treinamento','Creche','Creche automática','Recompensas','Vendas','Combate','Projetos do Vale'];
+const LEDGER_CATEGORIES103=['Jornada e eventos','Mercado manual','Reposição automática','Ateliê','Treinamento','Creche','Creche automática','Recompensas','Vendas','Combate','Projetos do Vale','Minigames'];
 const LEDGER_LIMIT103=120;
 let ledgerContext103='Jornada e eventos',ledgerObject103=null,ledgerOpen103=false;
 function ledgerState103(s=state){

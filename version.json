@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.29",
+  "version": "1.0.32",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "Patrulhas de companheiros, pesquisa genética e restauração exclusiva de fósseis",
+  "focus": "Central de Minigames: IA, instruções, fichas e ingressos",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -154,7 +154,10 @@
     "1.0.25",
     "1.0.26",
     "1.0.27",
-    "1.0.28"
+    "1.0.28",
+    "1.0.29",
+    "1.0.30",
+    "1.0.31"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -260,5 +263,9 @@
   "fossil129": "Genética e Fósseis: 3 máquinas, 9 tecnologias, pesquisa e restauração em fila própria. Domo → Kabuto; Âmbar → Aerodactyl; IVs e Shiny reais, identidade e resultado persistidos. Sem compra direta de Pokémon.",
   "patrolGuards129": "Novos Kabuto, Kabutops e Aerodactyl exclusivos da restauração/evolução. Saves, ovos, encontros já iniciados e aparições de treinadores preservados.",
   "nav129": "Quatro agrupamentos recolhíveis no menu lateral, Patrulhas em Sua Jornada e links existentes preservados; seção ativa reabre ao navegar.",
-  "master129": "Projeto Master Ball ampliado de três para oito fragmentos, com cinco artes de blueprint adicionais, requisitos encadeados e protótipo único. Conhecimento, protótipos concluídos e trabalho pago preservados."
+  "master129": "Projeto Master Ball ampliado de três para oito fragmentos, com cinco artes de blueprint adicionais, requisitos encadeados e protótipo único. Conhecimento, protótipos concluídos e trabalho pago preservados.",
+  "arcade130": "Menu Minigames em Atividades. Rolos com custo fixo de ₽ 2.500, somente moeda fictícia do jogo, desbloqueio após Brock, probabilidades públicas e fichas não conversíveis. Prêmios cosméticos e pequenos suprimentos opcionais; checkpoint atômico e rodada única por clique.",
+  "flight130": "Voo dos Ecos: minigame grátis de habilidade, com seleção do Pokémon real, toque ou Espaço, recorde local e motor isolado, sem alterar estatísticas ou pausar a jornada.",
+  "flight131": "Apenas espécies cujo código de tipo contém Voador, incluindo tipo duplo e Shiny; seleção e início protegidos. Interface orienta captura se não houver voadores. Recordes antigos de espécies não voadoras não entram na nova classificação.",
+  "arcade132": "Central de Minigames com mestre IA e balões personalizados. Rolos sem porcentagens, prêmio mínimo de participação. Voo, Memória, Lanche do Snorlax e Corrida dos Rattata: ticket ₽1.000 por partida, uma ficha por conclusão, checkpoint e recibo único, sem cobrança ao abrir ou retomar. Snorlax boca aberta com colisão precisa e brócolis; Rattata quatro ritmos graduais; dez prêmios."
 }

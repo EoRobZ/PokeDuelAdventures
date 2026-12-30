@@ -332,3 +332,23 @@ Recuperação direta com limite de 2 por exemplar, combate comum com limite de 8
 - [x] Exclusividade de novas aquisições, preservando exemplares, ovos e encontros anteriores. Kabutops evolui; Omanyte permanece disponível como antes.
 - [x] Oito fragmentos Master Ball sem apagar pesquisa anterior, protótipo único e cinco blueprints adicionais.
 - [ ] Revisões por setor: aventura/batalha e balanceamento; coleção/100% Dex e histórias de espécies; atividades/Creche, Laboratório, Patrulhas e Expedições; sistema/interface e estabilidade. Priorizar polimento e testes sobre volume de novas funções.
+
+### 1.0.30 — Salão de Minigames (recreação)
+- [x] Atividades > Minigames, ambiente ilustrado original, brasão próprio e layout responsivo.
+- [x] Rolos do Vale: rodada única por clique, custo fixo em gold fictício e fichas com chances explícitas; preservação da reserva de suprimentos e transação segura.
+- [x] Prêmios: moldura Constelação Dourada, cenário Salão dos Astros, pequenos suprimentos; nenhum Pokémon bloqueado por sorte ou participação no salão.
+- [x] Voo dos Ecos: escolha de Pokémon da coleção, input teclado/toque, física e recorde locais, sem alterar a campanha.
+- [ ] Mais atividades simples e recreativas no futuro (memória de símbolos, pesca de precisão, desafios de ritmo visual), com foco em descanso, sem obrigação diária.
+- [ ] Refinar visual e balanceamento de cada setor separadamente após feedback de jogadores.
+
+### 1.0.31 — ajuste recreativo por feedback
+- [x] Voo dos Ecos aceita apenas o tipo Voador oficial do banco do jogo, inclusive combinações de tipos e Shiny.
+- [x] Seleção automática elegível, tentativa direta bloqueada e instrução quando não possuir voadores. Recorde de não voador não entra na classificação.
+
+### 1.0.32 — Central de Minigames
+- [x] Lobby de cards, Mestre IA anime e diálogos personalizados com o nome do jogador.
+- [x] Rolos com tabela simplificada e ficha de participação, ingresso de ₽ 2.500; demais jogos ₽ 1.000/partida, sem cobrança ao navegar, uma ficha ao concluir e sem prêmio por abandono.
+- [x] Acervo de dez recompensas facultativas organizado e alinhado.
+- [x] Voo apenas para Pokémon Voador; Memória da Clefairy, Lanche do Snorlax e Corrida dos Rattata.
+- [ ] Pesca em protótipo; Mira Magnética descartada por avaliação.
+- [ ] Referências de Stadium: estudar visual/mecânicas, sem distribuir arquivos extraídos; próximos jogos originais possíveis Diglett, Ekans e Metapod.
