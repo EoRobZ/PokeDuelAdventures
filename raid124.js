@@ -62,7 +62,7 @@ function raidDiscover124(b){
  if(!raidEnemyValid124(e))return false;
  const seed=hash85(Date.now()^hash27(token))>>>0;
  if(!raidTx124(()=>{
-   const l=raidState124();l.current={phase:'ready',token,enemy:e,seed,foundAt:Date.now()};l.found++;
+   const l=raidState124();l.current={phase:'ready',token,enemy:e,seed,foundAt:Date.now()};l.found++;if(typeof guardianMark171==='function')guardianMark171(e.n,'trace');
    node.done=true;j.progress=Math.min(j.total,j.progress+1);j.lastEvent='Rastro de '+DB[e.n].name+' localizado. A travessia foi registrada nos Segredos do Vale.';
    state.battle=null;state.captureRules16.awaitingStock=false;addLog(j.lastEvent);
  },s=>s.raid124?.current?.token===token&&s.raid124.current.phase==='ready'&&!s.battle))return false;
@@ -72,7 +72,7 @@ function raidDiscover124(b){
 // Dragonite continua como encontro raro, fora do sistema lendário.
 const raidQuestChance124=questChance85;
 questChance85=function(q,node,s=state,now=Date.now()){
- if(RAID_REAL_IDS124.has(q?.n)&&s.raid124?.current)return 0;
+ if(q&&s.raid124?.current)return 0;
  return raidQuestChance124(q,node,s,now);
 };
 function raidReadyToStart124(){
@@ -93,7 +93,7 @@ function raidStartReal124(){
  e.hp=maxhp(e);r.boss=copy(e);r.boss.uid='raid124boss';r.boss.status=null;r.totalHP=Math.round(maxhp(e)*r.config.hp);r.boss.hp=r.totalHP;
  const partyIds=state.team.map(p=>p.uid);
  if(!raidTx124(()=>{
-  x.enemy=e;x.run=r;x.partyIds=partyIds;x.phase='active';
+  x.enemy=e;x.run=r;x.partyIds=partyIds;x.phase='active';if(typeof guardianPath171==='function')guardianPath171(x);
   state.battle={enemy:copy(e),kind:'wild',turn:0,paused:false,weather:r.config.weather,stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,raid124Token:x.token,events85:{kind:'legend',id:e.n,routeId:state.route}};
   addLog('Travessia de '+DB[e.n].name+' iniciada. Jornada normal guardada no mesmo ponto.');
  },s=>raidInCombat124(s)&&s.raid124.current.phase==='active'))return false;
@@ -119,6 +119,7 @@ function raidSettle124(x,outcome,ball=null,Chance=0){
   const p=current();if(p?.hp>0)awardTeamXP(p,20+e.lv*6);
  }else if(!retreat){l.losses++;state.stats.defeats++;}
  if(caughtNow)l.captures++;
+ if(typeof guardianOutcome171==='function')guardianOutcome171(e.n,outcome);
  let text=win?(caughtNow?DB[e.n].name+' foi capturado! O vínculo foi registrado no Caderno de Ecos.':outcome==='escaped'?'Vitória! '+DB[e.n].name+' escapou da única Poké Bola. O guardião retornou ao seu refúgio.':'Vitória! O guardião decidiu partir.'):retreat?'Travessia encerrada. O rastro foi consumido.':'A equipe foi derrotada na travessia. O guardião permanece em seu refúgio.';
  if(!win&&e.shiny)state.profile.metrics.shinyMissed++;
  if(win&&!caughtNow&&e.shiny)state.profile.metrics.shinyMissed++;
@@ -138,6 +139,7 @@ function raidTickReal124(){
    state.battle.turn=Math.min(10000,(state.battle.turn||0)+1);ensureProfile();state.profile.metrics.battleTurns++;
    if(x.run.result==='Vitória'){x.phase='capture';state.battle.enemy.hp=1;x.captureAt=Date.now()+2800;addLog('Guardião superado! Uma única oportunidade de captura.');}
    else if(x.run.result)raidSettle124(x,'defeat');
+   if(typeof guardianPath171==='function')guardianPath171(x);
  },s=>s.raid124?.current?.token===token||(!s.raid124?.current&&s.raid124?.last?.outcome==='defeat'));
  if(ok){render();schedule();}return ok;
 }
@@ -170,7 +172,7 @@ function raidAbandon124(){
   else if(ready){
    const l=raidState124(),text='Rastro de '+DB[x.enemy.n].name+' dispensado. A jornada normal continua.';
    if(x.enemy.shiny){ensureProfile();state.profile.metrics.shinyMissed++;}
-   record85(x.enemy.n).coolUntil=Math.max(record85(x.enemy.n).coolUntil,Date.now()+EVENT_COOLDOWN85);l.last={n:x.enemy.n,shiny:!!x.enemy.shiny,at:Date.now(),outcome:'retreat',text};l.current=null;addLog(text);
+   record85(x.enemy.n).coolUntil=Math.max(record85(x.enemy.n).coolUntil,Date.now()+EVENT_COOLDOWN85);l.last={n:x.enemy.n,shiny:!!x.enemy.shiny,at:Date.now(),outcome:'retreat',text};if(typeof guardianOutcome171==='function')guardianOutcome171(x.enemy.n,'retreat');l.current=null;addLog(text);
   }else raidSettle124(x,'retreat');
  },s=>queued?s.raid124.current?.phase==='ready':!s.raid124.current))return false;
  render();schedule();return true;

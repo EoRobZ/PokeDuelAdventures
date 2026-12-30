@@ -1,7 +1,7 @@
 'use strict';
 // Caderno dos Ecos: all revealed narrative memories have separate read-only player.
 // Original story and expedition actions retain ownership, reward and scheduling responsibilities.
-const JOURNAL_SECTIONS170=Object.freeze(['campaign','companions','reports']);
+const JOURNAL_SECTIONS170=Object.freeze(['campaign','companions','reports','guardians']);
 const JOURNAL170_ART='assets/story170/caderno.webp';
 const JOURNAL_REPORTS170=['chamado','rastros','ruinas','sinais','ilha'];
 const JOURNAL_PERSONAL170=['separation','reunion'];
@@ -45,7 +45,7 @@ function journalExpState170(a,s=state){
 function journalCounts170(s=state){
  const campaigns=CHAPTER97.filter(c=>journalReadMain170(c,s)).length,reports=STORY72.filter(c=>journalReadReport170(c,s)).length,exp=COMPANION_EXP136.map(a=>journalExpState170(a,s));
  const companions=exp.reduce((n,r)=>n+Number(r.intro)+Number(r.ending),0);
- return {campaign:campaigns,reports,companions,total:campaigns+reports+companions,max:CHAPTER97.length+STORY72.length+2*exp.filter(x=>x.eligible).length};
+ const guardians=typeof guardianMemories171==='function'?guardianMemories171(s).length:0;return {campaign:campaigns,reports,companions,guardians,total:campaigns+reports+companions+guardians,max:CHAPTER97.length+STORY72.length+2*exp.filter(x=>x.eligible).length+6};
 }
 const journalView170={section:'campaign',filter:'all'};
 let journalMemo170=null;
@@ -87,13 +87,14 @@ function expCards170(){
 const journalStoryOld170=storyPanel72;
 storyPanel72=function(){
  const count=journalCounts170(),next=CHAPTER97.find(c=>c.open(state)&&!journalReadMain170(c)),view=journalView170;
- const tabs=[['campaign','História',count.campaign],['companions','Expedições',count.companions],['reports','Relatórios',count.reports]];
- const cards=view.section==='companions'?expCards170():view.section==='reports'?reportCards170():campaignCards170();
+ const tabs=[['campaign','História',count.campaign],['companions','Expedições',count.companions],['reports','Relatórios',count.reports],['guardians','Guardiões',count.guardians]];
+ const cards=view.section==='companions'?expCards170():view.section==='reports'?reportCards170():view.section==='guardians'?guardianJournalCards171(view):campaignCards170();
  const extra=view.section==='campaign'?protection97()+finalePanel97():'';
  return '<section class="story-panel72 journal170"><header class="journal-hero170"><div><span class="eyebrow">VALE DOS ECOS · TEMPORADA 01</span><h2>Caderno dos Ecos</h2><p>Reveja as memórias que sua jornada já revelou. Novos capítulos e encontros são guardados conforme você avança.</p><div class="journal-hero-actions170">'+(next?'<button class="primary" data-act="story97Open" data-id="'+next.id+'">Continuar história ›</button>':'<span class="journal-complete170">'+icon65('check',23)+' Cenas disponíveis lidas</span>')+'</div></div><div class="journal-total170"><b>'+count.total+' / '+count.max+'</b><small>MEMÓRIAS GUARDADAS</small></div></header>'+extra+
  '<nav class="journal-tabs170" aria-label="Coleções de memórias">'+tabs.map(([id,name,n])=>'<button class="'+(view.section===id?'selected':'')+'" data-act="journalTab170" data-id="'+id+'" aria-pressed="'+(view.section===id)+'"><b>'+name+'</b><span>'+n+'</span></button>').join('')+'</nav><div class="journal-tools170"><div class="journal-filters170">'+[['all','Todas'],['seen','Guardadas'],['new','Para descobrir']].map(([id,name])=>'<button class="mini '+(view.filter===id?'selected':'')+'" data-act="journalFilter170" data-id="'+id+'" aria-pressed="'+(view.filter===id)+'">'+name+'</button>').join('')+'</div>'+(view.section==='companions'?'<button class="mini" data-tab="expeditions">Ir às expedições ›</button>':'')+'</div><div class="journal-grid170">'+(cards||'<p class="journal-empty170">Nenhuma memória nesta seleção. Continue a aventura para revelar novos registros.</p>')+'</div><p class="journal-foot170">Rever uma memória não altera a campanha, não consome recursos e não concede outra recompensa. O desconhecido permanece oculto até ser descoberto.</p></section>';
 };
 function journalReplayData170(kind,id,phase){
+ if(kind==='guardians')return guardianReplay171(id);
  if(kind==='campaign'){
   const c=CHAPTER97.find(a=>a.id===id);if(!c||!journalReadMain170(c))return null;
   const receipt=state.journal170?.personal?.[id],report=receipt?.variant==='report';

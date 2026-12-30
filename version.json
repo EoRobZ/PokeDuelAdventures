@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.63",
+  "version": "1.0.64",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Caderno dos Ecos: galeria de memórias, cenas narrativas e crônicas de expedição protegidas",
+  "focus": "Segredos do Vale: seis cenários elementais, dossiers, narrativas e memórias das travessias",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",

@@ -78,6 +78,7 @@ function finishFlee84(b,item,chance,risk){
  // Retreat is not a win or defeat. No XP, EV, money, capture, loot or streak award.
  // Do not reset the campaign, HP, battle turn counters or other encounters.
  if(state.captureRules16)state.captureRules16.awaitingStock=false;
+ if(e.n===149&&b.events85?.kind==='dragon'&&typeof guardianOutcome171==='function')guardianOutcome171(149,'escaped');
  state.battle=null;queuedCaptureCounter15=false;
  if(captureFx15){captureFx15.fled84=true;captureFx15.fleeReason84=record.reason;captureFx15.fleeAttempts84=attempts;captureFx15.fleeCap84=cap;}
  addLog(text+(risk>=1?' Limite de tentativas atingido.':' O Pokémon abandonou o encontro.'));

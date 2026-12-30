@@ -89,6 +89,7 @@ addBattleNode13=function(node){
  const levels=ramp?[Math.max(1,ramp[0]-relief),Math.max(1,ramp[1]-relief)]:r.level;
  const pool=node.event==='rare'?rarePool85(r):normalPool85(r);
  const eligible=rookie&&node.event==='wild'?beginnerPool107(r,pool):pool;
+ if(chance>0&&typeof guardianSearch171==='function')guardianSearch171(q,node,epic);
  const rawN=epic?q.n:choice(eligible);
  const level=epic?Math.min(levelCap(),r.level[1]+4):node.event==='rare'?Math.min(levelCap(),levels[1]):rand(levels[0],levels[1]);
  const n=epic||typeof naturalStage86!=='function'?rawN:naturalStage86(rawN,ramp?level:r.level[1]);
