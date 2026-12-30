@@ -3,11 +3,13 @@
 const STORY97_IDS=['prologue','lab','trail','separation','rocket','interference','giovanni','island','reunion','finale','epilogue'];
 function initStory97(s=state){
  let x=s.story97;
- if(!x||typeof x!=='object'||x.version!==1)x=s.story97={version:1,mode:s.team?.length?'journal':'undecided',starterUid:null,read:[],introDone:false,separated:false,absent:null,returned:false,finalWon:false,finalAttempts:0};
+ if(!x||typeof x!=='object'||x.version!==1)x=s.story97={version:1,mode:s.team?.length?'journal':'cinematic',canonical128:!s.team?.length,starterUid:null,read:[],introDone:false,separated:false,absent:null,returned:false,finalWon:false,finalAttempts:0};
  if(!['undecided','cinematic','journal'].includes(x.mode))x.mode='journal';
+ if(!s.team?.length&&x.mode==='undecided'){x.mode='cinematic';x.canonical128=true;}
+ x.canonical128=x.mode==='cinematic'&&x.canonical128===true;
  if(!Array.isArray(x.read))x.read=[];x.read=[...new Set(x.read.filter(k=>STORY97_IDS.includes(k)))];
  if(s.team?.length&&x.mode==='undecided')x.mode='journal';
- if(s.team?.length&&x.mode==='cinematic'&&!x.starterUid&&!x.absent&&!x.pendingStarter)x.mode='journal'; // Old or incomplete import cannot remove a Pokémon.
+ if(s.team?.length&&x.mode==='cinematic'&&!x.starterUid&&!x.absent&&!x.pendingStarter){x.mode='journal';x.canonical128=false;} // Old or incomplete import cannot remove a Pokémon.
  return x;
 }
 const blankBefore97=blank;blank=function(){const s=blankBefore97();initStory97(s);return s;};
@@ -17,6 +19,7 @@ function starterName97(s=state){const p=starterMon97(s);return p?(typeof monName
 function safeBoundary97(){return !state.battle&&!busy&&tab!=='center'&&!centerVisit&&!captureFx15&&!(typeof recoveryActive90==='function'&&recoveryActive90());}
 function candidateSeparation97(){
  const x=initStory97(),p=state.team.find(m=>m.uid===x.starterUid);
+ if(x.canonical128&&typeof preparedSeparation128==='function')return x.separationReady128===true&&preparedSeparation128()&&safeBoundary97()&&typeof storyBoundary128==='function'&&storyBoundary128(true)?p:null;
  return x.mode==='cinematic'&&!x.separated&&!x.absent&&state.campaign.badges>=1&&p&&p.lv>=20&&p.hp>0&&state.team.some(m=>m.uid!==p.uid&&m.hp>0)&&safeBoundary97()?p:null;
 }
 function separate97(){
@@ -24,7 +27,8 @@ function separate97(){
  const x=initStory97(),slot=state.team.indexOf(p);
  const presets=(state.tactics39?.presets||[]).map(ids=>Array.isArray(ids)?ids.indexOf(p.uid):-1);
  x.absent={mon:p,slot,wasActive:state.active===p.uid,refs:{favorite:state.favorites.includes(p.uid),locked:state.locked24?.includes(p.uid)||false,profileFavorite:state.profile?.favorite===p.uid,presets},atBadges:state.campaign.badges,atWins:state.stats.wins};
- x.separated=true;state.team.splice(slot,1);
+ if(typeof snapshotSeparation128==='function')snapshotSeparation128(p,x);
+ x.separated=true;x.separationReady128=false;state.team.splice(slot,1);
  if(state.active===p.uid)state.active=state.team.find(m=>m.hp>0).uid;
  // Remove only references to this temporarily absent companion; escrow retains their original positions.
  if(state.tactics39?.presets)state.tactics39.presets=state.tactics39.presets.map(ids=>ids.filter(uid=>uid!==p.uid));
@@ -36,7 +40,7 @@ function separate97(){
 }
 function return97(assisted=false){
  const x=initStory97(),a=x.absent,p=a?.mon;
- if(!a||!p||!DB[p.n]||typeof p.uid!=='string'||!safeBoundary97())return false;
+ if(!a||!p||!DB[p.n]||typeof p.uid!=='string'||!safeBoundary97()||(x.canonical128&&(!league97()||typeof storyBoundary128==='function'&&!storyBoundary128(false))))return false;
  if([...state.team,...state.box].some(q=>q.uid===p.uid)){notify('O companheiro já está na coleção; o registro de proteção permanece para revisão.');return false;}
  if(state.team.length<6){state.team.splice(Math.max(0,Math.min(state.team.length,Math.floor(a.slot)||0)),0,p);x.returnPlace='team';if(a.wasActive&&p.hp>0)state.active=p.uid;}
  else if(state.box.length<1000){state.box.push(p);x.returnPlace='box';}
@@ -168,9 +172,9 @@ const starterBefore97=starter;
 starter=function(){
  if(state.team.length)return starterBefore97();
  const x=initStory97();if(opened97)return;
- if(x.mode==='undecided'){showModal('<section class="starter97"><div class="starter-hero97"><span class="eyebrow">POKÉMON LAÇOS · TEMPORADA 01</span><h1>O Chamado do Silêncio</h1><p>Escolha como viver sua primeira jornada.</p></div><div class="starter-modes97"><button data-act="storyMode97" data-id="cinematic">'+icon65('adventure',45)+'<strong>Campanha cinematográfica</strong><small>Cenas narrativas e a ausência temporária do inicial. Seu companheiro fica protegido e poderá voltar.</small></button><button data-act="storyMode97" data-id="journal">'+icon65('quests',45)+'<strong>Jornada livre</strong><small>Combate automático e Caderno de Ecos, sem retirar Pokémon da equipe.</small></button></div></section>');return;}
+ if(x.mode==='undecided'){x.mode='cinematic';x.canonical128=true;x.introDone=false;}
  if(x.mode==='cinematic'&&!x.introDone){openStory97('prologue');return;}
- showModal('<section class="starter97"><div class="starter-hero97 lab97 has-portrait106">'+portrait106('Professor Carvalho','lab')+'<span class="eyebrow">LABORATÓRIO · PROFESSOR CARVALHO</span><h1>Seu primeiro laço</h1><p>Escolha um companheiro. A verdadeira aventura começa agora.</p></div><div class="starter-grid97">'+START.map(n=>'<button class="itemcard" data-act="starter" data-n="'+n+'">'+spr({n,shiny:false},1.6)+'<h3>'+esc(DB[n].name)+'</h3><div class="starter-types114">'+type({n})+'</div><small class="starter-level114">Nv. 5</small></button>').join('')+'</div><div class="starter-footer97"><button class="mini" data-act="story97Open" data-id="prologue">Ver prólogo</button><button class="mini" data-act="storyMode97" data-id="undecided">Alterar modo</button></div></section>');
+ showModal('<section class="starter97"><div class="starter-hero97 lab97 has-portrait106">'+portrait106('Professor Carvalho','lab')+'<span class="eyebrow">LABORATÓRIO · PROFESSOR CARVALHO</span><h1>Seu primeiro laço</h1><p>Escolha um companheiro. A verdadeira aventura começa agora.</p></div><div class="starter-grid97">'+START.map(n=>'<button class="itemcard" data-act="starter" data-n="'+n+'">'+spr({n,shiny:false},1.6)+'<h3>'+esc(DB[n].name)+'</h3><div class="starter-types114">'+type({n})+'</div><small class="starter-level114">Nv. 5</small></button>').join('')+'</div><div class="starter-footer97"><button class="mini" data-act="story97Open" data-id="prologue">Ver prólogo</button></div></section>');
 };
 function finalReady97(){
  const x=initStory97();return league97()&&!x.finalWon&&!x.absent&&safeBoundary97()&&state.team.some(p=>p.hp>0)&&!(typeof investigation91==='function'&&investigation91());
@@ -211,20 +215,24 @@ const endBefore97=endBattle;endBattle=function(win){
   else{addLog('O confronto do silêncio terminou. Recupere a equipe e tente novamente quando quiser.');}
   save();render();if(!state.team.some(p=>p.hp>0))visitCenter(false);else schedule();return out;
  }
- if(win&&before&&!state.battle&&priorBadge>=1&&(before.journeyTrainer||before.journeyEvent==='boss'||before.kind==='gym')&&candidateSeparation97())separate97();
+ if(win&&before&&!state.battle&&priorBadge>=1&&(before.journeyTrainer||before.journeyEvent==='boss'||before.kind==='gym')){
+  const x=initStory97();
+  if(x.canonical128&&typeof preparedSeparation128==='function'){if(!before.storyFinal97&&!before.investigation91&&!before.events85&&!before.raid124Token&&preparedSeparation128()){x.separationReady128=true;save();schedule();}}
+  else if(candidateSeparation97())separate97();
+ }
  return out;
 };
 function queueReturn97(assisted){
- const x=initStory97();if(!x.absent)return false;
+ const x=initStory97();if(!x.absent||x.canonical128&&!league97())return false;
  x.returnPending={assisted:!!assisted,requestedAt:Date.now()};
- if(safeBoundary97()&&(state.team.length<6||state.box.length<1000))return return97(assisted);
+ if(safeBoundary97()&&(!x.canonical128||typeof storyBoundary128==='function'&&storyBoundary128(false))&&(state.team.length<6||state.box.length<1000))return return97(assisted);
  addLog('Reencontro solicitado. O companheiro retornará automaticamente quando houver uma pausa segura e espaço.');
  save();render();schedule();return true;
 }
 const scheduleReturnBefore97=schedule;
 schedule=function(){
  const x=initStory97();
- if(bootComplete77&&x.absent&&x.returnPending&&safeBoundary97()&&(state.team.length<6||state.box.length<1000)&&![...state.team,...state.box].some(q=>q.uid===x.absent.mon?.uid)){
+ if(bootComplete77&&x.absent&&x.returnPending&&safeBoundary97()&&(!x.canonical128||league97()&&typeof storyBoundary128==='function'&&storyBoundary128(false))&&(state.team.length<6||state.box.length<1000)&&![...state.team,...state.box].some(q=>q.uid===x.absent.mon?.uid)){
   const pending=x.returnPending;x.returnPending=null;
   if(return97(pending.assisted))return;
   x.returnPending=pending;
@@ -235,13 +243,14 @@ function protection97(){
  const x=initStory97(),p=x.absent?.mon;
  if(!p)return '';
  const late=league97(),pending=!!x.returnPending,place=state.team.length<6?'à equipe, no espaço original quando possível':state.box.length<1000?'ao PC (a equipe está cheia)':'à coleção assim que um espaço for liberado';
+ if(x.canonical128&&!late)return '<aside class="bond-alert97"><span class="bond-icon97">'+spr(p,1.25)+'</span><div><span class="eyebrow">LAÇO SOB PROTEÇÃO</span><h3>'+esc(starterName97())+' está temporariamente ausente</h3><p>Seu companheiro permanece protegido: seus atributos, apelido, itens e identidade estão intactos. Siga a investigação e prepare a equipe para o reencontro.</p></div></aside>';
  return '<aside class="bond-alert97"><span class="bond-icon97">'+spr(p,1.25)+'</span><div><span class="eyebrow">LAÇO SOB PROTEÇÃO</span><h3>'+esc(DB[p.n]?.name?starterName97():'Companheiro')+' está temporariamente ausente</h3><p>Seus atributos, apelido, itens e identidade permanecem intactos. '+(late?'O chamado foi enfraquecido; o reencontro está disponível.':'Continue a investigação ou use o reencontro assistido, sem perder o Pokémon.')+'</p><small>Retorno '+place+'.'+(pending?' · Pedido registrado: aguardando fim do confronto, recuperação ou espaço.':'')+'</small></div><button class="mini" data-act="'+(pending?'story97CancelReturn':'story97Return')+'">'+ (pending?'Cancelar pedido':late?'Reunir companheiro':'Reencontro assistido')+'</button></aside>';
 }
 function storyTeaser97(c,i){
- const x=initStory97(),open=c.open(state),read=x.read.includes(c.id);
+ const x=initStory97(),open=c.open(state),read=x.read.includes(c.id),req=x.canonical128&&c.id==='separation'&&!open?'Continue a jornada':c.req;
  const icon=icon65(open?(read?'check':'quests'):'lock',21);
  const body=open?'<span class="episode-art97" style="--episode97:url(\''+c.art+'\')">'+''+'</span>':'<span class="episode-locked97">'+icon65('lock',37)+'</span>';
- return '<button class="episode97 '+(open?(read?'read97':'new97'):'locked97')+'" data-act="story97Open" data-id="'+c.id+'" '+(!open?'disabled':'')+' aria-label="'+esc(open?c.title:'Capítulo '+String(i+1).padStart(2,'0')+' · requisito: '+c.req)+'">'+body+'<div class="episode-copy97"><span class="eyebrow">'+String(i+1).padStart(2,'0')+' · '+(open?(read?'LIDA':'DISPONÍVEL'):'BLOQUEADO')+'</span><strong>'+esc(open?c.title:'Capítulo '+String(i+1).padStart(2,'0'))+'</strong><small>'+esc(open?c.subtitle:c.req)+'</small></div>'+icon+'</button>';
+ return '<button class="episode97 '+(open?(read?'read97':'new97'):'locked97')+'" data-act="story97Open" data-id="'+c.id+'" '+(!open?'disabled':'')+' aria-label="'+esc(open?c.title:'Capítulo '+String(i+1).padStart(2,'0')+' · requisito: '+req)+'">'+body+'<div class="episode-copy97"><span class="eyebrow">'+String(i+1).padStart(2,'0')+' · '+(open?(read?'LIDA':'DISPONÍVEL'):'BLOQUEADO')+'</span><strong>'+esc(open?c.title:'Capítulo '+String(i+1).padStart(2,'0'))+'</strong><small>'+esc(open?c.subtitle:req)+'</small></div>'+icon+'</button>';
 }
 function finalePanel97(){
  const x=initStory97();if(!league97())return '';
@@ -253,8 +262,8 @@ const storyPanelBefore97=storyPanel72;
 storyPanel72=function(){
  const x=initStory97(),available=CHAPTER97.filter(c=>c.open(state)),next=available.find(c=>!x.read.includes(c.id))||available.at(-1)||CHAPTER97[0];
  const mode=x.mode==='cinematic'?'Campanha cinematográfica':'Diário narrativo · equipe preservada';
- const personalHint=x.mode==='cinematic'&&!x.separated&&badge97(1)&&!league97()?'<p class="story-note97">Próximo momento: mantenha o inicial em sua equipe ao alcançar Nv. 20, com outro companheiro saudável. A cena ocorre após vencer um treinador ou chefe importante.</p>':'';
- return '<section class="season97"><div class="season-head97"><div><span class="eyebrow">TEMPORADA 01 · '+esc(mode)+'</span><h2>O Chamado do Silêncio</h2><p>O mundo viu dois Pokémon abandonarem a Final Mundial. Ajude o Professor Carvalho a compreender o chamado que atravessa o Vale.</p><button class="primary" data-act="story97Open" data-id="'+next.id+'">'+icon65('quests',24)+' '+(x.read.includes(next.id)?'Rever capítulo':'Ler próxima cena')+'</button></div><div class="season-count97"><b>'+available.length+'/'+CHAPTER97.length+'</b><small>CENAS LIBERADAS</small></div></div>'+personalHint+protection97()+finalePanel97()+'<div class="episodes97">'+CHAPTER97.map(storyTeaser97).join('')+'</div><p class="story-note97">As cenas podem ser puladas e revistas. A história não pausa o percurso automático e nunca retira Pokémon de um save anterior.</p><details class="archive97"><summary>Caderno de Ecos original · relatórios de campo</summary>'+storyPanelBefore97()+'</details></section>';
+ const personalHint=!x.canonical128&&x.mode==='cinematic'&&!x.separated&&badge97(1)&&!league97()?'<p class="story-note97">Próximo momento: mantenha o inicial em sua equipe ao alcançar Nv. 20, com outro companheiro saudável. A cena ocorre após vencer um treinador ou chefe importante.</p>':'';
+ return '<section class="season97"><div class="season-head97"><div><span class="eyebrow">TEMPORADA 01 · '+esc(mode)+'</span><h2>O Chamado do Silêncio</h2><p>O mundo viu dois Pokémon abandonarem a Final Mundial. Ajude o Professor Carvalho a compreender o chamado que atravessa o Vale.</p><button class="primary" data-act="story97Open" data-id="'+next.id+'">'+icon65('quests',24)+' '+(x.read.includes(next.id)?'Rever capítulo':'Ler próxima cena')+'</button></div><div class="season-count97"><b>'+available.length+'/'+CHAPTER97.length+'</b><small>CENAS LIBERADAS</small></div></div>'+personalHint+protection97()+finalePanel97()+'<div class="episodes97">'+CHAPTER97.map(storyTeaser97).join('')+'</div><p class="story-note97">As cenas podem ser puladas e revistas. Os vínculos e o progresso ficam protegidos; a jornada continua automaticamente.</p><details class="archive97"><summary>Caderno de Ecos original · relatórios de campo</summary>'+storyPanelBefore97()+'</details></section>';
 };
 const adventureBefore97=adventure;adventure=function(){
  const h=adventureBefore97(),x=initStory97(),n=CHAPTER97.find(c=>c.open(state)&&!x.read.includes(c.id)),b=state.battle;
@@ -268,12 +277,12 @@ const actionBefore97=action;action=function(el){
  const a=el?.dataset?.act,id=el?.dataset?.id,x=initStory97();
  if(a==='investigate91'&&state.battle?.storyFinal97){notify('Conclua o confronto narrativo antes de iniciar uma investigação.');return;}
  if(a==='storyMode97'&&!state.team.length){
-  if(['cinematic','journal','undecided'].includes(id)){x.mode=id;x.introDone=id==='journal';opened97=null;beat97=0;starter();}
+  if(['cinematic','journal','undecided'].includes(id)){x.mode=id;x.canonical128=false;x.introDone=id==='journal';opened97=null;beat97=0;starter();}
   return;
  }
  if(a==='starter'&&!state.team.length){
   const n=Number(el.dataset.n);if(!START.includes(n))return;
-  if(x.mode==='undecided')x.mode='journal';
+  if(x.mode==='undecided'){x.mode='cinematic';x.canonical128=true;}
   x.pendingStarter=true;const result=actionBefore97(el);
   if(state.team.length){const y=initStory97();y.starterUid=state.team[0].uid;y.pendingStarter=false;y.introDone=true;save();render();schedule();}
   else x.pendingStarter=false;return result;
@@ -289,7 +298,7 @@ const actionBefore97=action;action=function(el){
   closeModal();if(state.team.length){save();render();}return;
  }
  if(a==='story97Return'){
-  const assisted=!league97();if(assisted&&!confirm('Reencontrar seu companheiro agora? A história continuará em modo assistido e seus dados serão mantidos.'))return;
+  const assisted=!league97();if(x.canonical128&&assisted){notify('Continue a campanha para reencontrar seu companheiro.');return;}if(assisted&&!confirm('Reencontrar seu companheiro agora? A história continuará em modo assistido e seus dados serão mantidos.'))return;
   queueReturn97(assisted);return;
  }
  if(a==='story97CancelReturn'){if(x.returnPending){x.returnPending=null;save();render();}return;}

@@ -316,3 +316,11 @@ Recuperação direta com limite de 2 por exemplar, combate comum com limite de 8
 - [x] Assistente de formação para raids, sem mudar equipe automaticamente.
 - [ ] Acompanhar feedback após publicação.
 - Cena Laços interrompidos: ainda em avaliação, sem inclusão nesta versão.
+
+### 1.0.28 — Laços interrompidos
+- [x] Abertura canônica sem escolha antecipada que revele a história; saves antigos protegidos.
+- [x] Missão Primeiro Laço acompanha inicial original até Nv. 20; pós-Brock e equipe segura, preservação de UID.
+- [x] Cinco cenários aprovados; retrato clássico expressivo, sprite real, controles de reprodução e pulo; retomada e review.
+- [x] Reencontro após Liga em fluxo seguro.
+- [x] 71 suítes e quatro jornadas simuladas com separação e continuidade.
+- [ ] Próxima frente: auditoria de Kanto já realizada, 11 espécies universalmente sem aquisição e 9 entradas condicionais às três famílias iniciais. Planejar missões dos iniciais, habitats Nidoran e Meowth, provas de artes marciais para ambos Hitmon, setor de paleontologia/genética e patrulhas para adquirir Helix/Dome/Âmbar. Não remover capturas fósseis existentes até validar restauração e patrulhas. Nenhuma compra direta de Pokémon.

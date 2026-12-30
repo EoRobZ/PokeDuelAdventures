@@ -1,0 +1,62 @@
+/* Five approved story plates. Presentation only: no combat timings or
+   navigation changes. Screen adapts to desktop/mobile and motion preferences. */
+#modal .card:has(.separation-cinema128){max-width:min(1020px,96vw);width:100%;padding:0;border:1px solid #baa476;background:#102031}
+.separation-cinema128{color:#f1eee5}
+.separation-cinema128 header{padding:12px 20px;background:linear-gradient(110deg,#213d47,#172c3d)}
+.separation-cinema128 header h2{font-size:clamp(21px,3vw,30px)}
+.story-skip128{font-size:11px;color:#eed09f;border:1px solid #bca47c88;white-space:nowrap}
+.story-screen128{position:relative;aspect-ratio:16/9;max-height:53vh;min-height:220px;overflow:hidden;isolation:isolate;background:#162c40}
+.story-plate128,.story-grade128,.story-mist128,.story-dust128,.story-vignette128{position:absolute;inset:0;pointer-events:none}
+.story-plate128{background:var(--plate128) center/cover no-repeat;z-index:-2;animation:storyEstablish128 8s ease-out both}
+.story-grade128{z-index:-1;background:linear-gradient(0deg,#0b16285e,transparent 41%,transparent 65%,#10162c12)}
+.shot-silence128 .story-grade128{background:linear-gradient(120deg,#1c285263,#5566ae28)}
+.shot-absence128 .story-grade128{background:linear-gradient(120deg,#19263542,#21304458)}
+.shot-promise128 .story-grade128{background:linear-gradient(15deg,#261f3245,#ffe2a512 48%,#fce9c527)}
+.story-mist128{background:radial-gradient(ellipse at 65% 60%,#b5cfdd22,transparent 49%),radial-gradient(ellipse at 24% 32%,#c9d8df27,transparent 40%);opacity:.65;animation:storyMist128 10s ease-in-out infinite alternate;z-index:1}
+.story-vignette128{z-index:4;box-shadow:inset 0 0 90px #050e1b66}
+.story-trainer128{position:absolute;left:7%;bottom:8%;width:26%;height:65%;display:grid;place-items:end center;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 9px #08121e80);animation:storyTrainer128 .7s ease-out both}
+.story-trainer128 img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:brightness(.92) saturate(.84)}
+.shot-silence128 .story-trainer128{filter:brightness(.88) drop-shadow(0 8px 9px #08121e80)}
+.shot-departure128 .story-trainer128{left:5%;bottom:10%;filter:brightness(.88) drop-shadow(0 8px 9px #08121e80)}
+.shot-absence128 .story-trainer128{left:15%;width:31%;height:72%;filter:brightness(.86) saturate(.75) drop-shadow(0 8px 12px #07132180)}
+.shot-promise128 .story-trainer128{left:8%;width:28%;height:70%;filter:brightness(.96) drop-shadow(0 8px 13px #07132160)}
+/* Unillustrated emotional variations retain the chosen identity as a distant
+   backlit figure, rather than pretending the cheerful portrait depicts grief. */
+.story-trainer128.silhouette128{filter:brightness(.32) saturate(.36) drop-shadow(0 4px 8px #08121e90)}
+.story-mon128{position:absolute;left:43%;bottom:9%;width:27%;height:43%;z-index:2;display:grid;place-items:end center;pointer-events:none}
+.story-creature128{position:relative;width:min(100%,155px);aspect-ratio:1;display:block;background-image:var(--story-sheet128);background-repeat:no-repeat;background-size:400% 100%;background-position:calc(var(--frame128) * 100% / 3) 0;image-rendering:pixelated;filter:drop-shadow(0 6px 4px #030b19a5);transform:scaleX(-1)}
+.story-shadow128{position:absolute;bottom:1%;width:55%;height:8%;border-radius:50%;background:#020b14a8;filter:blur(8px);z-index:-1}
+.shot-victory128 .story-mon128{animation:storyGreet128 .8s ease-out both}
+.shot-silence128 .story-mon128{left:46%;width:31%;height:50%;animation:storyStill128 1.4s ease-out both}
+.shot-silence128 .story-creature128{filter:drop-shadow(0 0 14px #9ba8ff9e) drop-shadow(0 7px 4px #111828a0)}
+.shot-departure128 .story-mon128{left:44%;transform-origin:50% 80%;animation:storyDepart128 4.1s cubic-bezier(.25,.25,.45,1) both}
+.shot-departure128 .story-creature128{animation:storyGlance128 4.1s step-end both}
+.story-dust128 i{position:absolute;left:var(--sx128);top:var(--sy128);height:4px;width:4px;border-radius:50%;background:#ffe3a3;box-shadow:0 0 10px 2px #fcd18882;opacity:.55;animation:storyDust128 var(--st128) ease-in-out infinite alternate}
+.shot-silence128 .story-dust128 i,.shot-departure128 .story-dust128 i{background:#dce2ff;box-shadow:0 0 10px 2px #a6aaff97}
+.shot-absence128 .story-dust128{display:none}
+.story-tag128{position:absolute;top:12px;left:12px;border:1px solid #efd29c66;border-radius:5px;background:#0c1b2ede;color:#f5d9a8;font-size:10px;letter-spacing:.13em;padding:7px 9px;font-weight:700;z-index:5}
+.story-title128{position:absolute;inset:auto 0 0;z-index:5;background:linear-gradient(transparent,#0c172be8);padding:32px 20px 14px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.story-title128 h3{margin:0;font:700 clamp(19px,3vw,34px)/1.12 Georgia;color:#fff1d9;text-shadow:0 3px 12px #0007}
+.story-title128 small{font-weight:700;color:#efcd95;white-space:nowrap}
+.story-text128{min-height:92px;padding:11px 20px;background:linear-gradient(135deg,#233d4b,#172a3e)}
+.story-text128 p{font:16px/1.5 Georgia,serif;color:#f8f0df}
+.separation-cinema128 footer{padding:10px 16px}
+.story-mission128{display:flex;align-items:center;gap:12px;padding:10px 13px;margin:0 0 10px;background:linear-gradient(105deg,#203b48,#142b3e);border:1px solid #b4a37c77;color:#efeadb;flex-wrap:wrap}
+.mission-mon128{display:grid;place-items:center;min-width:58px;height:58px;border:1px solid #bfa57888;border-radius:9px;background:#13273c}
+.mission-copy128{flex:1;min-width:170px}
+.mission-copy128 .eyebrow{font-size:9px;color:#e7ce9c;letter-spacing:.1em}
+.mission-copy128 h3{margin:2px 0;color:#f1dbb4;font:700 17px Georgia}
+.mission-copy128 p,.mission-copy128 small{font-size:11px;color:#cedbdf;margin:3px 0}
+.mission-bar128{height:5px;max-width:290px;background:#0e2232;border-radius:4px;overflow:hidden;margin:5px 0 2px}.mission-bar128 i{display:block;height:100%;background:linear-gradient(90deg,#8ebcab,#e9c78c);border-radius:4px}
+@keyframes storyEstablish128{from{transform:scale(1.025)}to{transform:scale(1.08)}}
+@keyframes storyMist128{to{transform:translate(3%,-3%) scale(1.07);opacity:.86}}
+@keyframes storyTrainer128{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes storyGreet128{from{opacity:.75;transform:translateY(5px)}45%{transform:translateY(-13px)}to{opacity:1;transform:none}}
+@keyframes storyStill128{from{transform:translateY(-3px);opacity:.8}to{transform:none;opacity:1}}
+@keyframes storyDepart128{0%,16%{transform:translate(0,0) scale(1);opacity:1}51%{transform:translate(55%,-45%) scale(.66);opacity:.95}100%{transform:translate(104%,-96%) scale(.16);opacity:0}}
+@keyframes storyGlance128{0%{background-position:calc(var(--front128) * 100% / 3) 0}18%,100%{background-position:calc(var(--back128) * 100% / 3) 0}}
+@keyframes storyDust128{from{opacity:.05;transform:translate(-3px,4px)}to{opacity:.76;transform:translate(5px,-21px)}}
+@media(max-width:640px){.story-screen128{aspect-ratio:16/10;min-height:185px;max-height:42vh}.story-tag128{top:7px;left:7px;font-size:8px;padding:5px 6px}.story-title128{padding:20px 10px 8px}.story-text128{min-height:88px;padding:10px 12px}.story-text128 p{font-size:14px}.separation-cinema128 header{padding:9px 12px}.separation-cinema128 footer{padding:8px;gap:5px}.separation-cinema128 footer button{font-size:11px}.story-vignette128{box-shadow:inset 0 0 40px #0005}.story-creature128{width:min(100%,96px)}.story-mission128{gap:8px;padding:8px}.mission-mon128{min-width:45px;height:45px}}
+@media(prefers-reduced-motion:reduce){.story-screen128 *{animation:none!important;transition:none!important}.shot-departure128 .story-mon128{transform:translate(70%,-75%) scale(.45);opacity:.8}}
+body.reduced-fx30 .story-screen128 *,body.motion-disabled110 .story-screen128 *{animation:none!important;transition:none!important}
+body.reduced-fx30 .shot-departure128 .story-mon128,body.motion-disabled110 .shot-departure128 .story-mon128{transform:translate(70%,-75%) scale(.45);opacity:.8}
