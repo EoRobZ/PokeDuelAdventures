@@ -89,7 +89,7 @@ else{
  <div class="s134-hud"><div><span>PONTOS</span><b data-s134="score">0</b></div><div><span>COMBO</span><b data-s134="combo">0×</b></div><div><span>TEMPO</span><b data-s134="timer">35s</b></div><div><span>FRUTAS</span><b data-s134="count">0</b></div></div>
  <div class="s134-stage"><canvas data-s134="game" width="720" height="420" tabindex="0" aria-label="Arena: arraste ou toque para mover Snorlax; use setas esquerda e direita."></canvas>
  <div class="s134-badge">● POMAR DOS ECOS</div>
- <div class="s134-overlay" data-s134="intro"><div class="s134-story"><img class="s134-portrait" data-s134="ia" alt="IA"><div><small>IA · MESTRE DOS JOGOS</small><h2>Hora do lanche!</h2><p>Quando as frutas caírem, leve o Snorlax até elas. Ele abre a boca e só come o alimento que acertar a boca de verdade. Evite brócolis!</p><button type="button" class="s134-primary" data-s-start data-s134="play" disabled>Carregando animação…</button><small class="s134-micro" data-s134="cost">35 segundos · 1 ficha ao concluir</small></div></div></div>
+ <div class="s134-overlay" data-s134="intro"><div class="s134-story"><img class="s134-portrait" data-s134="ia" alt="IA"><div><small>IA · MESTRE DOS JOGOS</small><h2>Hora do lanche!</h2><p>Quando as frutas caírem, leve o Snorlax até elas. Ele abre a boca e só come o alimento que acertar a boca de verdade. Evite brócolis!</p><button type="button" class="s134-primary" data-s-start data-s134="play" disabled>Carregando animação…</button><small class="s134-micro" data-s134="cost">35 segundos · 1–8 fichas ao concluir</small></div></div></div>
  <div class="s134-overlay" data-s134="result" hidden><div class="s134-summary"><small>DESAFIO CONCLUÍDO</small><h2>Que banquete!</h2><strong data-s134="finalScore">0</strong><p data-s134="finalDetails"></p><button type="button" class="s134-primary" data-s134="retry">Jogar novamente</button></div></div>
  </div><div class="s134-actions"><button class="s134-move" data-s134="left" aria-label="Mover para esquerda">←</button><div class="s134-help"><b data-s134="hint">Alinhe a boca com a fruta.</b>Arraste, toque na arena ou use ← →.</div><button class="s134-move" data-s134="right" aria-label="Mover para direita">→</button></div>
  <div class="s134-legend"><div><span>🍓 <b>+10</b></span><span>🍊 fruta dourada <b>+25</b></span><span>🥦 <b class="s134-minus">−15</b></span><span>3 acertos = bônus</span></div><label><input type="checkbox" data-s134="guide" checked> Mostrar mira da boca</label></div>
@@ -159,7 +159,7 @@ else{
  on(ids.guide,'change',()=>{guide=ids.guide.checked;draw();});
  on(ids.btn,'click',start);on($('#retry'),'click',start);
  const price=host.ticketCost?' · ₽ '+host.ticketCost:'';
- $('#cost').textContent='35 segundos'+(host.ticketCost?' · Ingresso ₽ '+host.ticketCost+' · 1 ficha ao concluir.':' · Treino livre.');
+ $('#cost').textContent='35 segundos'+(host.ticketCost?' · Ingresso ₽ '+host.ticketCost+' · 1–8 fichas ao concluir.':' · Treino livre.');
  $('#retry').textContent='Jogar novamente'+price;
  function spriteReady(){if(disposed)return;ids.btn.disabled=false;ids.btn.textContent='✦ Começar'+price;draw();}
  function spriteFailed(){if(disposed)return;ids.btn.disabled=true;ids.btn.textContent='Animação indisponível';$('#cost').textContent='Não é possível iniciar sem os frames do Snorlax.';}

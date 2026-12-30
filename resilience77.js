@@ -120,7 +120,7 @@ function watchRuntime77(){
 }
 setInterval(watchRuntime77,1800);
 const actionBefore77=action;action=function(el){if(el.dataset.act==='retryView77'){const m=$('main');if(m)panelCache30.delete(m);runtime77.lastPaint='';render();schedule();return;}return actionBefore77(el);};
-const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.58 · Central de Minigames: ingressos manuais e confirmação no checkpoint.');};
+const settingsBefore77=settings;settings=function(){return settingsBefore77().replace(/Gameplay Híbrido 0\.76\.0[^<]*/,'Gameplay Híbrido 1.0.61 · Proteção de captura em batalhas contra treinadores.');};
 window.PokemonLacosRuntime77={status:()=>({tab,busy,turn:state?.battle?.turn,protectedCapture:!!state.captureRules16?.awaitingStock,pending:timer!=null||battleActionTimer12!=null||captureTimer15!=null,recoveries:runtime77.recoveries,errors:runtime77.errors.slice()}),check:watchRuntime77};
 bootComplete77=true;
 render();if(state.team.length)schedule();

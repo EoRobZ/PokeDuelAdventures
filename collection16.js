@@ -39,7 +39,7 @@ function ensureDexData16(s=state){
 }
 function priorityCapture24(enemy){return !!(enemy&&(enemy.shiny||LEGENDARY_IDS_13.has(enemy.n)||!state.caught.includes(enemy.n)||state.captureSpecies24?.always?.includes(enemy.n)));}
 function shouldAutoCapture16(enemy){
- if(!enemy||!state?.captureRules16)return false;
+ if(!enemy||!state?.captureRules16||state.battle?.enemy===enemy&&!captureEncounter168(state.battle))return false;
  const r=state.captureRules16,b=state.battle;
  if(b?.enemy===enemy&&b.skipCapture24)return false;
  if(b?.enemy===enemy&&((b.captureAttempts24||0)>=(priorityCapture24(enemy)?r.priorityAttempts:r.attemptLimit)))return false;

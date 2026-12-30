@@ -115,5 +115,38 @@ const projectActionBefore104=action;action=function(el){
 const projectTrainBefore104=training;training=function(){return projectLink104('lab')+projectTrainBefore104();};
 const projectNurseryBefore104=daycarePage;daycarePage=function(){return projectLink104('nursery')+projectNurseryBefore104();};
 const projectEconomyBefore104=economyPanel103;economyPanel103=function(){return projectEconomyBefore104()+projectLink104('workshop');};
-const projectAdventureBefore104=adventure;adventure=function(){return projectAdventureBefore104()+'<aside class="project-link104 project-adventure104" style="--project-accent:#e8c27b"><img src="assets/ui/projects104/crest.svg" width="36" height="36" alt=""><div><b>Projetos do Vale · '+projectCount104()+'/9 melhorias</b><small>Invista em aperfeiçoamento, criação e suprimentos.</small></div><button class="mini" data-tab="projects">Abrir campus ›</button></aside>';};
+const projectAdventureBefore104=adventure;adventure=function(){return projectAdventureBefore104()+'<aside class="project-link104 project-adventure104" style="--project-accent:#e8c27b"><img src="assets/ui/projects104/crest.svg" width="36" height="36" alt=""><div><b>Projetos do Vale · '+(window.PokemonLacosCampus166?.count?.()??projectCount104())+'/'+(window.PokemonLacosCampus166?.total??9)+' melhorias</b><small>Invista em aperfeiçoamento, criação, suprimentos e outras áreas.</small></div><button class="mini" data-tab="projects">Abrir campus ›</button></aside>';};
 window.PokemonLacosProjects104={snapshot:()=>copy(state.projects104),level:projectLevel104,quote:projectQuote104,invested:projectInvested104,total:projectTotal104};
+
+// Campus expansion: legacy investments are kept, and all new construction is timed.
+// The original three tiers/legacy cosmetics remain the canonical source for IV,
+// nursery and market. Expansion levels are separate and never stack on IV.
+const CAMPUS166=Object.freeze([
+ {id:'patrol',title:'Base dos Patrulheiros',tag:'EXPLORAÇÃO',icon:'adventure',art:'ecos64_bosque.webp',color:'#83d0a4',tab:'patrols',benefit:'tempo de novas patrulhas',rate:3,steps:[
+  {name:'Abrigo de campo',cost:15000,mins:8,badges:1},{name:'Mapas e postos de apoio',cost:38000,mins:20,badges:3},{name:'Rede de rádio',cost:85000,mins:45,badges:5},{name:'Estações de revezamento',cost:175000,mins:90,badges:7},{name:'Comando regional',cost:330000,mins:180,badges:8,league:5}]},
+ {id:'academy',title:'Academia do Recanto',tag:'TREINAMENTO',icon:'training',art:'ecos66_treino.webp',color:'#e3b982',tab:'training',benefit:'tempo de treino de nível',rate:4,steps:[
+  {name:'Pista de exercícios',cost:12000,mins:6,badges:1},{name:'Circuito de agilidade',cost:32000,mins:18,badges:2},{name:'Pavilhão de prática',cost:72000,mins:40,badges:4},{name:'Sala de simulação',cost:150000,mins:80,badges:6},{name:'Academia de elite',cost:290000,mins:160,badges:8,league:5}]},
+ {id:'fabrication',title:'Ateliê de Engenharia',tag:'FABRICAÇÃO',icon:'supply',art:'../ui/lab117/room.webp',color:'#aebcf4',tab:'lab',benefit:'tempo de fabricação de equipamentos e TMs',rate:3,steps:[
+  {name:'Mesa de montagem',cost:18000,mins:10,badges:2},{name:'Ferramentas calibradas',cost:45000,mins:25,badges:3},{name:'Oficina de matrizes',cost:100000,mins:55,badges:5},{name:'Linha de acabamento',cost:200000,mins:110,badges:7},{name:'Ateliê de precisão',cost:380000,mins:210,badges:8,league:5}]}
+].map(p=>Object.freeze({...p,steps:Object.freeze(p.steps.map(Object.freeze))})));
+const CAMPUS_MAP166=new Map(CAMPUS166.map(p=>[p.id,p]));
+const CAMPUS_TIMES166={nursery:[12,30,75],workshop:[15,40,90]};
+function campusLevel166(id,s=state){const p=CAMPUS_MAP166.get(id),k=s?.campus166?.levels?.[id];return p&&Number.isInteger(k)&&k>=0&&k<=p.steps.length?k:0;}
+function campusTier166(id,s=state){return CAMPUS_MAP166.has(id)?campusLevel166(id,s):projectLevel104(id,s);}
+function campusStep166(id,tier){const p=CAMPUS_MAP166.get(id)||(['nursery','workshop'].includes(id)?PROJECT_MAP104.get(id):null),step=p?.steps[tier-1];return step?{...step,mins:step.mins??CAMPUS_TIMES166[id][tier-1]}:null;}
+function campusDiscount166(id,tier=campusLevel166(id)){const p=CAMPUS_MAP166.get(id);return p&&Number.isInteger(tier)&&tier>=0&&tier<=p.steps.length?tier*p.rate:0;}
+function campusDuration166(id,base,tier=campusLevel166(id)){return Math.ceil(projectReduce104(base,campusDiscount166(id,tier))/1000)*1000;}
+function campusSnapshotTier166(id,tier,s=state){return Number.isInteger(tier)&&tier>=0&&tier<=campusLevel166(id,s);}
+function campusJob166(s=state){return s.campus166?.job||null;}
+function normalizeCampus166(s){
+ const raw=s.campus166||{},levels=Object.fromEntries(CAMPUS166.map(p=>[p.id,campusLevel166(p.id,s)])),j=raw.job,st=campusStep166(j?.id,j?.tier);
+ const job=st&&Number.isInteger(j.tier)&&j.tier===campusTier166(j.id,s)+1&&Number.isSafeInteger(j.start)&&j.start>=0&&Number.isSafeInteger(j.end)&&j.end-j.start===st.mins*60000&&j.cost===st.cost?{id:j.id,tier:j.tier,start:j.start,end:j.end,cost:j.cost}:null;
+ const seen=new Set(),receipts=[];
+ for(const r of Array.isArray(raw.receipts)?raw.receipts:[]){const p=CAMPUS_MAP166.get(r?.id),step=p?.steps[r.tier-1],key=r?.id+':'+r?.tier;if(!step||!Number.isInteger(r.tier)||r.tier<1||r.tier>levels[r.id]||r.cost!==step.cost||!Number.isSafeInteger(r.at)||r.at<0||seen.has(key))continue;seen.add(key);receipts.push({id:r.id,tier:r.tier,cost:r.cost,at:r.at});}
+ s.campus166={schema:1,levels,job,receipts};return s;
+}
+const campusBlank166=blank,campusNorm166=normalize;
+blank=function(){return normalizeCampus166(campusBlank166());};
+normalize=function(s){return normalizeCampus166(campusNorm166(s));};
+normalizeCampus166(state);
+function campusState166(s=state){return s.campus166?.schema===1?s.campus166:normalizeCampus166(s).campus166;}

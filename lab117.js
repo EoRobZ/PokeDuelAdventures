@@ -15,7 +15,9 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
  const levelId119=(id,n)=>n===1?id:id+'L'+n;
  function level119(id,s=state){const m=machine119.find(x=>x.id===id),done=s?.lab117?.done||[];let n=0;if(m)while(n<m.max&&done.includes(levelId119(id,n+1)))n++;return n;}
  const upgrades119=machine119.flatMap(m=>Array.from({length:m.max-1},(_,i)=>{const n=i+2;return {id:levelId119(m.id,n),kind:'machineLevel',name:m.upgrade+' · Nv. '+n,desc:m.name+': '+m.benefit(n)+'. Instala uma melhoria permanente.',cost:Math.round(m.base*(1.4**(n-1))*1.2/100)*100,mins:Math.max(3,Math.round(m.mins*(1.22**(n-1)))),badges:Math.min(8,Math.max(m.badge,Math.ceil((n-1)/2))),...(n>=11?{league:5}:{}),requires:[levelId119(m.id,n-1)],art:m.id,machine:m.id,rank:n};}));
- function effective119(t,s=state){
+ function campusCraft166(t){return t?.repeat&&['craft','tmCraft'].includes(t.kind);}
+ function effective119(t,s=state,tariffTier=campusLevel166('fabrication',s)){
+  if(campusCraft166(t))return {...t,mins:campusDuration166('fabrication',Math.round(t.mins*minute),tariffTier)/minute};
   if(!t||t.kind!=='ballBatch')return t;
   const discount=Math.max(0,level119('ballBench',s)-1)/100;
   const faster=Math.max(0,level119('ballEval',s)-1)*.03;
@@ -75,9 +77,9 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
   // Enforce contiguous upgrades; never retain a detached imported rank.
   for(const m of machine119){let gap=false;for(let n=1;n<=m.max;n++){const id=levelId119(m.id,n);if(gap)done=done.filter(x=>x!==id);else if(!done.includes(id))gap=true;}}
   const stock=Object.fromEntries(Object.keys(materials).map(k=>[k,int(raw.stock?.[k],9999)]));
-  const r=raw.job,t=effective119(catalog.get(r?.id),{...s,lab117:{...raw,done}}),claimed=t&&((t.id==='bench'&&bench)||(t.tier&&projectLevel104('lab',s)>=t.tier)||(!t.repeat&&done.includes(t.id)));
+  const r=raw.job,t=effective119(catalog.get(r?.id),{...s,lab117:{...raw,done}},r?.campus166Tier??0),claimed=t&&((t.id==='bench'&&bench)||(t.tier&&projectLevel104('lab',s)>=t.tier)||(!t.repeat&&done.includes(t.id)));
   const promised=t?.id==='ballData'?6:t?.id==='ballCal'?12:0, legacyRank=promised&&(raw.schema===1||r?.legacyRank===promised)?promised:0;
-  const job=!claimed&&t&&r.cost===t.cost&&Number.isSafeInteger(r.start)&&Number.isSafeInteger(r.end)&&r.start>=0&&r.end-r.start===Math.round(t.mins*minute)?{id:t.id,cost:t.cost,start:r.start,end:r.end,...(legacyRank?{legacyRank}:{})}:null;
+  const job=!claimed&&t&&campusSnapshotTier166('fabrication',r?.campus166Tier??0,s)&&(!r?.campus166Tier||campusCraft166(t))&&r.cost===t.cost&&Number.isSafeInteger(r.start)&&Number.isSafeInteger(r.end)&&r.start>=0&&r.end-r.start===Math.round(t.mins*minute)?{id:t.id,cost:t.cost,start:r.start,end:r.end,...(r.campus166Tier?{campus166Tier:r.campus166Tier}:{}),...(legacyRank?{legacyRank}:{})}:null;
   s.lab117={schema:2,bench,done,stock,job};
   return s;
  }
@@ -140,7 +142,7 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
   if(!transaction('Projetos do Vale',()=>{
     const l=lab();state.money-=t.cost;
     for(const [key,qty] of Object.entries(t.uses||{}))l.stock[key]-=qty;
-    l.job={id:t.id,cost:t.cost,start:now,end};
+    const tier=campusCraft166(t)?campusLevel166('fabrication'):0;l.job={id:t.id,cost:t.cost,start:now,end,...(tier?{campus166Tier:tier}:{})};
   },s=>s.lab117?.job?.id===id&&s.lab117.job.end===end))return false;
   pending=null;closeModal();notify('Iniciado: '+t.name+'. A campanha continua.');render();return true;
  }
@@ -152,7 +154,7 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
   return true;
  }
  function claim(){
-  const l=lab(),job=l.job,t=effective119(catalog.get(job?.id));
+  const l=lab(),job=l.job,t=effective119(catalog.get(job?.id),state,job?.campus166Tier??0);
   if(!job||!t||Date.now()<job.end||completed(t))return false;
   if(t.item&&((Number(state.items[t.item])||0)+(t.qty||1)>Number.MAX_SAFE_INTEGER)){notify('Estoque cheio. Libere espaço antes de receber o resultado.');return false;}
   if(t.tmId&&(state.moves79?.tm?.[t.tmId]||0)>=999){notify('Estoque de TMs cheio.');return false;}

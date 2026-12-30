@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.58",
+  "version": "1.0.61",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Correção de acesso aos minigames e confirmação clara do ingresso",
+  "focus": "Proteção de captura: treinador nunca capturável; identificação selvagem correta",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -307,5 +307,7 @@
   "creche163": "Pátio animado com residentes e visitante individual real do PC (não reservado); brincadeira +3 laços por 30 min global, confirmação e persistência; reprodução e incubação antigas mantidas; redução de movimento.",
   "creche164": "Movimento em envelopes individuais sem espelhar o sprite; 1–5 atores separados no pátio, direção original preservada, pausas naturais.",
   "center164": "Enfermeira original em anime, ao lado da máquina de recuperação, fala contextual; tempo, PV, status e jornada não modificados.",
-  "arcade165": "Reserva de economia protege somente automações; compras manuais usam saldo real. Confirmação no próximo checkpoint, cancelamento seguro, avisos visíveis acima da arena e junto à alavanca."
+  "arcade165": "Reserva de economia protege somente automações; compras manuais usam saldo real. Confirmação no próximo checkpoint, cancelamento seguro, avisos visíveis acima da arena e junto à alavanca.",
+  "campus166": "Preserva 9 níveis clássicos e prêmio Patrono. Três novas áreas de 5 níveis: Patrulhas (até −15% tempo), Academia (até −20% EXP), Ateliê (até −15% equipamento/TM). Obras temporizadas, checkpoints atômicos e tarifas congeladas das sessões pagas; Master Ball, IV, chances e recompensas inalterados.",
+  "arcade167": "Minigames pontuam por desempenho: 1–10 Memória/Voo, 1–8 Lanche, 1–6 Corrida e 1–7 Defesa. 12 rodadas diárias nos Rolos e 20 s entre rodadas; pagamentos anteriores preservados, saldo real e 12 s entre ingressos de habilidade. 24 prêmios categorizados, 4 cosméticos inéditos, resgate atômico e recompensas persistidas."
 }

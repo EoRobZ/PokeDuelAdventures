@@ -22,7 +22,7 @@ root.innerHTML=`<section class="flight134">
 <div><span>PORTAIS</span><b data-f-score>0</b></div><div><span>RECORDE DA SESSÃO</span><b data-f-best>0</b></div><div><span>DISTÂNCIA</span><b data-f-distance>0 m</b></div><div><span>RITMO</span><b data-f-speed>Suave</b></div>
 </div>
 <div class="flight134-stage"><canvas data-f-canvas width="800" height="450" tabindex="0" aria-label="Voo dos Ecos. Toque ou use Espaço e seta para cima para ganhar altitude."></canvas><div class="flight134-badge"><i></i> VENTOS DO VALE · PIDGEOT</div>
-<div class="flight134-overlay" data-f-intro><div class="flight134-summary"><span>DESAFIO DO VALE</span><h3>Pronto para voar?</h3><p data-f-load>Preparando Pidgeot…</p><button type="button" data-f-start disabled>✦ Começar voo · ₽ 1.000</button><small>1 ficha ao terminar a partida.</small></div></div>
+<div class="flight134-overlay" data-f-intro><div class="flight134-summary"><span>DESAFIO DO VALE</span><h3>Pronto para voar?</h3><p data-f-load>Preparando Pidgeot…</p><button type="button" data-f-start disabled>✦ Começar voo · ₽ 1.000</button><small>1–10 fichas por desempenho.</small></div></div>
 <div class="flight134-overlay" data-f-result hidden><div class="flight134-summary"><span>VOO CONCLUÍDO</span><h3>Até a próxima!</h3><strong data-f-final>0</strong><p data-f-details></p><button type="button" data-f-retry>Voar novamente · ₽ 1.000</button></div></div>
 <div class="flight134-overlay" data-f-pauser hidden><div class="flight134-summary"><span>FAÇA UMA PAUSA</span><h3>Voo pausado</h3><p>Retome exatamente de onde parou, sem novo ingresso.</p><button type="button" data-f-resume>Continuar voo</button></div></div>
 </div>

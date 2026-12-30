@@ -1,0 +1,5 @@
+POKÉMON LAÇOS ALPHA 1.0.61 — CORREÇÃO URGENTE DE CAPTURA
+Causa reproduzida no Alpha 1.0.60 em teste controlado: batalhas NPC usam kind=wild por compatibilidade, e a perda de uma única marca de propriedade permite lançar Pokébola apesar dos dados do treinador permanecerem presentes.
+O jogo passa a verificar a propriedade em dados independentes do encontro, na interface, na animação, na resolução e na captura-base. Inclui treinadores de rota, chefes, ginásios, Liga, revanches, Torre e confronto de história. Saves inconsistentes recuperam a marca de propriedade. Nenhum tipo de Pokébola contorna a regra; nenhum recurso é consumido quando uma tentativa é inválida. Encontros selvagens e a captura especial de raid legítima permanecem disponíveis.
+Nenhum Pokémon previamente obtido é excluído. Não alterar saves de jogadores nem resetar progresso.
+Exporte seu save antes da atualização; copie os arquivos para a raiz do jogo e recarregue com Ctrl+F5.

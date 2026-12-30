@@ -103,8 +103,8 @@ counter = function(){
 capture = function(item){
   const battleRef = state?.battle;
   const enemyRef = battleRef?.enemy;
-  if(!battleRef || battleRef.kind !== 'wild' || battleRef.journeyTrainer){
-    if(battleRef?.journeyTrainer) notify('Capturas não estão disponíveis em batalhas contra treinadores.');
+  if(!captureEncounter168(battleRef)){
+    if(trainerEncounter168(battleRef)) notify('Capturas não estão disponíveis em batalhas contra treinadores.');
     return;
   }
   if(busy || captureFx15 || !['ball','great','ultra','master'].includes(item) || !state.items[item] || (state.team.length>=6&&state.box.length>=1000)) return;
@@ -119,7 +119,7 @@ capture = function(item){
   addLog(`${pokemonName}: Poké Bola lançada!`);
   render();
 
-  const stillSameBattle = () => token === captureToken15 && state.battle === battleRef && battleRef.enemy === enemyRef;
+  const stillSameBattle = () => token === captureToken15 && state.battle === battleRef && battleRef.enemy === enemyRef && captureEncounter168(battleRef);
   captureTimerRun15(560, () => {
     if(!stillSameBattle()) return abortCapture15();
     captureFx15.phase = 'impact';
@@ -170,7 +170,7 @@ capture = function(item){
   });
 };
 
-function resolveCaptureWithBall15(item){return captureBase15(item);}
+function resolveCaptureWithBall15(item){if(!captureEncounter168(state.battle))return false;return captureBase15(item);}
 
 function abortCapture15(message='A animação de captura foi interrompida.'){ 
   clearTimeout(captureTimer15);

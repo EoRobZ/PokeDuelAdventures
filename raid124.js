@@ -143,7 +143,7 @@ function raidTickReal124(){
 }
 function raidBall124(item){
  const x=raidCurrent124(),b=state.battle;
- if(x?.phase!=='capture'||!raidInCombat124()||x.run?.result!=='Vitória'||!['ball','great','ultra','master'].includes(item)||!state.items[item]||state.box.length>=1000){notify('A tentativa não está disponível. Confira o estoque e o espaço do PC.');return false;}
+ if(x?.phase!=='capture'||!captureEncounter168(b)||!raidInCombat124()||x.run?.result!=='Vitória'||!['ball','great','ultra','master'].includes(item)||!state.items[item]||state.box.length>=1000){notify('A tentativa não está disponível. Confira o estoque e o espaço do PC.');return false;}
  const e=b.enemy,chance=captureChance24(e,item),token=x.token,oldStock=state.items[item];
  let output=null;
  if(!raidTx124(()=>{
