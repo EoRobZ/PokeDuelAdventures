@@ -1,0 +1,6 @@
+/* Nurse stands outside the optical camera, next to the recovery machine, never inside the socket layer. */
+.center-machine66 .center-nurse164{position:absolute;z-index:5;left:1%;bottom:8%;width:26%;height:74%;object-fit:contain;object-position:center bottom;max-width:26%;max-height:74%;filter:drop-shadow(0 4px 5px #091b2a85);pointer-events:none}
+.center-nurse-dialog164{border:1px solid #b7a47766;background:radial-gradient(ellipse at 5% 0,#c2778731,transparent 90%),var(--panel,#19283b);border-radius:10px;padding:9px 13px}
+.center-nurse-dialog164 b{color:#ffe1b2;font-size:.9rem}
+.center-nurse-dialog164 p{margin:3px 0;color:var(--text,#eae6df);font-size:.83rem;line-height:1.45}
+@media(max-width:620px){.center-machine66 .center-nurse164{width:27%;max-width:27%;height:73%;bottom:9%}.center-nurse-dialog164{padding:7px 10px}.center-nurse-dialog164 p{font-size:.75rem}}

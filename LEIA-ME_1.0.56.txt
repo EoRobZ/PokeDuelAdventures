@@ -1,0 +1,11 @@
+POKÉMON LAÇOS ALPHA 1.0.56 — PÁTIO DOS COMPANHEIROS
+- Nova cena viva no jardim já pertencente ao Recanto dos Laços. Pokémon que realmente estão hospedados passeiam em trajetórias individuais, viram e fazem movimento suave. O resolvedor de sprites prioriza animações existentes, com fallback para sprites estáticos quando não houver GIF.
+- Um visitante adicional do PC pode passear individualmente, sem par obrigatório e sem ficar reservado ao berçário. Seleção por nome/apelido, com Pokémon ocupados em treino, patrulha ou troca excluídos.
+- Toque/clique no Pokémon ou selecione pelo nome para brincar. Um momento de carinho concede +3 Laços, com cooldown de 30 minutos compartilhado entre todos os companheiros e persistido. Não altera IV, EXP, ovos ou chance Shiny.
+- Reprodução preserva dois pais compatíveis (ou Ditto, conforme regras existentes), genética, proteção, incubação e recebimento de ovos. O Jardim de reprodução e as incubadoras têm atalho visível. Genética detalhada recolhida.
+- Compatibilidade de movimento reduzido; nenhuma nova rotina de combate. A animação é CSS independente da batalha.
+REFERÊNCIAS PESQUISADAS
+• Poké Pelago (PC, espaços e lazer): https://www.pokemon.com/us/strategy/the-first-timers-guide-to-the-alola-region/
+• Piquenique de Scarlet/Violet (vínculo e interação direta): https://press.pokemon.com/pt-BR/NEW-POKEMON-PICNICS-AND-MORE-REVEALED-FOR-THE-POKEMON-SCARLET-AND-POKE
+• Brilliant Diamond/Shining Pearl (compatibilidade e ovos): https://diamondpearl.pokemon.com/en-gb/trainersguide/fundamentals/raising/
+A ideia foi adaptada à identidade do Vale, mantendo a progressão já implementada.

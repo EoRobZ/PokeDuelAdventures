@@ -1,0 +1,1 @@
+101 suítes automatizadas aprovadas; nos dois testes longos de jornada, os resultados dos quatro iniciais foram conferidos nos logs. Pátio com visitantes reais, cooldown persistente, recompensa única, rollback, exclusão de ocupados e genética preservada. Preview HTML isolado não manipula o save. Validação visual do site publicado pendente.
