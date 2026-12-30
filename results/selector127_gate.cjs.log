@@ -1,0 +1,3 @@
+PASS: Shiny-first, IV, level, A–Z, nickname, favorites, combined filters and training exclusion, raid advisor read-only.
+PASS enhancer DOM: filter, suggestion click, selection preserved outside filter, no matches, reset and ordering; no save mutation.
+1000 candidates: { size: 22, ms: 10, valid: true }

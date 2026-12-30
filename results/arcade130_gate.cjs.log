@@ -1,0 +1,6 @@
+PASS 130: fixed odds, single paid roll, badge/reserve guards, ledger, exact persisted result, one-time cosmetic grants, repeatable supplies, atomic storage rollback, safe battle checkpoint queue and cancellation, nav integration.
+132 PASS: single paid ticket, completion participation, duplicate rejection, cancellation before debit.
+132 PASS: three integrated minigame cards, speech bubble and common ticket/reward for all approved games.
+133 PASS: mechanical lever is sole paid action, 2500 once, animation/guard and embedded IA.
+133 PASS: all three skill games have named IA foreground, inert pre-start, dismiss and closure without debit.
+134 PASS: current UX native route, IA foreground, paid defense callback bonus exactly once and fixed Pidgeot selection.

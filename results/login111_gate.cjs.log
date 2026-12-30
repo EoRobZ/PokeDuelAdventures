@@ -1,0 +1,1 @@
+PASS login111: initial dialog, blank rejection, no password persistence, name card/header/origin, old UID and identity/money, same-tab reload, settings edit, guest, scheduler gated only at entry.

@@ -1,0 +1,2 @@
+PASS style96: actual script bootstrap and navigation, secret hiding, locked and insufficient-balance rejection, one debit/purchase, preview nonmutating, equip/render, no stat or inventory changes, real achievement/mission grants, filters and secret persistence, actual reboot, malformed save normalization, old frames, separate market, battle navigation.
+PASS 99: secret season relic unlocks from final victory, not purchase.

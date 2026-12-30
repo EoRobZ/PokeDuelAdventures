@@ -1,0 +1,2 @@
+103 PASS: safe and explicit protected selection, filtered compatible partners, valid/invalid host, actual breeding/transfer/hatch, original UIDs unchanged, parent removal, lineage and protected flags preserved on reload.
+PASS 103: alternative nursery goals select suitable families and preserve protected parents; no automatic hosting.

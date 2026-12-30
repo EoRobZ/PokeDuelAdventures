@@ -1,0 +1,2 @@
+{"fingerprint":"a175d9117f954128270ab00f378cda51f719f195c0c490ea151e46ad4ece03ee","cycles":14,"habitats":14,"trainerCount":112,"trainerMons":557,"chansey":4,"uniqueRosters":112,"names":23,"species":103,"wildSpecies":69,"wildEncounters":294,"wildRepeat":0,"repeat":0,"sameHabitatPairs":28,"repeatedPairs":0}
+PASS alternate local trainer portraits across visits and safe legacy migration

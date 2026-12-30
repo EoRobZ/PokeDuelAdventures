@@ -1,0 +1,21 @@
+PASS item 25 → 26 · thunderStone · Lv 5 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 30 → 31 · moonStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 33 → 34 · moonStone · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 35 → 36 · moonStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 37 → 38 · fireStone · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 39 → 40 · moonStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 44 → 45 · leafStone · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 58 → 59 · fireStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 61 → 62 · waterStone · Lv 68 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 64 → 65 · linkCable · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 67 → 68 · linkCable · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 70 → 71 · leafStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 75 → 76 · linkCable · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 90 → 91 · waterStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 93 → 94 · linkCable · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 102 → 103 · leafStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 120 → 121 · waterStone · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 133 → 134 · waterStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 133 → 135 · thunderStone · Lv 100 · team · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS item 133 → 136 · fireStone · Lv 100 · box · UID/IV/EV/shiny/origin/favorite/lock/save retained
+PASS blocked battle, training, creche, patrol; successful retry, no stale hint

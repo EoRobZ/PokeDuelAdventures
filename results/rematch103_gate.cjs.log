@@ -1,0 +1,4 @@
+PASS 103: actual rematch start, adaptive roster, phase continuity, capture guard, reload, no campaign or economic mutation.
+PASS 103: real automatic rematch 3 callbacks, repeat does not grant another seal.
+PASS 103: queued encounter, conflict guards, manual return and timeout.
+PASS 103: eight unique seals unlock cosmetic, equipped frame preserved after reload.

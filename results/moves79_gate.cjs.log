@@ -1,0 +1,3 @@
+PASS: real index script order, 300 Pokémon, pagination, full search, withdraw/deposit, protections, market purchase, Pokédex, training/daycare/settings render, save migration; version 176
+PASS: all 151 species legal entry moves, 4 unique slots, deterministic milestone TMs idempotent import/save, consumption and compatibility, safe edit/read-only/combat rejection, level and evolution persistence, rendered Powers/ficha icons.
+PASS: active automatic encounter completes while Powers waits, holds only next encounter, resumes on release.

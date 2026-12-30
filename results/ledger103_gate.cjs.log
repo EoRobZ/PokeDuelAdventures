@@ -1,0 +1,2 @@
+PASS 103: actual market and auto-restock recorded nets, no duplicate checkpoints, reload preserves ledger, no cash manipulation.
+PASS 103: optional reserve goal changes only automation limits, not wallet or items.

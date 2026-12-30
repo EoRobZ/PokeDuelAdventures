@@ -1,0 +1,1 @@
+PASS 112: first-action KO visible 780ms, protected checkpoint & reward once, 2x/3x scale, second action visible 640ms, same route/turn timing, canceled callback safe, no background hold.

@@ -1,0 +1,2 @@
+131 PASS: real index/navigation/CTA, selectable owned Shiny/nonshiny, deterministic physics, real RAF input scored 2, independent local record, no campaign mutations, re-render isolation, visibility pause, close/navigation/pagehide clean-up.
+133 PASS: IA embedded in ready flight stage and hidden on launch.

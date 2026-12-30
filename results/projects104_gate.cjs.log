@@ -1,0 +1,4 @@
+PASS 104: real project navigation, gating, cancel, stale and duplicate receipt, busy guard; discounts and legacy/snapshot training validity across upgrades; actual +1 IV.
+PASS 104: original egg and incubator deadlines preserved after upgrade; newly created sessions use real shorter times.
+PASS 104: actual purchases and restock use workshop price; nine unique receipts, completion reward, reload preserves money, grants, gear and roster.
+PASS 104: simulated storage failure rolls back purchase, no loss of balance.

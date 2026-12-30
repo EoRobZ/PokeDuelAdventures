@@ -1,0 +1,5 @@
+PASS 100: locked before League, real entry, phases, persistent HP/items, reload, capture guard and first-only reward without campaign/XP changes.
+PASS 100: three ranks, unlock order, no duplicate payouts, timeout and cosmetics.
+PASS 100: actual automatic gauntlet through 16 callbacks.
+PASS 100: queued entry after normal encounter stack, manual cancel and no campaign overwrite.
+PASS 100: defeat preserves campaign and starts real Pokémon Center recovery.

@@ -1,0 +1,5 @@
+PASS 106: 13 unique new chapter lengths, guaranteed rest, sufficient trainer route wins even on wild flee, rare and elite, valid leg totals.
+PASS 106: existing 47-node active save preserved on normalize, no level downgrade.
+PASS 106: final-leg checkpoint at gym 32/48, League 58/78; UI displays recommended levels.
+PASS 106: postgame unchanged.
+PASS 106: actual beginner starter action builds 48-step campaign and rendered Adventure contains leg panel.

@@ -1,0 +1,4 @@
+PASS 100: rotating contracts, counter baseline, progress, rewards, no repeat and save normalization.
+PASS 100: rollover and backwards clock preserve archived receipts.
+PASS 100: weekly rewards included in actual combined claim.
+PASS 100: earned prior-week rewards remain claimable after rollover.

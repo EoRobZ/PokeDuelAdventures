@@ -1,0 +1,1 @@
+PASS 121: compact HUD default, reversible details no save or timing mutation, anchored HP bars above actual measured sprites in 4 viewport models, preserved desktop and semantic compact controls.

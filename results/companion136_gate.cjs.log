@@ -1,0 +1,12 @@
+PASS all 4 starters, evolved identity and reload
+PASS actual chama136 8 battles, reward, idempotence and route restoration
+PASS actual bosque136 8 battles, reward, idempotence and route restoration
+PASS actual aguas136 8 battles, reward, idempotence and route restoration
+PASS actual luz136 10 battles, reward, idempotence and route restoration
+PASS actual canto136 12 battles, reward, idempotence and route restoration
+PASS actual gigante136 12 battles, reward, idempotence and route restoration
+PASS actual observatorio136 14 battles, reward, idempotence and route restoration
+PASS actual dojoChute137 10 battles, reward, idempotence and route restoration
+PASS actual dojoPunho137 12 battles, reward, idempotence and route restoration
+PASS locks, cancellation, and fossil field research after removal
+PASS initial absent and full PC reward protection

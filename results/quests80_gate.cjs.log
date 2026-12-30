@@ -1,0 +1,2 @@
+PASS 80: 119 permanent missions, 128 achievements, all icons, daily + story, claim once, Master Ball only rare claims, migration, filter, profile.
+PASS 80 full script reload: stock and mission/achievement ledgers survive bootstrap, no duplicate grant.

@@ -1,0 +1,7 @@
+PASS 97: actual starter flow, TV beats, no single-team separation, real KO trigger, exact escrow and restoration, capture guard, final battle completion, old save safe.
+PASS 97: full collection no loss, restore to PC when full, fresh script bootstrap of absent companion and safe recovery.
+PASS 97: actual automatic finale through 26 scheduler callbacks with no campaign progress change.
+PASS 99: in-progress four-phase finale persists and still excludes capture after fresh app bootstrap.
+PASS 99: legacy 0.98 single-phase final still completes.
+PASS 97: return request during battle, cancel, persisted queue, automatic safe return after battle.
+PASS 99: real arena/phase UI, persistent HP/item ledger, no intermediate reward and safe loss.
