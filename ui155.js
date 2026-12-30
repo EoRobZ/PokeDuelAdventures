@@ -66,7 +66,7 @@ quests=function(){
 const trainingBase155=training;
 training=function(){
  const h=trainingBase155(),a=take155(h,[['raid','raid-panel122'],['advisor','guardian-advisor127'],['project','project-link104','aside'],['duo','duo-panel98']]);
- return '<div class="focus-stack155">'+a.html+fold155('guardians','Arena dos Guardiões · simulação',a.raid+a.advisor,!!raid122)+fold155('duo','Arena de Duplas · simulação',a.duo,!!duo98)+fold155('trainproject','Investimentos do laboratório',a.project)+'</div>';
+ return '<div class="focus-stack155">'+a.html+fold155('simulations','Simulações de combate (opcional)',a.raid+a.advisor+a.duo,!!raid122||!!duo98)+fold155('trainproject','Investimentos do laboratório',a.project)+'</div>';
 };
 // Progression: map first, optional post-League systems no longer precede it.
 const progressBase155=progression;

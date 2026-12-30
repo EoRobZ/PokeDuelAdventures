@@ -1,0 +1,7 @@
+POKÉMON LAÇOS ALPHA 1.0.55 · TREINAMENTO
+- Duas opções principais: experimente o treino de nível (EXP necessária para o próximo nível) ou aperfeiçoe +1 IV em um atributo escolhido.
+- Treino de nível: 3–23 minutos conforme nível; preço 150 + 12×nível + arredondamento para cima de nível²/10. Recebe EXP, evolui se apropriado, +3 laços; respeita cap da campanha. Única sessão por vez, sem reinício automático. O treinamento funciona no PC.
+- IV: 700 + 35×IV² moedas; duração 6 + piso(IV/2) + piso(IV²/5) minutos. Exemplos antes de descontos: 10→11 ₽4.200/31min; 20→21 ₽14.700/96min; 30→31 ₽32.200/201min. O nível do laboratório continua oferecendo desconto limitado. IV máximo 31; nenhum bônus para ultrapassá-lo.
+- Sessões anteriores já pagas conservam duração e preço originais. Recebimento automático opcional, comprovante real de nível ou IV, armazenamento protegido contra falhas e duplicatas.
+- Sessões básicas e amizade permanecem recolhidas. Simulações 6×1 e 2×2 continuam disponíveis em Simulações opcionais. Nenhum recurso ou Pokémon removido.
+- Faça backup e aplique sobre 1.0.44–1.0.54. Ctrl+F5 após publicação.

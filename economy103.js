@@ -47,5 +47,5 @@ function economyPanel103(){
 const economyBagBase103=bag;
 bag=function(){const h=economyBagBase103();return h.includes('<div class="market-nav46"')?h.replace('<div class="market-nav46"',economyPanel103()+'<div class="market-nav46"'):h+economyPanel103();};
 const economyStyleBase103=stylePage96;
-stylePage96=function(){return economyStyleBase103().replace('<nav class="style-kind-nav96"', '<p class="economy-style103"><b>Oficina de prestígio</b><span>Peças de ₽ 35.000, ₽ 150.000 e ₽ 500.000 para os grandes colecionadores. As peças do ateliê tradicional conservam seus valores.</span></p><nav class="style-kind-nav96"');};
+stylePage96=function(){return economyStyleBase103();};
 window.PokemonLacosEconomy103={price:economyPrice103,tier:economyTier103,target:economyTarget103,premium:()=>ECONOMY_PREMIUM103.map(x=>({id:x.id,price:x.price}))};

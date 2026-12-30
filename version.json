@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.51",
+  "version": "1.0.55",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Oficina de poderes · evolução e fabricação de TMs",
+  "focus": "Treinamento de nível e aperfeiçoamento de IV",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -180,7 +180,7 @@
   "quests80": "53 novas missões permanentes, 62 conquistas no total; Master Ball somente Liga completa ou 120 espécies; estoque antigo preservado",
   "training81": "Treino de IV individual, +1 por sessão, 31 cap, preço e duração progressivos, PC",
   "volume82": "Mixer geral 22% inicial e limites conservadores por canal; mute e preferências independentes",
-  "skillArt83": "149 emblemas de poderes individuais e 1 disco TM originais em SVG",
+  "skillArt83": "Substituído pelo acervo de ilustrações skillArt159 na interface dos golpes jogáveis.",
   "capture84": "151 taxas-base PokeAPI calibradas para Laços; HP, bola, status, fugas e limites; histórico",
   "events85": "5 investigações lendárias + Dragonite, avistamentos persistentes da Pokédex, cooldown 30min, shiny lendário 1/1024",
   "journey86": {
@@ -298,5 +298,10 @@
   "ui155": "Kanto recolhível; futuras regiões sinalizadas indisponíveis; retorno direto do guia. Equipe/PC com ferramentas e filtros avançados sob demanda e mais opções por card. Missões permanentes agrupadas, treino/expedições/progressão/configurações/creche reorganizados; preserva controles, regras, saves. Outras abas revisadas para legibilidade.",
   "gear156": "18 afinidades (+12% de dano da afinidade) e 6 equipamentos táticos originais; 2 pesquisas e 24 receitas repetíveis com materiais de Bruno. Exclusivos da fabricação, 1 slot, sem bônus a dano fixo, sem alterações na captura ou economia antiga. Mesmo cálculo de dano/precisão/crítico em aventura, simulações e raids.",
   "patrol157": "Seis destinos, três novas rotas de materiais, recomendação automática de até três Pokémon livres do PC, afinidade +5 p.p. por especialista Nv.20+ (máx. +15), fallback para ajudantes, envio direto com custo visível, ajustes opcionais, recompensas reais, guarda de todos os UIDs, histórico detalhado e compatibilidade integral de missões antigas.",
-  "moves158": "Restrições de nível e insígnias por potência, progressão natural de novos Pokémon preservando golpes antigos, 9 técnicas de laço por linhagem, recomendações de tipos e atributos, busca de companheiros, três pesquisas e receitas de TMs integradas à fila do laboratório, compatibilidade e consumo transacional."
+  "moves158": "Restrições de nível e insígnias por potência, progressão natural de novos Pokémon preservando golpes antigos, 9 técnicas de laço por linhagem, recomendações de tipos e atributos, busca de companheiros, três pesquisas e receitas de TMs integradas à fila do laboratório, compatibilidade e consumo transacional.",
+  "skillArt159": "149 ilustrações de ações exclusivas + disco TM, WebP 256×256 alpha; sem alteração de atributos, regras, save ou efeitos de combate.",
+  "patrol160": "Recomendação e seleção manual limitadas a três espécies distintas por patrulha. Viagens pagas anteriores permanecem válidas.",
+  "market160": "Fundos cromáticos discretos individuais, Super/Hiper Poção ilustradas, emblema novo da Loja de Estilo, aviso e saldo duplicados removidos.",
+  "master161": "Oito descobertas únicas após pesquisa, evidência de patrulhas/levantamentos, materiais e Pokédex. Custeio da pesquisa claramente distinto de compra; celebração em tela, revisão sem duplicação e preservação de trabalhos antigos.",
+  "training162": "Treino de nível com EXP para próximo nível, cap da campanha e evolução real no PC; preço e duração progressivos. IV aprofundado com preço e duração quadráticos e sessões antigas preservadas. Finalização automática opcional e escrita transacional. Simulações recolhidas."
 }

@@ -1,0 +1,15 @@
+POKÉMON LAÇOS ALPHA 1.0.54 · PROJETO MASTER BALL
+Oito descobertas científicas, não oito compras de fragmento.
+O custeio financia o trabalho de Pertile. O fragmento é recuperado somente depois de cumprir os requisitos, concluir a pesquisa e resgatar seu resultado. Não há venda direta de fragmentos. O jogador pode rever a descoberta sem receber novamente.
+I · Contenção: circuitos concluídos, 3 patrulhas de recursos, 3 insígnias, laboratório 1; ₽9.000, 25 min.
+II · Energia: levantamento da Usina, 4 insígnias, laboratório 2; ₽20.000, 45 min.
+III · Sincronia: levantamentos Caverna Âmbar e Arquipélago, Liga, laboratório 3; ₽50.000, 90 min.
+IV · Circuito de precisão: 10 patrulhas nas Minas, 4 ligas e 2 núcleos; ₽30.000, 45 min.
+V · Núcleo: 15 patrulhas na Gruta, 5 núcleos e 2 resinas; ₽45.000, 60 min.
+VI · Interface: 5 patrulhas da Cúpula e 5 do Âmbar, 3 ligas e 3 núcleos; ₽65.000, 75 min.
+VII · Selagem: levantamento do Safari, 3 ligas, 4 resinas e 2 núcleos; ₽85.000, 90 min.
+VIII · Validação: Pokédex com 100 espécies, 4 ligas, 4 resinas e 4 núcleos; ₽110.000, 120 min.
+Fabricação final: Liga, oito fragmentos, laboratório 3, 3 ligas, 3 resinas, 4 núcleos, ₽150.000, 120 min; uma Master Ball pelo projeto.
+Total da linha: ₽564.000 em pesquisas/fabricação; 11h10 de fila real de laboratório (fora tempo das viagens e outras pesquisas). A progressão pode ser feita sem pagar moeda real ou depender de comprar um Pokémon.
+Já adquiridos e tarefas pagas anteriormente preservados. Outras fontes de Master Ball, XP e regras de combate mantidas.
+Celebração exclusiva: brilho, fragmento em destaque, oito partes e diálogo de Pertile. Botão para rever a conquista e redução de movimento respeitada. A campanha não pausa.

@@ -1,0 +1,10 @@
+POKÉMON LAÇOS ALPHA 1.0.52
+Revisão artística de Poderes e TMs, conforme feedback visual de Robson.
+- 149 ilustrações de ações distintas para todos os golpes jogáveis e um novo disco TM.
+- Explosão de fogo, Lança-chamas, Brasa e Soco de fogo têm artes próprias, assim como todas as outras habilidades.
+- Arte 256 × 256 WebP RGBA leve, com transparência real. Ícones em cartas de poderes, catálogo, ficha, próximos golpes, técnicas de laço, recompensas e fabricação de TM.
+- Legibilidade reforçada em miniatura com moldura discreta e selo de tipo independente.
+- Os golpes Aqua Jet e Water Gun tinham a mesma tradução. Aqua Jet passa a exibir "Investida aquática"; IDs, efeitos e atributos permanecem.
+- Golpes do catálogo que ainda NÃO são jogáveis continuam identificados somente pela categoria/tipo (referências futuras).
+- O combate, as chances, os níveis, as pesquisas, as economias e os saves não foram alterados.
+- Faça backup do save, extraia sobre 1.0.44–1.0.51 e atualize o GitHub manualmente. Ctrl+F5 no navegador.

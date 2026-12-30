@@ -16,7 +16,7 @@ updateDexBadge16=function(){
  }
  button.setAttribute('aria-label',count?'Pokédex, '+count+' novos registros':'Pokédex');
 };
-const ITEMS65=new Set(['ball','great','ultra','master','potion','fireStone','waterStone','thunderStone','leafStone','moonStone','linkCable','powerCharm','guardCharm','speedCharm','antidote','burnHeal','paralyzeHeal','awakening','iceHeal','fullHeal']);
+const ITEMS65=new Set(['ball','great','ultra','master','potion','superPotion','hyperPotion','fireStone','waterStone','thunderStone','leafStone','moonStone','linkCable','powerCharm','guardCharm','speedCharm','antidote','burnHeal','paralyzeHeal','awakening','iceHeal','fullHeal']);
 for(const k of (typeof GEAR_KEYS156!=='undefined'?GEAR_KEYS156:[]))ITEMS65.add(k);
 const iconBase65=icon46;
 icon46=function(k){

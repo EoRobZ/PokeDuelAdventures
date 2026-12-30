@@ -40,7 +40,7 @@ function catalogAccuracyText87(m){return Number.isFinite(m.accuracy)&&m.accuracy
 function catalogPriorityText87(m){return m.priority>0?'+'+m.priority:String(m.priority);}
 function catalogIcon87(m,small=false){
  const playable=catalogPlayable87(m);
- const asset=playable?'assets/ui/skills83/'+m.id+'.svg':'assets/ui/icons65/type-'+m.type+'.webp';
+ const asset=playable?'assets/ui/skills159/'+m.id+'.webp':'assets/ui/icons65/type-'+m.type+'.webp';
  return '<span class="catalog-icon87 '+(small?'small':'')+'"><img src="'+asset+'" alt="" loading="lazy" decoding="async">'+(playable?'<img class="catalog-mini-type87" src="assets/ui/icons65/type-'+m.type+'.webp" alt="">':'')+'</span>';
 }
 function catalogTag87(m,known){

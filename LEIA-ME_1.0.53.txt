@@ -1,0 +1,7 @@
+POKÉMON LAÇOS ALPHA 1.0.53
+- Patrulhas de até três espécies distintas: recomendação e ajustes manuais não repetem espécie. Se só houver uma ou duas espécies elegíveis, parte com uma ou duas; encargos, chances e proteção do PC mantidos. Viagens iniciadas antes da atualização permanecem válidas.
+- Mochila: fundos discretos individuais por item/afinidade, Master Ball roxa, sem alterar custo ou estoque.
+- Super Poção e Hiper Poção em arte própria transparente; compatíveis com a Poção original.
+- Loja de Estilo: emblema do ateliê e ícone de prestígio novos, removido banner redundante e saldo duplicado. Peças, preços e desbloqueios preservados.
+- Skins alternativas dos treinadores ficam no planejamento futuro.
+- Patch cumulativo para 1.0.44–1.0.52; faça backup, extraia e Ctrl+F5.

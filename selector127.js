@@ -21,8 +21,7 @@ function recommendSelector127(entries,kind){
  let candidates=entries.slice(),reason='';
  if(kind==='training'){
   // Train a premium individual with room to improve; never propose a max-IV mon.
-  candidates=candidates.filter(e=>e.total<186).sort((a,b)=>b.total-a.total||Number(b.shiny)-Number(a.shiny)||b.lv-a.lv||selectorName127(a,b));
-  reason='Alto potencial genético, com IV ainda para evoluir.';
+  if(typeof trainMode162!=='undefined'&&trainMode162==='level'){candidates=candidates.filter(e=>e.lv<levelCap()).sort((a,b)=>b.total-a.total||Number(b.shiny)-Number(a.shiny)||a.lv-b.lv||selectorName127(a,b));reason='Bom potencial, com espaço para avançar de nível.';}else{candidates=candidates.filter(e=>e.total<186).sort((a,b)=>b.total-a.total||Number(b.shiny)-Number(a.shiny)||b.lv-a.lv||selectorName127(a,b));reason='Alto potencial genético, com IV ainda para evoluir.';}
  }else if(kind==='patrol'){
   candidates.sort((a,b)=>a.lv-b.lv||a.total-b.total||selectorName127(a,b));
   reason='Reserva de menor nível: você mantém os mais fortes livres. Os achados dependem da trilha, não do nível.';

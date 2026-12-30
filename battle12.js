@@ -10,7 +10,7 @@ const MOVE_DB_12 = (() => {
   db.agility = {...db.agility, id:'agility', name:'Agilidade', t:'S', power:0, accuracy:1, category:'status', stages:{target:'self',spe:2}, desc:'Aumenta bastante a Velocidade.'};
   db['focus-energy'] = {id:'focus-energy', name:'Foco de energia', t:'N', power:0, accuracy:1, category:'status', stages:{target:'self',crit:2}, desc:'Aumenta a chance de acerto crítico.'};
   db['scary-face'] = {id:'scary-face', name:'Cara assustadora', t:'N', power:0, accuracy:.92, category:'status', stages:{target:'foe',spe:-2}, desc:'Reduz bastante a Velocidade adversária.'};
-  add('aqua-jet','Jato d’água','W',.76,1,{category:'physical',priority:1,desc:'Ataque aquático prioritário.'});
+  add('aqua-jet','Investida aquática','W',.76,1,{category:'physical',priority:1,desc:'Ataque aquático prioritário.'});
   add('mach-punch','Soco rápido','L',.76,1,{category:'physical',priority:1,desc:'Golpe lutador prioritário.'});
   add('bullet-punch','Soco bala','M',.76,1,{category:'physical',priority:1,desc:'Golpe metálico prioritário.'});
   add('extreme-speed','Velocidade extrema','N',1.12,1,{category:'physical',priority:2,desc:'Ataque de prioridade muito alta.'});

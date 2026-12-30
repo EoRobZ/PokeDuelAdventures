@@ -1,0 +1,18 @@
+
+/* 1.0.53 — discreet individual treatments. Color is redundant to names and categories. */
+.market57 .market-item46[data-item160]{
+  border:1px solid color-mix(in srgb,var(--item-tone160) 38%,var(--line,#465166));
+  border-top:2px solid color-mix(in srgb,var(--item-tone160) 65%,var(--line,#465166));
+  background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--item-tone160) 16%,var(--panel2)),transparent 70%),var(--panel2);
+}
+.market57 .market-item46[data-item160="master"]{
+  border-color:#8865bd;background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,#a26ce6 29%,var(--panel2)),transparent 85%),color-mix(in srgb,#a26ce6 10%,var(--panel));
+}
+.market57 .market-item46[data-item160] .item-art46{
+  background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--item-tone160) 34%,var(--panel)),var(--panel) 84%);
+  border:1px solid color-mix(in srgb,var(--item-tone160) 57%,var(--line,#465166));
+}
+.market57 .market-item46[data-item160] .item-art46 img{image-rendering:auto!important;object-fit:contain}
+.style-shop96 .style-hero-emblem96{object-fit:contain}
+.style-hero-meta96{margin:6px 0;gap:8px}
+.style-rarity96 .icon65{width:15px;height:15px;object-fit:contain;vertical-align:middle;margin-right:4px}
