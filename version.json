@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.47",
+  "version": "1.0.48",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Laboratório, Pokédex e mochila com hierarquia simples",
+  "focus": "Revisão das 18 abas, Pokédex regional e equipe compacta",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -294,5 +294,6 @@
   "npc147": "Bruno com chapéu de campo, identidade e pose preservadas. Bruno, Pertile, IA e Carvalho disponíveis no cartão; seis retratos de treinadores de rota desbloqueiam com a conquista Treinador. Lia, Caio e Nara conservam seus critérios.",
   "theme152": "Terceira paleta vermelho vinho e dourado persistente, seletor de temas, versão junto à marca, botão acessível de retorno à aventura. Contagem de bolas permanece no inventário e radar. Somente apresentação.",
   "captureBall153": "Registro permanente por UID e última captura por espécie/variante; ícone em equipe, PC, ficha, Pokédex e HUD. Reconstituição de antigas capturas apenas por UID de diário existente. Sem alteração de chances, estoque, timers ou progressão.",
-  "ui154": "Visão compacta; recursos secundários sob demanda, sem retirar nenhuma função. Lab: uma navegação, sem saldo duplicado, materiais contextualizados, fila no topo, acesso direto à fabricação e visual do ambiente compacto. Pokédex: resumo variante, busca, filtros e cards; guia, pesquisa, boletim e acervo em Mais recursos. Mochila: itens primeiro, economia e extrato sob demanda, sem saldo duplicado."
+  "ui154": "Visão compacta; recursos secundários sob demanda, sem retirar nenhuma função. Lab: uma navegação, sem saldo duplicado, materiais contextualizados, fila no topo, acesso direto à fabricação e visual do ambiente compacto. Pokédex: resumo variante, busca, filtros e cards; guia, pesquisa, boletim e acervo em Mais recursos. Mochila: itens primeiro, economia e extrato sob demanda, sem saldo duplicado.",
+  "ui155": "Kanto recolhível; futuras regiões sinalizadas indisponíveis; retorno direto do guia. Equipe/PC com ferramentas e filtros avançados sob demanda e mais opções por card. Missões permanentes agrupadas, treino/expedições/progressão/configurações/creche reorganizados; preserva controles, regras, saves. Outras abas revisadas para legibilidade."
 }

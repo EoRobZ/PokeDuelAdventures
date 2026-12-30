@@ -128,6 +128,6 @@ adventure=function(...args){
  const h=adventureBase126(...args);
  if(!postChampion126(state)||investigation91()||expSelected106()||towerRun100()||rematchRun103()||state.battle?.raid124||state.battle?.storyFinal97)return h;
  const j=ensureJourney13(),next=j.nodes[j.progress],name=next?routeTitle85(next.routeId):'Nova travessia';
- return h+'<section class="card"><div class="cardhead"><h2>Circuito do Campeão</h2><span class="pill">Nv. 95–100</span></div><p class="muted small">Próxima região: '+esc(name)+'. Novos habitats e equipes a cada travessia. Investigações lendárias continuam válidas em todos os encontros selvagens e raros do circuito.</p></section>';
+ return h+'<section class="card adventure-circuit155"><div class="cardhead"><h2>Circuito do Campeão</h2><span class="pill">Nv. 95–100</span></div><p class="muted small">Próxima região: '+esc(name)+'. Novos habitats e equipes a cada travessia. Investigações lendárias continuam válidas em todos os encontros selvagens e raros do circuito.</p></section>';
 };
 window.PokemonLacosCircuit126={routes:circuitRoutes126,history:postHistory126};

@@ -1,3 +1,3 @@
-# Pokémon Laços Alpha 1.0.47
-Exporte seu progresso antes de aplicar. Este ZIP reúne as atualizações 1.0.45, 1.0.46 e 1.0.47. Extraia sobre a versão 1.0.44 ou posterior e recarregue com Ctrl+F5.
-Novo foco: interface com menos ruído, preservando as funções e o visual ilustrado. Leia LEIA-ME_1.0.47.txt, VALIDACAO_1.0.47.txt, GUIA_INTERFACE_FOCO.md e ROADMAP_LABORATORIO_1.0.45.md.
+# Pokémon Laços Alpha 1.0.48
+Exporte seu progresso antes de atualizar. Este ZIP reúne as mudanças das versões 1.0.45 a 1.0.48, inclusive tema Rubi, histórico de Pokébolas, interface limpa e Pokédex regional. Extraia sobre 1.0.44 ou posterior até 1.0.47 e recarregue com Ctrl+F5.
+Leia LEIA-ME_1.0.48.txt, VALIDACAO_1.0.48.txt e AUDITORIA_INTERFACE_1.0.48.md.

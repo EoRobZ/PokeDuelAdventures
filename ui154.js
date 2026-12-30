@@ -45,7 +45,7 @@ dex=function(){
  const access='<div class="dex154-access"><div class="dex154-access-line"><span>'+icon65('dex',20)+' Recursos da coleção</span>'+compactButton154('dexMore','Mais recursos',UI154.dexMore)+'</div>'+panel154('dexMore154',menu+(scanner?'<div class="dex154-scanner">'+scanner+'</div>':'')+panel154('dexBulletin154',bulletin,UI154.dexPane==='bulletin'),UI154.dexMore)+'</div>';
  const live=newsActive?'<div class="ui-smallcall154"><span>'+icon65('shiny',21)+' <b>Avistamento Shiny ativo</b></span><button class="mini" data-act="uiPanel154" data-id="bulletin">Ver boletim</button></div>':'';
  const archive='<div class="ui-archive154"><div class="ui-smallcall154"><b>Histórico e marcos da coleção</b><button data-act="uiPanel154" data-id="catalog" class="mini">Voltar à coleção</button></div>'+diary+rewards+flees+'</div>';
- return '<div class="dex-focus154">'+compactDexHeader154()+live+access+panel154('dexCatalogue154',h,UI154.dexPane!=='archive')+panel154('dexArchive154',archive,UI154.dexPane==='archive')+'</div>';
+ return '<div class="dex-focus154">'+compactDexHeader154()+live+access+panel154('dexCatalogue154',typeof regionDex155==='function'?regionDex155(h):h,UI154.dexPane!=='archive')+panel154('dexArchive154',archive,UI154.dexPane==='archive')+'</div>';
 };
 const bagBefore154=bag;
 bag=function(){
