@@ -69,7 +69,7 @@ const OLD_MEDAL80={first:'ball',collector:'dex',shiny:'shiny',evo:'xp',veteran:'
 const ACH80=QUEST80.map(q=>({id:'ach80-'+q.id,name:q.name,desc:q.note||'Alcance '+q.goal+' '+LABEL80[q.key]+'.',goal:q.goal,value:()=>value80(q.key),reward:q.items.master?'Desbloqueia missão de Master Ball':'Medalha ilustrada no registro da jornada',icon:q.icon}));
 const originalAchIds80=new Set(ACH.map(a=>a.id)),customAchIds80=new Set(ACH80.map(a=>a.id)),questIds80=new Set(QUEST80.map(q=>q.id));
 ACH.push(...ACH80);
-function unique80(a,set){return [...new Set(Array.isArray(a)?a.filter(x=>set.has(x)):[])];}
+function unique80(a,set){return [...new Set(Array.isArray(a)?a.filter(x=>set.has(x)||!bootComplete77&&typeof x==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(x)):[])];}
 function questState80(s=state){
  const old=s.quests80||{};
  s.quests80={claimed:unique80(old.claimed,questIds80),earned:unique80(old.earned,customAchIds80)};

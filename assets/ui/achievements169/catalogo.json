@@ -1,0 +1,526 @@
+[
+  [
+    [
+      "first",
+      "Primeiros Laços"
+    ],
+    [
+      "collector",
+      "Colecionador"
+    ],
+    [
+      "shiny",
+      "Brilho Raro"
+    ],
+    [
+      "evo",
+      "Mestre da Evolução"
+    ],
+    [
+      "veteran",
+      "Veterano das batalhas"
+    ],
+    [
+      "trainer",
+      "Desafiante"
+    ],
+    [
+      "rockbadge",
+      "Primeira Insígnia"
+    ],
+    [
+      "leaguechampion",
+      "Campeão do Vale"
+    ],
+    [
+      "bond",
+      "Laço Inquebrável"
+    ],
+    [
+      "ach80-win25",
+      "Primeiros passos no Vale"
+    ],
+    [
+      "ach80-win100",
+      "Pelo caminho das vitórias"
+    ],
+    [
+      "ach80-win250",
+      "Coração de campeão"
+    ],
+    [
+      "ach80-win1000",
+      "Lenda das arenas"
+    ],
+    [
+      "ach80-knockouts50",
+      "Força em campo"
+    ],
+    [
+      "ach80-boss10",
+      "Domador de desafios"
+    ],
+    [
+      "ach80-boss25",
+      "Guardião de rotas"
+    ],
+    [
+      "ach80-streak10",
+      "Ritmo de vitória"
+    ],
+    [
+      "ach80-streak20",
+      "Imparável"
+    ],
+    [
+      "ach80-badge2",
+      "O segundo emblema"
+    ],
+    [
+      "ach80-badge6",
+      "Entre os melhores"
+    ],
+    [
+      "ach80-badge8",
+      "Oito emblemas, uma jornada"
+    ],
+    [
+      "ach80-league1",
+      "À elite do Vale"
+    ],
+    [
+      "ach80-league4",
+      "Às portas do trono"
+    ]
+  ],
+  [
+    [
+      "ach80-catch10",
+      "Uma nova família"
+    ],
+    [
+      "ach80-catch50",
+      "Especialista em captura"
+    ],
+    [
+      "ach80-catch150",
+      "Olhar de colecionador"
+    ],
+    [
+      "ach80-dex25",
+      "Olhos curiosos"
+    ],
+    [
+      "ach80-dex50",
+      "Inventário da natureza"
+    ],
+    [
+      "ach80-dex75",
+      "Metade do catálogo"
+    ],
+    [
+      "ach80-dex100",
+      "Cem descobertas"
+    ],
+    [
+      "ach80-seen100",
+      "Cartógrafo da fauna"
+    ],
+    [
+      "ach80-shiny1",
+      "Um brilho inesperado"
+    ],
+    [
+      "ach80-shiny5",
+      "Coleção de estrelas"
+    ],
+    [
+      "ach80-legend1",
+      "Encontro com o impossível"
+    ],
+    [
+      "ach80-iv85",
+      "Potencial extraordinário"
+    ],
+    [
+      "ach80-iv90",
+      "Talento raríssimo"
+    ],
+    [
+      "ach80-alltypes",
+      "Afinidade multicolorida"
+    ],
+    [
+      "ach80-evo10",
+      "Caminho de crescimento"
+    ],
+    [
+      "ach80-evo25",
+      "Transformações do Vale"
+    ],
+    [
+      "ach80-stone3",
+      "Força das pedras"
+    ],
+    [
+      "ach80-bond150",
+      "Confiança conquistada"
+    ],
+    [
+      "ach80-bond255",
+      "Companheiro para sempre"
+    ],
+    [
+      "ach80-bestfriends3",
+      "Laços que se multiplicam"
+    ],
+    [
+      "ach80-egg1",
+      "O começo de uma vida"
+    ],
+    [
+      "ach80-egg10",
+      "Família em expansão"
+    ],
+    [
+      "ach80-egg30",
+      "Guardião do berçário"
+    ],
+    [
+      "ach80-train3",
+      "Disciplina da reserva"
+    ]
+  ],
+  [
+    [
+      "ach80-train10",
+      "Rotina de campeão"
+    ],
+    [
+      "ach80-train30",
+      "Mestre do treinamento"
+    ],
+    [
+      "ach80-effective25",
+      "Conhecedor de tipos"
+    ],
+    [
+      "ach80-effective100",
+      "Tática refinada"
+    ],
+    [
+      "ach80-crit25",
+      "Momento perfeito"
+    ],
+    [
+      "ach80-switch10",
+      "Olhar estratégico"
+    ],
+    [
+      "ach80-status30",
+      "Controle do confronto"
+    ],
+    [
+      "ach80-level50",
+      "Rumo ao auge"
+    ],
+    [
+      "ach80-level100",
+      "Poder em plenitude"
+    ],
+    [
+      "ach80-ev510",
+      "Especialização verdadeira"
+    ],
+    [
+      "ach80-masterchampion",
+      "Campeão do Vale dos Ecos"
+    ],
+    [
+      "ach80-masterdex",
+      "Enciclopédia viva"
+    ],
+    [
+      "ach80-completeDex",
+      "Conhecimento sem fronteiras"
+    ],
+    [
+      "ach80-legend5",
+      "Guardiões lendários"
+    ],
+    [
+      "ach80-shiny15",
+      "Céu de constelações"
+    ],
+    [
+      "ach80-road500",
+      "Guardião de mil caminhos"
+    ],
+    [
+      "ach80-road2500",
+      "O Vale conhece seu nome"
+    ],
+    [
+      "ach80-streak25global",
+      "Sem olhar para trás"
+    ],
+    [
+      "ach80-streak50global",
+      "Uma força da natureza"
+    ],
+    [
+      "ach80-streak100global",
+      "Centelha invencível"
+    ],
+    [
+      "ach80-recover10",
+      "Sempre de pé"
+    ],
+    [
+      "ach80-turn500",
+      "Entre mil decisões"
+    ],
+    [
+      "ach80-turn2000",
+      "Veterano do campo"
+    ],
+    [
+      "ach80-catch1",
+      "O primeiro vínculo"
+    ]
+  ],
+  [
+    [
+      "ach80-catch300",
+      "Uma reserva de histórias"
+    ],
+    [
+      "ach80-masterfirst",
+      "A esfera do destino"
+    ],
+    [
+      "ach80-master2",
+      "Dois destinos unidos"
+    ],
+    [
+      "ach80-ultra1",
+      "Escolha de especialista"
+    ],
+    [
+      "ach80-ultra25",
+      "Precisão de captura"
+    ],
+    [
+      "ach80-great10",
+      "Mãos firmes"
+    ],
+    [
+      "ach80-dex151",
+      "Atlas completo de Kanto"
+    ],
+    [
+      "ach80-seen151",
+      "Olhos de toda a região"
+    ],
+    [
+      "ach80-shiny2",
+      "Duas estrelas no céu"
+    ],
+    [
+      "ach80-shiny10",
+      "O mapa das estrelas"
+    ],
+    [
+      "ach80-shiny25",
+      "Constelação viva"
+    ],
+    [
+      "ach80-shiny50",
+      "Universo particular"
+    ],
+    [
+      "ach80-legendShiny",
+      "Um milagre entre milagres"
+    ],
+    [
+      "ach80-legend3",
+      "Três guardiões"
+    ],
+    [
+      "ach80-reportFirst",
+      "Boletim confirmado"
+    ],
+    [
+      "ach80-reportThree",
+      "Pesquisador dos ecos"
+    ],
+    [
+      "ach80-rareTrace",
+      "Pegadas do impossível"
+    ],
+    [
+      "ach80-rareTrace5",
+      "O arquivo dos guardiões"
+    ],
+    [
+      "ach80-rareComplete",
+      "Segredo revelado"
+    ],
+    [
+      "ach80-rareComplete3",
+      "Mestre das investigações"
+    ],
+    [
+      "ach80-dragonMission",
+      "O último voo"
+    ],
+    [
+      "ach80-stories2",
+      "Fragmentos do silêncio"
+    ],
+    [
+      "ach80-stories5",
+      "O Caderno dos Ecos"
+    ],
+    [
+      "ach80-iv95",
+      "Talento excepcional"
+    ]
+  ],
+  [
+    [
+      "ach80-iv95five",
+      "Uma equipe de prodígios"
+    ],
+    [
+      "ach80-eggs50",
+      "Berçário do Vale"
+    ],
+    [
+      "ach80-evo50",
+      "As muitas formas da vida"
+    ],
+    [
+      "ach80-train50",
+      "Rotina de mestre"
+    ],
+    [
+      "ach80-critical100",
+      "Instinto preciso"
+    ],
+    [
+      "ach80-statusCure25",
+      "Mãos que cuidam"
+    ],
+    [
+      "ach80-post1",
+      "Além da Liga"
+    ],
+    [
+      "ach80-post10",
+      "Horizontes sem fim"
+    ],
+    [
+      "ach80-allMission20",
+      "Compromisso com a Guilda"
+    ],
+    [
+      "ach80-allMission50",
+      "Pilar da Guilda"
+    ],
+    [
+      "ach80-patrolFirst169",
+      "Primeiros rastros"
+    ],
+    [
+      "ach80-patrolFive169",
+      "Caminhos de Bruno"
+    ],
+    [
+      "ach80-patrol35_169",
+      "Mestre da patrulha"
+    ],
+    [
+      "ach80-patrolSix169",
+      "De costa a costa"
+    ],
+    [
+      "ach80-fossilDome169",
+      "Memórias sob a terra"
+    ],
+    [
+      "ach80-fossilAmber169",
+      "O âmbar eterno"
+    ],
+    [
+      "ach80-fossilRestore169",
+      "Vida redescoberta"
+    ],
+    [
+      "ach80-fossilBoth169",
+      "Ecos pré-históricos"
+    ],
+    [
+      "ach80-surveySafari169",
+      "Explorador da Aurora"
+    ],
+    [
+      "ach80-surveyCave169",
+      "Luz sob as rochas"
+    ],
+    [
+      "ach80-surveyPower169",
+      "Ressonância elétrica"
+    ],
+    [
+      "ach80-surveyIsles169",
+      "Além das Brumas"
+    ],
+    [
+      "ach80-companionSeven169",
+      "Laços pelo Vale"
+    ],
+    [
+      "ach80-labBench169",
+      "A primeira invenção"
+    ]
+  ],
+  [
+    [
+      "ach80-genetics169",
+      "Ciência da vida"
+    ],
+    [
+      "ach80-blueprint169",
+      "O projeto do impossível"
+    ],
+    [
+      "ach80-gearCraft169",
+      "Forjador do Vale"
+    ],
+    [
+      "ach80-campus12_169",
+      "Cidade de possibilidades"
+    ],
+    [
+      "ach80-towerAll169",
+      "Três alturas, um campeão"
+    ],
+    [
+      "ach80-rematchAll169",
+      "Reencontro com a elite"
+    ],
+    [
+      "ach80-raidFirst169",
+      "A coragem de seis"
+    ],
+    [
+      "ach80-raidThree169",
+      "Guardião dos guardiões"
+    ],
+    [
+      "ach80-arcade20_169",
+      "Uma pausa merecida"
+    ]
+  ]
+]

@@ -1,0 +1,48 @@
+.guild80 .guild-hero80.guild-compact169{padding:12px 16px!important;gap:8px;min-height:0!important}
+.guild-compact169 h1{font-size:clamp(23px,2.7vw,32px)!important;margin:2px 0!important}
+.guild-compact-stats169,.guild-compact-stats169>span,.guild-compact-stats169>button{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.guild-compact-stats169{font-size:12px;color:#e9d5aa}
+.guild-compact-stats169>button{font-size:12px;min-height:36px}
+.achievement-hall169{padding:clamp(9px,1.8vw,20px);display:grid;gap:10px;background:var(--panel);color:var(--text)}
+.achievement-head169{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:3px 1px}
+.achievement-head169 h2{font:700 clamp(21px,2.8vw,30px) Georgia,serif;color:var(--gold);margin:3px 0}
+.achievement-head169 p,.guild-milestone-head169 p{margin:3px 0;font-size:12px;color:var(--muted)}
+.achievement-head169>b{font-size:20px;color:var(--gold);white-space:nowrap}
+.guild-milestones169{padding:clamp(8px,1.9vw,18px);border:1px solid #b0955a;border-radius:13px;background:radial-gradient(ellipse at 85% 0,#976ac32a,transparent 55%),linear-gradient(110deg,var(--panel2),var(--panel));display:grid;gap:10px;min-width:0}
+.guild-milestone-head169,.guild-milestone-label169{display:flex;align-items:center;gap:10px;min-width:0}
+.guild-milestone-head169{justify-content:space-between;flex-wrap:wrap}
+.guild-milestone-label169>img{flex:none;object-fit:contain}
+.guild-milestone-head169 h2{font:700 clamp(18px,2.3vw,25px) Georgia,serif;color:#f4d79e;margin:3px 0}
+.guild-milestone-head169>strong{color:#f4d79e;white-space:nowrap}
+.guild-milestone-progress169,.achievement-progress169{height:7px;overflow:hidden;border-radius:6px;background:#081321;border:1px solid #6f75874d}
+.guild-milestone-progress169 i,.achievement-progress169 i{display:block;height:100%;background:linear-gradient(90deg,#9e7bc7,#f3d494);border-radius:6px}
+.guild-milestone-grid169{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.guild-milestone169{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;text-align:center;padding:8px 4px;border:1px solid #9c8c7250;border-radius:9px;background:#11182799;min-width:0}
+.guild-milestone169 b{font:700 23px Georgia,serif;color:#f4d7a0}
+.guild-milestone169 small{font-size:10px;color:#e6dfcf;overflow-wrap:anywhere}
+.guild-milestone169 span{font-size:9px;color:#b7c0d0}
+.guild-milestone169.grand169{border-color:#b99add;background:radial-gradient(ellipse at top,#7452a755,#101421b0)}
+.guild-milestone169.available169{border-color:#efd195;box-shadow:0 0 12px #ebbc6633}
+.guild-milestone169.received169{border-color:#70a99a}.guild-milestone169.received169 span{color:#a1ddc2}
+.guild-milestone-footer169{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guild-milestone-footer169 small{font-size:11px;color:var(--muted)}
+.guild-milestone-footer169 button{min-height:40px}
+.achievement-filter169{display:flex;gap:6px;flex-wrap:wrap}
+.achievement-filter169 button{min-height:38px;flex:0 1 auto}
+.achievement-group169{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.achievement-group-toggle169{width:100%;display:flex;gap:8px;align-items:center;text-align:left;padding:10px 12px;background:var(--panel2);min-height:44px;border:0;border-radius:0;color:var(--text)}
+.achievement-group-toggle169>b{flex:1;font-size:14px}.achievement-group-toggle169>span{font-size:12px;color:var(--gold)}.achievement-group-toggle169>i{font:700 19px Georgia;color:var(--gold)}
+.achievement-grid169{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:7px;background:var(--panel)}
+.achievement-grid169[hidden]{display:none!important}
+.achievement-card169{grid-template-columns:70px minmax(0,1fr);align-items:center;padding:7px;gap:8px;background:var(--panel2)}
+.achievement-card169 .medal-frame80{width:70px;height:70px}
+.achievement-card169 .medal-art169{width:70px;height:70px;object-fit:contain;border-radius:7px}
+.medal-art169{image-rendering:auto;object-fit:contain;aspect-ratio:1;max-width:100%}
+.medal-art169.emblem-locked94{filter:grayscale(.85) brightness(.65);opacity:.82}
+.achievement-card169 .achievement-progress169{height:5px;margin:5px 0}
+.achievement-state169{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.achievement-card169 h3{font-size:14px}.achievement-card169 p{font-size:11px;line-height:1.3;margin:0}
+.achievement-card169.earned80{background:linear-gradient(130deg,var(--panel2),#ab985217);border-color:#b79e60}
+@media(min-width:1400px){.achievement-grid169{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.achievement-grid169{grid-template-columns:1fr}.achievement-card169{grid-template-columns:56px minmax(0,1fr)}.achievement-card169 .medal-frame80,.achievement-card169 .medal-art169{width:56px;height:56px}.guild-milestone-grid169{grid-template-columns:repeat(3,minmax(0,1fr))}.guild-milestone169.grand169{grid-column:span 1}.guild-milestone-label169>img{width:43px;height:43px}.guild-milestone-footer169 button{width:100%}.achievement-filter169>button{flex:1 1 auto;font-size:11px}.guild-compact-stats169{width:100%;justify-content:space-between}}
+@media(max-width:360px){.guild-milestone-grid169{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-group-toggle169{padding:8px}}
