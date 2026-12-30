@@ -1,7 +1,0 @@
-POKÉMON LAÇOS | 0.55.0 — IDENTIDADE VISUAL DA AVENTURA
-Base: 0.54.0
-Extraia sobre a pasta do jogo (index.html) após exportar o save e fazer backup. Pressione Ctrl+F5 após abrir.
-A arena ocupa mais tela; margens laterais reduzidas; sprites maiores; novo menu com grupos e ícones vetoriais; HUD mais legível; equipe, progresso e controles destacados. Layout desktop e regras responsivas mobile.
-Nenhuma mecânica, captura, save, áudio ou asset foi alterado.
-Teste: todas as ações na aventura antes/depois conferidas, HUD do aliado à esquerda e adversário à direita, 10 atalhos de navegação, 6 Pokémon, integridade do save, 300 Pokémon no PC, 1200 callbacks de combate simulados; regressão aprovada. O navegador real segue indisponível, portanto aparência e proporções finais precisam de validação no PC de Robson.
-Se não gostar da nova direção, restaure o index.html e version.json da 0.54.0 a partir de seu backup. Os módulos novos não serão carregados quando o index anterior for restaurado.

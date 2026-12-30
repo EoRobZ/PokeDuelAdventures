@@ -1,7 +1,0 @@
-79 suítes do índice real passaram (78 anteriores + gate NPC 135).
-• Bruno e Pertile na navegação real; nome escapado; sete setores distintos; patrulha, seleção e referências de retrato preservadas. Nenhuma alteração de saldo causada pelo diálogo.
-• Patrulhas: vagas, exclusões, garantia de fósseis, rollback, save/reload e idempotência; laboratório: custos, filas, restauração, oito fragmentos e limites, todos verificados.
-• Campanha: os quatro iniciais simulados até a segunda insígnia; capturas e separação canônica preservadas; zero erros de execução.
-• Fixtures adicionais: alavanca, pilares, Rattata animado, Snorlax e duelo (100 sementes).
-• Hotfix 1.0.34 anterior foi conferido no navegador público: roleta, Pidgeot, Snorlax, Rattata e duelo, recompensas sem duplicação, Clefairy e retrato. A nova arte e diálogos 1.0.35 foram validados por navegação simulada; a verificação visual publicada fica pendente.
-• Nenhuma publicação automática. Não contém ROM nem áudio extraído.

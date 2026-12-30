@@ -1,7 +1,0 @@
-ALPHA 1.0.50 · Central de Patrulhas do Vale
-- Layout de despacho direto: destino à esquerda, equipe e envio à direita; no celular a seleção leva ao painel de envio e ao cronômetro após partir.
-- Bruno recomenda automaticamente até três Pokémon livres do PC. Um especialista de tipo favorável e nível 20+ acrescenta 5 p.p. à chance extra; máximo 15 p.p. por grupo. Na ausência de especialistas, usa ajudantes disponíveis. Ajuste manual opcional.
-- Seis destinos, incluindo Bosque das Resinas, Minas da Serra e Gruta dos Cristais, integrados com o estoque real de Pertile e a oficina.
-- Preços, tempos, progressão, fósseis e garantia da quarta busca nas três rotas antigas preservados. Saves e trabalhos individuais anteriores continuam válidos; novo grupo reserva todos os participantes. A campanha permanece em andamento.
-- Relatório recolhido, quantidade de materiais por novo recebimento, indicação de vagas, afinidades e especialização.
-- Leia REVISAO_PATRULHAS_1.0.50.md para os valores, referências e decisão de balanceamento.

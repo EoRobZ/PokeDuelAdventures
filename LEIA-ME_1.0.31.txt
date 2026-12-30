@@ -1,8 +1,0 @@
-POKÉMON LAÇOS — ALPHA 1.0.31
-CORREÇÃO DO VOO DOS ECOS
-
-Extraia a atualização cumulativa sobre a instalação atual. Não apague assets anteriores nem reinicie o progresso.
-
-O minijogo Voo dos Ecos passa a aceitar exclusivamente Pokémon que possuam o tipo Voador na Pokédex do jogo, inclusive espécies de tipo duplo e Shiny. A seleção padrão usa apenas um companheiro elegível, mesmo que o líder da equipe não seja voador. Golem, Pikachu sem tipo Voador e demais espécies não elegíveis ficam fora da lista; tentativa de seleção direta também é bloqueada. Se não houver voadores na equipe ou PC, a tela orienta o jogador a capturar um.
-
-Recordes registrados com espécies não voadoras não entram na nova classificação; nenhum Pokémon ou progresso da campanha é alterado. O minijogo permanece gratuito e as demais funções da 1.0.30 são preservadas.

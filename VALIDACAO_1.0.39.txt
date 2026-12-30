@@ -1,8 +1,0 @@
-83 suítes automatizadas do índice efetivo passaram (82 anteriores + patrulhas/oficina 139).
-• Teste real da probabilidade de fóssil por afinidade (roll 0,27 aceita Pedra, rejeita sem afinidade), bônus crescente, limite de quatro tentativas, recebimento único, migração de histórico legado e rollback em falha de save.
-• Recomendações não incluem Pokémon protegidos; botão seleciona, não envia. Navegação de Pertile ao destino real.
-• Fabricação em duas rodadas: materiais obtidos de patrulha, insumos descontados a cada vez, equipamentos adicionados uma vez, legado e resultado persistentes após reload.
-• As quatro opções de iniciais chegam à segunda insígnia em simulações das jornadas novas, com a cena narrativa canônica e escrow preservados, sem erros de execução.
-• Testes de fósseis, 151 caminhos de Pokédex, nove expedições, laboratório, combate, coleta, minigames, save e proteções passaram.
-• As suítes usam o JavaScript real e DOM de teste. Ainda não é uma validação visual da versão publicada; publicação permanece manual.
-• Nenhum asset de música novo ou alterado, nenhuma ROM ou modelo bruto incluído.

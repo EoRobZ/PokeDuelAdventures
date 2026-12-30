@@ -1,5 +1,0 @@
-ALPHA 1.0.47 — Interface com foco
-- Pokédex: resumo único e dinâmico Normal/Shiny, contagem e progresso; busca, filtros, cards ilustrados e paginação preservados. Guia de obtenção, pesquisa, boletim, diário de capturas, marcos e fugas em recursos secundários acessíveis. Avistamentos ativos continuam destacados.
-- Mochila: saldo duplicado removido, itens à frente de economia, extrato e metas. Apenas um acesso à Loja de Estilo; preços, estoque, compra e reserva automática intactos.
-- Laboratório: uma navegação com sete áreas; saldo duplicado retirado; fila no topo, Pertile compacto. Sala dimensionada proporcionalmente; fabricação em lote acessível sem rolar toda a árvore; materiais com finalidade e caminho de obtenção em pesquisas/oficina, estoque de fósseis contextual na genética. Simulador opcional.
-- Avanço de pesquisa, receitas, despesas, probabilidades, timers e save permanecem iguais. Não foram criadas novas tecnologias nesta revisão de interface. A expansão científica seguirá sobre a base reorganizada.

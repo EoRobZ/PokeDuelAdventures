@@ -1,9 +1,0 @@
-POKÉMON LAÇOS — 0.65.0 | ÍCONES ILUSTRADOS
-Base obrigatória: 0.64.0.
-Faça backup da pasta e exporte o save. Feche o jogo; extraia este único ZIP diretamente sobre a pasta que contém index.html, aceitando substituir. Preserve a pasta assets e o armazenamento do navegador. Reabra o index.html com Ctrl+F5. Verifique ALPHA 0.65.0.
-
-99 ícones ilustrados exclusivos em WebP, fundo transparente, 256 x 256.
-Nova navegação ilustrada para as 10 seções, recursos, moedas, bolas de captura, poções, equipamentos, pedras, tipos elementais (18), insígnias (8), medalhas, eventos de percurso, clima, ações principais, favoritos, proteção, estatísticas, ovo, enfermeira e outras interfaces. Alguns ícones extras ficam disponíveis para evolução futura.
-O jogo usa os ícones com seus respectivos textos e rótulos acessíveis. Não foram substituídos sprites de Pokémon, saves, batalhas, regras de captura, economia ou progressão.
-
-Validação automatizada em DOM simulado: todos os caminhos dos 99 ícones, ações das 11 telas e editor de retrato preservadas, abertura da Equipe/PC, troca direta, 300 Pokémon, 1.200 callbacks de combate, compatibilidade de save. A composição visual no navegador do Robson ainda precisa ser confirmada.

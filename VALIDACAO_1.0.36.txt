@@ -1,7 +1,0 @@
-80 suítes do índice real passaram (79 anteriores + gate Companheiro 136).
-• Sete percursos reais simulados pelo scheduler e resolução de batalhas: 8, 8, 8, 10, 12, 12 e 14 encontros; preservação da etapa e retorno.
-• Cada inicial exclui sua própria missão. Identidade evoluída, ausente e persistida após recarga. Guarda de desbloqueios e conclusão antes do desfecho.
-• Resgate verificado por leitura do checkpoint, sem duplo prêmio, preservação quando PC cheio, origem do parceiro, registro na Pokédex, revisita segura e cancelamento sem prêmio.
-• Pesquisa de fóssil concluída com vivência e laços; histórico persiste ao sair da coleção.
-• Testes simulam lógica e HTML; a arte das cenas usa os cenários ilustrados/sprites existentes. Ainda não foi validada visualmente no navegador publicado.
-• Não contém ROM nem áudio extraído.

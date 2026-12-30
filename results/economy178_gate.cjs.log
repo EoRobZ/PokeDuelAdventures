@@ -1,3 +1,0 @@
-PASS real starter and actual reload: purchases off, AI use and capture auto restock untouched; existing ON/OFF and older legacy fallback preserved.
-PASS exact ₽2.880 auto-purchase and low-balance notice; dismiss/reappear, extinguish after explicit stop; current items and policy untouched.
-PASS manual purchase, real capture restock, ledger split and reload; no direct price/reward changes.

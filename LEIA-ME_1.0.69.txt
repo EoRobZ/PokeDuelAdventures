@@ -1,9 +1,0 @@
-POKÉMON LAÇOS ALPHA 1.0.69 — PROTEÇÃO DA JORNADA
-Patch cumulativo: 1.0.44 a 1.0.69. Antes de atualizar, exporte seu progresso em Configurações.
-Extraia por cima da pasta existente (mantenha os demais assets), publique e recarregue com Ctrl+F5.
-Não é necessário reiniciar a jornada nem importar o save para instalar.
-Corrige a situação em que a importação informava sucesso mesmo quando o navegador não conseguia salvar.
-Agora o jogo escreve e confere o checkpoint importado antes de substituir a sessão em andamento.
-Se a gravação falhar, o jogo mantém a sessão e o progresso anterior.
-A galeria compacta da 1.0.68 permanece intacta.
-Nenhuma mudança de balanceamento, captura, evolução ou temporada.

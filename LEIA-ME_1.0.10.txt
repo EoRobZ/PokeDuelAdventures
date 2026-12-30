@@ -1,6 +1,0 @@
-POKÉMON LAÇOS · ALPHA 1.0.10 — CORREÇÃO URGENTE
-A jornada automática volta a avançar sem contagem regressiva entre etapas.
-Em 1×, golpes continuam com intervalo de 1,8 s e segunda ação de 1,2 s; o próximo evento começa em aproximadamente 0,25 s após o encerramento dos efeitos existentes.
-As velocidades 2× e 3× permanecem disponíveis.
-Não reinicie a campanha. Exporte o progresso em Configurações como precaução, feche o jogo, extraia TODO o ZIP por cima da instalação atual, substitua os arquivos e reabra index.html (Ctrl+F5 se necessário).
-A correção preserva a captura automática da 1.0.9 e todos os sistemas anteriores.

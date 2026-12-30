@@ -1,3 +1,0 @@
-PASS: teste de inicialização dos scripts reais de index.html, captura automática ON, preservação do OFF explícito e habilitação pelo botão.
-PASS: teste do relógio antigo de cinco minutos, retomando a mesma etapa e UID em 250 ms em 1×; golpes mantêm 1800/1200 ms. 2× e 3× preservados. Testes por simulação de DOM/relógio.
-Browser Chromium local indisponível (executável ausente); não foi possível afirmar teste visual real.

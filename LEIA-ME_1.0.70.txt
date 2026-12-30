@@ -1,9 +1,0 @@
-POKÉMON LAÇOS ALPHA 1.0.70 — TREINO OFFLINE
-Patch cumulativo: 1.0.44 a 1.0.70. Antes de atualizar, exporte o progresso em Configurações.
-Extraia por cima da pasta existente (mantenha os demais assets), publique e recarregue com Ctrl+F5. Não é necessário reiniciar nem importar o save para instalar.
-NOVIDADE: quando o jogador fecha o jogo ou fica com a aba suspensa durante uma jornada comum ativa, pode ganhar EXP e moedas pelo treino de campo offline. O tempo passa a contar após abrir a versão nova e salvar um checkpoint elegível. Não há crédito retroativo.
-Uma prática a cada 3 minutos, até 8 horas por ausência. Recompensas reduzidas e dependentes de equipe/rota; não há recompensa garantida para treinamento inviável. Pokémon podem evoluir por nível respeitando o limite da campanha. No nível máximo, a EXP não ultrapassa o limite.
-O relatório de retorno mostra tempo, práticas, EXP, níveis e moedas recebidas; o extrato discrimina o treino offline. Reposição/cuidado normais podem ocorrer ao retornar e alterar o saldo líquido.
-O confronto real existente permanece no checkpoint e precisa terminar quando aplicável; missões, insígnias, capturas, recursos de rota, Shiny, chefes e raids continuam exigindo jogo aberto. Encontros prioritários protegidos, pausas, decisões narrativas e atividades especiais não concedem treino.
-O recurso pode ser desligado em Configurações; histórico de recibos disponível. Não repetir crédito ao recarregar/importar o mesmo intervalo. O armazenamento local não é um sistema anti-fraude de servidor.
-Sem alteração em taxas de captura, preço dos itens, dificuldade ou desbloqueio de Johto.

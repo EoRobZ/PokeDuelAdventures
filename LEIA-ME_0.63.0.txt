@@ -1,7 +1,0 @@
-POKÉMON LAÇOS — 0.63.0
-Correção de acesso à Equipe / PC + todas as melhorias visuais das versões 0.56–0.62.
-Um único ZIP integrado, para a base 0.55.0 até a 0.62.0.
-Feche o jogo, exporte o save JSON, faça backup da pasta do jogo e extraia diretamente na pasta que contém index.html. Substitua os arquivos. Preserve assets e não limpe o armazenamento do navegador. Abra novamente e pressione Ctrl+F5.
-NOVO: acesso direto à Equipe/PC, modo compatível ativado automaticamente se o painel original apresentar falha, motivo do erro exibido quando disponível. Troca direta de Pokémon do PC com membros da equipe sem ter que depositar primeiro. Nenhum Pokémon é excluído. Durante batalha ainda é necessário concluir o confronto. Se a captura prioritária estiver aguardando suprimentos, há opção de reabastecer ou dispensar a captura mediante confirmação. Nenhuma captura especial será descartada automaticamente.
-VALIDAÇÃO: o sintoma exato no navegador do Robson não foi reproduzido sem o save/ambiente dele. Os testes Node/VM verificaram navegação direta, renderização alternativa diante de falhas injetadas, troca com equipe cheia, manutenção do save, bloqueio de captura e retorno à equipe. Testes de regressão do jogo aprovados. Não houve teste em navegador real.
-Se ainda não abrir, envie uma captura da tela ou o texto de diagnóstico; se possível exporte o save JSON pelo menu Configurações sem alterar os dados.

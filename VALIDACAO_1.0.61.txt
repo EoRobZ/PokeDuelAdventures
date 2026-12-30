@@ -1,5 +1,0 @@
-Validação Alpha 1.0.61
-Reprodução controlada em 1.0.60: remover journeyTrainer sem remover os dados de treinador permitia uma captura em resolução. A origem dos relatos dos jogadores não foi confirmada com seus saves.
-Nova suíte ownership168: tentativa normal e após ausência/corrupção da marca; todas as quatro bolas, reload, chefe de rota, ginásio/Liga, revanche, Torre, história, alteração durante animação; captura selvagem legítima preservada; nenhuma compra, Pokébola, registro ou contador consumidos para alvo de treinador.
-91 suítes curtas de regressão passaram, incluindo a nova suíte. Duas simulações completas de campanha também passaram, cada uma com quatro iniciais. Total: 93 suítes aprovadas.
-Teste local de código/runtime; publicação e saves reais de jogadores não alterados.

@@ -1,3 +1,0 @@
-91 suítes automatizadas de regressão aprovadas.
-A nova suíte usa o fluxo real de captura com Poké Bola, Great Ball e Ultra Ball, variantes normal/Shiny, falha de captura, recuperação de antigos registros por UID, evolução, recarga, venda/remoção de exemplar e expiração do diário. Valida HTML do HUD, Equipe/PC, ficha e Pokédex. A suíte de raid confirma Master Ball real, inclusive no save recarregado.
-Teste de navegador visual não concluído porque o executável Chromium não está disponível no ambiente. As mudanças de tema e cabeçalho da 1.0.45 continuam incluídas.

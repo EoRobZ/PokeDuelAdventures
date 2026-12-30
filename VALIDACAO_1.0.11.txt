@@ -1,5 +1,0 @@
-Verificação por execução dos scripts do index.html com DOM e relógio simulados:
-- Entrada local: nome incompleto/rejeição, senha não persistida em save ou sessão, diálogo inicial, retomada após entrar, edição de identidade, convidado, recarga na mesma aba. Nome no cartão, cabeçalho e origem de inicial; ID, UID, dinheiro preservados.
-- Atmosferas: montagem idempotente, oito contextos, fase contínua mesmo quando DOM da arena é recriado, transição apenas na troca de aba, preferência de movimento reduzido local e do sistema, progresso inalterado.
-- Correção da travessia 1.0.10: relógio residual de cinco minutos removido; 250 ms em 1x e leituras dos golpes preservadas.
-A validação visual real no Chromium não foi possível por falta do executável. O jogo não depende de servidor ou internet para o login.

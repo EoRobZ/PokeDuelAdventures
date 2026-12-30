@@ -1,9 +1,0 @@
-ALPHA 1.0.48 — Coleção regional e interface de foco
-- Pokédex: busca, filtros e seletor Normal/Shiny sempre acessíveis; região Kanto recolhível e contagem atualizada conforme a variante. Johto, Hoenn, Sinnoh, Unova e Kalos aparecem como regiões futuras, sem conteúdo fictício, desbloqueio ou contagem de espécies inventados. Voltar do guia reabre Kanto e posiciona no topo.
-- Equipe/PC: cards focados em nome, nível, IV/CP, arte e ações de movimento; detalhes adicionais opcionais. Mais opções reúne comparar, etiquetas, proteção, equipamento, venda e lista de trocas. Filtros avançados e ferramentas da coleção sob demanda. Arrastar, mover por toque, trocar e equipe ativa permanecem.
-- Missões: categorias permanentes agrupadas e resgates prontos sinalizados; diárias e resgate coletivo preservados.
-- Treinamento: treino normal primeiro; simulações de raid/duplas acessíveis e abertas durante simulação ativa.
-- Progressão: mapa principal primeiro, desafios, dossiês e histórico sob demanda.
-- Configurações: cinco categorias no lugar de uma sequência enorme de opções.
-- Expedições: histórias e exploração de habitats separadas, a expedição atual permanece evidente. Creche, perfil, aventura, projetos, loja, poderes, guias, patrulhas e central de minijogos receberam revisão da hierarquia ou proporções.
-- Nenhuma ação de gameplay foi removida. Não cria novas regiões, Pokémon, tecnologias ou recompensas; não altera chances, preços, timers, regras ou saves.

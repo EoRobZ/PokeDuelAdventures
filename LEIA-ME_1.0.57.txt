@@ -1,5 +1,0 @@
-POKÉMON LAÇOS ALPHA 1.0.57 — PÁTIO E CENTRO POKÉMON
-- Cada Pokémon do pátio mantém a orientação original do sprite, sem espelhar. Trajetórias e pausas dentro de zonas próprias, em duas profundidades quando há vários residentes. Sprites e nomes têm limites de tamanho, ajustados em retrato.
-- Enfermeira do Vale original em anime, inspirada na função acolhedora da enfermeira Joy. A personagem está ao lado da máquina de recuperação (fora da camada de zoom, sem cobrir os encaixes de Pokébola). Diálogo contextual durante e após a cura, sem adicionar espera.
-- As regras da creche, da cura, da batalha e todas as sessões/saves permanecem inalteradas.
-Patch cumulativo para 1.0.44–1.0.56. Faça backup do progresso, extraia e atualize no GitHub manualmente. Ctrl+F5.

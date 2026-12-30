@@ -1,6 +1,0 @@
-77 suítes automatizadas reais do índice do jogo aprovadas. Testes específicos:
-- Alavanca: único acionador de rodada; preço e estado de rolagem, débito único, rejeição repetida, fila segura e rollback.
-- Voo: IA aparece na preparação e desaparece ao iniciar; seleção Voador e ingresso único preservados.
-- Três minigames de habilidade: fluxo do diálogo verificado por fixture DOM, nome do jogador, imagem, bloqueio da arena até confirmação e fechamento sem débito.
-- Sintaxe dos módulos alterados conferida. CSS responsiva, botão nativo acessível, movimento reduzido.
-- Navegador headless local não estava instalado, e navegador remoto não alcançou localhost: validação visual desktop/mobile desta versão ainda pendente. Nenhuma alegação de teste visual completo.

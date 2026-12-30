@@ -1,9 +1,0 @@
-POKÉMON LAÇOS ALPHA 1.0.68 — GALERIA DO PC
-
-Na inspeção da versão 1.0.67 publicada, a arena compacta funcionou em encontros selvagens e de treinador, mostrou PV reais, seis companheiros, alternância e o modo foco. O painel duplicado da equipe não reapareceu no modo compacto. A evolução de Gloom para Vileplume foi testada no navegador de testes: manteve Nv.87 e IV62%, após usar o botão de concluir o confronto. Nenhum save real de jogador foi modificado.
-
-Na galeria do PC, uma carta shiny atingiu 553px de altura com três linhas de botões. O modo compacto agora usa menos espaçamento, retrato menor, CP/IV legíveis e botões Mover/Trocar lado a lado com Mais embaixo. XP fica disponível na ficha e na opção Detalhes dos cards. Mantém raridade, shiny, identificação individual, estoque de evolução, PV, IV, ações e proteção de venda. A galeria se adapta à largura; no celular, os controles têm altura mínima de 40px. Modo Fichas e Detalhes dos cards continuam completos.
-
-Este patch altera apenas apresentação da galeria do PC, não sorteios, recursos, preços, saves ou progressão. A visualização final da nova galeria e da arena em celular precisa ser conferida após a publicação.
-
-Exporte seu save antes de atualizar; extraia na raiz do jogo e recarregue com Ctrl+F5.

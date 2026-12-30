@@ -1,3 +1,0 @@
-52 testes de regressão scripts reais do index.html aprovados em simulação DOM/relógio; testes de captura inicial, combate automático, apresentação dos golpes, login, IA, rotas, progressão, missões, treinamento, coleção, loja e proteção de save.
-Verificação adicional: perfil e IDs cosméticos, loja, enredo e painel VS exercitados após substituição de artes. 19 arquivos WebP decodificados e avaliados em prancha de contato sobre fundo de interface; recortes e transparência revisados, inclusive bordas dos avatares.
-Apenas a arte dos retratos foi alterada; nenhum dado de jogador ou de combate é incluído no pacote. Layout e animação em Chromium real não confirmados porque o executável não está disponível neste ambiente.

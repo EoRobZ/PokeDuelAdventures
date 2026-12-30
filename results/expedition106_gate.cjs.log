@@ -1,7 +1,0 @@
-PASS: user navigation, real scheduler, mutual exclusions, save/load, safe return, original campaign/route wins and regular battle rewards.
-PASS: actual capture charges stock, adds collection and habitat registration; finite 12 encounters auto-return, no repeat.
-PASS: bounded one-time objective rewards, no duplicate after reload.
-PASS: queue during campaign battle, cancel leaves current battle intact.
-PASS: queued entry preserves campaign step just completed; loss leaves expedition and uses actual center, no campaign rollback.
-PASS: real badge/species prerequisites guard UI and action handlers.
-PASS: real fleeing resolution; explicit expedition from postgame resumes continuous exploration.

@@ -1,5 +1,0 @@
-PASS 99: invalid write blocked; recent checkpoint and pre-replacement copy valid.
-PASS 99: corrupted primary automatically restored from valid checkpoint; original bytes preserved.
-PASS 99: unrecoverable input survives; startup prompts for manual recovery instead of overwriting.
-PASS 99: existing saves, half-turn checkpoint, export controls.
-PASS 99: actual file-import event retained the previous valid save.

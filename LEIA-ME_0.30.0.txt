@@ -1,9 +1,0 @@
-POKÉMON LAÇOS — PATCH 0.30.0
-Base obrigatória: 0.27.0 (inclui 0.24.0 e anteriores).
-1. Exporte um backup JSON do save nas configurações.
-2. Feche o jogo.
-3. Extraia o ZIP na pasta do index.html e aceite substituir os arquivos.
-4. Preserve todas as pastas de sprites/assets. Não apague o save do navegador.
-5. Abra o index.html e recarregue. Verifique ALPHA 0.30.0 no cabeçalho.
-6. Em Configurações, teste os novos controles de som, redução de efeitos e captura automática.
-A versão é candidata a referência estável: inspeção visual e balanceamento humano ainda pendentes.

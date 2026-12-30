@@ -1,1 +1,0 @@
-98 suítes automatizadas aprovadas. Teste específico: três Marowak rejeitados no envio; fallback de 1 espécie; registro de viagem antiga repetida preservado; tons, poções e Loja de Estilo renderizadas. Prévia ilustrativa conferida; validação visual no GitHub pendente de publicação.

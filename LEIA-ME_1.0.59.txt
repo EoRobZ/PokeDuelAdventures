@@ -1,4 +1,0 @@
-POKÉMON LAÇOS ALPHA 1.0.59 – PROJETOS DO VALE
-24 melhorias em seis áreas: Laboratório dos Laços, Estufa do Recanto, Oficina de Expedições, Base dos Patrulheiros, Academia do Recanto e Ateliê de Engenharia.
-Obras de 6 min a 3h30, custos crescentes, uma fila do Campus separada das pesquisas científicas. Três áreas novas têm cinco níveis cada: patrulha −3–15% tempo; treino EXP −4–20% tempo; fabricação de equipamentos/TMs −3–15% tempo. Obras já concluídas, Patrono, trabalho em execução, IV, chances de achado, Master Ball e recompensas preservados.
-A página mostra próxima melhoria e efeito atual, com todos os níveis recolhíveis, fila e progresso da obra no topo.

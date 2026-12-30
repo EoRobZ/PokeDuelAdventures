@@ -1,3 +1,0 @@
-Scripts do index.html testados em DOM e relógio simulados. Gate específico: perdas reais no mesmo capítulo/rota, alternativas imunes da reserva, seleção de troca sem alteração da equipe, persistência de etapa nova e preservação de registros legados; reforço de cura opcional, condição de saldo e desativação padrão. Testes de navegação, poderes, estoque, campo, save, tempos e efeitos anteriores.
-Auditoria de gameplay (com pintura suprimida): 12 partidas de linha de base, 12 de reposição ampla, 12 de reposição contextual, quatro até a Liga/limite, quatro com trocas voluntárias simuladas. Amostra sintética, não tempo real, sem garantia de progresso.
-A versão ainda não está publicada e a renderização em navegador real ficou pendente.

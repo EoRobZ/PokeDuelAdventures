@@ -1,8 +1,0 @@
-POKÉMON LAÇOS — ALPHA 1.0.26 | CIRCUITO DO CAMPEÃO
-Atualização cumulativa. Exporte o progresso em Configurações antes de atualizar. Extraia na raiz do jogo atual, substitua os arquivos e recarregue com Ctrl+F5. Não apague as pastas de sprites e sons locais.
-- Após vencer a Liga, as 48 etapas passam por seis habitats distintos por travessia, alternando entre 14 habitats do Vale dos Ecos. A próxima travessia começa automaticamente.
-- Selvagens de rota Nv. 95–98 (incluindo raros); treinadores Nv. 95–99; chefe intermediário até Nv. 100. Mais variedade de espécies, retratos e especialidades. Treinadores usam formações sem espécie repetida no mesmo time; preferência por espécies não usadas recentemente. Encontros selvagens também evitam repetições quando o habitat permite.
-- Uma investigação lendária ativa mantém a chance original em todos os encontros selvagens/raros do circuito, mesmo fora do habitat original. Ainda precisa cumprir requisitos de cada missão, ativá-la e respeitar o intervalo de 30 minutos após avistamento e o rastro pendente. Odds originais (1/90, 1/150, 1/200) e 1/1024 Shiny dos lendários preservadas. Nenhum lendário ou Dragonite foi adicionado ao pool comum.
-- A conclusão da Liga não garante lendário. A raid real da 1.0.24, seus preparativos e captura permanecem as mesmas.
-- Migração: etapas concluídas e batalha em andamento permanecem intactas. Somente etapas futuras do circuito antigo recebem novos habitats; não reinicia a jornada, não retira Pokémon, dinheiro, IVs ou XP.
-- Correção 1.0.25 de impasses e curas ilimitadas permanece inclusa.

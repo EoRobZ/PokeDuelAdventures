@@ -1,8 +1,0 @@
-POKÉMON LAÇOS — 0.46.0
-Base obrigatória: 0.45.0
-1. Exporte seu save em Configurações e feche o jogo.
-2. Extraia os arquivos por cima da pasta principal Pokemon_Arena, ao lado de index.html. Aceite substituir os arquivos JS/HTML/JSON alterados; preserve assets e demais pastas.
-3. Abra o mesmo index.html e pressione Ctrl+F5.
-4. Abra Equipe / PC. Se houver confronto em andamento, use Concluir confronto e voltar à equipe. Não é necessário abandonar o confronto nem reiniciar o percurso.
-5. Abra Mochila e loja. Confira as categorias e as imagens locais. Não é necessário baixar nada novamente.
-Se o problema de Equipe/PC persistir, envie a mensagem exibida no console (F12 > Console) sem dados pessoais ou um print da tela.

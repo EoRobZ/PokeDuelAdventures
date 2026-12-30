@@ -1,8 +1,0 @@
-81 suítes do índice efetivo passaram (80 anteriores + nova auditoria de cobertura).
-• Cobertura teórica 151/151 para cada inicial (Bulbasaur, Charmander, Squirtle e Pikachu), construída por fechamento de fontes, evoluções e reprodução pela creche. Ver COBERTURA_POKEDEX_1.0.37.csv.
-• Testes de geração e captura reais de ambos Nidoran no Safari, Meowth no pool noturno do Porto e regras de evolução. 
-• Dez/doze encontros dos dois desafios adicionais, conclusão, parceiro, save/reload, proteção contra duplicação. Os sete percursos anteriores continuam passando.
-• Guia: abertura, filtro, paginação e retorno, rotas e fósseis corretos; render de lógica/HTML, não visual remoto.
-• Os quatro iniciais continuam passando os testes de nova jornada até segunda insígnia. Nenhum erro de execução na simulação.
-• Não equivale a uma partida completa capturando 151 espécies; o teste prova a existência de caminhos e verifica as novas transações específicas. Sem alteração de probabilidades de lendários/shiny.
-• A entrega não publica automaticamente o jogo. Arte usa os cenários ilustrados e sprites existentes.

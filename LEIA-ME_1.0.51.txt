@@ -1,8 +1,0 @@
-ALPHA 1.0.51 · Oficina de Poderes e TMs
-- Dois novos ícones da navegação (Poderes/TMs e Loja de Estilo).
-- Quatro golpes no topo; recomendações reais, busca por Pokémon, lista compatível de TMs e progressão; edição por clique ou arraste preservada.
-- Nível mínimo e insígnias proporcionais à potência; novos Pokémon não começam com golpes de nível avançado. Golpes já conhecidos e equipados em saves antigos são preservados.
-- Nove técnicas de laço já existentes no catálogo, conquistadas por vínculo + nível.
-- Três pesquisas e 24 receitas repetíveis de TMs, com tempo, moeda, materiais e estoque reais na fila de Pertile. TMs originais de vitórias/insígnias/Liga permanecem.
-- Uma máquina é consumida apenas em aprendizado bem-sucedido. Ação adiada até terminar combate; proteção de Creche, treino, troca e patrulha mantida; sem PP.
-- Leia REVISAO_PODERES_TMS_1.0.51.md.

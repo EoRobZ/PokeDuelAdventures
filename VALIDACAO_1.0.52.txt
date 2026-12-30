@@ -1,4 +1,0 @@
-Arte: 150 WebP RGBA de 256 × 256, 149 movimentos jogáveis + 1 disco. Cada arquivo e pixel hash diferente; todos os IDs conferidos com o banco real.
-Prancha inspecionada visualmente, com elementos próprios por movimento; as artes completas foram recortadas retendo transparência e sem duplicação.
-Sem alteração de mecânicas. Verificação visual da versão publicada pendente de publicação.
-97 suítes automatizadas aprovadas, incluindo todos os 149 URLs de arte e 150 hashes únicos, regras de TMs, progressão e jornadas novas.

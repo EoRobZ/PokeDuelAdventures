@@ -1,3 +1,0 @@
-PASS: exclusive pools, breeding gate, Pokédex guidance, patrol reservation and direct actions, persisted ownership.
-PASS: legacy active Kabuto expedition battle actually capturable, record survives normalization and historical UI.
-PASS: a legacy already-created Kabuto egg survives normalization, collection and actual hatch.

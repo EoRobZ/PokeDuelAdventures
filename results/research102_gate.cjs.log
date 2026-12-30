@@ -1,4 +1,0 @@
-PASS 102: actual Dex entry, hidden unseen, paging, genuine encounter counted once, reload marker, actual capture and progress.
-PASS 102: trainer exclusion, unique environments + battles, completion, filters and details.
-PASS 102: rank reward only once and persists after normalization.
-PASS 102: migration uses bounded historical evidence and no invented climate or turn history.

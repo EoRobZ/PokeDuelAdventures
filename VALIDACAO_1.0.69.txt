@@ -1,7 +1,0 @@
-Alpha 1.0.69 — 106 suítes aprovadas: 103 curtas de regressão, 2 simulações longas dos quatro iniciais até 2 insígnias, 1 nova suíte de importação.
-Falha reproduzida em 1.0.68: ao simular falha de gravação local no evento de importação, o jogo indicava "Save importado." e substituía a sessão em memória, mas o save anterior permanecia no disco.
-Após correção: arquivo novo normalizado e verificado no armazenamento antes de substituir a sessão. A falha mantém o estado anterior em memória e no armazenamento; tentativa posterior funciona.
-Quatro snapshots sintéticos de campanhas reais executadas pelo motor (2 pré-Liga final e 2 pós-jogo; 36–52 Pokémon PC, 6 equipe), exportação via ação real, importação via evento do campo, reimportação: espécies, UIDs, PV, IVs, EVs, níveis, movimentos, Shinies, laços, origens, patrimônio, itens, história e progresso preservados. Boletim de avistamento atualiza por relógio e campo de rotação anterior é inicializado quando ausente. JSON corrompido e UID duplicado recusados.
-A versão publicada 1.0.68 foi medida em navegador real 1363×936: card Eevee Shiny 203×365 px (anterior 164×553 px), sem overflow horizontal; ações 90/90/185 px de largura, menu Mais preserva ação protegida. 34% menos altura. Em dispositivo móvel real ainda pendente; regressões responsivas em simulação passaram.
-O teste scale89 recuperou o manifesto de medidas da base 1.0.44 (comparação de regressão, não uma nova consulta externa).
-Nenhum save de jogador foi modificado; dados de QA são sintéticos. Johto permanece desativado.

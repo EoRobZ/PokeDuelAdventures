@@ -1,6 +1,0 @@
-POKÉMON LAÇOS • 0.39.0
-1. Exporte/guarde o save e feche o jogo.
-2. Extraia o ZIP na raiz da versão 0.37.0, aceitando substituir os arquivos.
-3. Preserve a pasta assets e os demais arquivos.
-4. Abra index.html e use Ctrl+F5. Em Equipe / PC, localize Planejamento de equipe.
-5. Se necessário, restaure os arquivos index.html e version.json da 0.37.0 e o backup do save; os novos módulos não são carregados sem o novo index.

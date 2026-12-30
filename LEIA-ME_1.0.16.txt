@@ -1,7 +1,0 @@
-POKÉMON LAÇOS · ALPHA 1.0.16 — CONSELHO DE CAMPO
-- Novidade: após duas derrotas recentes na mesma rota do mesmo capítulo, conselho de campo mostra o último adversário, a fraqueza relevante e até três alternativas do PC. Use Preparar troca para selecionar uma reserva; você escolhe o espaço de destino. A jornada continua conforme o fluxo protegido existente.
-- Suprimentos automáticos: opção Reforço tático de cura (desativada por padrão). Somente se escolhida, antecipa Super Poções em rotas com perdas recentes quando houver saldo além da reserva e do orçamento de captura; pode aumentar gastos.
-- Dossiê passa a guardar a etapa/capítulo real dos novos encontros. Histórico anterior preservado, sem inventar registros.
-- 12 jornadas simuladas até a terceira insígnia e quatro temporadas longas. Casos de composição ruim analisados, com teste de trocas voluntárias reduzindo derrotas de 57 para 23 e de 30 para 11 em dois casos críticos; sem garantia de resultado. Veja AUDITORIA_PROGRESSAO_1.0.16.md.
-- Mantidos os golpes, ticks, chances de captura, XP, preços, dificuldade dos líderes e saves. Sem espera artificial.
-- Atualize extraindo o ZIP completo por cima da pasta atual. Preserve assets originais e exporte seu progresso antes; Ctrl+F5 após publicação.

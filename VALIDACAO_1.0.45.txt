@@ -1,2 +1,0 @@
-90 suítes automatizadas de regressão passaram, incluindo novo teste de troca e persistência dos três temas, inventário, navegação e invariância do estado e timer quando o tema muda. Os testes de laboratório, fósseis, patrulhas e navegação continuam aprovados.
-A validação visual no navegador real ainda não foi possível: o executável Chromium deste ambiente está indisponível. O arquivo qa-mobile120.html permite testar localmente diferentes tamanhos de tela. Não confundir teste de código com verificação visual em aparelho real.

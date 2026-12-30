@@ -1,6 +1,0 @@
-84 suítes automatizadas do índice efetivo passaram (83 anteriores + etiquetas da coleção).
-• Em coleção simulada de 62 exemplares: criar, renomear, excluir e atribuir etiquetas de múltiplas cores; combinar filtros com nível; ordenar Shiny antes dos demais; aplicar lote de 18/12 exemplares exatos (normal/compatível), sem alterar equipe, PC, itens ou dinheiro.
-• Etiquetas persistem após reload e troca de equipe; migração de save legado sem etiquetas, preservação de UID em escrow narrativo; entrada importada malformada sanitizada, HTML escapado, confirmação de save, rollback em falha e seleção obsoleta recusada.
-• Todos os gates anteriores: progressão de quatro iniciais até segunda insígnia, cena de separação, jornada, 151 caminhos da Pokédex, expedições, fósseis, patrulhas e oficina, minigames, combate e save.
-• Suítes usam JavaScript real do índice e DOM de teste; conferência visual da versão publicada ainda pendente.
-• Nenhum áudio novo ou modificado; nenhuma ROM/modelo bruto no pacote. Publicação manual.

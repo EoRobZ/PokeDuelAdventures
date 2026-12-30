@@ -1,6 +1,0 @@
-POKÉMON LAÇOS ALPHA 1.0.62 — GALERIA DA GUILDA
-128 conquistas permanentes (105 anteriores + 23 novas) e 119 missões permanentes (96 anteriores + 23 novas). As novas metas acompanham patrulhas, fósseis, expedições, companheiros, laboratório, projetos do Vale, Torre, revanches, raids e jogos de habilidade.
-Cada conquista tem uma ilustração exclusiva em WebP transparente, 256 × 256, identificada pelo ID que já existia ou pelo novo ID. Galeria por categoria recolhível, filtro Todas/Conquistadas/Pendentes, barra de progresso e marcos. A ação existente Resgatar tudo continua funcionando nas missões.
-Marcos únicos: 25 medalhas = 5 Great Balls; 50 = 5 Ultra Balls; 75 = 5 Hiper Poções; 100 = UMA Master Ball; 125 = 10 Ultra Balls. Cada marco só pode ser recebido uma vez, com gravação verificada do save. A Master Ball do projeto de oito fragmentos e as recompensas anteriores NÃO foram alteradas. Nenhum requisito de compra.
-Corrigida perda de registros de resgates que podia ocorrer quando a inicialização ainda não tinha registrado todas as missões; não apaga registros existentes, mas não supõe recuperação de recibos já perdidos em versões antigas.
-Exporte o save antes da atualização; extraia na raiz do jogo e recarregue com Ctrl+F5. 

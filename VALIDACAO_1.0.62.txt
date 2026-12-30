@@ -1,6 +1,0 @@
-Validação 1.0.62: 94 suítes aprovadas (92 curtas e duas simulações de campanha, cada uma com quatro iniciais). 
-105 IDs antigos preservados; 23 novas conquistas; todas as 128 imagens verificadas, 128 hashes diferentes; 256x256 WebP com canal alfa. Seis folhas originais ilustradas, inspecionadas e recortadas; catálogo e prévia conferidos.
-Nova suíte verifica progresso real persistente, filtro de galeria, limiar 99/100, falha de gravação sem consumo ou repetição, resgate único da Master Ball, persistência após inicialização completa e recibos antigos/new IDs.
-Reprodução em 1.0.61: recebimento allMission20 era removido no carregamento inicial; em 1.0.62 o registro original é preservado. 
-Raridade: 128 conquistas; mesmo excluindo 24 objetivos ligados a shinies, lendários, investigações raras, usos de Master Ball e IV95, além da conquista original Shiny (os dois objetivos de catálogo total já estão entre os 24), há aproximadamente 103 objetivos teóricos disponíveis; atingir 100 demanda exploração de múltiplos sistemas. Não é uma meta de minutos nem uma garantia de prazo.
-Teste de código/runtime local; a publicação e os saves reais não foram alterados. A aparência da nova galeria no site publicado ainda precisa da atualização manual do Robson.

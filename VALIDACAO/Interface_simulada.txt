@@ -1,1 +1,0 @@
-PASS: real index script order, 300 Pokémon, pagination, full search, withdraw/deposit, protections, market purchase, Pokédex, training/daycare/settings render, save migration; version 55

@@ -1,8 +1,0 @@
-ALPHA 1.0.49 — Acervo de equipamentos do Vale
-- 3 amuletos clássicos preservados + 18 talismãs de tipos + 6 acessórios táticos = 27 itens equipáveis.
-- Cada peça tem efeito real no cálculo de combate, incluindo as simulações 2 × 2 e raids, que usam a mesma fórmula. Um único slot por Pokémon; nenhuma combinação de equipamentos.
-- 24 novas peças originais (256×256 WebP com transparência), produzidas como atlas ilustrado do Vale e separadas em arquivos individuais. Ícones na mochila, oficina, ficha e canto do Pokémon equipado.
-- Duas pesquisas permanentes novas: Engenharia de acessórios e Ressonância elemental; 24 receitas repetíveis, exclusivamente fabricadas na Oficina de Pertile. Consomem moeda fictícia e materiais recebidos das patrulhas de Bruno.
-- Mochila e Oficina possuem filtro de equipamentos clássicos, táticos e elementais; na mochila, Ver receita conduz à respectiva peça em Oficina. O seletor da ficha só mostra itens que o jogador possui (ou o já equipado).
-- A troca e remoção de equipamento conservam o estoque. Novos itens legados começam com quantidade zero; saves atuais e carregamento completo preservam os equipamentos inventariados ou equipados. Nenhum item é concedido gratuitamente em migração.
-- Não altera captura, regras de Master Ball, experiência ou preços dos itens antigos. Não inclui cura regenerativa passiva, PP ou efeitos de reviver.

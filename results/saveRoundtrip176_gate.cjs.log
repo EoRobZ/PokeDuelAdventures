@@ -1,5 +1,0 @@
-PASS campaign export+reimport: 6 team / 52 PC; campaign and story, money, inventory, UID, shiny, bonds preserved
-PASS campaign export+reimport: 6 team / 43 PC; campaign and story, money, inventory, UID, shiny, bonds preserved
-PASS campaign export+reimport: 6 team / 46 PC; campaign and story, money, inventory, UID, shiny, bonds preserved
-PASS campaign export+reimport: 6 team / 36 PC; campaign and story, money, inventory, UID, shiny, bonds preserved
-PASS corrupt JSON, duplicate UID, simulated storage quota failure, successful retry

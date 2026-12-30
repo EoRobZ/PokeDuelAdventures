@@ -1,8 +1,0 @@
-POKÉMON LAÇOS · ALPHA 1.0.12 — TREINADORES DO VALE
-Atualização cumulativa, inclui 1.0.11 (login, animações) e 1.0.10 (sem espera artificial).
-- Nove retratos antigos substituídos por artes ilustradas de treinadores originais do Vale. As mesmas opções e conquistas permanecem desbloqueadas; não é preciso escolher de novo.
-- Lia e Caio preservam os personagens, agora mais conectados ao mundo de treinadores com Poké Bolas, equipamento de pesquisa e mochilas.
-- Duelos, Rocket, ginásios e Liga têm painel VS com retrato do jogador, nome e categoria reais do adversário, e situação da equipe. As ilustrações de adversário são temáticas por classe, não retratos canônicos.
-- Corrigido o golpe que desaparecia instantaneamente no nocaute; duração de leitura de 0,78 s no final e 0,64 s na segunda ação, escaladas em 2×/3×. A travessia continua automática sem longas esperas.
-- Pokémon continuam com sprites da sua biblioteca local; não foram substituídos por imagens estáticas.
-Instalação: exporte o JSON por segurança, feche o jogo, extraia este ZIP inteiro por cima da instalação atual e substitua os arquivos. Abra index.html ou Ctrl+F5. Não reinicie a jornada nem limpe os dados do navegador.

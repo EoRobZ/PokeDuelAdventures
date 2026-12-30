@@ -1,8 +1,0 @@
-PATCH 0.24.0 — INSTALAÇÃO
-1. Na 0.20.0, exporte seu save JSON em Configurações. Faça backup da pasta do jogo.
-2. Feche o jogo. Extraia todos os arquivos deste ZIP diretamente na pasta do index.html da 0.20.0. Confirme a substituição.
-3. Não apague nem mova assets. Abra o mesmo index.html e use Ctrl+F5.
-4. Confira a Pokédex, Configurações > Regras de captura e estoque e Equipe / PC > Gerenciar duplicados.
-5. O histórico de captura começará a partir da atualização; registros antigos da Pokédex são mantidos.
-
-O teste de execução usa DOM simulado e os módulos reais. A navegação local no Chromium foi bloqueada pelo ambiente; o visual precisa de conferência no navegador do usuário. Taxas e preços são valores iniciais de balanceamento, ajustáveis em versões futuras.
