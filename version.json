@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.39",
+  "version": "1.0.40",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Especialização de patrulhas e oficina de fabricação repetível",
+  "focus": "Etiquetas pessoais e organização de grandes coleções",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -164,7 +164,8 @@
     "1.0.35",
     "1.0.36",
     "1.0.37",
-    "1.0.38"
+    "1.0.38",
+    "1.0.39"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -281,5 +282,6 @@
   "dexSource137": "Guia opcional por espécie e origem, rotas, expedições, eventos, genética e evolução; cobertura auditada para quatro iniciais.",
   "landscape138": "Duelo e corrida: grade lateral responsiva, canvas proporcional e controles de toque sempre próximos; retrato/desktop preservados.",
   "patrol139": "Quatro graus por destino (0, 5, 15, 35 recebimentos); afinidade Nv.20+; bônus limitados de chance de núcleo ou fóssil; garantia na quarta tentativa mantida; sugestões seguras e atalho da oficina para as patrulhas.",
-  "craft139": "Três amuletos passam a ter fabricação repetível por recursos reais de patrulha. Preços, prazos, equipamentos existentes e pesquisas únicas preservados; receita, estoque e comparação de preço visíveis."
+  "craft139": "Três amuletos passam a ter fabricação repetível por recursos reais de patrulha. Preços, prazos, equipamentos existentes e pesquisas únicas preservados; receita, estoque e comparação de preço visíveis.",
+  "pcTags140": "Até 12 etiquetas com nome e seis cores, múltiplas por UID, filtros combináveis, contagem por etiqueta, edição individual e em lote da página visível (18/12), ordenação Shiny primeiro. Salvamento confirmado, migração local e proteção contra seleção obsoleta."
 }

@@ -1,7 +1,7 @@
 'use strict';
 // Collection filters never reorder, remove, or replace the actual owned Pokémon arrays.
 const pcFilter92={lvMin:'',lvMax:'',ivMax:'',species:'',copies:'all'};
-const PC_SORTS92={recent:'Recentes',level:'Maior nível',lowlevel:'Menor nível',iv:'Maior IV',lowiv:'Menor IV',cp:'Maior CP',lowcp:'Menor CP',species:'Nº Pokédex',duplicates:'Mais repetidos',rarity:'Raridade',name:'Nome'};
+const PC_SORTS92={recent:'Recentes',level:'Maior nível',lowlevel:'Menor nível',iv:'Maior IV',lowiv:'Menor IV',cp:'Maior CP',lowcp:'Menor CP',species:'Nº Pokédex',duplicates:'Mais repetidos',rarity:'Raridade',name:'Nome',shinyfirst:'Shiny primeiro'};
 function pcContext92(){
  const counts=new Map(),species=new Set();
  for(const p of [...state.team,...state.box])if(DB[p.n])counts.set(p.n,(counts.get(p.n)||0)+1);
@@ -26,7 +26,7 @@ function pcSort92(pool,sort,ctx){
  pool.sort((a,b)=>{
   const x=pcMetric92(a,ctx),y=pcMetric92(b,ctx);
   let key=0;
-  switch(sort){case 'level':key=y.lv-x.lv;break;case 'lowlevel':key=x.lv-y.lv;break;case 'iv':key=y.iv-x.iv;break;case 'lowiv':key=x.iv-y.iv;break;case 'cp':key=y.cp-x.cp;break;case 'lowcp':key=x.cp-y.cp;break;case 'species':key=a.n-b.n;break;case 'duplicates':key=y.count-x.count;break;case 'rarity':key=y.rarity-x.rarity;break;case 'name':key=monName88(a).localeCompare(monName88(b),'pt-BR');break;}
+  switch(sort){case 'level':key=y.lv-x.lv;break;case 'lowlevel':key=x.lv-y.lv;break;case 'iv':key=y.iv-x.iv;break;case 'lowiv':key=x.iv-y.iv;break;case 'cp':key=y.cp-x.cp;break;case 'lowcp':key=x.cp-y.cp;break;case 'species':key=a.n-b.n;break;case 'duplicates':key=y.count-x.count;break;case 'rarity':key=y.rarity-x.rarity;break;case 'name':key=monName88(a).localeCompare(monName88(b),'pt-BR');break;case 'shinyfirst':key=Number(b.shiny)-Number(a.shiny);break;}
   // Group identical species together when sorting by duplicate count.
   return key||(sort==='duplicates'?a.n-b.n:0)||y.iv-x.iv||y.cp-x.cp||y.lv-x.lv||a.n-b.n||originalIndex.get(b.uid)-originalIndex.get(a.uid);
  });return true;
