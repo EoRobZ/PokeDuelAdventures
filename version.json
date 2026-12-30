@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.71",
+  "version": "1.0.72",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Economia de cura: conservar o ouro de iniciantes sem alterar recompensas",
+  "focus": "Patrulhas: confirmar pedidos no intervalo seguro do turno",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -320,5 +320,6 @@
   "pc175": "Reduz espaçamento, retratos e blocos CP/IV; ações Mover e Trocar lado a lado, Mais separado; preserva modo Detalhes e ficha individual, evolução, proteção shinies e alvos de toque adequados.",
   "save176": "Importação normalizada escrita e conferida antes de substituir a sessão; falha de armazenamento mantém sessão anterior, timers e checkpoint. Exportação existente preservada.",
   "idle177": "Treino de campo quando a jornada comum estava ativa, intervalo mínimo 3 minutos e máximo 8h por ausência. Simulação determinística conservadora com atributos e golpes reais; ganhos de EXP e moedas, sem captura, saques, vitórias ou avanço de etapas. Guarda local anti-repetição e compromisso transacional; preserva batalha pendente. Não concede recompensas retroativas antes da atualização.",
-  "economy178": "Novos jogos começam com compra automática de cura desligada; uso inteligente do estoque, recuperação gratuita, compra manual e captura preservados. Saves existentes mantêm preferência ON/OFF; alerta contextual de gasto recente com botão para desligar, opção de reativar na economia."
+  "economy178": "Novos jogos começam com compra automática de cura desligada; uso inteligente do estoque, recuperação gratuita, compra manual e captura preservados. Saves existentes mantêm preferência ON/OFF; alerta contextual de gasto recente com botão para desligar, opção de reativar na economia.",
+  "patrolQueue180": "Fila de intenção transitória e cancelável, confirma envio/recebimento somente em checkpoint válido; sem débito ou sorteio prévio, UID e saldo revalidados."
 }

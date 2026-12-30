@@ -130,3 +130,10 @@
 .patrol157-member-card img,.patrol157-member img{max-width:100%;object-fit:contain}
 
 .patrol157-back{display:none}.patrol157-active,.patrol157-destinations{scroll-margin-top:100px}@media(max-width:850px){.patrol157-back{display:block;justify-self:start;min-height:36px;font-size:.8rem}}
+
+/* Pending user request, never an automatic payment. */
+.patrol180-pending{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0 0 12px;padding:12px 14px;border:1px solid #ddbd7d70;border-radius:12px;background:linear-gradient(115deg,#213a42,#252c40);color:#f4ddaf}
+.patrol180-pending div{min-width:0;display:grid;gap:4px}
+.patrol180-pending small{color:#d5deeb;line-height:1.45}
+.patrol180-pending button{flex:0 0 auto;min-height:40px}
+@media(max-width:480px){.patrol180-pending{align-items:stretch;flex-direction:column}.patrol180-pending button{align-self:flex-end}}
