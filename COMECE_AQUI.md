@@ -1,4 +1,4 @@
-# Pokémon Laços Alpha 1.0.25
-Abra index.html. Backup completo com fonte, assets disponíveis e testes. Exporte seu save em Configurações antes de atualizar. Preserve sprites e áudios locais.
-Novidade: combate sem ciclos infinitos de cura e status; raids reais da 1.0.24 preservadas.
-Leia LEIA-ME_1.0.25.txt e VALIDACAO_1.0.25.txt. O treino continua disponível em Treinamento.
+# Pokémon Laços Alpha 1.0.39
+Abra index.html. Para atualizar uma instalação existente, primeiro exporte seu progresso em Configurações e extraia a atualização cumulativa por cima da pasta atual. Preserve seus sprites e áudios locais. Recarregue com Ctrl+F5.
+Novidade: especialização por trilha de patrulha, afinidade dos Pokémon, sugestões de Bruno, ligação com a oficina de Pertile e fabricação repetível de amuletos.
+Leia LEIA-ME_1.0.39.txt e VALIDACAO_1.0.39.txt. O arquivo de continuidade completo inclui fonte, assets disponíveis e testes.

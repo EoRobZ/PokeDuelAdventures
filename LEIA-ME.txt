@@ -1,10 +1,11 @@
-POKÉMON LAÇOS — ALPHA 1.0.38
-MODO PAISAGEM · MINIGAMES DE REFLEXO
+POKÉMON LAÇOS — ALPHA 1.0.39
+PATRULHEIROS E OFICINA · A REDE DE BRUNO E PERTILE
 
-Atualização cumulativa inclui 1.0.37 (151/151 caminhos de obtenção, guia, nove expedições narrativas) e versões anteriores. Exporte save em Configurações, extraia na raiz atual, aceite substituir e recarregue com Ctrl+F5.
+Pacote cumulativo desde 0.65.0, incluindo 1.0.38. Exporte o progresso em Configurações, extraia na raiz atual e aceite substituir arquivos. Recarregue com Ctrl+F5. A atualização não publica no GitHub automaticamente.
 
-• Duelo da Fortaleza em telas horizontais curtas: arena proporcional de 760×420 à esquerda, indicadores de Metapod/Kakuna e controle Endurecer/Pausar ao lado. O botão de toque tem altura mínima de 44px. Dicas e resultados compactados.
-• Corrida dos Rattata: pista proporcional de 960×460 à esquerda; placar, ritmo e botão Pular de pelo menos 52px à direita. Não é necessário buscar os comandos abaixo da pista.
-• Cabeçalho, informações de ingresso e apresentação de IA otimizados nesses dois jogos, sem mudar resolução interna da simulação, física, preço, ficha, recordes ou sprites.
-• Regra CSS isolada para paisagem, 540px ou mais de largura e até 550px de altura. Layout retrato, outras páginas e minigames não são modificados.
-• A versão não altera o save ou o GitHub automaticamente.
+• Cada destino de patrulha possui progressão própria: Aprendiz (0), Batedor (5), Veterano (15) e Especialista (35 patrulhas recebidas). O contador acompanha recebimentos confirmados, inclusive buscas sem fóssil. Histórico anterior preservado; quando não havia contador, os registros históricos disponíveis são usados como mínimo.
+• Afinidade por tipo a partir de nível 20: Planta/Voador para materiais, Terrestre/Pedra para Domo e Inseto/Pedra para Âmbar. +5 pontos percentuais para o achado raro. Bruno sugere até três Pokémon livres e protegidos por todas as regras anteriores, sem envio automático.
+• Os graus dão +3 pontos percentuais por grau nas escavações e +5 no núcleo cristalino (a partir de três insígnias). Máximo natural de 35% núcleo, 38% Domo e 32% Âmbar com afinidade. A garantia na quarta tentativa permanece; custos, duração, resultado já sorteado, quantidade de fósseis e vagas não mudam.
+• Pertile mostra a rede de materiais da oficina e dos fósseis, estoque, status e atalhos diretos para destinos; não precisa buscar manualmente no menu.
+• Fabricação repetível dos três amuletos existentes, pagando os materiais e moedas por cada unidade. Receita mostra estoque, custo e comparação com o preço da loja. Pesquisa, instalação e Master Ball continuam únicas. Equipamentos já obtidos não são retirados.
+• Sem alteração de XP, batalhas automáticas, captura, história, preços de loja, três amuletos de combate ou saves existentes. Não introduz multiplayer ou comércio de dinheiro real.

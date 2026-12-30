@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.38",
+  "version": "1.0.39",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Minigames em modo paisagem: pista e controles juntos",
+  "focus": "Especialização de patrulhas e oficina de fabricação repetível",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -160,7 +160,11 @@
     "1.0.31",
     "1.0.32",
     "1.0.33",
-    "1.0.34"
+    "1.0.34",
+    "1.0.35",
+    "1.0.36",
+    "1.0.37",
+    "1.0.38"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -275,5 +279,7 @@
   "arcade134": "Protótipos aprovados integrados: alavanca basculante com gesto vertical e eixo fixo, Snorlax 3D (colisão boca, área V3 e iluminação V4), Pidgeot fixo 3D, Duelo da Fortaleza com Metapod jade e Kakuna ouro, layout retrato e 1–3 fichas segundo desempenho. Todos usam ingressos e checkpoints do jogo; sem moedas reais, campanha preservada.",
   "companion136": "Sete percursos opcionais com histórias e recompensa única persistida; identidade do inicial original; atividades em paralelo e 2 tarefas alternativas de pesquisa.",
   "dexSource137": "Guia opcional por espécie e origem, rotas, expedições, eventos, genética e evolução; cobertura auditada para quatro iniciais.",
-  "landscape138": "Duelo e corrida: grade lateral responsiva, canvas proporcional e controles de toque sempre próximos; retrato/desktop preservados."
+  "landscape138": "Duelo e corrida: grade lateral responsiva, canvas proporcional e controles de toque sempre próximos; retrato/desktop preservados.",
+  "patrol139": "Quatro graus por destino (0, 5, 15, 35 recebimentos); afinidade Nv.20+; bônus limitados de chance de núcleo ou fóssil; garantia na quarta tentativa mantida; sugestões seguras e atalho da oficina para as patrulhas.",
+  "craft139": "Três amuletos passam a ter fabricação repetível por recursos reais de patrulha. Preços, prazos, equipamentos existentes e pesquisas únicas preservados; receita, estoque e comparação de preço visíveis."
 }
