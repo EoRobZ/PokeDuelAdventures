@@ -352,3 +352,13 @@ Recuperação direta com limite de 2 por exemplar, combate comum com limite de 8
 - [x] Voo apenas para Pokémon Voador; Memória da Clefairy, Lanche do Snorlax e Corrida dos Rattata.
 - [ ] Pesca em protótipo; Mira Magnética descartada por avaliação.
 - [ ] Referências de Stadium: estudar visual/mecânicas, sem distribuir arquivos extraídos; próximos jogos originais possíveis Diglett, Ekans e Metapod.
+
+### 1.0.33 — Minigames: refinamento de interação
+- Alavanca lateral de Rolos do Vale, débito e fichas idênticos.
+- Guia IA em primeiro plano nos desafios e integrado à máquina.
+- Pesquisa Stadium 2 separada da game build.
+
+### Alpha 1.0.34 — Central de Minigames
+- Alavanca V6, Voo V2, Snorlax V4, Duelo V3 integrados após aprovação.
+- Ingresso e fichas validados no mesmo checkpoint da campanha; Duelo 1–3 fichas.
+- Preservar as artes aprovadas e a publicação manual.

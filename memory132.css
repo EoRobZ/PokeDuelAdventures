@@ -31,3 +31,64 @@
 @media(max-width:650px){.mem132{padding:8px;border-radius:13px}.mem132-stage{height:310px}.mem132-head{padding:9px 10px}.mem132-kicker,.mem132-level{font-size:.61rem;letter-spacing:.07em}.mem132-level{padding:6px 8px}.mem132-character{height:210px;width:228px;margin-top:-4px;margin-bottom:-9px}.mem132-dialog{min-height:58px;margin-bottom:10px;padding:7px 10px}.mem132-dialog span{font-size:.78rem}.mem132-symbol{min-height:113px;padding:14px 2px 7px;gap:3px;font-size:.73rem;border-radius:10px}.mem132-gem{width:clamp(48px,15vw,76px);height:clamp(48px,15vw,76px)}.mem132-key{width:17px;height:17px;font-size:.63rem;top:4px;left:4px}.mem132-progress{font-size:.74rem;min-height:38px}.mem132-progress small{font-size:.65rem}.mem132-dots{gap:3px}.mem132-dots i{width:6px;height:6px}.mem132-controls{margin-top:13px}.mem132-controls span{text-align:center;width:100%}}
 @media(max-width:365px){.mem132-stage{height:295px}.mem132-character{height:195px;width:216px}.mem132-board{gap:5px}.mem132-symbol{min-height:102px}.mem132-key{width:15px;height:15px}.mem132-symbol-name{font-size:.67rem}}
 @media(prefers-reduced-motion:reduce){.mem132-character img,.mem132-dust{animation:none}.mem132-symbol,.mem132-gem{transition:none}}
+
+/* 1.0.34 visual hotfix: keep the dialogue in normal flow, so longer
+   instructions, zoom and narrow screens cannot clip the final line. */
+.mem132-stage{
+  box-sizing:border-box;
+  height:auto;
+  min-height:320px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  justify-items:center;
+  align-items:center;
+  align-content:space-between;
+  gap:6px;
+  padding-bottom:12px;
+}
+.mem132-stage>.mem132-head{
+  min-width:0;
+  flex-wrap:wrap;
+  position:relative;
+}
+.mem132-stage>.mem132-character{
+  margin:0;
+  width:min(85%,320px);
+  height:clamp(185px,25vw,260px);
+  min-width:0;
+}
+.mem132-stage>.mem132-character img{
+  display:block;
+  min-height:0;
+  max-height:100%;
+  max-width:100%;
+}
+.mem132-stage>.mem132-dialog{
+  width:min(94%,540px);
+  margin:0;
+  min-width:0;
+  height:auto;
+  max-height:none;
+  padding:10px 14px;
+  overflow:visible;
+}
+.mem132-stage>.mem132-dialog b,
+.mem132-stage>.mem132-dialog span{
+  white-space:normal;
+  overflow-wrap:anywhere;
+  max-width:100%;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+}
+.mem132-stage .mem132-dust{background:transparent;padding:0;pointer-events:none}
+@media(max-width:650px){
+  .mem132-stage{min-height:0;padding-bottom:8px;gap:3px}
+  .mem132-stage>.mem132-character{height:clamp(146px,43vw,192px);width:min(75%,228px)}
+  .mem132-stage>.mem132-dialog{min-height:58px;padding:8px 10px;gap:4px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .mem132-stage{min-height:0}
+  .mem132-stage>.mem132-character{height:clamp(112px,35vh,170px)}
+}

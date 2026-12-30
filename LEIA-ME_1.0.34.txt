@@ -1,0 +1,12 @@
+POKÉMON LAÇOS — ALPHA 1.0.34
+CENTRAL DE MINIGAMES · PACOTE ÚNICO DOS PROTÓTIPOS APROVADOS
+
+ATUALIZAÇÃO CUMULATIVA. Extraia o ZIP na raiz do jogo anterior (1.0.33 ou base compatível), permita substituir os arquivos solicitados; preserve assets existentes e o progresso. O backup completo separado é mantido para continuidade. Não é preciso instalar pastas isoladamente.
+
+• Rolos do Vale: alavanca V6 com esfera/haste basculante e encaixe lateral. Arraste para baixo, clique ou use o teclado. Cada acionamento usa a transação original, ₽ 2.500, uma rodada; sem conversão de fichas em dinheiro.
+• Voo dos Ecos: Pidgeot fixo, 28 frames de voo, iluminação e escala aprovadas; a coleta de pontos e física do protótipo permanecem. ₽ 1.000 por voo, 1 ficha por concluir, pausa sem novo débito. Disponível sem depender de possuir Pidgeot na equipe; o registro anterior mantém-se no save.
+• Lanche do Snorlax: 34 frames reais, brilho V4, boca ampliada V3, precisão dos alimentos e reação a brócolis, 35 segundos. Ingresso ₽ 1.000, uma ficha por conclusão.
+• Duelo da Fortaleza: Metapod x Kakuna CPU. Metapod jade, Kakuna ouro, pose travada ao endurecer, pedras simultâneas, energia e 12 impactos. Layout retrato/paisagem. ₽ 1.000 por duelo; uma ficha pela conclusão, +1 por vitória, +1 por 12 defesas perfeitas. Abandonar não concede ficha.
+• IA em primeiro plano, navegação e balcão existentes preservados. Ingressos e fichas passam pelo checkpoint seguro, com recibos idempotentes. A aventura continua.
+
+Os frames visuais 3D foram renderizados da cópia do Stadium 2 fornecida pelo usuário. Não inclui ROM original, código do jogo original ou áudio extraído. Esta entrega é para avaliação e uso autorizado; antes de publicar esses recursos, confira as permissões de uso correspondentes.

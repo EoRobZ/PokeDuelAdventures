@@ -1,0 +1,32 @@
+.flight134{display:grid;gap:9px;min-width:0;color:#e4eced}
+.flight134 *{box-sizing:border-box}
+.flight134 [hidden]{display:none!important}
+.flight134-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flight134-hud>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding:7px 9px;border:1px solid #94aaab3d;border-radius:9px;background:linear-gradient(130deg,#203746,#142637);min-width:0}
+.flight134-hud>div:first-child{border-color:#e4bb7470;background:linear-gradient(120deg,#3e4e4a,#1c3540)}
+.flight134-hud span{font-size:9px;letter-spacing:.07em;color:#b8ccd4;font-weight:800}
+.flight134-hud b{font-size:clamp(16px,3vw,23px);color:#f6d498;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flight134-stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #c5a570a4;border-radius:12px;background:#21444b;aspect-ratio:800/450;box-shadow:inset 0 0 14px #0c1c23}
+.flight134 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px}
+.flight134 canvas:focus-visible,.flight134 button:focus-visible{outline:2px solid #ffdda5}
+.flight134-badge{position:absolute;top:9px;left:9px;display:flex;align-items:center;gap:7px;padding:5px 8px;background:#18333be8;border:1px solid #94c1b46b;border-radius:6px;font-size:9px;letter-spacing:.1em;color:#e0e3b7;font-weight:800;pointer-events:none}
+.flight134-badge i{width:6px;height:6px;border-radius:50%;background:#9ce0ac;box-shadow:0 0 7px #8ad5a3}
+.flight134-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:8px;background:radial-gradient(ellipse,#0c253869 0,#0b172db0 75%);z-index:4;overflow:auto}
+.flight134-summary{width:min(360px,100%);padding:16px;background:#1a2d40f5;border:1px solid #e5c182;border-radius:14px;text-align:center;box-shadow:0 8px 25px #071320ab}
+.flight134-summary span{font-size:9px;font-weight:800;letter-spacing:.13em;color:#d9b98a}
+.flight134-summary h3{font:700 clamp(20px,3vw,26px)/1.1 Georgia,serif;color:#f7dbab;margin:5px 0 8px}
+.flight134-summary strong{display:block;font-size:40px;color:#ffe0a0;line-height:1}
+.flight134-summary p{color:#d2dbdc;font-size:13px;line-height:1.4;margin:10px 0 14px}
+.flight134-summary small{display:block;color:#b5c4d3;font-size:10px;margin-top:5px}
+.flight134 button{font:inherit;cursor:pointer;min-height:44px;font-size:13px;font-weight:850;padding:7px 12px;border-radius:9px;color:#2c252a;border:1px solid #ffe3ad;background:linear-gradient(120deg,#ffe8b8,#d5a762);box-shadow:0 3px 0 #835d44}
+.flight134 button:disabled{opacity:.55;cursor:default}
+.flight134-summary button{width:100%}
+.flight134-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(78px,142px) auto;gap:8px;align-items:center}
+.flight134-actions b,.flight134-actions small{display:block;color:#f1dca7;font-size:12px}
+.flight134-actions small{font-size:11px;color:#c6dacd;line-height:1.3}
+.flight134-actions button{touch-action:none;user-select:none}
+.flight134-actions [data-f-pause]{border:1px solid #9db8b17a;background:#243d4b;color:#eedfbd;box-shadow:none}
+.flight134-legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#b8c8d5;font-size:11px}
+.flight134-legend input{accent-color:#dcb679}
+@media(max-width:550px){.flight134{gap:6px}.flight134-hud{gap:4px}.flight134-hud>div{padding:4px;align-items:center}.flight134-hud span{font-size:8px;letter-spacing:0;text-align:center}.flight134-summary{padding:8px;max-width:260px}.flight134-summary h3{font-size:19px;margin:3px 0 5px}.flight134-summary strong{font-size:30px}.flight134-summary p{font-size:11px;margin:5px 0 7px}.flight134-summary button{min-height:37px;font-size:11px;padding:5px}.flight134-badge{top:4px;left:4px;font-size:7px;padding:4px 5px}.flight134-actions{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}.flight134-actions button{padding:6px 9px;min-height:44px}.flight134-actions small{font-size:10px}}
+@media(max-height:480px) and (orientation:landscape){.flight134-stage{max-width:min(100%,calc((100dvh - 165px)*800 / 450));width:100%;margin:auto}.flight134-hud>div{padding:3px 6px}.flight134-summary{padding:8px}.flight134-summary p{margin:5px 0 7px}}

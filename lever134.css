@@ -1,0 +1,19 @@
+/* Approved V6: the side-mounted lever is part of the cabinet, with a rigid
+   perspective axle and no gap between its mount and the gold reel housing. */
+.arcade-machine-bay133:has(.arcade-lever-bay134){grid-template-columns:minmax(0,1fr) minmax(94px,28%);gap:0;align-items:stretch}
+.arcade-machine-bay133:has(.arcade-lever-bay134) .arcade-reels130{position:relative;z-index:1;margin:0}
+.arcade-lever-bay134{position:relative;min-width:0;min-height:200px;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;margin-left:-5px;z-index:2;padding:0 3px 5px 0;isolation:isolate;background:linear-gradient(90deg,#352438ee,#54384855 34%,#32263b00 85%);border-right:1px solid #95765a60;border-top:1px solid #97766270;border-bottom:1px solid #95765a70;border-left:0;border-radius:0 15px 15px 0;box-shadow:inset 5px 0 10px #1d14276b}
+.arcade-lever-bay134:before{content:"";position:absolute;left:-5px;top:42%;height:32%;width:12px;border:1px solid #5f4236;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#76553c,#dcbd84 46%,#88704f);box-shadow:0 3px 5px #0b101c99;z-index:-1;pointer-events:none}
+.arcade130 button.arcade-lever134{width:100%;height:100%;min-width:0;min-height:194px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border:none!important;background:transparent!important;padding:0!important;box-shadow:none!important;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;overflow:visible;color:#ffdfa0}
+.arcade130 .arcade-lever134 svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible;pointer-events:none;margin-left:-3px;flex:none;align-self:flex-start}
+.arcade-lever-label134{align-self:center;color:#ffdfa0;letter-spacing:.10em;font-size:10px;font-weight:900;white-space:normal;text-align:center;text-shadow:0 2px 4px #120b17}
+.arcade-lever-label134>span{display:block;font-size:19px;line-height:.9;color:#fbe1a1;filter:drop-shadow(0 0 5px #f3b76a60)}
+.arcade130 button.arcade-lever134.grabbing134{cursor:grabbing}
+.arcade130 button.arcade-lever134:hover:not(:disabled) .arcade-lever-glint134{opacity:1}
+.arcade130 button.arcade-lever134:disabled{cursor:default;opacity:.78}
+.arcade130 button.arcade-lever134.is-anim134{opacity:1}
+.arcade130 button.arcade-lever134:focus-visible{outline:2px solid #fff0af!important;outline-offset:2px;border-radius:8px}
+.arcade-lever-price134{display:grid;justify-items:center;gap:2px;border:1px solid #b0915c;border-radius:8px;background:#231e33;padding:6px 5px;text-align:center;color:#cdb386;width:calc(100% - 1px);margin-left:1px;font-size:8px;letter-spacing:.06em;font-weight:800;box-sizing:border-box}
+.arcade-lever-price134 b{font-size:clamp(13px,2vw,18px);color:#ffe2a1;white-space:nowrap;letter-spacing:0}
+@media(max-width:620px){.arcade-machine-bay133:has(.arcade-lever-bay134){grid-template-columns:minmax(0,1fr) minmax(80px,27%);gap:0}.arcade-lever-bay134{min-height:147px;padding-bottom:3px;margin-left:-3px}.arcade-lever-bay134:before{left:-3px;width:8px;height:31%}.arcade130 button.arcade-lever134{min-height:120px;gap:1px}.arcade130 .arcade-lever134 svg{max-height:184px;margin-left:-2px}.arcade-lever-label134{font-size:8px;letter-spacing:.05em}.arcade-lever-label134>span{font-size:15px}.arcade-lever-price134{font-size:7px;padding:4px 3px}.arcade-lever-price134 b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.arcade130 button.arcade-lever134,.arcade130 .arcade-lever134 svg{transition:none!important;animation:none!important}}

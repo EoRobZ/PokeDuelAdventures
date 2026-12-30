@@ -67,3 +67,76 @@
 .arcade-speech132 b{display:block;font-size:11px;letter-spacing:.05em;color:#ffd99b;text-transform:none}.arcade-speech132 p{font-size:13px!important;line-height:1.4!important;color:#e9effc!important;margin:4px 0 0!important}
 .snack132card .arcade-gamecard-art132{background-image:linear-gradient(#283b3422,#17272c22),url('assets/scenery/ecos64_planicie.webp')}.runner132card .arcade-gamecard-art132{background-image:linear-gradient(#183a3022,#10263a22),url('assets/scenery/ecos64_bosque.webp')}.snack132card .arcade-gamecard-art132>img{width:126px;height:126px}
 @media(max-width:620px){.arcade-guide132,.flight130-guide132{grid-template-columns:62px minmax(0,1fr);gap:9px}.arcade-guide132 img,.flight130-guide132>img{width:62px;height:78px}.arcade-speech132{padding:8px 9px}.arcade-speech132 p{font-size:11px!important}.snack132card .arcade-gamecard-art132>img{width:85px;height:85px}}
+/* 1.0.33: real mechanical-style control. Single native button, unchanged transaction. */
+.arcade-machine-bay133{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:stretch;gap:9px;margin-top:15px;min-width:0}
+.arcade-machine-bay133 .arcade-reels130{margin:0}
+.arcade130 button.arcade-lever133{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;min-height:112px;padding:6px 2px;border:1px solid #ebc68b;border-radius:12px;background:linear-gradient(90deg,#2a1e3c,#5c435b,#21182f);box-shadow:inset 0 0 0 3px #22182b,inset 0 0 14px #b57b5044,0 3px 7px #0008;color:#ffdd9f;cursor:pointer;touch-action:manipulation}
+.arcade-lever-socket133{position:relative;display:block;width:34px;height:98px;border:1px solid #a67146;border-radius:22px;background:linear-gradient(90deg,#14101d,#392638,#14101d);box-shadow:inset 0 0 8px #05030d,0 1px 4px #0009}
+.arcade-lever-arm133{position:absolute;left:calc(50% - 5px);top:9px;width:10px;height:70px;border:1px solid #705335;border-radius:7px;background:linear-gradient(90deg,#63482d,#fce4b5 43%,#ab7945 72%,#5b402d);transform-origin:50% 90%;transition:transform .18s cubic-bezier(.2,.85,.35,1.3);box-shadow:2px 2px 4px #0008}
+.arcade-lever-arm133:after{content:"";position:absolute;left:50%;bottom:-5px;width:17px;height:17px;border:2px solid #98744d;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe5aa,#b78748 48%,#513323);transform:translateX(-50%);z-index:2}
+.arcade-lever-arm133 i{position:absolute;top:-12px;left:50%;width:36px;height:36px;border-radius:50%;border:1px solid #e2a3a4;background:radial-gradient(circle at 30% 23%,#ffdad2 0,#ff8d93 16%,#d53756 43%,#77263e 75%,#321b32);transform:translateX(-50%);box-shadow:0 3px 5px #0008,0 0 12px #e4617477;z-index:3}
+.arcade-lever-label133{font-size:9px;letter-spacing:.08em;font-weight:900;line-height:1.15}
+.arcade130 button.arcade-lever133:not(:disabled):hover{border-color:#fff0c0;box-shadow:inset 0 0 10px #e5a85c55,0 0 12px #d7aa6c55}
+.arcade130 button.arcade-lever133:not(:disabled):active .arcade-lever-arm133{transform:translateY(24px) scaleY(.66)}
+.arcade130 button.arcade-lever133.pulled133 .arcade-lever-arm133{animation:arcadePull133 .85s ease-in-out both}
+@keyframes arcadePull133{0%{transform:none}28%,55%{transform:translateY(30px) scaleY(.57)}100%{transform:none}}
+.arcade130 button.arcade-lever133:disabled:not(.pulled133){filter:saturate(.55);opacity:.65;cursor:default}
+.arcade130 button.arcade-lever133:focus-visible{outline:2px solid #fff0af;outline-offset:3px}
+.arcade-price133{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(110deg,#2b2943,#1c1a31);border:1px solid #947751;border-radius:9px;color:#e4c98e;font-size:10px;letter-spacing:.08em;font-weight:800}
+.arcade-price133 strong{font-size:17px;letter-spacing:0;color:#ffe3a8;white-space:nowrap}
+@media(max-width:620px){.arcade-machine-bay133{grid-template-columns:minmax(0,1fr) 48px;gap:5px;margin-top:10px}.arcade-lever-socket133{width:30px;height:88px}.arcade-lever-arm133{height:60px}.arcade-lever-arm133 i{width:31px;height:31px}.arcade-price133{padding:8px}.arcade-price133 strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.arcade130 button.arcade-lever133.pulled133 .arcade-lever-arm133{animation:none}.arcade-lever-arm133{transition:none}}
+.arcade-machine-guide133{margin:10px 0 0}.arcade-machine-guide133 .arcade-guide132{margin:0;gap:9px;grid-template-columns:63px minmax(0,1fr)}.arcade-machine-guide133 .arcade-guide132 img{width:63px;height:78px}.arcade-machine-guide133 .arcade-speech132{padding:7px 9px}.arcade-machine-guide133 .arcade-speech132 p{font-size:11px!important}
+@media(max-width:620px){.arcade-machine-guide133{margin-top:7px}.arcade-machine-guide133 .arcade-guide132{grid-template-columns:45px minmax(0,1fr);gap:7px}.arcade-machine-guide133 .arcade-guide132 img{width:45px;height:58px}.arcade-machine-guide133 .arcade-speech132 p{font-size:10px!important}}
+/* Three approved arcade renders, plus the Duel of the Fortress card. */
+.defense134card .arcade-gamecard-art132{background-image:linear-gradient(#25384c33,#1c2b4233),url('assets/scenery/ecos64_cristais.webp')}.defense134card .arcade-gamecard-art132>img{width:min(210px,96%);height:144px;object-fit:contain}
+.flight132 .arcade-gamecard-art132>img,.snack132card .arcade-gamecard-art132>img{width:150px;height:150px;object-fit:contain}
+@media(max-width:620px){.defense134card .arcade-gamecard-art132>img{width:100px;height:105px}.flight132 .arcade-gamecard-art132>img,.snack132card .arcade-gamecard-art132>img{width:95px;height:95px}}
+
+/* 1.0.34 visual hotfix: fill the entire stretched reel housing.
+   The lever column determines the common cabinet height; equal rows must
+   follow that height, not the natural height of the three symbol images. */
+.arcade-machine-bay133 .arcade-reels130{
+  --reel-frame130:9px;
+  --reel-border130:2px;
+  min-height:220px;
+}
+.arcade-machine-bay133 .arcade-reel130{
+  min-height:0;
+}
+.arcade-machine-bay133 .arcade-strip130{
+  position:absolute;
+  inset:0;
+  box-sizing:border-box;
+  padding:0 8px;
+  grid-template-rows:repeat(3,minmax(0,1fr));
+}
+.arcade-machine-bay133 .arcade-strip130 img{
+  min-height:0;
+  height:100%;
+  max-height:94px;
+  width:100%;
+  max-width:94px;
+  aspect-ratio:auto;
+  object-fit:contain;
+}
+.arcade-machine-bay133 .arcade-strip130 img.arcade-side130{
+  width:67%;
+  height:67%;
+}
+/* Each marker starts exactly at the boundary of the middle interior row. */
+.arcade-machine-bay133 .arcade-payline130{
+  inset:calc(100% / 3 + (var(--reel-frame130) + var(--reel-border130)) / 3) var(--reel-frame130);
+}
+@media(max-width:600px){
+  .arcade-machine-bay133 .arcade-reels130{
+    --reel-frame130:5px;
+    min-height:147px;
+  }
+  .arcade-machine-bay133 .arcade-strip130{padding:0 3px}
+  .arcade-machine-bay133 .arcade-strip130 img{max-width:66px;max-height:66px}
+}
+
+/* Rattata's trimmed 3D portrait is no longer lost in the forest backdrop. */
+.runner132card .arcade-gamecard-art132>img{width:min(184px,90%);height:154px;object-fit:contain}
+@media(max-width:620px){.runner132card .arcade-gamecard-art132>img{width:min(96px,90%);height:96px}}

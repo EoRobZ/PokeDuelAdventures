@@ -1,0 +1,9 @@
+78 suítes dos índices de jogo (77 regressões anteriores + gate 134) passaram:
+- Campanha: quatro iniciais simulados até a segunda insígnia, captura e cena canônica preservadas.
+- Rolos: preço, rolagem única, reserva, checkpoint, rollback e resgate. Novo módulo V6 tem testes de drag, cancelamento, toque, teclado, projeção e supressão dupla.
+- Voo fixo: novo módulo nativo, início após ingresso, pausa/retomada, RAF, repetição, encerramento e limpeza. O antigo modo de seleção permanece somente como fallback, testado separadamente.
+- Snorlax: mecânica determinística; área de captura na boca, sem barriga, iluminação e alto contraste V4, início e limpeza.
+- Duelo: 100 seeds de mecânica (timing possível, segurar direto perde), jade e ouro congelados, pausa, layout adaptativo, recompensas 1–3. Recompensa inválida rejeitada; fila de recompensa legada migra preservando uma ficha. Capacidade de fichas e duplicidade verificadas.
+- Verificação de referências locais e decodificação dos sete novos arquivos visuais.
+- Módulos nativos também tiveram fixtures DOM/canvas/RAF específicos; não foi possível executar o navegador gráfico local completo. Validação visual após publicação continua pendente.
+- Não houve envio, publicação ou mudança do GitHub. Não inclui ROM original nem música/áudio extraído.

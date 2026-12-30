@@ -40,3 +40,12 @@
 @media (max-width:620px){.flight130-overlay{padding:6px;align-items:start}.flight130-shell{padding:9px;gap:8px;max-height:calc(100dvh - 12px);border-radius:10px}.flight130-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.flight130-preview{grid-column:1/-1;min-height:40px;padding:2px}.flight130-preview .sprite{--s:.55!important}.flight130-status>div{padding:12px;gap:7px;max-width:88%}.flight130-panel>div{padding:15px}.flight130-header button{min-height:36px}.flight130-score button{min-height:33px}}
 @media (prefers-reduced-motion:reduce){.flight130-overlay{backdrop-filter:none}}
 .flight130-guide132{display:flex;align-items:center;gap:8px;padding:4px 8px 0;border:1px solid #8195aa55;border-radius:8px;background:#18273c;overflow:hidden}.flight130-guide132>img{width:45px;height:53px;object-fit:contain;object-position:bottom;flex:none}.flight130-guide132 b{color:#f5d8a3;font-size:11px}.flight130-guide132 p{color:#d4dfed;font-size:11px;line-height:1.3;margin:1px 0 5px}
+/* IA speaks inside the ready card, not as a tiny top-of-page banner. */
+.flight133-intro{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;text-align:left;gap:10px;width:100%;min-width:0}
+.flight133-intro[hidden]{display:none!important}
+.flight133-intro>img{width:78px;height:100px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 5px #060f1c77)}
+.flight133-intro .arcade-speech132{padding:9px 12px}
+.flight130-status.flight-ready133>div{max-width:min(90%,520px);width:100%;gap:7px;padding:13px 16px}
+.flight130-status.flight-ready133 h3,.flight130-status.flight-ready133 p{margin:0}
+.flight130-stage:has(.flight-ready133){min-height:225px}
+@media(max-width:620px){.flight133-intro{grid-template-columns:56px minmax(0,1fr);gap:8px}.flight133-intro>img{width:56px;height:72px}.flight130-status.flight-ready133>div{max-width:100%;padding:9px;gap:5px}.flight130-status.flight-ready133 button{min-height:40px}.flight130-stage:has(.flight-ready133){min-height:230px}.flight133-intro .arcade-speech132{padding:7px 8px}}

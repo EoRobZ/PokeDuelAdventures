@@ -1,1 +1,13 @@
 .mini132-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;background:#071322e8;padding:12px;overscroll-behavior:contain}.mini132-dialog{width:min(900px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:14px;background:linear-gradient(130deg,#23364d,#142336);border:1px solid #9a926f;border-radius:16px;box-shadow:0 12px 45px #0009}.mini132-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}.mini132-header h2{font:700 27px Georgia;color:#ffe3b2;margin:0}.mini132-header button{min-height:42px}.mini132-tally{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;align-items:center;padding:9px 10px;border:1px solid #8596a25a;border-radius:8px;margin-bottom:9px;background:#172537;color:#e7d5b1;font-size:12px}.mini132-result{padding:8px 9px;color:#bbdfd7;font-size:12px}.mini132-result:empty{display:none}@media(max-width:550px){.mini132-overlay{padding:5px;align-items:start}.mini132-dialog{padding:8px;max-height:calc(100dvh - 10px)}.mini132-header h2{font-size:21px}}
+/* IA steps into the foreground before an optional skill game. */
+.mini133-stage-wrap{position:relative;isolation:isolate;min-width:0}
+.mini133-intro{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:linear-gradient(140deg,#101a2ed9,#1d2941b8);border-radius:12px;overflow:auto}
+.mini133-intro[hidden]{display:none!important}
+.mini133-intro-card{display:grid;justify-items:center;gap:10px;width:min(540px,100%);padding:18px 14px;background:linear-gradient(145deg,#283c54,#17263b);border:1px solid #bda06b;border-radius:16px;box-shadow:0 12px 32px #030b18a3}
+.mini133-intro-guide{width:100%;min-width:0}.mini133-intro-guide .arcade-guide132{grid-template-columns:110px minmax(0,1fr);margin:0;gap:14px}
+.mini133-intro-guide .arcade-guide132 img{width:110px;height:134px}
+.mini133-intro-guide .arcade-speech132 p{font-size:14px!important}
+.mini133-intro-card>button{min-height:44px;width:min(100%,270px)}
+.mini133-intro-card>small{text-align:center;font-size:10px;color:#bcc9d8}
+@media(max-width:550px){.mini133-intro{padding:7px}.mini133-intro-card{padding:12px 8px;gap:8px}.mini133-intro-guide .arcade-guide132{grid-template-columns:72px minmax(0,1fr);gap:9px}.mini133-intro-guide .arcade-guide132 img{width:72px;height:96px}.mini133-intro-guide .arcade-speech132 p{font-size:12px!important}}
+@media(max-height:480px) and (orientation:landscape){.mini133-intro{align-items:flex-start}.mini133-intro-guide .arcade-guide132 img{height:94px}}

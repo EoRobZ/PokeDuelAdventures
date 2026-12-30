@@ -73,6 +73,21 @@ function sprite(g,img,x,y,w,h,flip=false){
  g.save();if(flip){g.translate(x+w,y);g.scale(-1,1);x=0;y=0;}g.imageSmoothingEnabled=false;
  g.drawImage(img,0,0,sw,sh,x,y,w,h);g.restore();return true;
 }
+const RATTATA134_BOXES=[[88,57,232,198],[91,57,232,197],[91,65,231,197],[91,70,232,196],[90,65,232,197],[76,102,231,212],[56,115,239,218],[52,96,247,217],[64,95,250,216],[79,94,251,214],[101,95,251,213],[112,96,249,211],[111,97,248,208],[102,96,248,208],[75,119,238,216],[20,125,227,208],[5,94,237,188],[12,101,236,188],[69,66,239,192],[85,73,232,195],[72,69,233,203],[57,66,229,198],[58,70,235,197],[84,38,233,196],[97,44,231,195],[94,73,232,196]];
+function drawRattata134(g,img,s,mode,y,bob){
+ if(!available(img)||img.naturalWidth!==1280||img.naturalHeight!==1536)return false;
+ const elapsed=s?.elapsed||0,jumping=(s?.y||0)>0||(s?.vy||0)>0;
+ // Authentic rendered leap poses adapted to the runner's existing jump.
+ // Grounded movement cycles the latter part of the leap; atlas stays fixed
+ // to the collision lane, not the original animation's root translation.
+ const jumpProgress=clamp((JUMP_SPEED-(s?.vy||0))/(2*JUMP_SPEED),0,1);
+ const frame=mode!=='running'?0:jumping?5+Math.min(20,Math.floor(jumpProgress*21)):16+Math.floor(elapsed*(19+speedAt(elapsed)/85))%10;
+ const [l,t,r,b]=RATTATA134_BOXES[frame],sw=r-l,sh=b-t,scale=.72;
+ const w=sw*scale,h=sh*scale;
+ g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ g.drawImage(img,(frame%5)*256+l,Math.floor(frame/5)*256+t,sw,sh,PLAYER_X+PLAYER_W+9-w,y-h+bob,w,h);g.restore();
+ return true;
+}
 const GROUND_TOP=302,GROUND_DEPTH=H-GROUND_TOP,TILE_W=W*2;
 function seededNoise(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
 function groundLayer(images){
@@ -185,10 +200,10 @@ function drawScene(g,s,images,mode){
  const stage=phaseAt(elapsed);for(const o of s?.obstacles||[])renderObstacle(g,o,stage);
  const y=GROUND-(s?.y||0),bob=mode==='running'&&s?.y===0?Math.sin(elapsed*23)*2:0;
  g.fillStyle='rgba(6,18,20,.35)';g.beginPath();g.ellipse(PLAYER_X+PLAYER_W/2,GROUND+4,Math.max(9,28-(s?.y||0)*.1),5,0,0,Math.PI*2);g.fill();
- if(!sprite(g,images.rattata,PLAYER_X-21,y-79+bob,96,96,true)){
+ if(!drawRattata134(g,images.rattata3d,s,mode,y,bob)&&!sprite(g,images.rattata,PLAYER_X-21,y-79+bob,96,96,true)){
   g.fillStyle='#a574b8';g.beginPath();g.ellipse(PLAYER_X+27,y-19+bob,27,19,0,0,Math.PI*2);g.fill();g.beginPath();g.arc(PLAYER_X+45,y-32+bob,15,0,Math.PI*2);g.fill();g.fillStyle='#dbc8ed';g.beginPath();g.arc(PLAYER_X+51,y-37+bob,5,0,Math.PI*2);g.fill();
  }
- g.font='700 12px system-ui,sans-serif';g.fillStyle='#f6e4bd';g.textAlign='center';g.fillText('RATTATA',PLAYER_X+PLAYER_W/2,y-67+bob);g.textAlign='start';
+ g.font='700 12px system-ui,sans-serif';g.fillStyle='#f6e4bd';g.textAlign='center';g.fillText('RATTATA',PLAYER_X+PLAYER_W/2,y-111+bob);g.textAlign='start';
  // Top route marker and lightweight progress strip.
  g.fillStyle='#112534d9';g.beginPath();g.roundRect(24,20,252,54,11);g.fill();g.strokeStyle='#d8be7a95';g.lineWidth=1.2;g.stroke();
  g.font='700 13px system-ui,sans-serif';g.fillStyle=color.gold;g.fillText('TRILHA DO BOSQUE',40,42);
@@ -202,7 +217,7 @@ function mount(root,ctx){
  root.innerHTML='<section class="runner132" aria-label="Corrida dos Rattata"><div class="runner-stage132"><canvas width="'+W+'" height="'+H+'" tabindex="0" aria-label="Pista de corrida. Pressione Espaço ou toque para saltar."></canvas><div class="runner-overlay132" role="status"><small>VALE DOS ECOS · BOSQUE</small><h2>Corrida dos Rattata</h2><p>60 segundos, quatro ritmos. Pule troncos, raízes e pedras enquanto a trilha vai ficando mais rápida.</p><button type="button" class="runner-start132">Começar corrida</button></div></div><div class="runner-hud132"><div><strong class="runner-score132">0</strong><small>PONTOS</small></div><div><strong class="runner-time132">60,0 s</strong><small>TEMPO RESTANTE</small></div><button type="button" class="runner-jump132" aria-label="Pular">↑ PULAR</button></div><div class="runner-pace132"><div><small>RITMO DA TRILHA</small><strong class="runner-phase132">1/4 · Primeiros passos</strong></div><div class="runner-pace-track132" aria-hidden="true"><i></i></div><span class="runner-speed132">Início</span></div><p class="runner-tip132">Toque na pista ou pressione <kbd>Espaço</kbd> / <kbd>↑</kbd> para pular. Um pulo por vez. 1 ponto por obstáculo; +3 ao concluir os 60 segundos.</p></section>';
  const canvas=root.querySelector('canvas'),g=canvas.getContext('2d'),overlay=root.querySelector('.runner-overlay132'),startB=root.querySelector('.runner-start132'),jumpB=root.querySelector('.runner-jump132');
  const scoreEl=root.querySelector('.runner-score132'),timeEl=root.querySelector('.runner-time132'),h=overlay.querySelector('h2'),p=overlay.querySelector('p');
- const images={forest:readyImage(ctx.asset,'forest'),rattata:readyImage(ctx.asset,'rattata')};
+ const images={forest:readyImage(ctx.asset,'forest'),rattata:readyImage(ctx.asset,'rattata'),rattata3d:readyImage(ctx.asset,'rattata3d')};
  const phaseEl=root.querySelector('.runner-phase132'),paceEl=root.querySelector('.runner-pace-track132 i'),speedEl=root.querySelector('.runner-speed132');
  let s=makeRun(),mode='ready',raf=null,last=0,ended=false,destroyed=false,reported=-1,lastTenth=-1;
  function draw(){if(g)drawScene(g,s,images,mode);}
@@ -249,13 +264,13 @@ function mount(root,ctx){
  function visibility(){last=0;}
  if(ctx.ticketCost)startB.textContent='Começar · ₽ '+ctx.ticketCost;canvas.addEventListener('pointerdown',touch);startB.addEventListener('click',start);jumpB.addEventListener('click',input);
  window.addEventListener('keydown',key);document.addEventListener('visibilitychange',visibility);
- for(const img of [images.forest,images.rattata]){img.addEventListener('load',draw);img.addEventListener('error',draw);}
+ for(const img of [images.forest,images.rattata,images.rattata3d]){img.addEventListener('load',draw);img.addEventListener('error',draw);}
  jumpB.disabled=true;draw();report(true);
  return ()=>{
   if(destroyed)return;destroyed=true;mode='closed';if(raf!=null)cancelAnimationFrame(raf);raf=null;
   canvas.removeEventListener('pointerdown',touch);startB.removeEventListener('click',start);jumpB.removeEventListener('click',input);
   window.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',visibility);
-  for(const img of [images.forest,images.rattata]){img.removeEventListener('load',draw);img.removeEventListener('error',draw);}
+  for(const img of [images.forest,images.rattata,images.rattata3d]){img.removeEventListener('load',draw);img.removeEventListener('error',draw);}
  };
 }
 (window.prototypeGames132||(window.prototypeGames132=[])).push({id:'runner',title:'Corrida dos Rattata',tag:'CORRIDA',desc:'Atravesse o Bosque em 60 segundos. O ritmo acelera, a distância entre obstáculos diminui e a trilha exige mais precisão.',controls:'Toque na pista ou use Espaço / ↑ para pular. A velocidade aumenta gradualmente em quatro ritmos. 60 segundos, 1 ponto por obstáculo e +3 pela conclusão; um impacto encerra a corrida.',art:'forest',mount,

@@ -1,0 +1,12 @@
+POKÉMON LAÇOS — ALPHA 1.0.33
+CENTRAL DE MINIGAMES · ALAVANCA E GUIA IA
+
+Atualização cumulativa. Extraia na raiz da instalação anterior, substitua os arquivos solicitados. Preserve a pasta assets e seu progresso; mantenha backup.
+
+Rolos do Vale: nova alavanca lateral animada, acionável por clique, toque ou teclado. A mesma função de transação original garante uma única partida de ₽ 2.500; o custo continua destacado. IA ao lado da máquina com instrução contextual. Fichas, combinações e limites permanecem iguais.
+
+Voo dos Ecos: IA integrado ao painel de preparação, na frente da pista, com instruções e nome do treinador. A seleção de Pokémon voador continua disponível.
+
+Memória, Lanche e Corrida: IA apresenta cada minigame sobre a própria arena. O botão Entendi mostra a arena sem cobrar moedas; o ingresso só é cobrado pelo comando regular de começar. Nenhuma mudança nos jogos, pontuação, preços, fichas ou batalha automática.
+
+A ROM original e quaisquer modelos/texturas do Stadium 2 NÃO fazem parte desse pacote. A pesquisa é separada.

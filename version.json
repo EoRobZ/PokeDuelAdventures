@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.32",
-  "build": "2026-12-29",
+  "version": "1.0.34",
+  "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Central de Minigames: IA, instruções, fichas e ingressos",
+  "focus": "Central de Minigames: Duelo da Fortaleza, Pidgeot e Snorlax animados, alavanca basculante",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -157,7 +157,9 @@
     "1.0.28",
     "1.0.29",
     "1.0.30",
-    "1.0.31"
+    "1.0.31",
+    "1.0.32",
+    "1.0.33"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -267,5 +269,7 @@
   "arcade130": "Menu Minigames em Atividades. Rolos com custo fixo de ₽ 2.500, somente moeda fictícia do jogo, desbloqueio após Brock, probabilidades públicas e fichas não conversíveis. Prêmios cosméticos e pequenos suprimentos opcionais; checkpoint atômico e rodada única por clique.",
   "flight130": "Voo dos Ecos: minigame grátis de habilidade, com seleção do Pokémon real, toque ou Espaço, recorde local e motor isolado, sem alterar estatísticas ou pausar a jornada.",
   "flight131": "Apenas espécies cujo código de tipo contém Voador, incluindo tipo duplo e Shiny; seleção e início protegidos. Interface orienta captura se não houver voadores. Recordes antigos de espécies não voadoras não entram na nova classificação.",
-  "arcade132": "Central de Minigames com mestre IA e balões personalizados. Rolos sem porcentagens, prêmio mínimo de participação. Voo, Memória, Lanche do Snorlax e Corrida dos Rattata: ticket ₽1.000 por partida, uma ficha por conclusão, checkpoint e recibo único, sem cobrança ao abrir ou retomar. Snorlax boca aberta com colisão precisa e brócolis; Rattata quatro ritmos graduais; dez prêmios."
+  "arcade132": "Central de Minigames com mestre IA e balões personalizados. Rolos sem porcentagens, prêmio mínimo de participação. Voo, Memória, Lanche do Snorlax e Corrida dos Rattata: ticket ₽1.000 por partida, uma ficha por conclusão, checkpoint e recibo único, sem cobrança ao abrir ou retomar. Snorlax boca aberta com colisão precisa e brócolis; Rattata quatro ritmos graduais; dez prêmios.",
+  "arcade133": "Alavanca visual clicável na máquina, com operação e custo únicos preservados; IA dentro da tela de início dos minigames, confirmação sem cobrança, voo mantém escolha de companheiro. Nenhuma regra de economia ou gameplay alterada.",
+  "arcade134": "Protótipos aprovados integrados: alavanca basculante com gesto vertical e eixo fixo, Snorlax 3D (colisão boca, área V3 e iluminação V4), Pidgeot fixo 3D, Duelo da Fortaleza com Metapod jade e Kakuna ouro, layout retrato e 1–3 fichas segundo desempenho. Todos usam ingressos e checkpoints do jogo; sem moedas reais, campanha preservada."
 }
