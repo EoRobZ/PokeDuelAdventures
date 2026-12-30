@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.40",
+  "version": "1.0.42",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Etiquetas pessoais e organização de grandes coleções",
+  "focus": "Aventura limpa: diário secundário, caçada Shiny compacta e ícones de área",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -165,7 +165,9 @@
     "1.0.36",
     "1.0.37",
     "1.0.38",
-    "1.0.39"
+    "1.0.39",
+    "1.0.40",
+    "1.0.41"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -283,5 +285,7 @@
   "landscape138": "Duelo e corrida: grade lateral responsiva, canvas proporcional e controles de toque sempre próximos; retrato/desktop preservados.",
   "patrol139": "Quatro graus por destino (0, 5, 15, 35 recebimentos); afinidade Nv.20+; bônus limitados de chance de núcleo ou fóssil; garantia na quarta tentativa mantida; sugestões seguras e atalho da oficina para as patrulhas.",
   "craft139": "Três amuletos passam a ter fabricação repetível por recursos reais de patrulha. Preços, prazos, equipamentos existentes e pesquisas únicas preservados; receita, estoque e comparação de preço visíveis.",
-  "pcTags140": "Até 12 etiquetas com nome e seis cores, múltiplas por UID, filtros combináveis, contagem por etiqueta, edição individual e em lote da página visível (18/12), ordenação Shiny primeiro. Salvamento confirmado, migração local e proteção contra seleção obsoleta."
+  "pcTags140": "Até 12 etiquetas com nome e seis cores, múltiplas por UID, filtros combináveis, contagem por etiqueta, edição individual e em lote da página visível (18/12), ordenação Shiny primeiro. Salvamento confirmado, migração local e proteção contra seleção obsoleta.",
+  "trainer141": "Removido retrato de campo condicionado ao intervalo sem batalha. Retratos reais do jogador e ilustração do adversário permanecem na faixa VS para duelos humanos, com chaves DOM fixas e carregamento imediato; tamanhos ampliados no mobile. Nenhuma mudança de cadência, ação, movimento, recompensa ou save.",
+  "adventure142": "Resultados de raids, Torre liberada, cena narrativa opcional e rastreio de lendário reunidos em Diário do Vale recolhido por padrão, abaixo da arena. Alertas urgentes e partidas agendadas continuam visíveis. Busca Shiny compacta com os mesmos três contadores, cronômetro, progresso guardado e retorno. Ícones nas páginas Minigames e Patrulhas e em menu Patrulhas."
 }

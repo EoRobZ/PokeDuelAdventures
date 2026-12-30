@@ -232,7 +232,7 @@ function raidRealPanel124(x){
  }finally{raid122=prev;raidChoice122=choice;}
 }
 const raidAdvBefore124=adventure;
-adventure=function(...args){const x=raidCurrent124();if(raidInCombat124())return raidRealPanel124(x);const h=raidAdvBefore124.apply(this,args);return raidBanner124()+h;};
+adventure=function(...args){const x=raidCurrent124();if(raidInCombat124())return raidRealPanel124(x);const h=raidAdvBefore124.apply(this,args),banner=raidBanner124();return (!x&&!raidFailure124&&banner&&typeof notice142==='function'?notice142(banner,'Resultado da raid'):banner)+h;};
 const raidRightBefore124=rightPanel;
 rightPanel=function(...args){if(!raidInCombat124())return raidRightBefore124.apply(this,args);const x=raidCurrent124();return '<div class="card"><h3>Investigação ativa</h3><p>'+esc(DB[x.enemy.n].name)+'</p><p>O percurso regular está preservado. O time se encontra na travessia.</p><button data-tab="adventure">Acompanhar</button></div>';};
 const raidLegendBefore124=legendPanel85;

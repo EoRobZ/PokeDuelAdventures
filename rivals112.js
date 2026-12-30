@@ -66,13 +66,13 @@ function rivalStrip112(r){
  // The actual opponent's name is authoritative; visual art is a role illustration, not a canon portrait.
  return '<section id="duelStrip112" class="duel-strip112 kind-'+r.kind+'" data-route-trainer86="'+(r.kind==='route'||r.kind==='rocket'?'1':'0')+'" aria-label="Confronto: '+pNameSafe+' contra '+opName+'">'+
  '<div class="duel-side112 duel-player112">'+
- '<div class="duel-picture112" title="Retrato escolhido no cartão do treinador"><img src="'+esc(pPath)+'" alt="" decoding="async" onerror="this.onerror=null;this.src=\'assets/ui/icons65/profile.webp\'"></div>'+
+ '<div id="duelPlayerPortrait141" class="duel-picture112" title="Retrato escolhido no cartão do treinador"><img id="duelPlayerImage141" src="'+esc(pPath)+'" alt="" decoding="sync" loading="eager" width="320" height="320" onerror="this.onerror=null;this.src=\'assets/ui/icons65/profile.webp\'"></div>'+
  '<div class="duel-copy112"><small>SEU TREINADOR</small><strong title="'+pNameSafe+'">'+pNameSafe+'</strong><span>'+healthy+'/'+total+' Pokémon de pé</span></div></div>'+
  '<div class="duel-seal112" aria-hidden="true"><span>VS</span></div>'+
  '<div class="duel-side112 duel-rival112">'+
  '<div class="duel-copy112"><small>'+esc(r.label)+'</small><strong title="'+opName+'">'+opName+'</strong>'+
  '<span>'+r.defeated.length+'/'+r.total+' derrotados · '+esc(fieldName)+' em campo</span>'+rivalTeam112(r)+'</div>'+
- '<div class="duel-picture112" title="Ilustração temática do adversário"><img src="'+rivalPortrait112(r.art)+'" alt="" decoding="async" onerror="this.onerror=null;this.src=\'assets/ui/icons65/duel.webp\'"></div></div></section>';
+ '<div id="duelRivalPortrait141" class="duel-picture112" title="Ilustração temática do adversário"><img id="duelRivalImage141" src="'+rivalPortrait112(r.art)+'" alt="" decoding="sync" loading="eager" width="320" height="320" onerror="this.onerror=null;this.src=\'assets/ui/icons65/duel.webp\'"></div></div></section>';
 }
 // Old pixel/asset-probed portrait sat inside arena and could obscure Pokémon at small widths.
 // Retain the existing route wrapper's HUD label, but render only one consistent outside strip.

@@ -269,7 +269,8 @@ const adventureBefore97=adventure;adventure=function(){
  const h=adventureBefore97(),x=initStory97(),n=CHAPTER97.find(c=>c.open(state)&&!x.read.includes(c.id)),b=state.battle;
  const p=protection97();
  if(b?.storyFinal97)return '<div class="story-strip97 final97">'+icon65('boss',30)+'<div><b>O último chamado · confronto narrativo</b><small>Combate automático · captura indisponível</small></div><button class="mini" data-act="openStoryBoard97">Caderno</button></div>'+h;
- return (p||n?'<div class="story-strip97">'+icon65('quests',29)+'<div><b>'+(p?'Laços interrompidos':esc(n.title))+'</b><small>'+(p?'Companheiro protegido · Caderno de Ecos':'Nova cena opcional · O Chamado do Silêncio')+'</small></div><button class="mini" data-act="openStoryBoard97">Caderno</button></div>':'')+h;
+ const story=p||n?'<div class="story-strip97">'+icon65('quests',29)+'<div><b>'+(p?'Laços interrompidos':esc(n.title))+'</b><small>'+(p?'Companheiro protegido · Caderno de Ecos':'Nova cena opcional · O Chamado do Silêncio')+'</small></div><button class="mini" data-act="openStoryBoard97">Caderno</button></div>':'';
+ return (story&&!p&&typeof notice142==='function'?notice142(story,'História'):story)+h;
 };
 const teamBefore97=team;team=function(){return protection97()+teamBefore97();};
 const arenaBefore97=arena;arena=function(...args){const h=arenaBefore97(...args);return state.battle?.storyFinal97?h.replace('POKÉMON ADVERSÁRIO','O ÚLTIMO CHAMADO').replace('POKÉMON DO TREINADOR','O ÚLTIMO CHAMADO'):h;};

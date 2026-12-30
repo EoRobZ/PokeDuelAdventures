@@ -1,0 +1,10 @@
+POKÉMON LAÇOS — ALPHA 1.0.42
+AVENTURA LIMPA · DIÁRIO DO VALE E ÍCONES
+
+Atualização cumulativa, incluindo 1.0.41, 1.0.40 e versões anteriores. Exporte o progresso em Configurações, extraia sobre a pasta atual e recarregue com Ctrl+F5.
+
+• Os quatro avisos secundários vistos no print — resultado de raid, Torre dos Ecos disponível, cena opcional do Caderno e investigação lendária — foram reunidos no Diário do Vale, recolhido por padrão. Fica abaixo da arena e há um atalho compacto junto ao título no desktop. Os botões originais continuam disponíveis ao abrir. O painel lembra se está aberto durante as atualizações dos turnos.
+• Alertas de checkpoint, rareza/captura, raid com ação pendente, saída agendada, proteção do companheiro e boletim temporal não são recolhidos automaticamente. Nenhuma missão é perdida ou cancelada.
+• Caçada Shiny reduzida a faixa de status com criatura, cronômetro, encontros, ocorrências-alvo, capturas, etapa guardada e Voltar à campanha. Layout horizontal largo, compacto em duas linhas e responsivo no celular. Não altera chances, progresso, tempo ou retorno.
+• Ícones restaurados nos títulos de Minigames e Patrulhas, em ambos os temas. Patrulhas ganhou brasão próprio de exploração com bússola, ferramenta e fóssil; usado também no menu. A Central utiliza seu brasão de jogos já existente.
+• Nenhuma alteração em batalha, economia, save, conteúdos desbloqueados ou recompensas. O pacote inclui correção do treinador piscando e etiquetas do PC.

@@ -13,11 +13,9 @@ const center61Base=centerPage;centerPage=function(){
  .replace('<div class="card center-card">','<div class="card center-card center61">')
  .replace('<div class="center-scene">','<div class="center-scene"><span class="center-label61"><b>✚ Centro Pokémon</b><small>Posto de recuperação · Vale dos Ecos</small></span>');
 };
-const arena61Base=arena;arena=function(){
- // A trainer stands beside the companion between encounters (display only).
- const h=arena61Base();if(state.battle||!state.profile)return h;
- const p=state.profile,look=PROFILE_LOOKS.some(x=>x.id===p.look)?p.look:'classic';
- return h.replace('<div class="battle-ground enemy-ground">','<div class="trainer-field61" aria-hidden="true"><img src="'+profileImagePath62(look)+'" data-profile-image62="1" alt="" decoding="async"><span>'+esc(p.name)+'</span></div><div class="battle-ground enemy-ground">');
-};
+// The previous field portrait appeared only while state.battle was null. At the
+// automatic encounter cadence this was a brief, repeated flash. Human opponents
+// already have the persistent VS strip, and the selected trainer remains in
+// the header. Do not inject a portrait into the combat field during idle gaps.
 const settings61Base=settings;settings=function(){return settings61Base().replace(/Gameplay Híbrido 0\.60\.0[^<]*/,'Gameplay Híbrido 0.61.0 · atividades e Centro Pokémon.');};
 if(state.team.length)render();

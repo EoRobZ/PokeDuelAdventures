@@ -1,0 +1,9 @@
+POKÉMON LAÇOS — ALPHA 1.0.41
+CORREÇÃO VISUAL · TREINADOR SEM PISCAR
+
+Atualização cumulativa, incluindo 1.0.40, 1.0.39 e as anteriores. Exporte o progresso em Configurações, extraia na pasta atual e aceite substituir. Recarregue com Ctrl+F5.
+
+• Causa do piscar: o retrato do treinador era inserido no campo somente quando não havia batalha. Como os encontros automáticos são separados por um intervalo curto, aparecia por uma fração de segundo e desaparecia.
+• Removida a aparição transitória. A arena fica reservada aos Pokémon, ataques, captura e clima. Durante batalhas contra treinadores, líderes, Rocket e Liga, o retrato do jogador e o do adversário continuam juntos na faixa VS durante todo o duelo.
+• Retratos com chaves DOM estáveis e carregamento imediato; não são animações de ataque. No celular em retrato aumentam para 38–54px; paisagem 40px. Sem nova pausa ou interferência no combate automático.
+• Nenhuma alteração de progressão, velocidade, dano, captura, história, saves, minigames ou demais sistemas. As etiquetas e a oficina da versão anterior estão incluídas.

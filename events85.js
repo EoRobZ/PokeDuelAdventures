@@ -128,7 +128,7 @@ const dexBase85=dex;dex=function(){return newsPanel85()+dexBase85();};
 const actionBase85=action;action=function(el){if(el?.dataset?.act==='openEvents85'){questPage80='events';if(typeof navigate77==='function')return navigate77('quests');tab='quests';render();schedule();return;}if(el?.dataset?.act==='eventsQuest85'){if(questActivate85(Number(el.dataset.id))){save();render();}return;}return actionBase85(el);};
 const adventureBase85=adventure;adventure=function(){const h=adventureBase85(),e=initEvents85(state),q=EVENT_QUEST_MAP85.get(e.active),a=newsReport85();
  let p='';
- if(q){const r=record85(q.n),now=Date.now();p+='<div class="event-tracker85"><span>'+icon65('quests',26)+'</span><div><b>'+esc(q.title)+'</b><small>'+esc(questLocation85(q))+' · '+(r.coolUntil>now?'Rastreio em '+time85(r.coolUntil-now):'Investigação ativa')+'</small></div><button data-act="openEvents85">Investigações</button></div>';}
+ if(q){const r=record85(q.n),now=Date.now();const tracker='<div class="event-tracker85"><span>'+icon65('quests',26)+'</span><div><b>'+esc(q.title)+'</b><small>'+esc(questLocation85(q))+' · '+(r.coolUntil>now?'Rastreio em '+time85(r.coolUntil-now):'Investigação ativa')+'</small></div><button data-act="openEvents85">Investigações</button></div>';p+=typeof notice142==='function'?notice142(tracker,'Investigação'):tracker;}
  if(a.active&&a.route===route().id)p+='<div class="event-tracker85 report85"><span>'+icon65('shiny',24)+'</span><div><b>Avistamento Shiny: '+esc(DB[a.n].name)+'</b><small>Boletim ativo nesta etapa · '+time85(a.ends-Date.now())+'</small></div><button data-tab="dex">Pokédex</button></div>';
  return p+h;
 };

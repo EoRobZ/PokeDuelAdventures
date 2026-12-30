@@ -1,0 +1,6 @@
+85 suítes automatizadas do índice efetivo passaram (84 anteriores + teste anti-piscar 141).
+• Teste de arena sem combate, encontros selvagens, múltiplos turnos, transição após KO e duelo humano: nenhuma aparição transitória no campo. Faixa VS com retratos de IDs estáveis e mesmos caminhos entre turnos; carregamento imediato e assets locais.
+• Gate de retratos 112 atualizado para a nova intenção visual: em vez de exigir o retrato no intervalo ocioso, testa os mesmos nove retratos selecionados na faixa de duelo humano, preservando galeria, cartão, save, UID e patrimônio. Executado novamente e aprovado.
+• Testes de rivais, Rocket, todos os líderes e Liga, revanche, arena, mobile e cadência aprovados. Nenhuma mudança de simulação. As quatro jornadas de iniciais atingem a segunda insígnia sem erro; demais suites anteriores aprovadas.
+• Validação de HTML/CSS e JS por DOM de teste, não teste visual da publicação. A versão pública ainda deve ser conferida depois da atualização.
+• Nenhuma ROM, áudio novo ou alterado, modelo bruto ou publicação automática.

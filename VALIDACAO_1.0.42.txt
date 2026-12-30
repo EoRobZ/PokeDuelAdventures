@@ -1,0 +1,6 @@
+86 suítes automatizadas do índice efetivo passaram (85 anteriores + aventura/ícones 142).
+• Fixture equivalente ao print: Haunter Shiny, 65 encontros, 22 alvos, 1 captura, campanha 31/48 guardada, derrota na raid, Torre disponível, cena O último chamado e O núcleo do silêncio. A caçada vem antes da arena; todos os quatro avisos são recolhidos em um único diário abaixo da arena.
+• Abrir/fechar mantém o painel no estado escolhido; dispensar resultado da raid reduz a contagem sem alterar caçada. Retorno da investigação conserva a etapa. Checkpoint protegido, partida na Torre e retorno solicitado continuam visíveis e funcionais.
+• Gate de layout mobile verifica a ordem (diário após arena), CSS responsivo e existência dos brasões Minigames/Patrulhas, incluindo o novo SVG válido em menu e título de Patrulhas.
+• Todos os gates anteriores passaram, inclusive 4 iniciais até segunda insígnia, combate, raid, Pokédex, laboratório, patrulhas, 85 suítes de regressão, minigames, etiquetas e save.
+• Simulação do JavaScript real e DOM de teste; não é uma conferência visual no navegador publicado. Nenhum áudio novo/alterado, ROM ou modelo bruto no pacote. Publicação manual.

@@ -1,4 +1,4 @@
-# Pokémon Laços Alpha 1.0.40
-Abra index.html. Para atualizar a instalação existente, exporte seu progresso em Configurações e extraia a atualização cumulativa por cima da pasta atual. Recarregue com Ctrl+F5.
-Novidade: etiquetas pessoais e filtros inteligentes na Equipe/PC, com edição por Pokémon ou por página. Patrulhas especializadas e oficina da 1.0.39 permanecem.
-Leia LEIA-ME_1.0.40.txt e VALIDACAO_1.0.40.txt. O backup de continuidade inclui código, assets disponíveis e testes.
+# Pokémon Laços Alpha 1.0.42
+Abra index.html. Exporte o progresso antes da atualização, extraia a atualização cumulativa por cima da pasta atual e recarregue com Ctrl+F5.
+Novidades: topo da aventura simplificado, Diário do Vale abaixo da arena, caçada Shiny compacta e ícones da Central de Minigames e Patrulha. Inclui 1.0.41 e anteriores.
+Leia LEIA-ME_1.0.42.txt e VALIDACAO_1.0.42.txt. O backup de continuidade inclui código, assets disponíveis e testes.
