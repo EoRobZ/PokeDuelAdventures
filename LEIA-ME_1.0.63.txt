@@ -1,0 +1,9 @@
+POKÉMON LAÇOS ALPHA 1.0.63 — CADERNO DOS ECOS
+Em Missões → Caderno de Ecos: galeria reorganizada com três coleções, filtros de todas/guardadas/para descobrir e nova capa ilustrada original.
+• História: 11 capítulos da temporada O Chamado do Silêncio, incluindo prólogo, A Separação (com as cinco tomadas e o Pokémon inicial real do jogador), reencontro e epílogo.
+• Expedições: introduções e desfechos das nove crônicas de companheiros. A crônica do inicial segue oculta; registros são liberados por ações reais. Visitas e recebimentos antigos podem comprovar a descoberta, sem conceder novos Pokémon.
+• Relatórios: cinco registros de campo anteriores continuam disponíveis.
+Memórias não descobertas não mostram título, ilustração ou fala que revele seu conteúdo. A primeira leitura das cenas e as recompensas continuam seguindo as regras anteriores. Uma revisão usa um leitor separado, sem funções de captura, retorno do inicial, iniciar expedições, recompensas ou controle do temporizador.
+Um jogador que assistiu ao desfecho de uma expedição mas ainda não acolheu o companheiro pode reler a memória sem receber outra recompensa; para acolher, precisa usar a expedição normalmente.
+Em saves antigos, a galeria aproveita somente o histórico disponível. Não inventa a forma/apelido histórico de um inicial se esse dado deixou de existir. As futuras revisões pessoais preservam o contexto e o registro original de A Separação.
+Exporte o progresso antes de atualizar, extraia na pasta do jogo, recarregue com Ctrl+F5.

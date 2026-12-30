@@ -44,6 +44,7 @@
   const end=kind==='end',lines=end?a.ending:[[a.intro.split(':')[0],a.intro.split(':').slice(1).join(':').trim()]];
   const [speaker,copyText]=lines[idx],last=idx===lines.length-1;
   showModal('<section class="link136-scene"><div class="link136-scene-art" style="--link136-color:'+a.color+';--link136-art:url('+expArt136(a)+')"><span class="link136-scene-kicker">'+(end?'CRÔNICA CONCLUÍDA':'CHAMADO DO VALE')+'</span><h2>'+esc(a.name)+'</h2><div class="link136-scene-mon">'+spr({n:a.n,shiny:false},2.4)+'</div><span class="link136-scene-label">'+esc(DB[a.n].name)+'</span></div><div class="link136-dialog"><b>'+esc(speaker)+'</b><p>'+esc(copyText)+'</p></div><div class="link136-scene-controls"><small>'+(end?'Cena '+(idx+1)+' de '+lines.length:a.limit+' encontros · jornada preservada')+'</small><div><button data-act="companionClose136">Fechar</button>'+(end?(!last?'<button class="primary" data-act="companionNext136">Continuar ›</button>':received(a)?'<button class="primary" data-act="companionClose136">Concluir lembrança</button>':'<button class="primary" data-act="companionClaim136" data-id="'+a.id+'">Acolher '+esc(DB[a.n].name)+'</button>'):'<button class="primary" data-act="companionStart136" data-id="'+a.id+'">Partir em expedição ›</button>')+'</div></div></section>');
+  if(typeof recordExpMemory170==='function')recordExpMemory170(a,kind,idx,last);
   return true;
  }
  function claim(a){
