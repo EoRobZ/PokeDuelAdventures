@@ -1,0 +1,77 @@
+/* Galeria de reserva compacta (Alpha 1.0.68). The published 1.0.67 gallery
+   was measured at 164 x 553 px/card: three stacked action rows and generous
+   gutters. Retain actions, individual IDs, IV, PV, rarity and evolution; the
+   existing Detalhes toggle restores the complete card including EXP. */
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .pc-grid{
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,176px),1fr))!important;gap:8px!important;align-items:stretch;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .collection-card56.card70{
+ padding:8px!important;gap:4px!important;min-height:0!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .rarity-chip{
+ font-size:9px;min-height:18px;margin:0!important;padding:2px 6px;line-height:1.1;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .row.between{
+ min-height:22px!important;gap:3px!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .type{
+ padding:3px 4px!important;font-size:10px!important;line-height:1.15!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .collection-card56.card70 .mon-portrait{
+ height:86px!important;min-height:86px!important;max-height:86px!important;padding:3px!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .collection-card56.card70 .mon-portrait .sprite{
+ --s:1.22!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70>b{
+ font-size:16px!important;line-height:1.15!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70>small{
+ font-size:11px!important;line-height:1.2!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .evo-hint172{
+ padding:4px 5px;gap:3px;font-size:10px;line-height:1.15;min-height:28px;max-width:100%;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .evo-hint172 small{
+ font-size:10px;line-height:1.1;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .collection-card56.card70 .mon-quality{
+ flex-direction:column!important;align-items:flex-start!important;gap:2px!important;
+ padding:4px 6px!important;margin:0!important;min-height:0!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-quality>b{
+ font-size:14px!important;line-height:1.16!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-quality>span{
+ font-size:10px!important;line-height:1.15!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70>.hp{
+ height:4px!important;margin:0!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70>.hp.xp{
+ display:none!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-actions155{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row;gap:4px!important;padding-top:3px!important;margin-top:auto;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-actions155>button{
+ min-height:32px!important;padding:4px 3px!important;line-height:1.15!important;white-space:normal!important;
+ overflow-wrap:normal!important;word-break:normal!important;min-width:0!important;
+}
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-actions155>.mon-more155,
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-actions155>.move-target78,
+.team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-extra155{
+ grid-column:1/-1;
+}
+/* When the PC is narrow the cards flow down to one column naturally; every
+   actionable button keeps a usable touch area and words stay intact. */
+@media(max-width:700px){
+ .team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .pc-grid{
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,144px),1fr))!important;gap:6px!important;
+ }
+ .team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .collection-card56.card70{padding:6px!important;gap:3px!important;}
+ .team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .collection-card56.card70 .mon-portrait{height:76px!important;min-height:76px!important;max-height:76px!important;}
+ .team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .collection-card56.card70 .mon-portrait .sprite{--s:1.1!important;}
+ .team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .mon-actions155>button{min-height:40px!important;}
+ .team-focus155:not(.detailed155) .collection-content70 .reserve56.gallery59 .card70 .evo-hint172{min-height:38px;}
+}

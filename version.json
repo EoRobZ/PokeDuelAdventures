@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.67",
+  "version": "1.0.68",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Arena compacta aprovada e sugestões de equipe mais criteriosas",
+  "focus": "Galeria do PC compactada após inspeção visual da versão publicada",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -316,5 +316,6 @@
   "context173": "Orientação contextual nos dez pontos de decisão, acesso direto ao guia de obtenção, conselho condicional perto do desafio em caso de repetidas tentativas, sem alterar mecânicas.",
   "endgame173": "Varia retrato do treinador em visitas sucessivas ao mesmo habitat; encontros, equipes, raridades, recompensas e dificuldade preservados.",
   "hud174": "Equipe de até seis retratos na arena, barras de PV e nomes compactos; controles e art existentes; modo Detalhes mobile preservado; raid exclusiva conserva sua apresentação.",
-  "recommend174": "Sugestão voluntária considera CP relativo, golpes individuais equipados, vantagem de tipos, cobertura e saúde; sem substituição extrema só por cobertura."
+  "recommend174": "Sugestão voluntária considera CP relativo, golpes individuais equipados, vantagem de tipos, cobertura e saúde; sem substituição extrema só por cobertura.",
+  "pc175": "Reduz espaçamento, retratos e blocos CP/IV; ações Mover e Trocar lado a lado, Mais separado; preserva modo Detalhes e ficha individual, evolução, proteção shinies e alvos de toque adequados."
 }
