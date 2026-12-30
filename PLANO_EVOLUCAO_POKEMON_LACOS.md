@@ -324,3 +324,11 @@ Recuperação direta com limite de 2 por exemplar, combate comum com limite de 8
 - [x] Reencontro após Liga em fluxo seguro.
 - [x] 71 suítes e quatro jornadas simuladas com separação e continuidade.
 - [ ] Próxima frente: auditoria de Kanto já realizada, 11 espécies universalmente sem aquisição e 9 entradas condicionais às três famílias iniciais. Planejar missões dos iniciais, habitats Nidoran e Meowth, provas de artes marciais para ambos Hitmon, setor de paleontologia/genética e patrulhas para adquirir Helix/Dome/Âmbar. Não remover capturas fósseis existentes até validar restauração e patrulhas. Nenhuma compra direta de Pokémon.
+
+### 1.0.29 — Patrulhas e restauração genética
+- [x] Menu lateral recolhível em quatro áreas; Patrulhas em Sua Jornada; Genética e Fósseis em seção própria no Laboratório.
+- [x] Patrulhas reais de PC, reservas cruzadas, coleta persistente, chance de fóssil com proteção na quarta tentativa.
+- [x] Domo → Kabuto, Âmbar → Aerodactyl: 3 máquinas × 3 níveis, pesquisa e restauração por relógio real; IV e Shiny persistentes, nenhum Pokémon comprado.
+- [x] Exclusividade de novas aquisições, preservando exemplares, ovos e encontros anteriores. Kabutops evolui; Omanyte permanece disponível como antes.
+- [x] Oito fragmentos Master Ball sem apagar pesquisa anterior, protótipo único e cinco blueprints adicionais.
+- [ ] Revisões por setor: aventura/batalha e balanceamento; coleção/100% Dex e histórias de espécies; atividades/Creche, Laboratório, Patrulhas e Expedições; sistema/interface e estabilidade. Priorizar polimento e testes sobre volume de novas funções.

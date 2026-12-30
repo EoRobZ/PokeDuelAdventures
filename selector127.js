@@ -23,6 +23,9 @@ function recommendSelector127(entries,kind){
   // Train a premium individual with room to improve; never propose a max-IV mon.
   candidates=candidates.filter(e=>e.total<186).sort((a,b)=>b.total-a.total||Number(b.shiny)-Number(a.shiny)||b.lv-a.lv||selectorName127(a,b));
   reason='Alto potencial genético, com IV ainda para evoluir.';
+ }else if(kind==='patrol'){
+  candidates.sort((a,b)=>a.lv-b.lv||a.total-b.total||selectorName127(a,b));
+  reason='Reserva de menor nível: você mantém os mais fortes livres. Os achados dependem da trilha, não do nível.';
  }else if(kind==='portrait'){
   candidates.sort((a,b)=>b.bond-a.bond||Number(b.favorite)-Number(a.favorite)||Number(b.shiny)-Number(a.shiny)||selectorName127(a,b));
   reason='Maior vínculo entre os resultados; a escolha é sua.';

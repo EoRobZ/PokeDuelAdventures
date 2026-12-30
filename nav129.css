@@ -1,0 +1,13 @@
+/* Native disclosure controls keep the complete navigation accessible at every width. */
+#mainNav120 .nav-fold129{width:100%;min-width:0;flex:none;border-top:1px solid #8294aa30;padding:5px 0;margin:6px 0}
+#mainNav120 .nav-fold-title129{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:35px;padding:8px 10px;color:#d5bc90;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;list-style:none;border-radius:7px;user-select:none}
+#mainNav120 .nav-fold-title129::-webkit-details-marker{display:none}
+#mainNav120 .nav-fold-title129::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:3px;transition:transform .18s}
+#mainNav120 .nav-fold129[open]>.nav-fold-title129::after{transform:rotate(45deg)}
+#mainNav120 .nav-fold129:not([open])>.navbtn{display:none!important}
+#mainNav120 .nav-fold-title129:hover{background:#ffffff0a;color:#f3dfb3}
+#mainNav120 .nav-fold-title129:focus-visible{outline:2px solid #e4ca9c;outline-offset:2px}
+#mainNav120 .nav-fold129:has(.navbtn.active)>.nav-fold-title129{color:#f7e3bd}
+.lab-fragments117{flex-wrap:wrap!important;max-width:100%}
+@media(max-width:900px){#mainNav120 .nav-fold-title129{min-height:42px}#mainNav120 .nav-fold129{margin:4px 0}}
+@media(prefers-reduced-motion:reduce){#mainNav120 .nav-fold-title129::after{transition:none}}

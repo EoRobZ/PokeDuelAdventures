@@ -1,0 +1,14 @@
+POKÉMON LAÇOS — ALPHA 1.0.29
+PATRULHAS, GENÉTICA E FÓSSEIS · MENU RECOLHÍVEL · PROJETO MASTER BALL
+
+ATUALIZAÇÃO: extraia o ZIP cumulativo inteiro na raiz da sua instalação atual, substituindo os arquivos solicitados. Não apague a pasta assets existente. Não reinicie o progresso. Antes de publicar, mantenha um backup do diretório atual e do save exportado. A versão do jogo está consolidada em index.html e version.json.
+
+PATRULHAS: em Sua Jornada > Patrulhas, envie Pokémon do PC que não estejam reservados em outras atividades. A campanha segue automaticamente. Uma vaga depois de Brock, duas com quatro insígnias, três depois da Liga. A trilha do Fóssil Domo exige três insígnias (18 min, ₽ 1.800, chance 24%); a trilha do Âmbar Antigo exige cinco insígnias (30 min, ₽ 4.200, chance 18%). Após três buscas infrutíferas consecutivas, a quarta é garantida. Resgate o resultado após o prazo real. O Pokémon volta ao PC.
+
+LABORATÓRIO: Laboratório > Genética e Fósseis. Construa scanner, reconstrutor e incubadora e aprimore cada máquina até nível 3. Pesquisa inicial scanner após Brock, reconstrução Domo após três insígnias, Âmbar após cinco. Dedique um fóssil conquistado à restauração: Kabuto (45 min) ou Aerodactyl (90 min). Upgrades reduzem o prazo e elevam o mínimo de IV. Nascem Nv. 5; possibilidade Shiny de 1/1024. Se o PC estiver cheio, a restauração concluída aguarda espaço. Kabutops continua por evolução de Kabuto, Nv. 40. Não há novas capturas selvagens dessas linhas; exemplares e ovos já existentes são preservados. Omanyte não mudou nesta versão.
+
+NAVEGAÇÃO: Sua Jornada, Coleção, Atividades, Sistema são seções expansíveis. Mobile continua com os atalhos inferiores e menu completo. Não altera a campanha ou o save.
+
+MASTER BALL: projeto único de oito fragmentos, incluindo os três existentes. Quem já fabricou não perde a Master Ball nem pode produzir outra; trabalhos já pagos permanecem válidos. As cinco etapas adicionais são pesquisas pós-Liga e dependem das anteriores. Não é compra direta de Pokémon.
+
+PRÓXIMAS FRENTES: revisar cada setor separadamente, completar a acessibilidade de todas as espécies da Pokédex (não anunciado como resolvido por este patch), histórias individuais e expansões do laboratório.

@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.28",
+  "version": "1.0.29",
   "build": "2026-12-29",
   "base": "0.65.0",
-  "focus": "O Chamado do Silêncio: início canônico e sequência cinematográfica de separação",
+  "focus": "Patrulhas de companheiros, pesquisa genética e restauração exclusiva de fósseis",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -153,7 +153,8 @@
     "1.0.24",
     "1.0.25",
     "1.0.26",
-    "1.0.27"
+    "1.0.27",
+    "1.0.28"
   ],
   "stats73": "151 espécies com seis bases factuais e EV yields; IV 0–31, EV 252/510, natureza, CP próprio e ficha detalhada",
   "damage74": "149 golpes com metadados factuais; tabela 18 tipos; cálculo baseado em nível, poder e atributos, STAB, clima, crítico, status, habilidades e itens",
@@ -254,5 +255,10 @@
   "stalemate125": "Golpes de cura direta limitados a dois usos bem-sucedidos por Pokémon e combate, sem PP geral; treinador mantém estoque finito de itens. IA evita ciclos de status após 16 rodadas, procura reserva equipada com dano melhor após 12; limite de 80 rodadas por adversário comum, retirada sem vitória, recompensa ou avanço indevido, proteção de encontro prioritário e raid preservadas. Saves antigos de 120+ turnos recebem 30 rodadas adicionais.",
   "postgame126": "Circuito contínuo de 48 etapas em seis habitats por travessia, 14 habitats em rotação; oponentes de rota Nv. 95–100, diversidade de times e memória de espécies; investigações ativas mantêm chances originais em todos os encontros selvagens/raros de pós-Liga, sem alterar raids ou cooldown. Migração preserva etapa e batalha em andamento.",
   "selector127": "Seletores de treinamento, creche, laboratório e retrato: busca por espécie/apelido, Shiny primeiro, IV, nível, A–Z, laços, filtros de favoritos/raridade/IV e recomendação contextual. Assistente de raid por golpes equipados, tipos e níveis, sem alterar a formação automaticamente.",
-  "story128": "Novas jornadas canônicas com missão Primeiro Laço (Nv. 20, Brock, equipe preparada), UID original e proteção, cinco cenas aprovadas, sprite real e expressões do retrato clássico, transição segura, skip/replay e retomada. Reencontro narrativo após a Liga. Saves anteriores mantêm escolhas."
+  "story128": "Novas jornadas canônicas com missão Primeiro Laço (Nv. 20, Brock, equipe preparada), UID original e proteção, cinco cenas aprovadas, sprite real e expressões do retrato clássico, transição segura, skip/replay e retomada. Reencontro narrativo após a Liga. Saves anteriores mantêm escolhas.",
+  "patrol129": "Patrulhas do PC com 1–3 vagas, relógio real, busca e filtros, reserva de exemplares, coleta de materiais e fósseis; quarto resultado consecutivo garantido após três buscas frustradas. Campanha continua.",
+  "fossil129": "Genética e Fósseis: 3 máquinas, 9 tecnologias, pesquisa e restauração em fila própria. Domo → Kabuto; Âmbar → Aerodactyl; IVs e Shiny reais, identidade e resultado persistidos. Sem compra direta de Pokémon.",
+  "patrolGuards129": "Novos Kabuto, Kabutops e Aerodactyl exclusivos da restauração/evolução. Saves, ovos, encontros já iniciados e aparições de treinadores preservados.",
+  "nav129": "Quatro agrupamentos recolhíveis no menu lateral, Patrulhas em Sua Jornada e links existentes preservados; seção ativa reabre ao navegar.",
+  "master129": "Projeto Master Ball ampliado de três para oito fragmentos, com cinco artes de blueprint adicionais, requisitos encadeados e protótipo único. Conhecimento, protótipos concluídos e trabalho pago preservados."
 }
