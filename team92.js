@@ -79,7 +79,13 @@ const pcActionBase92=action;action=function(el){
 };
 const pcCardBase92=monCard;
 monCard=function(p,inTeam){
- const h=pcCardBase92(p,inTeam),count=state.team.filter(q=>q.n===p.n).length+state.box.filter(q=>q.n===p.n).length;
- if(inTeam||count<2)return h;
- return h.replace(/(<button class="mon-portrait"[^>]*>)/,(marker)=>marker+'<span class="copy-count92" title="'+count+' exemplares desta espécie na coleção">×'+count+'</span>');
+ const h=pcCardBase92(p,inTeam);
+ if(inTeam)return h;
+ const sameSpecies=[...state.team,...state.box].filter(q=>q.n===p.n);
+ if(sameSpecies.length<2)return h;
+ // This is a count of copies, not a stack. Shiny and normal specimens remain individual UIDs.
+ const shiny=!!p.shiny,count=sameSpecies.filter(q=>!!q.shiny===shiny).length,other=sameSpecies.length-count;
+ const copiesLabel=(amount,isShiny)=>amount+' '+(amount===1?'exemplar':'exemplares')+' '+(isShiny?'shiny':amount===1?'normal':'normais');
+ const label=copiesLabel(count,shiny)+' de '+DB[p.n].name+(other?' · '+copiesLabel(other,!shiny)+' à parte':'')+' na coleção; cada exemplar possui ficha individual';
+ return h.replace(/(<button class="mon-portrait"[^>]*>)/,(marker)=>marker+'<span class="copy-count92'+(shiny?' shiny-copy92':'')+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">×'+count+(shiny?' ✧':'')+'</span>');
 };

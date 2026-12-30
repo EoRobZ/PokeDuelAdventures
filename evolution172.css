@@ -1,0 +1,18 @@
+/* Item requirement is a whole-width, single compact row; never force an
+   extra grid column in the PC action area (especially for shiny cards). */
+.mon-card .evo-hint172,.safe-mon63 .evo-hint172{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 5px;width:100%;max-width:100%;min-width:0;grid-column:1/-1;align-self:stretch;white-space:normal;text-align:left;padding:5px 7px;border:1px solid var(--border66,#526b83);border-radius:6px;color:var(--muted66,#c9d7e8);background:var(--dark66,#101a2b);font-size:10px;line-height:1.25;box-sizing:border-box;overflow-wrap:anywhere}
+.evo-hint172 span{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:inherit}
+.evo-hint172 small{font-size:10px;white-space:normal;color:inherit;margin:0}
+.mon-card .evo-hint172.ready172,.safe-mon63 .evo-hint172.ready172{border-color:var(--accent66,#d4b47a);color:var(--gold,#ebca94)}
+.evo-panel172{display:grid;gap:8px;min-width:0;margin:10px 0;padding:12px;border:1px solid var(--accent66,#c8af7a);border-radius:10px;background:var(--panel66,#1b2940)}
+.evo-panel172 header,.evo-intro172{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.evo-panel172 h3,.evo-intro172 h2{margin:3px 0;font-size:clamp(17px,2vw,22px);overflow-wrap:anywhere}
+.evo-panel172 p{margin:0;line-height:1.4;font-size:13px}
+.evo-options172{display:grid;gap:6px}
+.evo-options172 article{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;border:1px solid var(--border66,#526b83);border-radius:8px;padding:7px;background:var(--dark66,#101a2b)}
+.evo-options172 b,.evo-options172 small{display:block;overflow-wrap:anywhere}
+.evo-options172 button,.evo-panel172>button{min-width:0;min-height:40px;white-space:normal;overflow-wrap:anywhere}
+.evo-options172 small,.evo-panel172>small{font-size:11px;color:var(--muted66,#c9d7e8)}
+.evo-blocked172{color:var(--gold,#ebca94)}
+.evo-intro172{justify-content:flex-start}
+@media(max-width:420px){.evo-options172 article{grid-template-columns:auto minmax(0,1fr)}.evo-options172 button{grid-column:1/-1}.mon-card .evo-hint172{flex-direction:column;align-items:flex-start}}

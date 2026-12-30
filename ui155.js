@@ -27,7 +27,7 @@ monCard=function(p,inTeam){
  const buttons=a.part.match(/<button\b[^>]*>[\s\S]*?<\/button>/g)||[];
  const tagButton=tags.match(/<button\b[^>]*>[\s\S]*?<\/button>/)?.[0]||'';
  const secondary=new Set(['compareToggle53','trade37','genetics27','lock24','sellMon13']);
- const chosen=buttons.filter(b=>{const act=b.match(/data-act="([^"]+)"/)?.[1];return secondary.has(act)||(!inTeam&&act==='withdraw'&&state.team.length>=6)||(!inTeam&&act==='swap63'&&state.team.length<6)||(inTeam&&act==='active'&&state.active===p.uid);});
+ const chosen=buttons.filter(b=>{const act=b.match(/data-act="([^"]+)"/)?.[1];return secondary.has(act)||/class="[^"]*\bsell-mon\b[^"]*"/.test(b)||(!inTeam&&act==='withdraw'&&state.team.length>=6)||(!inTeam&&act==='swap63'&&state.team.length<6)||(inTeam&&act==='active'&&state.active===p.uid);});
  const primary=buttons.filter(b=>!chosen.includes(b));
  if(!primary.length||buttons.length===0)return h;
  const id=esc(p.uid),open=VIEW155.mon===p.uid,comp=compareIds53.includes(p.uid);

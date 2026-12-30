@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.64",
+  "version": "1.0.65",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Segredos do Vale: seis cenários elementais, dossiers, narrativas e memórias das travessias",
+  "focus": "Evolução por item: orientação, uso em qualquer nível e correção dos controles da box shiny",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -309,5 +309,7 @@
   "center164": "Enfermeira original em anime, ao lado da máquina de recuperação, fala contextual; tempo, PV, status e jornada não modificados.",
   "arcade165": "Reserva de economia protege somente automações; compras manuais usam saldo real. Confirmação no próximo checkpoint, cancelamento seguro, avisos visíveis acima da arena e junto à alavanca.",
   "campus166": "Preserva 9 níveis clássicos e prêmio Patrono. Três novas áreas de 5 níveis: Patrulhas (até −15% tempo), Academia (até −20% EXP), Ateliê (até −15% equipamento/TM). Obras temporizadas, checkpoints atômicos e tarifas congeladas das sessões pagas; Master Ball, IV, chances e recompensas inalterados.",
-  "arcade167": "Minigames pontuam por desempenho: 1–10 Memória/Voo, 1–8 Lanche, 1–6 Corrida e 1–7 Defesa. 12 rodadas diárias nos Rolos e 20 s entre rodadas; pagamentos anteriores preservados, saldo real e 12 s entre ingressos de habilidade. 24 prêmios categorizados, 4 cosméticos inéditos, resgate atômico e recompensas persistidas."
+  "arcade167": "Minigames pontuam por desempenho: 1–10 Memória/Voo, 1–8 Lanche, 1–6 Corrida e 1–7 Defesa. 12 rodadas diárias nos Rolos e 20 s entre rodadas; pagamentos anteriores preservados, saldo real e 12 s entre ingressos de habilidade. 24 prêmios categorizados, 4 cosméticos inéditos, resgate atômico e recompensas persistidas.",
+  "evolution172": "Atalho compacto de evolução por item na equipe/box; painel com destino, estoque, loja e condições; preserva vínculo, UID, IV, EV e shiny.",
+  "shinybox172": "Controles em grade, venda protegida no menu Mais, número de exemplares separado por variante normal e shiny."
 }
