@@ -11,6 +11,7 @@ function powerPlan92(uid,id,slot,kind='equip',expected=undefined){
  if(kind==='learn'){
   if(!compatibleTM79(p,id))return {ok:false,msg:'A máquina não é compatível com este Pokémon.'};
   if(r.learned.includes(id))return {ok:false,msg:'Este Pokémon já aprendeu o golpe.'};
+  const gate=tmGate158(id,p);if(gate.reasons.length)return {ok:false,msg:'Requer '+gate.reasons.join(' · ')+'.'};
   if(!ensureMoveStateQuick79(state).tm[id])return {ok:false,msg:'Você não possui essa máquina técnica.'};
   return {ok:true,p,r,kind,id};
  }
@@ -93,7 +94,8 @@ moveCard79=function(m,extra='',slot=null){
  if(extra.includes('data-act="powerEquip79"')){
   const picked=movePick92?.uid===p.uid&&movePick92.id===m.id,plan=powerPlan92(p.uid,m.id,powerSlot79);
   // Learned cards always have two paths: pick then choose a precise space, or direct equip to selected space.
-  extra='<div class="power-learned-actions92"><button class="power-pick92" data-act="powerPick92" data-id="'+esc(m.id)+'" aria-pressed="'+picked+'" '+(!editable?'disabled':'')+'>'+(picked?'Golpe selecionado':'Selecionar golpe')+'</button><button class="power-equip92" data-act="powerEquip79" data-id="'+esc(m.id)+'" '+(!editable||!plan.ok?'disabled':'')+' title="'+esc(plan.ok?'Equipar no espaço selecionado':plan.msg)+'">Equipar no espaço '+(powerSlot79+1)+'</button></div>';
+  const badge=extra.match(/<div class="power-rec158">[^<]*<\/div>/)?.[0]||'';
+  extra=badge+'<div class="power-learned-actions92"><button class="power-pick92" data-act="powerPick92" data-id="'+esc(m.id)+'" aria-pressed="'+picked+'" '+(!editable?'disabled':'')+'>'+(picked?'Golpe selecionado':'Selecionar golpe')+'</button><button class="power-equip92" data-act="powerEquip79" data-id="'+esc(m.id)+'" '+(!editable||!plan.ok?'disabled':'')+' title="'+esc(plan.ok?'Equipar no espaço selecionado':plan.msg)+'">Equipar no espaço '+(powerSlot79+1)+'</button></div>';
   const h=powerCardBase92(m,extra,slot);
   return h.replace('<article class="power-card79"','<article class="power-card79 power-learned92 '+(picked?'power-picked92':'')+'" data-power-move92="'+esc(m.id)+'" data-power-uid92="'+esc(p.uid)+'" draggable="'+editable+'"');
  }

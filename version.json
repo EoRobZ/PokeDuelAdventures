@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.50",
+  "version": "1.0.51",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Patrulhas · despacho recomendado de até três companheiros",
+  "focus": "Oficina de poderes · evolução e fabricação de TMs",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -297,5 +297,6 @@
   "ui154": "Visão compacta; recursos secundários sob demanda, sem retirar nenhuma função. Lab: uma navegação, sem saldo duplicado, materiais contextualizados, fila no topo, acesso direto à fabricação e visual do ambiente compacto. Pokédex: resumo variante, busca, filtros e cards; guia, pesquisa, boletim e acervo em Mais recursos. Mochila: itens primeiro, economia e extrato sob demanda, sem saldo duplicado.",
   "ui155": "Kanto recolhível; futuras regiões sinalizadas indisponíveis; retorno direto do guia. Equipe/PC com ferramentas e filtros avançados sob demanda e mais opções por card. Missões permanentes agrupadas, treino/expedições/progressão/configurações/creche reorganizados; preserva controles, regras, saves. Outras abas revisadas para legibilidade.",
   "gear156": "18 afinidades (+12% de dano da afinidade) e 6 equipamentos táticos originais; 2 pesquisas e 24 receitas repetíveis com materiais de Bruno. Exclusivos da fabricação, 1 slot, sem bônus a dano fixo, sem alterações na captura ou economia antiga. Mesmo cálculo de dano/precisão/crítico em aventura, simulações e raids.",
-  "patrol157": "Seis destinos, três novas rotas de materiais, recomendação automática de até três Pokémon livres do PC, afinidade +5 p.p. por especialista Nv.20+ (máx. +15), fallback para ajudantes, envio direto com custo visível, ajustes opcionais, recompensas reais, guarda de todos os UIDs, histórico detalhado e compatibilidade integral de missões antigas."
+  "patrol157": "Seis destinos, três novas rotas de materiais, recomendação automática de até três Pokémon livres do PC, afinidade +5 p.p. por especialista Nv.20+ (máx. +15), fallback para ajudantes, envio direto com custo visível, ajustes opcionais, recompensas reais, guarda de todos os UIDs, histórico detalhado e compatibilidade integral de missões antigas.",
+  "moves158": "Restrições de nível e insígnias por potência, progressão natural de novos Pokémon preservando golpes antigos, 9 técnicas de laço por linhagem, recomendações de tipos e atributos, busca de companheiros, três pesquisas e receitas de TMs integradas à fila do laboratório, compatibilidade e consumo transacional."
 }

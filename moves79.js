@@ -26,7 +26,49 @@ const TM_MILESTONES79=Object.freeze([
  ['league4','Liga',4,'dragon-claw','Quatro vitórias na Liga'],
  ['league5','Liga',5,'hyper-beam','Liga concluída']
 ].map(Object.freeze));
-const TM_IDS79=new Set(TM_MILESTONES79.map(x=>x[3]));
+// Three repeatable research lines. Existing milestone rewards remain unchanged.
+const TM_LAB158=Object.freeze({
+  basic:Object.freeze(['quick-attack','swift','aerial-ace','rock-slide','brick-break','bulldoze']),
+  tactical:Object.freeze(['surf','giga-drain','sludge-bomb','thunderbolt','flamethrower','ice-punch','fire-punch','thunder-punch','shadow-ball']),
+  master:Object.freeze(['ice-beam','psychic','dragon-pulse','dragon-claw','earthquake','flash-cannon','dazzling-gleam','cross-chop','hyper-beam'])
+});
+const TM_IDS79=new Set([...TM_MILESTONES79.map(x=>x[3]),...Object.values(TM_LAB158).flat()].filter(id=>Object.hasOwn(MOVE_DB_12,id)));
+const BOND_MOVE158=Object.freeze({
+  1:{id:'solar-beam',lv:48,bond:230},4:{id:'fire-blast',lv:48,bond:230},7:{id:'hydro-pump',lv:48,bond:230},25:{id:'thunder',lv:45,bond:230},
+  92:{id:'night-slash',lv:40,bond:150},131:{id:'blizzard',lv:48,bond:230},133:{id:'last-resort',lv:60,bond:150},143:{id:'double-edge',lv:48,bond:230},147:{id:'outrage',lv:60,bond:230}
+});
+function bondMove158(p){return BOND_MOVE158[familyRoot10(p.n)]||null;}
+function powerLevel158(id){
+ const m=MOVE_DB_12[id];if(!m)return 100;
+ if(m.fixedDamage74==='ohko'||['guillotine','explosion','self-destruct'].includes(id))return 60;
+ if(m.fixedDamage74)return 20;
+ if(m.category==='status')return m.drain<0?20:1;
+ const power=movePower74(m);
+ return power<=65?1:power<=80?12:power<=95?24:power<=110?36:power<=130?48:60;
+}
+function tmGate158(id,p,s=state){
+ const m=MOVE_DB_12[id];if(!m)return {level:100,badges:8,league:5,reasons:['Golpe indisponível']};
+ const v=movePower74(m),level=Math.max(8,powerLevel158(id)),badges=v<=65?0:v<=80?1:v<=95?2:v<=110?4:v<=130?6:8,league=id==='hyper-beam'?5:0,reasons=[];
+ if(p&&p.lv<level)reasons.push('Nv. '+level);
+ if((s.campaign?.badges||0)<badges)reasons.push(badges+' insígnia(s)');
+ if((s.campaign?.league||0)<league)reasons.push('Liga concluída');
+ return {level,badges,league,reasons};
+}
+function naturalAllowed158(p,id){const b=bondMove158(p);return p.lv>=powerLevel158(id)&&(!b||b.id!==id||(p.lv>=b.lv&&(p.bond||0)>=b.bond));}
+function entryMoves158(p){
+ const q=moveProfilesFor79(p),typesNow=[...DB[p.n].code],pool=moveIds79([...q.base,...q.family,...typesNow.flatMap(t=>TYPE_MOVESETS_10[t]||[]),...powerCatalog79.filter(id=>typesNow.includes(MOVE_DB_12[id].t)&&!TM_IDS79.has(id)), 'tackle','scratch','growl','tail-whip','pound','quick-attack']);
+ const legal=pool.filter(id=>naturalAllowed158(p,id)&&(!TM_IDS79.has(id)||q.family.includes(id)||q.base.includes(id)||id==='quick-attack'));
+ const out=legal.slice(0,4);if(!out.some(isDamageMove79)){out[out.length?out.length-1:0]='tackle';}return moveIds79(out).slice(0,4);
+}
+let tmRecipeCache158=null;
+function tmLabRecipes158(){
+ if(tmRecipeCache158)return tmRecipeCache158;
+ const tiers=[['basic','tmBasic158',1,0,3e3,8,{alloy:1,resin:1}],['tactical','tmTactical158',3,1,9e3,20,{alloy:1,resin:1,core:1}],['master','tmMaster158',6,2,22000,40,{alloy:2,resin:1,core:2}]];
+ return tmRecipeCache158=tiers.flatMap(([tier,requires,badge,level,cost,mins,uses])=>TM_LAB158[tier].filter(moveKnown79).map(id=>{
+  const g=tmGate158(id,null,{campaign:{badges:8,league:5}});
+  return {id:'tm158_'+id,kind:'tmCraft',tmId:id,tmTier:tier,name:'TM · '+MOVE_DB_12[id].name,desc:'Produz uma máquina de uso único. Aprendizado exige Nv. '+g.level+' e compatibilidade do Pokémon.',cost:cost+(id==='hyper-beam'?18000:0),mins:mins+(id==='hyper-beam'?20:0),badges:Math.max(badge,g.badges),level,league:g.league,requires:[requires],uses:{...uses},qty:1,repeat:true,art:tier==='basic'?'bench':tier==='tactical'?'scope':'resonance'};
+ }));
+}
 const powerProfiles79=new Map();
 function moveKnown79(id){return typeof id==='string'&&Object.hasOwn(MOVE_DB_12,id);}
 function moveIds79(list){return [...new Set(Array.isArray(list)?list.filter(moveKnown79):[])];}
@@ -53,13 +95,13 @@ function moveProfilesFor79(p){
  powerProfiles79.set(p.n,result);return result;
 }
 function learnedNatural79(p){
- const q=moveProfilesFor79(p);return moveIds79([...q.base,...q.entries.filter(e=>p.lv>=e.level).map(e=>e.id),...q.evolution]);
+ const q=moveProfilesFor79(p);const b=bondMove158(p);return moveIds79([...entryMoves158(p),...q.base,...q.entries.filter(e=>p.lv>=e.level).map(e=>e.id),...q.evolution,...(b?[b.id]:[])]).filter(id=>naturalAllowed158(p,id));
 }
 function isDamageMove79(id){const m=MOVE_DB_12[id];return m&&m.category!=='status'&&(m.fixedDamage74||movePower74(m)>0);}
 function ensureMonMoves79(p){
  if(!p||!DB[p.n])return null;
- const old=p.moves79;if(old?.version===1&&old.species===p.n&&old.level===p.lv&&Array.isArray(old.learned)&&Array.isArray(old.equipped))return old;
- const baseline=moveDefault79(p),learned=moveIds79([...baseline,...learnedNatural79(p),...(Array.isArray(old?.learned)?old.learned:[])]);
+ const old=p.moves79;if(old?.version===1&&old.species===p.n&&old.level===p.lv&&Array.isArray(old.learned)&&Array.isArray(old.equipped)){const b=bondMove158(p);if(b&&naturalAllowed158(p,b.id)&&!old.learned.includes(b.id))old.learned.push(b.id);return old;}
+ const baseline=entryMoves158(p),learned=moveIds79([...baseline,...learnedNatural79(p),...(Array.isArray(old?.learned)?old.learned:[]),...(Array.isArray(old?.equipped)?old.equipped:[])]);
  const equipped=moveIds79(old?.equipped).filter(id=>learned.includes(id)).slice(0,4);
  for(const id of baseline)if(equipped.length<4&&!equipped.includes(id))equipped.push(id);
  for(const id of learned)if(equipped.length<4&&!equipped.includes(id))equipped.push(id);
@@ -117,9 +159,11 @@ function selectedPowerMon79(){return allMons().find(p=>p.uid===powerUid79)||curr
 function canEditMoves79(p){return !!p&&ownsMon79(p)&&!state.battle&&!busy&&(tab==='team'||(tab==='powers'&&safePowers79))&&!nurseryHas(p.uid)&&state.training?.uid!==p.uid&&!state.progress37?.trade?.includes(p.uid);}
 function learnTM79(uid,id){
  const p=allMons().find(q=>q.uid===uid),data=ensureMoveStateQuick79(state),record=p&&ensureMonMoves79(p);
- if(!p||!canEditMoves79(p)||!compatibleTM79(p,id)||!data.tm[id]||record.learned.includes(id))return false;
+ if(!p||!canEditMoves79(p)||!compatibleTM79(p,id)||!data.tm[id]||record.learned.includes(id)||tmGate158(id,p).reasons.length||SAVE99.blocked)return false;
+ const prev=copy(record),stock=copy(data),raw=readRaw99(KEY);
  record.learned.push(id);data.tm[id]--;if(!data.tm[id])delete data.tm[id];
- addLog(DB[p.n].name+' aprendeu '+MOVE_DB_12[id].name+' com uma TM.');save();render();return true;
+ try{save();const after=parseSave99(readRaw99(KEY)),mon=[...(after?.team||[]),...(after?.box||[])].find(q=>q.uid===uid);if(!mon?.moves79?.learned.includes(id)||(after.moves79?.tm?.[id]||0)!==(stock.tm[id]-1))throw Error('Falha no save');}catch(_){p.moves79=prev;state.moves79=stock;if(raw&&parseSave99(raw)&&readRaw99(KEY)!==raw)preserve99(KEY,raw);notify('Não foi possível salvar. A TM foi preservada.');return false;}
+ addLog(DB[p.n].name+' aprendeu '+MOVE_DB_12[id].name+' com uma TM.');render();return true;
 }
 function equipMove79(uid,id,slot){
  const p=allMons().find(q=>q.uid===uid),r=p&&ensureMonMoves79(p);
@@ -148,17 +192,40 @@ function powerEditStatus79(p){
  if(safePowers79)return '<aside class="power-note79 safe-power79">'+iconMove79('check')+'<div><b>Janela segura de edição</b><p>Ao sair desta aba, a jornada retoma automaticamente.</p></div><button data-act="releasePowers79">Concluir edição</button></aside>';
  return '<aside class="power-note79">'+iconMove79('hourglass')+'<div><b>Jornada automática</b><p>Escolha uma janela segura para editar sem iniciar outro encontro durante a troca.</p></div><button data-act="safePowers79">Preparar edição</button></aside>';
 }
+let powerSearch158='',tmAll158=false;
+function powerScore158(p,id){
+ const m=MOVE_DB_12[id];if(!m||m.category==='status')return 0;
+ if(m.fixedDamage74)return 18;
+ const atk=combatStat73(p,m.category==='special'?'spa':'atk'),max=Math.max(1,combatStat73(p,'atk'),combatStat73(p,'spa'));
+ return movePower74(m)*(m.accuracy??1)*(DB[p.n].code.includes(m.t)?1.5:1)*(atk/max)*(m.recoil?.85:1);
+}
+function powerRecommended158(p,ids){const equipped=ensureMonMoves79(p).equipped,typesActive=new Set(equipped.map(id=>MOVE_DB_12[id]?.t));return ids.filter(isDamageMove79).slice().sort((a,b)=>(powerScore158(p,b)*(typesActive.has(MOVE_DB_12[b].t)?1:1.1)-powerScore158(p,a)*(typesActive.has(MOVE_DB_12[a].t)?1:1.1))||a.localeCompare(b)).slice(0,3);}
+function powerReason158(p,id){const m=MOVE_DB_12[id],same=DB[p.n].code.includes(m.t),fav=combatStat73(p,m.category==='special'?'spa':'atk')>=combatStat73(p,m.category==='special'?'atk':'spa');return (same?'Afinidade de tipo':'Cobertura adicional')+(fav?' · Combina com seus atributos':'');}
+function tmSource158(id){const names=TM_MILESTONES79.filter(x=>x[3]===id).map(x=>x[4]),recipe=tmLabRecipes158().find(t=>t.tmId===id);return {recipe,text:[...names,...(recipe?['Fabricação no laboratório']:[])].join(' · ')};}
+function powerBond158(p,r){
+ const b=bondMove158(p);if(!b)return '';
+ const known=r.learned.includes(b.id),ready=naturalAllowed158(p,b.id),bond=bondValue108(p);
+ return '<section class="power-bond158">'+icon65('favorite',34)+'<div><span class="eyebrow">TÉCNICA DE LAÇO · LINHAGEM</span><b>'+esc(MOVE_DB_12[b.id].name)+'</b><small>'+(known?'Aprendido · disponível na biblioteca':ready?'Conquistado pelo vínculo':'Nv. '+b.lv+' · '+Math.min(bond,b.bond)+'/'+b.bond+' laços')+'</small><div class="progress"><i style="width:'+Math.min(100,Math.round(100*bond/b.bond))+'%"></i></div></div><span class="pill">'+(known?'✓':'🔒')+'</span></section>';
+}
 function powers79(){
  const p=selectedPowerMon79();if(!p)return title('Poderes e TMs','Escolha um companheiro primeiro.','COLEÇÃO');
  const data=ensureMoveStateQuick79(state),r=ensureMonMoves79(p),profile=moveProfilesFor79(p),totalTM=Object.values(data.tm).reduce((a,b)=>a+b,0),help=powerEditStatus79(p),edit=canEditMoves79(p);
- const roster=[...state.team,...state.box.slice(pcPowerPage79*12,pcPowerPage79*12+12)];
- const pick=roster.map(q=>'<button class="power-mon79 '+(q.uid===p.uid?'selected':'')+'" data-act="powerSelect79" data-uid="'+esc(q.uid)+'">'+spr(q,.8)+'<span><b>'+esc(DB[q.n].name)+'</b><small>Nv. '+q.lv+' · '+(state.team.includes(q)?'Equipe':'PC')+'</small></span></button>').join('');
+ const query=powerSearch158.trim().toLocaleLowerCase('pt-BR'),match=q=>!query||monName88(q).toLocaleLowerCase('pt-BR').includes(query)||DB[q.n].name.toLocaleLowerCase('pt-BR').includes(query),allBox=state.box.filter(match),pages=Math.max(1,Math.ceil(allBox.length/12));pcPowerPage79=Math.min(pcPowerPage79,pages-1);
+ const roster=[...state.team.filter(match),...allBox.slice(pcPowerPage79*12,pcPowerPage79*12+12)];
+ if(!roster.includes(p))roster.unshift(p);
+ const pick=roster.map(q=>'<button class="power-mon79 '+(q.uid===p.uid?'selected':'')+'" data-act="powerSelect79" data-uid="'+esc(q.uid)+'">'+spr(q,.8)+'<span><b>'+esc(monName88(q))+'</b><small>Nv. '+q.lv+' · '+(state.team.includes(q)?'Equipe':'PC')+'</small></span></button>').join('');
  const equipped=r.equipped.map((id,i)=>moveCard79(MOVE_DB_12[id],'<button class="slot-select79 '+(i===powerSlot79?'active':'')+'" data-act="powerSlot79" data-n="'+i+'">'+(i===powerSlot79?'Espaço selecionado':'Selecionar espaço')+'</button>',i)).join('');
- const known=r.learned.filter(id=>!r.equipped.includes(id)).map(id=>moveCard79(MOVE_DB_12[id],'<button data-act="powerEquip79" data-id="'+id+'" '+(!edit?'disabled':'')+'>Equipar no espaço '+(powerSlot79+1)+'</button>')).join('');
- const tms=Object.entries(data.tm).filter(([id,n])=>n>0&&moveKnown79(id)).map(([id,n])=>{const ok=compatibleTM79(p,id),already=r.learned.includes(id);return moveCard79(MOVE_DB_12[id],'<div class="tm-foot79">'+'<img src="assets/ui/skills83/tm.svg" alt="">'+ '<span>TM ×'+n+'</span><button data-act="powerLearn79" data-id="'+id+'" '+(!edit||!ok||already?'disabled':'')+'>'+(!ok?'Incompatível':already?'Já aprendido':'Aprender')+'</button></div>');}).join('');
- const future=profile.entries.filter(x=>p.lv<x.level&&!r.learned.includes(x.id)).slice(0,5).map(e=>'<div class="power-future79">'+iconMove79('type-'+MOVE_DB_12[e.id].t)+'<b>'+esc(MOVE_DB_12[e.id].name)+'</b><span>Nv. '+e.level+'</span>'+iconMove79('lock')+'</div>').join('');
+ const learned=r.learned.filter(id=>!r.equipped.includes(id)),recommend=powerRecommended158(p,learned),ordered=[...recommend,...learned.filter(id=>!recommend.includes(id))],known=ordered.map(id=>moveCard79(MOVE_DB_12[id],(recommend.includes(id)?'<div class="power-rec158">★ '+esc(powerReason158(p,id))+'</div>':'')+'<button data-act="powerEquip79" data-id="'+id+'" '+(!edit?'disabled':'')+'>Equipar no espaço '+(powerSlot79+1)+'</button>')).join('');
+ const tmIds=[...TM_IDS79].filter(id=>tmAll158||compatibleTM79(p,id)).sort((a,b)=>{
+  const priority=id=>compatibleTM79(p,id)&&!r.learned.includes(id)&&data.tm[id]&&!tmGate158(id,p).reasons.length?0:data.tm[id]&&!r.learned.includes(id)?1:r.learned.includes(id)?3:2;
+  return priority(a)-priority(b)||powerScore158(p,b)-powerScore158(p,a)||a.localeCompare(b);
+ });
+ const tmRec=powerRecommended158(p,tmIds.filter(id=>compatibleTM79(p,id)&&!r.learned.includes(id)));
+ const tms=tmIds.map(id=>{const n=data.tm[id]||0,ok=compatibleTM79(p,id),already=r.learned.includes(id),gate=tmGate158(id,p),source=tmSource158(id),learnable=ok&&!already&&!gate.reasons.length&&n>0;
+ return moveCard79(MOVE_DB_12[id],'<div class="tm158-meta">'+(ok&&!already&&tmRec.includes(id)?'<b class="power-rec158">★ '+esc(powerReason158(p,id))+'</b>':'')+'<small>Requer Nv. '+gate.level+(gate.badges?' · '+gate.badges+' insígnia(s)':'')+(gate.league?' · Liga':'')+'</small><small>'+esc(source.text)+'</small><div class="tm-foot79"><img src="assets/ui/icons65/tm158.webp" alt=""><span>TM ×'+n+'</span><button data-act="powerLearn79" data-id="'+id+'" '+(!edit||!learnable?'disabled':'')+'>'+(!ok?'Incompatível':already?'Já aprendido':gate.reasons.length?esc(gate.reasons.join(' · ')):!n?'Sem TM':'Aprender')+'</button></div>'+(source.recipe&&!already&&ok&&!n?'<button class="mini" data-act="labTM158" data-id="'+id+'">Ver fabricação</button>':'')+'</div>');}).join('');
+ const future=moveIds79([...profile.base,...profile.entries.map(x=>x.id),...profile.evolution]).filter(id=>!r.learned.includes(id)&&bondMove158(p)?.id!==id).map(id=>({id,level:Math.max(powerLevel158(id),profile.entries.find(x=>x.id===id)?.level||1)})).sort((a,b)=>a.level-b.level).map(e=>'<div class="power-future79">'+iconMove79('type-'+MOVE_DB_12[e.id].t)+'<b>'+esc(MOVE_DB_12[e.id].name)+'</b><span>Nv. '+e.level+'</span>'+iconMove79('lock')+'</div>').join('');
  const rewards=TM_MILESTONES79.map(([id,k,n,mid,label])=>'<div class="tm-milestone79 '+(data.marks.includes(id)?'claimed':'')+'">'+iconMove79(data.marks.includes(id)?'check':'lock')+'<div><b>'+esc(label)+'</b><small>TM · '+esc(MOVE_DB_12[mid]?.name||mid)+'</small></div><span>'+Math.min(n,Number(k==='Vitórias'?state.stats.wins:k==='Insígnias'?state.campaign.badges:state.campaign.league)||0)+'/'+n+'</span></div>').join('');
- return title('Poderes e TMs','Personalize os quatro golpes usados nas batalhas automáticas.','COLEÇÃO')+'<section class="power-hero79"><div>'+iconMove79('attack')+'<div><span class="eyebrow">OFICINA TÁTICA · VALE DOS ECOS</span><h2>O poder de cada laço</h2><p>Aprenda por nível, evolução e máquinas técnicas conquistadas na jornada. Sem PP e sem comandos por turno.</p></div></div><aside><b>'+totalTM+'</b><small>TMs na mochila</small><b>'+r.learned.length+'</b><small>Poderes conhecidos</small></aside></section>'+help+'<section class="power-layout79"><aside class="power-roster79"><div class="cardhead"><h2>Companheiros</h2></div><div>'+pick+'</div>'+(state.box.length>12?'<footer><button data-act="powerPc79" data-n="-1" '+(pcPowerPage79===0?'disabled':'')+'>‹</button><small>PC '+(pcPowerPage79+1)+' / '+Math.ceil(state.box.length/12)+'</small><button data-act="powerPc79" data-n="1" '+((pcPowerPage79+1)*12>=state.box.length?'disabled':'')+'>›</button></footer>':'')+'</aside><div class="power-main79"><header class="power-selected79">'+spr(p,1.5)+'<div><span class="eyebrow">CONJUNTO ATUAL</span><h2>'+esc(DB[p.n].name)+'</h2>'+type(p)+'<p>Nv. '+p.lv+' · quatro golpes ativos</p></div></header><div class="power-grid79">'+equipped+'</div><div class="power-tabs79"><button data-act="powerMode79" data-id="learned" class="'+(powerMode79==='learned'?'selected':'')+'">Aprendidos · '+r.learned.length+'</button><button data-act="powerMode79" data-id="tm" class="'+(powerMode79==='tm'?'selected':'')+'">Máquinas técnicas · '+totalTM+'</button><button data-act="powerMode79" data-id="future" class="'+(powerMode79==='future'?'selected':'')+'">Progressão</button></div>'+(powerMode79==='tm'?'<h2>Máquinas técnicas</h2><p class="muted">Cada TM é consumida apenas ao ensinar um novo golpe a um Pokémon compatível.</p><div class="power-grid79">'+(tms||'<p class="power-empty79">Nenhuma máquina disponível. Conquiste mais marcos da jornada.</p>')+'</div>':powerMode79==='future'?'<h2>Próximos poderes</h2><div class="power-future-list79">'+(future||'<p>Todos os poderes de nível disponíveis desta linha já foram desbloqueados.</p>')+'</div><h2>Recompensas de jornada</h2><div class="tm-rewards79">'+rewards+'</div>':'<h2>Biblioteca de poderes</h2><p class="muted">Selecione um dos quatro espaços acima e equipe um dos poderes já aprendidos.</p><div class="power-grid79">'+(known||'<p class="power-empty79">Todos os poderes aprendidos estão equipados.</p>')+'</div>')+'<p class="power-disclaimer79">Potência, categoria, precisão e tipos são dados de referência reais. A compatibilidade, os níveis de aprendizado e os marcos de TMs são uma seleção própria de Pokémon Laços.</p></div></section>';
+ return title('Poderes e TMs','Personalize os quatro golpes usados nas batalhas automáticas.','COLEÇÃO')+'<section class="power-hero79 power-hero158"><div>'+iconMove79('tm158')+'<div><h2>Oficina de poderes</h2><p>Escolha um Pokémon, veja seus golpes e personalize os quatro espaços.</p></div></div><aside><b>'+totalTM+'</b><small>TMs na mochila</small></aside></section><section class="power-layout79 power-layout158"><aside class="power-roster79"><div class="cardhead"><h2>Companheiros</h2></div><input id="powerSearch158" type="search" placeholder="Buscar Pokémon" value="'+esc(powerSearch158)+'" aria-label="Buscar Pokémon"><div class="power-roster-list158">'+pick+'</div>'+(pages>1?'<footer><button data-act="powerPc79" data-n="-1" '+(pcPowerPage79===0?'disabled':'')+'>‹</button><small>PC '+(pcPowerPage79+1)+' / '+pages+'</small><button data-act="powerPc79" data-n="1" '+(pcPowerPage79+1>=pages?'disabled':'')+'>›</button></footer>':'')+'</aside><div class="power-main79"><header class="power-selected79">'+spr(p,1.4)+'<div><span class="eyebrow">CONJUNTO ATUAL</span><h2>'+esc(monName88(p))+'</h2>'+type(p)+'<p>Nv. '+p.lv+' · '+r.learned.length+' golpes conhecidos</p></div></header><div class="power-grid79">'+equipped+'</div>'+help+powerBond158(p,r)+'<div class="power-tabs79"><button data-act="powerMode79" data-id="learned" class="'+(powerMode79==='learned'?'selected':'')+'">Aprendidos · '+r.learned.length+'</button><button data-act="powerMode79" data-id="tm" class="'+(powerMode79==='tm'?'selected':'')+'">TMs · '+totalTM+'</button><button data-act="powerMode79" data-id="future" class="'+(powerMode79==='future'?'selected':'')+'">Progressão</button></div>'+(powerMode79==='tm'?'<div class="tm158-tools"><h2>Máquinas técnicas</h2><button data-act="tmAll158">'+(tmAll158?'Só compatíveis':'Mostrar todas')+'</button><button data-act="labTM158">Central de TMs · Laboratório</button></div><p class="muted">Uma TM ensina um golpe compatível, respeitando nível e insígnias. O disco não é gasto até o aprendizado ser confirmado.</p><div class="power-grid79">'+(tms||'<p class="power-empty79">Nenhuma TM compatível no catálogo atual.</p>')+'</div>':powerMode79==='future'?'<h2>Próximos poderes</h2><div class="power-future-list79">'+(future||'<p>Todos os poderes de nível disponíveis desta linha já foram desbloqueados.</p>')+'</div><details class="power-reward158"><summary>Recompensas de jornada · '+data.marks.length+'/'+TM_MILESTONES79.length+'</summary><div class="tm-rewards79">'+rewards+'</div></details>':'<h2>Biblioteca de poderes</h2><p class="muted">Recomendados primeiro, conforme tipo, atributos, precisão e potência. Selecione ou arraste para um dos quatro espaços.</p><div class="power-grid79">'+(known||'<p class="power-empty79">Todos os poderes aprendidos estão equipados.</p>')+'</div>')+'<p class="power-disclaimer79">Quatro golpes ativos, sem PP. A compatibilidade e os limites são próprios de Pokémon Laços. Golpes anteriormente aprendidos são preservados.</p></div></section>';
 }
 function openPowers79(uid){
  if(!state.team.length)return false;
@@ -185,6 +252,7 @@ action=function(el){
  if(a==='openPowers79')return openPowers79(el.dataset.uid);
  if(a==='safePowers79')return beginSafePowers79();
  if(a==='releasePowers79')return releaseSafePowers79();
+ if(a==='tmAll158'){tmAll158=!tmAll158;render();return;}
  if(a==='powerSelect79'){if(allMons().some(p=>p.uid===el.dataset.uid))powerUid79=el.dataset.uid;powerSlot79=0;render();return;}
  if(a==='powerSlot79'){powerSlot79=Math.max(0,Math.min(3,Math.floor(Number(el.dataset.n)||0)));render();return;}
  if(a==='powerMode79'){if(['learned','tm','future'].includes(k))powerMode79=k;render();return;}
@@ -205,6 +273,7 @@ action=function(el){
  }
  return result;
 };
+document.addEventListener('input',e=>{if(tab==='powers'&&e.target?.id==='powerSearch158'){const v=e.target.value,pos=e.target.selectionStart;powerSearch158=v;pcPowerPage79=0;render();const el=$('powerSearch158');el?.focus?.();try{el?.setSelectionRange?.(pos,pos)}catch(_){}}});
 document.addEventListener('click',e=>{
  const el=e.target?.closest?.('[data-tab="powers"]');if(!el||el.disabled)return;
  e.preventDefault();e.stopImmediatePropagation();openPowers79();
@@ -212,6 +281,6 @@ document.addEventListener('click',e=>{
 function initPowersNav79(){
  if(document.querySelector('[data-tab="powers"]'))return;
  const dex=document.querySelector('[data-tab="dex"]');
- dex?.insertAdjacentHTML?.('afterend','<button class="navbtn" data-tab="powers"><span class="nav-icon55 nav-icon65" aria-hidden="true">'+iconMove79('attack','icon65')+'</span><span class="nav-text55">Poderes / TMs</span></button>');
+ dex?.insertAdjacentHTML?.('afterend','<button class="navbtn" data-tab="powers"><span class="nav-icon55 nav-icon65" aria-hidden="true">'+iconMove79('tm158','icon65')+'</span><span class="nav-text55">Poderes / TMs</span></button>');
 }
 ensureMoveState79(state);rewardMoves79(state,false);initPowersNav79();if(state.team.length){save();render();}

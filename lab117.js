@@ -43,6 +43,10 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
   {id:'gearResearch156',kind:'research',name:'Engenharia de acessórios',desc:'Desenvolve projetos de seis equipamentos táticos permanentes. Abre a fabricação de acessórios de batalha.',cost:30000,mins:30,badges:3,level:1,requires:['circuits'],art:'scope'},
   {id:'affinityResearch156',kind:'research',name:'Ressonância elemental',desc:'Estabiliza cristais para as 18 afinidades do Vale. Abre a linha de talismãs elementais.',cost:50000,mins:45,badges:4,level:2,requires:['gearResearch156'],art:'resonance'},
   ...(typeof recipesGear156==='function'?recipesGear156():[]),
+  {id:'tmBasic158',kind:'research',name:'Engenharia de TMs · Básica',desc:'Desenvolve gravação de golpes de entrada e cobertura simples.',cost:6500,mins:15,badges:1,bench:true,requires:['materials'],art:'bench'},
+  {id:'tmTactical158',kind:'research',name:'Engenharia de TMs · Tática',desc:'Estabiliza golpes elementais e de cobertura para treinadores experientes.',cost:28000,mins:40,badges:3,level:1,requires:['tmBasic158','circuits'],art:'scope'},
+  {id:'tmMaster158',kind:'research',name:'Engenharia de TMs · Avançada',desc:'Pesquisa matrizes de alta energia para técnicas avançadas; a Liga ainda é necessária para Hiper-raio.',cost:70000,mins:90,badges:6,level:2,requires:['tmTactical158'],art:'resonance'},
+  ...tmLabRecipes158(),
   {id:'blueA',kind:'blueprint',name:'Fragmento I · Contenção',desc:'Pesquisa de cápsulas de alta estabilidade. Recupera o primeiro fragmento do projeto.',cost:9000,mins:25,badges:3,level:1,requires:['circuits'],art:'scope'},
   {id:'blueB',kind:'blueprint',name:'Fragmento II · Energia',desc:'Dados das máquinas da Usina dos Ecos revelam o estabilizador da cápsula.',cost:20000,mins:45,badges:4,level:2,requires:['blueA'],survey:['usina'],art:'resonance'},
   {id:'blueC',kind:'blueprint',name:'Fragmento III · Sincronia',desc:'Cruze relatórios da Caverna Âmbar e do Arquipélago das Brumas, depois da Liga.',cost:50000,mins:90,badges:8,league:5,level:3,requires:['blueB'],survey:['caverna','arquipelago'],art:'genetics'},
@@ -83,12 +87,13 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
  const completed=(t,s=state)=>t.repeat?false:t.id==='bench'?s.lab117?.bench||projectLevel104('lab',s)>0:t.tier?projectLevel104('lab',s)>=t.tier:s.lab117?.done?.includes(t.id);
  const surveyed=(id,s=state)=>s.expedition106?.records?.[id]?.surveyClaimed===true;
  const art=t=>'assets/ui/'+(t.art==='scanner119'?'lab119':t.art.startsWith('ball')?'lab118':'lab117')+'/'+t.art+'.webp';
- const taskArt=t=>t.item?'assets/ui/icons65/'+t.item+'.webp':t.kind==='blueprint'?blueprintArt(t.id):art(t);
+ const taskArt=t=>t.tmId?'assets/ui/skills83/'+t.tmId+'.svg':t.item?'assets/ui/icons65/'+t.item+'.webp':t.kind==='blueprint'?blueprintArt(t.id):art(t);
  function requirements(t,s=state){
   if(!t)return ['Projeto desconhecido'];
   const l=s.lab117||{bench:false,done:[],stock:{}},notes=[];
   if(t.bench&&!l.bench&&!projectLevel104('lab',s))notes.push('Construa a bancada');
   if(t.tier&&projectLevel104('lab',s)!==t.tier-1)notes.push('Conclua a instalação anterior');
+  if(t.tmId&&(s.moves79?.tm?.[t.tmId]||0)>=999)notes.push('Estoque de TMs cheio');
   if(t.item&&t.qty&&((Number(s.items[t.item])||0)+t.qty>Number.MAX_SAFE_INTEGER))notes.push('Estoque máximo');
   if(t.level&&projectLevel104('lab',s)<t.level)notes.push('Laboratório nível '+t.level);
   if((s.campaign?.badges||0)<t.badges)notes.push(t.badges+' insígnia(s)');
@@ -107,12 +112,12 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
   const t=q.t;
   pending={owner:state,id,cost:t.cost};
   const reserved=Math.max(0,careReserve93());
-  showModal('<section class="lab-confirm117"><img src="'+(t.kind==='craft'?taskArt(t):art(t))+'" alt=""><div><span class="eyebrow">LABORATÓRIO · '+esc(t.kind==='install'||t.kind==='ballUpgrade'?'INSTALAÇÃO':'PROJETO')+'</span><h2>'+esc(t.name)+'</h2><p>'+esc(t.desc)+'</p></div><div class="lab-confirm-cost117"><article><small>Custo único</small><b>₽ '+fmt(t.cost)+'</b></article><article><small>Duração real</small><b>'+duration(t.mins*minute)+'</b></article><article><small>Saldo depois</small><b>₽ '+fmt(state.money-t.cost)+'</b></article></div>'+(state.money-t.cost<reserved?'<p class="lab-warning117">Atenção: este investimento deixará seu saldo abaixo da reserva automática (₽ '+fmt(reserved)+').</p>':'')+'<p>O projeto avança mesmo com a página fechada. Ao terminar, resgate a instalação ou o resultado. A campanha não para. Cada trabalho tem um único resgate. Lotes de fabricação podem ser iniciados novamente.</p><div class="controls"><button data-act="labCancel117">Cancelar</button><button class="primary" data-act="labStart117" data-id="'+id+'">Confirmar · ₽ '+fmt(t.cost)+'</button></div></section>');
+  showModal('<section class="lab-confirm117"><img src="'+(t.kind==='craft'||t.kind==='tmCraft'?taskArt(t):art(t))+'" alt=""><div><span class="eyebrow">LABORATÓRIO · '+esc(t.kind==='install'||t.kind==='ballUpgrade'?'INSTALAÇÃO':'PROJETO')+'</span><h2>'+esc(t.name)+'</h2><p>'+esc(t.desc)+'</p></div><div class="lab-confirm-cost117"><article><small>Custo único</small><b>₽ '+fmt(t.cost)+'</b></article><article><small>Duração real</small><b>'+duration(t.mins*minute)+'</b></article><article><small>Saldo depois</small><b>₽ '+fmt(state.money-t.cost)+'</b></article></div>'+(state.money-t.cost<reserved?'<p class="lab-warning117">Atenção: este investimento deixará seu saldo abaixo da reserva automática (₽ '+fmt(reserved)+').</p>':'')+'<p>O projeto avança mesmo com a página fechada. Ao terminar, resgate a instalação ou o resultado. A campanha não para. Cada trabalho tem um único resgate. Lotes de fabricação podem ser iniciados novamente.</p><div class="controls"><button data-act="labCancel117">Cancelar</button><button class="primary" data-act="labStart117" data-id="'+id+'">Confirmar · ₽ '+fmt(t.cost)+'</button></div></section>');
   return true;
  }
  function transaction(category,mutate,verify){
   if(busy||SAVE99.blocked||!valid(state)){notify('Aguarde o fim da ação atual. Seu progresso permanece protegido.');return false;}
-  observeLedger103();const old=readRaw99(KEY),before={money:state.money,lab:copy(lab()),projects:copy(state.projects104),items:copy(state.items),ledger:copy(state.ledger103),style:state.style96?copy(state.style96):null};
+  observeLedger103();const old=readRaw99(KEY),before={money:state.money,lab:copy(lab()),projects:copy(state.projects104),items:copy(state.items),ledger:copy(state.ledger103),style:state.style96?copy(state.style96):null,moves:copy(ensureMoveStateQuick79(state))};
   try{
    mutate();const expectedMoney=state.money;
    ledgerWith103(category,()=>save());
@@ -120,7 +125,7 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
    if(!after||after.money!==expectedMoney||!verify(after))throw Error('Falha de confirmação');
    return true;
   }catch(_){
-   state.money=before.money;state.lab117=before.lab;state.projects104=before.projects;state.items=before.items;state.ledger103=before.ledger;state.style96=before.style;
+   state.money=before.money;state.lab117=before.lab;state.projects104=before.projects;state.items=before.items;state.ledger103=before.ledger;state.style96=before.style;state.moves79=before.moves;
    if(old&&parseSave99(old)&&readRaw99(KEY)!==old)preserve99(KEY,old);
    notify('Não foi possível salvar. O investimento e o resultado foram preservados.');return false;
   }
@@ -141,7 +146,8 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
   const l=lab(),job=l.job,t=effective119(catalog.get(job?.id));
   if(!job||!t||Date.now()<job.end||completed(t))return false;
   if(t.item&&((Number(state.items[t.item])||0)+(t.qty||1)>Number.MAX_SAFE_INTEGER)){notify('Estoque cheio. Libere espaço antes de receber o resultado.');return false;}
-  const oldCount=t.item?(Number(state.items[t.item])||0):null;
+  if(t.tmId&&(state.moves79?.tm?.[t.tmId]||0)>=999){notify('Estoque de TMs cheio.');return false;}
+  const oldCount=t.item?(Number(state.items[t.item])||0):null,oldTM=t.tmId?(state.moves79?.tm?.[t.tmId]||0):null;
   const doneAt=Date.now();
   if(!transaction('Projetos do Vale',()=>{
    if(t.kind==='install'){l.bench=true;if(t.tier){state.projects104.levels.lab=t.tier;state.projects104.receipts.push({id:'lab',tier:t.tier,cost:t.cost,at:doneAt});styleInventory96(state);}}
@@ -150,10 +156,11 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
     if(job.legacyRank&&['ballData','ballCal'].includes(t.id))for(let rank=2;rank<=job.legacyRank;rank++)l.done.push(levelId119(t.id,rank));
     for(const [k,n] of Object.entries(t.reward||{}))l.stock[k]+=n;
     if(t.item)state.items[t.item]=(Number(state.items[t.item])||0)+(t.qty||1);
+    if(t.tmId)ensureMoveStateQuick79(state).tm[t.tmId]=oldTM+1;
    }
    l.job=null;
-  },s=>!s.lab117?.job&&(t.repeat||completed(t,s))&&(!t.item||s.items[t.item]===oldCount+(t.qty||1))))return false;
-  notify((t.kind==='install'||t.kind==='ballUpgrade')?'Instalado: '+t.name+'!':t.item==='master'?'Projeto concluído: Master Ball fabricada!':t.kind==='craft'?'Equipamento fabricado: '+t.name+'!':'Pesquisa concluída: '+t.name+'!');render();return true;
+  },s=>!s.lab117?.job&&(t.repeat||completed(t,s))&&(!t.item||s.items[t.item]===oldCount+(t.qty||1))&&(!t.tmId||s.moves79?.tm?.[t.tmId]===oldTM+1)))return false;
+  notify((t.kind==='install'||t.kind==='ballUpgrade')?'Instalado: '+t.name+'!':t.item==='master'?'Projeto concluído: Master Ball fabricada!':t.kind==='craft'?'Equipamento fabricado: '+t.name+'!':t.kind==='tmCraft'?'TM fabricada: '+MOVE_DB_12[t.tmId].name+'!':'Pesquisa concluída: '+t.name+'!');render();return true;
  }
  // Existing lab upgrade purchase entry points feed the same timed queue. Other campus branches are untouched.
  const previousPreview=projectPreview104,previousBuy=projectBuy104;
@@ -171,19 +178,20 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
  }
  function taskCard(t){
   t=effective119(t);const q=quote(t.id),status=q.completed?'Concluído':q.active?'Em andamento':q.available?'Disponível':'Bloqueado';
-  const req=q.reasons,recipe=t.kind==='craft'?'<div class="lab139-recipe"><small>RECEITA REPETÍVEL · 1 UNIDADE</small>'+Object.entries(t.uses||{}).map(([k,n])=>'<span class="'+(lab().stock[k]>=n?'ready':'missing')+'"><img src="assets/ui/lab117/'+k+'.webp" alt="">'+esc(materials[k])+' <b>'+lab().stock[k]+' / '+n+'</b></span>').join('')+'<small>'+ (ITEMS[t.item]?.craftOnly?'Exclusivo da oficina':'Loja: ₽ '+fmt(economyPrice103(t.item)))+' · Fabricação: ₽ '+fmt(t.cost)+'</small></div>':'',requirementsText=q.completed?((t.kind==='install'||t.kind==='ballUpgrade')?'Instalado · benefício ativo':'Resultado resgatado') : q.active?'Consulte o tempo restante na fila':req.length?req.join(' · '):lab().job?'A fila está ocupada':'Prazo com o laboratório em funcionamento';
-  return '<article '+(t.item&&GEAR156[t.item]?'data-gear-item156="'+t.item+'" ':'')+'class="lab-task117 '+(q.completed?'done117':q.active?'active117':'')+(t.item&&t.item===labFocusGear156?' gear-focus156':'')+'"><img class="lab-task-art117" src="'+taskArt(t)+'" alt=""><div class="lab-task-copy117"><span class="eyebrow">'+status.toUpperCase()+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p>'+recipe+'<small>'+esc(requirementsText)+'</small><div class="lab-task-foot117"><b>₽ '+fmt(t.cost)+'</b><span>'+duration(t.mins*minute)+'</span></div><button class="mini '+(q.available?'primary':'')+'" data-act="labPreview117" data-id="'+t.id+'" '+(!q.available?'disabled':'')+'>'+(q.completed?'Concluído':q.active?'Em andamento':q.available?(t.kind==='ballBatch'?'Fabricar lote':t.kind==='craft'?'Fabricar equipamento':'Iniciar projeto'):'Indisponível')+'</button></div></article>';
+  const req=q.reasons,recipe=(t.kind==='craft'||t.kind==='tmCraft')?'<div class="lab139-recipe"><small>RECEITA REPETÍVEL · 1 UNIDADE</small>'+Object.entries(t.uses||{}).map(([k,n])=>'<span class="'+(lab().stock[k]>=n?'ready':'missing')+'"><img src="assets/ui/lab117/'+k+'.webp" alt="">'+esc(materials[k])+' <b>'+lab().stock[k]+' / '+n+'</b></span>').join('')+'<small>'+ (t.tmId?'Estoque: '+(state.moves79?.tm?.[t.tmId]||0):ITEMS[t.item]?.craftOnly?'Exclusivo da oficina':'Loja: ₽ '+fmt(economyPrice103(t.item)))+' · Fabricação: ₽ '+fmt(t.cost)+'</small></div>':'',requirementsText=q.completed?((t.kind==='install'||t.kind==='ballUpgrade')?'Instalado · benefício ativo':'Resultado resgatado') : q.active?'Consulte o tempo restante na fila':req.length?req.join(' · '):lab().job?'A fila está ocupada':'Prazo com o laboratório em funcionamento';
+  return '<article '+(t.item&&GEAR156[t.item]?'data-gear-item156="'+t.item+'" ':'')+'class="lab-task117 '+(q.completed?'done117':q.active?'active117':'')+(t.item&&t.item===labFocusGear156?' gear-focus156':'')+'"><img class="lab-task-art117" src="'+taskArt(t)+'" alt=""><div class="lab-task-copy117"><span class="eyebrow">'+status.toUpperCase()+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p>'+recipe+'<small>'+esc(requirementsText)+'</small><div class="lab-task-foot117"><b>₽ '+fmt(t.cost)+'</b><span>'+duration(t.mins*minute)+'</span></div><button class="mini '+(q.available?'primary':'')+'" data-act="labPreview117" data-id="'+t.id+'" '+(!q.available?'disabled':'')+'>'+(q.completed?'Concluído':q.active?'Em andamento':q.available?(t.kind==='ballBatch'?'Fabricar lote':t.kind==='craft'?'Fabricar equipamento':t.kind==='tmCraft'?'Fabricar TM':'Iniciar projeto'):'Indisponível')+'</button></div></article>';
  }
  function room(){
   const l=lab(),tier=projectLevel104('lab'),installed=[l.bench,tier>=1,tier>=2,tier>=3],slots=['bench','scope','resonance','genetics'],names=['Bancada','Precisão','Ressonância','Genética'];
   return '<div class="lab-room117" aria-label="Laboratório, '+installed.filter(Boolean).length+' de quatro estações instaladas"><div class="lab-room-top117"><div><span class="eyebrow">CAMPUS DA GUILDA · ALA DE PESQUISAS</span><h2>Construa seu laboratório</h2></div><span class="lab-tier117">'+installed.filter(Boolean).length+'/4 estações</span></div>'+slots.map((a,i)=>'<button type="button" class="lab-station117 slot'+i+' '+(installed[i]?'installed117':'empty117')+(catalog.get(l.job?.id)?.art===a?' busy117':'')+'" data-act="labStation117" data-id="'+a+'" data-station117="'+a+'" aria-label="'+names[i]+(installed[i]?' instalada':' por instalar')+'">'+(installed[i]?'<img src="assets/ui/lab117/'+a+'.webp" alt="'+names[i]+' instalada">':'<span class="lab-slot-outline117"></span><span class="lab-slot-lock117">'+icon65('lock',20)+'</span>')+'<b>'+names[i]+'</b></button>').join('')+'</div>';
  }
- let section='ball',machineFocus119=null;
+ let section='ball',machineFocus119=null,tmFocus158='basic';
  function pertileGuide135(){
   const instructions={
    ball:'Vamos desenvolver tecnologias de captura! Instale as máquinas, aprimore seus níveis e fabrique lotes de Pokébolas.',
    dextech:'O Professor Carvalho trouxe uma oportunidade: com meu scanner, sua Pokédex pode identificar o potencial genético de Pokémon selvagens antes da captura.',
    build:'Comece com uma bancada e invista nas estações de pesquisa. Cada instalação abre novas possibilidades.',
+   tm:'Vamos gravar técnicas em discos! Aprimore as três linhas de pesquisa e fabrique TMs com os materiais de Bruno.',
    research:'Escolha uma pesquisa e acompanhe seu desenvolvimento em tempo real. Novas descobertas aprimoram o laboratório.',
    equipment:'Materiais coletados em sua jornada podem se transformar em equipamentos e suprimentos. Consulte os ingredientes de cada receita.',
    blueprints:'O projeto Master Ball exige oito fragmentos de conhecimento, a Liga concluída e um grande investimento. Cada etapa conta!',
@@ -193,7 +201,7 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
  }
 
  function supply139(){
-  if(typeof patrolState129!=='function'||!['research','equipment','sim'].includes(section))return '';
+  if(typeof patrolState129!=='function'||!['research','equipment','sim','tm'].includes(section))return '';
   const d=patrolState129(),stock=lab().stock,gen=section==='sim',keys=gen?['dome','amber']:['materials','forest','mine','crystal'];
   return '<section class="lab139-supply" aria-label="Rede de coleta de Bruno"><div class="lab139-supply-intro"><img src="assets/ui/npc135/bruno.webp" alt="Bruno"><div><span class="eyebrow">CONEXÃO · BRUNO E PERTILE</span><h3>'+(gen?'Da escavação à restauração':'Abastecimento da oficina')+'</h3><p>'+(gen?'Envie Pokémon do PC para buscar fósseis. Receba o achado e desenvolva a genética para restaurá-lo.':'Materiais das patrulhas chegam ao estoque do laboratório somente depois de receber a missão. A campanha continua em paralelo.')+'</p></div></div><div class="lab139-supply-list">'+keys.map(key=>{
    const t=patrolTrail129(key),locked=(state.campaign?.badges||0)<t.badge,active=d.jobs.filter(j=>j.trail===key),ready=active.filter(j=>j.end<=Date.now()).length;
@@ -212,18 +220,23 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
   return '<div class="ui-smallcall154"><span>'+icon65('training',22)+' <b>Genética:</b> '+(j.end<=Date.now()?'pronta para resgatar':'trabalho em andamento')+'</span><button class="mini" data-act="labSection117" data-id="sim">Ver genética</button></div>';
  }
  function materialPanel154(){
-  if(!['equipment','research'].includes(section))return '';
+  if(!['equipment','research','tm'].includes(section))return '';
   const notes={alloy:'Estrutura de amuletos, couraças, lentes e talismãs.',resin:'Revestimento e ligação de peças, usado para proteção e talismãs.',core:'Fonte de energia de acessórios táticos e talismãs elementais.'};
   return labDisclosure154('materials','Materiais da oficina · para que servem?', '<div class="lab-resource117 material-grid154">'+Object.entries(materials).map(([k,n])=>'<article><img src="assets/ui/lab117/'+k+'.webp" alt=""><div><small>'+esc(n)+'</small><b>'+lab().stock[k]+'</b><p>'+esc(notes[k])+'</p></div></article>').join('')+'</div><p class="muted small">Obtenha materiais nas pesquisas de Pertile ou em patrulhas de coleta de Bruno. Só são consumidos ao iniciar uma receita.</p><button data-act="patrolSupply139" data-id="materials">Buscar materiais com Bruno</button>');
  }
  function supplyPanel154(){
   const contents=supply139(); return contents?labDisclosure154('supply-'+section,section==='sim'?'Onde buscar fósseis · Patrulhas':'Coleta de materiais · Patrulhas',contents):'';
  }
+ function tmLabPanel158(){
+  const tiers=[['basic','Básica','tmBasic158'],['tactical','Tática','tmTactical158'],['master','Avançada','tmMaster158']];
+  const current=tiers.find(x=>x[0]===tmFocus158)||tiers[0],research=catalog.get(current[2]),recipes=types117.filter(t=>t.kind==='tmCraft'&&t.tmTier===current[0]);
+  return '<section class="tm158-lab"><header><img src="assets/ui/icons65/tm158.webp" alt=""><div><h2>Central de máquinas técnicas</h2><p>Pesquise uma linha e fabrique discos de uso único. Os golpes só são ensinados a Pokémon compatíveis, no nível adequado.</p></div><button data-act="labSection117" data-id="research">Voltar às pesquisas</button></header><div class="power-tabs79">'+tiers.map(([id,label,key])=>'<button data-act="tmTier158" data-id="'+id+'" class="'+(id===current[0]?'selected':'')+'">'+label+(completed(catalog.get(key))?' ✓':' 🔒')+'</button>').join('')+'</div><h3>Pesquisa da linha '+current[1]+'</h3>'+taskCard(research)+'<h3>Receitas disponíveis nesta linha</h3><div class="lab-grid117">'+recipes.map(taskCard).join('')+'</div><button data-tab="powers">Voltar a Poderes e TMs</button></section>';
+ }
  function page(){
   const l=lab(),count=blueprintIds.filter(id=>l.done.includes(id)).length;
-  const list=types117.filter(t=>section==='build'?t.kind==='install':section==='research'?t.kind==='research':section==='equipment'?t.kind==='craft'&&gearAllowed156(t.item,labGear156):t.kind==='blueprint'||t.kind==='prototype');
+  const list=types117.filter(t=>section==='build'?t.kind==='install':section==='research'?t.kind==='research'&&!t.id.startsWith('tm'):section==='equipment'?t.kind==='craft'&&gearAllowed156(t.item,labGear156):t.kind==='blueprint'||t.kind==='prototype');
   const stage=section==='build'?'Instalações':section==='research'?'Linha de pesquisa':section==='equipment'?'Receitas de fabricação':'Projeto extraordinário';
-  return title('Laboratório dos Laços','Escolha uma área e acompanhe suas pesquisas.','CIÊNCIA DO VALE')+'<section class="lab117 lab-compact154">'+sectorNav118()+jobMarkup()+geneticsStatus154()+pertileGuide135()+materialPanel154()+(section==='build'?room():'')+supplyPanel154()+(section==='ball'?ballPanel118():section==='dextech'?scannerPanel119():section==='sim'?(typeof window.fossilPanel129==='function'?window.fossilPanel129():'')+labDisclosure154('projection','Simulador de atributos · Projeção individual',simulator()): (section==='blueprints'?'<section class="lab-blueprint117"><div>'+icon65('master',55)+'</div><div><span class="eyebrow">PROTÓTIPO ÚNICO · '+count+'/8 FRAGMENTOS</span><h2>Projeto Master Ball</h2><p>Encontre conhecimento em pesquisas e resgate levantamentos das expedições. A fabricação exige os oito módulos, a Liga concluída e um grande investimento.</p><div class="lab-fragments117">'+blueprintIds.map((id,i)=>'<span class="'+(l.done.includes(id)?'on117':'')+'"><img src="'+blueprintArt(id)+'" alt="Fragmento '+(i+1)+(l.done.includes(id)?' adquirido':' bloqueado')+'"></span>').join('')+'</div>'+(l.done.includes('master')&&count<8?'<p>Protótipo fabricado na versão anterior. Sua Master Ball e o projeto concluído foram preservados.</p>':'')+'</div></section>':'')+'<h2 class="lab-section-title117">'+stage+'</h2>'+(section==='equipment'?'<div class="gear-lab-nav156">'+gearPicker156('labGear156',labGear156)+'<button class="mini" data-act="labSection117" data-id="research">Pesquisas de equipamentos</button></div>':'')+'<div class="lab-grid117">'+list.map(taskCard).join('')+'</div>')+'<p class="lab-note117">Pesquisas em tempo real. A jornada continua enquanto você desenvolve o laboratório.</p></section>';
+  return title('Laboratório dos Laços','Escolha uma área e acompanhe suas pesquisas.','CIÊNCIA DO VALE')+'<section class="lab117 lab-compact154">'+sectorNav118()+jobMarkup()+geneticsStatus154()+pertileGuide135()+materialPanel154()+(section==='build'?room():'')+supplyPanel154()+(section==='ball'?ballPanel118():section==='dextech'?scannerPanel119():section==='tm'?tmLabPanel158():section==='sim'?(typeof window.fossilPanel129==='function'?window.fossilPanel129():'')+labDisclosure154('projection','Simulador de atributos · Projeção individual',simulator()): (section==='blueprints'?'<section class="lab-blueprint117"><div>'+icon65('master',55)+'</div><div><span class="eyebrow">PROTÓTIPO ÚNICO · '+count+'/8 FRAGMENTOS</span><h2>Projeto Master Ball</h2><p>Encontre conhecimento em pesquisas e resgate levantamentos das expedições. A fabricação exige os oito módulos, a Liga concluída e um grande investimento.</p><div class="lab-fragments117">'+blueprintIds.map((id,i)=>'<span class="'+(l.done.includes(id)?'on117':'')+'"><img src="'+blueprintArt(id)+'" alt="Fragmento '+(i+1)+(l.done.includes(id)?' adquirido':' bloqueado')+'"></span>').join('')+'</div>'+(l.done.includes('master')&&count<8?'<p>Protótipo fabricado na versão anterior. Sua Master Ball e o projeto concluído foram preservados.</p>':'')+'</div></section>':'')+(section==='research'?'<section class="tm158-lab-link"><img src="assets/ui/icons65/tm158.webp" alt=""><div><b>Central de TMs</b><small>Pesquisa e fabricação de máquinas técnicas.</small></div><button data-act="labSection117" data-id="tm">Abrir central</button></section>':'')+'<h2 class="lab-section-title117">'+stage+'</h2>'+(section==='equipment'?'<div class="gear-lab-nav156">'+gearPicker156('labGear156',labGear156)+'<button class="mini" data-act="labSection117" data-id="research">Pesquisas de equipamentos</button></div>':'')+'<div class="lab-grid117">'+list.map(taskCard).join('')+'</div>')+'<p class="lab-note117">Pesquisas em tempo real. A jornada continua enquanto você desenvolve o laboratório.</p></section>';
  }
  // Captação real: modulo o mesmo cálculo utilizado na arena, no lançamento e no radar.
  const originalChance118=captureChance24;
@@ -252,7 +265,7 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
  }
  function sectorNav118(){
   const sect=[['ball','Pokébolas','ball'],['dextech','Pokédex','dex'],['build','Instalações','training'],['research','Pesquisas','dex'],['equipment','Oficina','powerCharm'],['sim','Genética','egg'],['blueprints','Master Ball','master']];
-  return '<nav class="lab-nav154" aria-label="Áreas do laboratório">'+sect.map(([id,n,ic])=>'<button data-act="labSection117" data-id="'+id+'" aria-pressed="'+(section===id)+'" class="'+(section===id?'selected':'')+'">'+icon65(ic,24)+'<span>'+n+'</span></button>').join('')+'</nav>';
+  return '<nav class="lab-nav154" aria-label="Áreas do laboratório">'+sect.map(([id,n,ic])=>'<button data-act="labSection117" data-id="'+id+'" aria-pressed="'+(section===id||section==='tm'&&id==='research')+'" class="'+(section===id||section==='tm'&&id==='research'?'selected':'')+'">'+icon65(ic,24)+'<span>'+n+'</span></button>').join('')+'</nav>';
  }
  const oldPage=labPage105;function simulator(){const h=oldPage(),i=h.indexOf('<section class="lab-work105"');return i>=0?'<div class="manual105 lab105">'+h.slice(i,h.lastIndexOf('</div>'))+'</div>':h;}labPage105=page;
  const oldAction=action;action=function(el){const a=el?.dataset?.act,id=el?.dataset?.id;
@@ -264,7 +277,9 @@ function scannerUnlocked119(s=state){return s?.lab117?.schema===2?!!s.lab117.don
  const next=catalog.get(levelId119(id,level119(id)+1)),recipes= id==='ballForge'?ballBatches:id==='ballCal'?ballBatches.filter(x=>x.id==='makeUltra'):[], b=state.battle, e=b?.kind==='wild'&&!b.journeyTrainer&&b.enemy?.hp>0?b.enemy:null;
  showModal('<section class="lab-confirm117"><img src="'+art(t)+'" alt=""><div><span class="eyebrow">INSTALAÇÃO ATIVA</span><h2>'+esc(t.name)+'</h2><p>'+esc(t.desc)+'</p></div>'+(id==='ballEval'&&e?'<p>Encontro atual: '+['ball','great','ultra'].map(k=>ITEMS[k].name+' '+capturePercent84(captureChance24(e,k))).join(' · ')+'</p>':'')+(recipes.length?'<div class="lab-grid117">'+recipes.map(taskCard).join('')+'</div>':'')+(next&&!completed(next)?'<div class="lab-grid117">'+taskCard(next)+'</div>':'')+'<div class="controls"><button data-act="labCancel117">Fechar</button></div></section>');return true;}return preview(id);}
   if(a==='labSection117'&&['expeditions','daycare','patrols'].includes(id)){navigate77(id);return true;}
-  if(a==='labSection117'&&['ball','dextech','build','research','equipment','blueprints','sim'].includes(id)){section=id;render();return true;}
+  if(a==='labTM158'){const t=types117.find(q=>q.tmId===id);tmFocus158=t?.tmTier||'basic';section='tm';navigate77('lab');return true;}
+  if(a==='tmTier158'&&Object.hasOwn(TM_LAB158,id)){tmFocus158=id;render();return true;}
+  if(a==='labSection117'&&['ball','dextech','build','research','equipment','blueprints','sim','tm'].includes(id)){section=id;render();return true;}
   if(a==='labPreview117')return preview(id);
   if(a==='labStart117')return start(id);
   if(a==='labClaim117')return claim();
