@@ -309,3 +309,10 @@ Recuperação direta com limite de 2 por exemplar, combate comum com limite de 8
 - [x] investigações lendárias continuam possíveis em todo circuito, com odds, cooldown e raids preservados;
 - [x] migração sem descartar batalha, progressão ou Pokémon; 68 suítes automatizadas.
 - [ ] Observar relatos reais após publicação e ajustar frequência de espécies se necessário.
+
+### 1.0.27 — seleção de Pokémon (pedido dos jogadores)
+- [x] Busca e filtros combináveis, Shiny primeiro, ordenação nome/IV/nível/laços, seleção estável.
+- [x] Treinamento, Creche, Laboratório, Retrato; sugestões explícitas e contextualizadas.
+- [x] Assistente de formação para raids, sem mudar equipe automaticamente.
+- [ ] Acompanhar feedback após publicação.
+- Cena Laços interrompidos: ainda em avaliação, sem inclusão nesta versão.
