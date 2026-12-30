@@ -1,0 +1,9 @@
+POKÉMON LAÇOS — ALPHA 1.0.25 | COMBATES SEM IMPASSE
+Atualização cumulativa sobre 1.0.24: exporte o save antes, extraia sobre a pasta atual, substitua arquivos e recarregue com Ctrl+F5. Preserve os bancos locais de sprites e sons.
+CORREÇÃO URGENTE
+- Chansey de treinador nível 95 pode usar Ovo Curativo (65% de PV) indefinidamente na versão antiga. A análise confirmou que poções de treinador já têm estoque finito; o problema não era somente o inventário.
+- Cura direta por golpe: até 2 recuperações bem-sucedidas de PV por Pokémon durante a mesma batalha, para ambos os lados. Não há PP geral. Drenagem vinculada ao dano e poções seguem regras anteriores.
+- Depois de 16 rodadas individuais, a IA evita repetir golpes táticos sem dano quando dispõe de ataque efetivo. Após 12 rodadas, pode considerar a troca tática se um companheiro disponível tem potencial de dano equipado substancialmente melhor e sobrevive ao confronto.
+- Limite de segurança: 80 rodadas por adversário comum, contando confrontos separados mesmo em batalhas de treinadores com vários Pokémon. Se atingir o limite sem derrotar o alvo, retirada tática tratada como derrota, não como vitória: não concede XP, ouro, avanço indevido ou captura. Etapas comuns anteriores ficam preservadas pelas regras já existentes. A jornada continua automaticamente.
+- Save antigo com 120+ turnos recebe 30 rodadas adicionais de resolução com a IA revisada; não é apagado. Uma recuperação de golpe para o adversário legado permanece disponível. O controle de recuperação e rodadas fica persistido no save e não reinicia ao alternar oponente.
+- Encontros selvagens de captura prioritária (incluindo Shiny/lendários) não são descartados pela retirada de segurança; regras de captura e raids da 1.0.24 preservadas. Não alteramos atributos base, níveis, dano, odds de captura, nem velocidade dos turnos.
