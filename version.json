@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.72",
+  "version": "1.0.75",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Patrulhas: confirmar pedidos no intervalo seguro do turno",
+  "focus": "Planejamento: prévia e aplicação segura de golpes já aprendidos",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",
@@ -321,5 +321,9 @@
   "save176": "Importação normalizada escrita e conferida antes de substituir a sessão; falha de armazenamento mantém sessão anterior, timers e checkpoint. Exportação existente preservada.",
   "idle177": "Treino de campo quando a jornada comum estava ativa, intervalo mínimo 3 minutos e máximo 8h por ausência. Simulação determinística conservadora com atributos e golpes reais; ganhos de EXP e moedas, sem captura, saques, vitórias ou avanço de etapas. Guarda local anti-repetição e compromisso transacional; preserva batalha pendente. Não concede recompensas retroativas antes da atualização.",
   "economy178": "Novos jogos começam com compra automática de cura desligada; uso inteligente do estoque, recuperação gratuita, compra manual e captura preservados. Saves existentes mantêm preferência ON/OFF; alerta contextual de gasto recente com botão para desligar, opção de reativar na economia.",
-  "patrolQueue180": "Fila de intenção transitória e cancelável, confirma envio/recebimento somente em checkpoint válido; sem débito ou sorteio prévio, UID e saldo revalidados."
+  "patrolQueue180": "Fila de intenção transitória e cancelável, confirma envio/recebimento somente em checkpoint válido; sem débito ou sorteio prévio, UID e saldo revalidados.",
+  "powerPlan203": {
+    "rule": "optional explicit preview + apply, learned moves only, no TM, coins or item cost",
+    "save": "atomic verified write; stale preview and failures leave previous equipment intact"
+  }
 }

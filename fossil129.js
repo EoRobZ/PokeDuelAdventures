@@ -69,8 +69,9 @@
  }
  // All mutations, including consumption, are verified against the actual saved JSON.
  // Battle references are not replaced and a split combat turn is never interrupted.
+ function stable191(){return !busy&&battleActionTimer12==null&&captureTimer15==null&&!SAVE99.blocked&&valid(state);}
  function transaction(mutate,verify){
-  if(busy||SAVE99.blocked||!valid(state)){notify('Aguarde o fim da ação atual. Nenhum material foi utilizado.');return false;}
+  if(!stable191()){notify('Aguarde o fim da ação atual. Nenhum material foi utilizado.');return false;}
   observeLedger103();
   const old=readRaw99(KEY),before={money:state.money,lab:copy(lab()),stock:copy(stock()),box:state.box.slice(),seen:state.seen.slice(),caught:state.caught.slice(),shinySeen24:copy(state.shinySeen24||[]),shinyCaught:copy(state.shinyCaught||[]),dexNew:copy(state.dexNew||[]),profile:copy(state.profile),ledger:copy(state.ledger103),style:state.style96?copy(state.style96):null};
   try{
@@ -86,8 +87,18 @@
    notify('Não foi possível confirmar o save. O material e o investimento foram preservados.');return false;
   }
  }
- let pending=null;
+ let pending=null,queued191=null,retry191=null;
+ const LIMIT191=60000;
+ function clearQueued191(){if(retry191!==null){clearTimeout(retry191);retry191=null;}const q=queued191;queued191=null;return q;}
+ function currentQueued191(){if(queued191&&queued191.owner!==state)clearQueued191();return queued191;}
+ function waitingTurn191(){return busy||battleActionTimer12!=null||captureTimer15!=null;}
+ function arm191(){if(retry191!==null||!currentQueued191())return;retry191=setTimeout(()=>{retry191=null;flush191();if(currentQueued191())arm191();},350);}
+ function queue191(q){if(currentQueued191()){notify('Já existe uma solicitação genética aguardando.');return false;}queued191={...q,owner:state,at:Date.now()};pending=null;notify('Pedido registrado. Será confirmado ao terminar o turno, sem antecipar material ou moedas.');if(q.op==='start')closeModal();if(currentQueued191()){if(tab==='lab')render();arm191();}return true;}
+ function quoteValid191(p,kind,id,q){const research=kind==='research';return !!(q?.available&&p&&p.owner===state&&p.kind===kind&&p.id===id&&p.rank===(q.rank||0)&&p.cost===(research?q.t.cost:0)&&p.time===(research?q.t.mins*MIN:q.time));}
+ function flush191(){const q=currentQueued191();if(!q)return false;if(SAVE99.blocked||Date.now()-q.at>=LIMIT191){clearQueued191();notify('Solicitação genética expirada ou save protegido. Nada foi consumido.');if(tab==='lab')render();return false;}if(!stable191())return false;clearQueued191();let ok=false;if(q.op==='start')ok=commitStart191(q.quote,q.kind,q.id,true);else if(JSON.stringify(lab().job)===q.job)ok=commitClaim191();else notify('O trabalho genético mudou. Resgate cancelado; o resultado está preservado.');if(!ok&&tab==='lab')render();return ok;}
+ function queueMarkup191(){const q=currentQueued191();if(!q)return '';const label=q.op==='claim'?'Resgate genético':q.kind==='research'?'Pesquisa genética':'Inserção de fóssil';return '<aside class="fossil191-pending" role="status"><div><b>'+label+' aguardando</b><small>Após o turno atual. Nenhuma moeda ou material foi consumido por esta solicitação.</small></div><button class="mini" data-act="fossilQueueCancel191">Cancelar</button></aside>';}
  function preview(kind,id){
+  if(currentQueued191()){notify('Aguarde ou cancele a solicitação genética anterior.');return false;}
   const q=kind==='research'?researchQuote(id):kind==='restore'?restoreQuote(id):null;if(!q?.available){notify('Confira os requisitos, o material e a fila genética.');return false;}
   const research=kind==='research',cost=research?q.t.cost:0,time=research?q.t.mins*MIN:q.time;
   pending={owner:state,kind,id,rank:q.rank||0,cost,time};
@@ -96,8 +107,18 @@
   return true;
  }
  function start(kind,id){
-  const p=pending,q=kind==='research'?researchQuote(id):kind==='restore'?restoreQuote(id):null,research=kind==='research';
-  if(!q?.available||!p||p.owner!==state||p.kind!==kind||p.id!==id||p.rank!==(q.rank||0)||p.cost!==(research?q.t.cost:0)||p.time!==(research?q.t.mins*MIN:q.time)){pending=null;notify('A pesquisa mudou. Abra novamente para confirmar.');return false;}
+  if(currentQueued191()){notify('Aguarde ou cancele a solicitação genética anterior.');return false;}
+  const p=pending,q=kind==='research'?researchQuote(id):kind==='restore'?restoreQuote(id):null;
+  if(!quoteValid191(p,kind,id,q)){pending=null;notify('A pesquisa mudou. Abra novamente para confirmar.');return false;}
+  if(waitingTurn191()&&!SAVE99.blocked)return queue191({op:'start',quote:p,kind,id});
+  return commitStart191(p,kind,id,false);
+ }
+ function commitStart191(p,kind,id,fromQueue){
+  const q=kind==='research'?researchQuote(id):kind==='restore'?restoreQuote(id):null,research=kind==='research';
+  if(!quoteValid191(p,kind,id,q)){pending=null;notify('A pesquisa mudou. Abra novamente para confirmar; nada foi consumido.');return false;}
+  // The gene/variant roll is generated only at the safe commit, never for a
+  // rejected, duplicate, expired or queued button click.
+  if(!stable191()){notify('Aguarde o fim da ação atual. Nenhum material foi utilizado.');return false;}
   const now=Date.now(),end=now+p.time;let mon=null;
   if(!research){
    const shiny=Math.random()<1/1024;mon=make(q.f.n,5,shiny);
@@ -109,16 +130,22 @@
     if(research)state.money-=q.t.cost;else stock()[id]--;
     lab().job=expected;
   },s=>JSON.stringify(s.fossil129?.job)===JSON.stringify(expected)&&(research||stock(s)[id]===before-1)))return false;
-  pending=null;closeModal();notify(research?'Pesquisa genética iniciada.':'Material inserido. A restauração começou!');render();return true;
+  pending=null;if(!fromQueue)closeModal();notify(research?'Pesquisa genética iniciada.':'Material inserido. A restauração começou!');render();return true;
  }
  function claim(){
+  if(currentQueued191()){notify('Aguarde ou cancele a solicitação genética anterior.');return false;}
   const j=lab().job;if(!j||Date.now()<j.end)return false;
+  if(waitingTurn191()&&!SAVE99.blocked)return queue191({op:'claim',job:JSON.stringify(j)});
+  return commitClaim191();
+ }
+ function commitClaim191(){
+  const j=lab().job;if(!j||Date.now()<j.end||!stable191())return false;
   const isResearch=j.kind==='research',mon=isResearch?null:j.mon;
   if(!isResearch&&(state.box.length>=1000||[...state.box,...state.team].some(p=>p.uid===mon.uid))){notify('Libere um espaço no PC. O resultado está preservado.');return false;}
   if(!transaction(()=>{
    if(isResearch)lab().levels[j.id]=j.rank;
    else{
-    state.box.push(copy(mon));const isNew=!state.caught.includes(mon.n);caught(mon.n);
+    const born=copy(mon);stampOrigin108(born,'fossil',state);state.box.push(born);const isNew=!state.caught.includes(mon.n);caught(mon.n);
     if(isNew)pushDexNotice16('species',mon.n);
     if(mon.shiny)registerOwnedShiny24(mon);
     lab().restored[j.id]++;
@@ -143,13 +170,14 @@
   return '<div class="fossil-job129 '+(ready?'ready':'running')+'"><img src="'+art(id)+'" alt="" onerror="this.onerror=null;this.src=\'assets/ui/icons65/training.webp\'"><div><span class="eyebrow">'+(ready?'CONCLUÍDO':'EM ANDAMENTO')+'</span><b>'+esc(research?mBy(j.id).name+' Nv. '+j.rank:(ready?'Restauração concluída: ':'Fóssil em restauração: ')+fossils[j.id].name)+'</b><div class="progress"><i id="fossilBar129" style="width:'+pct+'%"></i></div><small id="fossilClock129">'+(ready?(full?'PC cheio · resultado protegido':'Pronto para resgatar'):duration(j.end-Date.now())+' restantes')+'</small></div><button class="primary" data-act="fossilClaim129" '+(ready&&!full?'':'disabled')+'>'+(research?'Instalar':'Resgatar Pokémon')+'</button></div>';
  }
  function panel(){
-  return '<section class="fossil129"><header class="fossil-hero129"><div><span class="eyebrow">SETOR GENÉTICO · PALEONTOLOGIA</span><h2>O Laboratório da Vida Antiga</h2><p>Traga os fósseis encontrados pela Patrulha do PC. Pesquise as instalações, insira o material e aguarde um novo companheiro nascer. Kabuto e Aerodactyl têm origem aqui.</p></div><div class="fossil-icons129"><img src="'+art('dome')+'" alt="Fóssil Domo" onerror="this.onerror=null;this.src=\'assets/ui/icons65/egg.webp\'"><img src="'+art('amber')+'" alt="Âmbar Antigo" onerror="this.onerror=null;this.src=\'assets/ui/icons65/egg.webp\'"></div></header>'+jobMarkup()+'<h3>01 · Instalações e pesquisa</h3><div class="fossil-machine-grid129">'+machines.map(machineCard).join('')+'</div><h3>02 · Restauração de fósseis</h3><div class="fossil-sample-grid129">'+Object.keys(fossils).map(restoreCard).join('')+'</div><p class="fossil-note129">Explore a Patrulha na equipe/PC para conseguir materiais. <button class="mini" data-tab="patrols">Abrir Patrulhas ›</button> Não há compra de Pokémon nem de fósseis. A chance Shiny é 1 em 1.024 por restauração, com IVs e natureza pré-definidos ao inserir o material, sem novos sorteios no resgate. O prazo conta em tempo real mesmo com o jogo fechado.</p></section>';
+  return '<section class="fossil129"><header class="fossil-hero129"><div><span class="eyebrow">SETOR GENÉTICO · PALEONTOLOGIA</span><h2>O Laboratório da Vida Antiga</h2><p>Traga os fósseis encontrados pela Patrulha do PC. Pesquise as instalações, insira o material e aguarde um novo companheiro nascer. Kabuto e Aerodactyl têm origem aqui.</p></div><div class="fossil-icons129"><img src="'+art('dome')+'" alt="Fóssil Domo" onerror="this.onerror=null;this.src=\'assets/ui/icons65/egg.webp\'"><img src="'+art('amber')+'" alt="Âmbar Antigo" onerror="this.onerror=null;this.src=\'assets/ui/icons65/egg.webp\'"></div></header>'+queueMarkup191()+jobMarkup()+'<h3>01 · Instalações e pesquisa</h3><div class="fossil-machine-grid129">'+machines.map(machineCard).join('')+'</div><h3>02 · Restauração de fósseis</h3><div class="fossil-sample-grid129">'+Object.keys(fossils).map(restoreCard).join('')+'</div><p class="fossil-note129">Explore a Patrulha na equipe/PC para conseguir materiais. <button class="mini" data-tab="patrols">Abrir Patrulhas ›</button> Não há compra de Pokémon nem de fósseis. A chance Shiny é 1 em 1.024 por restauração, com IVs e natureza pré-definidos ao inserir o material, sem novos sorteios no resgate. O prazo conta em tempo real mesmo com o jogo fechado.</p></section>';
  }
  window.fossilPanel129=panel;
  const oldAction=action;
  action=function(el){const a=el?.dataset?.act,id=el?.dataset?.id,kind=el?.dataset?.kind;
-  if(a==='fossilPreview129')return preview(kind,id);if(a==='fossilStart129')return start(kind,id);if(a==='fossilClaim129')return claim();if(a==='fossilCancel129'){pending=null;closeModal();return true;}if(a==='cancel')pending=null;return oldAction(el);
+  if(a==='fossilQueueCancel191'){if(currentQueued191()){clearQueued191();notify('Pedido genético cancelado. Nada foi consumido.');if(tab==='lab')render();}return true;}if(a==='fossilPreview129')return preview(kind,id);if(a==='fossilStart129')return start(kind,id);if(a==='fossilClaim129')return claim();if(a==='fossilCancel129'){pending=null;closeModal();return true;}if(a==='cancel')pending=null;return oldAction(el);
  };
+ const oldSchedule191=schedule;schedule=function(...args){flush191();return oldSchedule191(...args);};
  const oldCard=monCard;monCard=function(p,...args){const h=oldCard(p,...args);return p?.fossilOrigin129&&fossils[p.fossilOrigin129]?h.replace('<div class="mon-actions">','<small class="fossil-origin129">Origem · Restauração genética</small><div class="mon-actions">'):h;};
  let shown=null;
  setInterval(()=>{try{if(tab!=='lab'||document.hidden)return;const j=lab().job;if(!j)return;const clock=$('fossilClock129'),bar=$('fossilBar129'),left=j.end-Date.now();if(clock)clock.textContent=left<=0?'Concluído · resgate disponível':duration(left)+' restantes';if(bar)bar.style.width=Math.max(0,Math.min(100,100*(Date.now()-j.start)/(j.end-j.start)))+'%';if(left<=0&&shown!==j){shown=j;render();}}catch(_){}},1000);

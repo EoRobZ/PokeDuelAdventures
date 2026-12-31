@@ -5,6 +5,7 @@
  const VERSION=1,STEP=3*60*1000,MAX=8*60*60*1000,STORAGE=KEY+'-idle177-clock',MAX_RECEIPTS=20;
  const EXCLUDED=new Set([138,139,140,141,142,144,145,146,147,148,149,150,151]);
  let owner=state,pending=null,applying=false,capturing=false,savePrior=save;
+ let ackOwner=state,ackQueued=new Set(),unreadDetailsOpen=false;
  function n(v,limit=Number.MAX_SAFE_INTEGER){return Number.isFinite(v)&&v>=0?Math.min(limit,Math.floor(v)):0;}
  function clock(){return n(Date.now());}
  function profileID(s=state){return typeof s?.profile?.id==='string'&&s.profile.id.length<=120?s.profile.id:'';}
@@ -221,6 +222,29 @@
   if(!r)return '';
   return '<article class="idle177-receipt '+(history?'idle177-history':'')+'"><header><div><span class="eyebrow">TREINO DE CAMPO · SEM JOGO ABERTO</span><h3>'+(r.wins?'Bem-vindo de volta!':'Retorno à jornada')+'</h3></div>'+icon65('hourglass',35)+'</header><p>Ausência de <b>'+displayDuration177(r.elapsed)+'</b> · contabilizado '+displayDuration177(r.used)+' (limite 8 horas).</p>'+(r.reason?'<p class="idle177-note">'+esc(r.reason)+'</p>':'')+'<div class="idle177-stats"><div><b>'+r.wins+'/'+r.attempts+'</b><small>Práticas concluídas</small></div><div><b>+'+fmt(r.xp)+'</b><small>EXP total recebido</small></div><div><b>+₽ '+fmt(r.coins)+'</b><small>Moedas recebidas</small></div><div><b>+'+r.levels+'</b><small>Níveis conquistados</small></div></div>'+(r.rows.length?'<details><summary>Ver companheiros treinados</summary>'+r.rows.map(p=>'<div class="idle177-mon"><b>'+esc(p.name)+'</b><span>+'+fmt(p.xp)+' EXP · Nv. '+p.lv+'</span></div>').join('')+'</details>':'')+'<small>Treino virtual e reduzido: sem capturas, itens, vitórias da campanha, insígnias ou progresso de etapas. As compras automáticas usuais podem ocorrer ao retomar (veja o extrato).</small>'+(!history&&!r.ack?'<button class="primary" data-act="idleAck177" data-id="'+esc(r.id)+'">Entendi, continuar</button>':'')+'</article>';
  }
+ function combinedReceipt186(unread){
+  if(unread.length<2)return unread.length?receipt177(unread[0]):'';
+  const total=Object.fromEntries(['elapsed','used','attempts','wins','xp','coins','levels'].map(k=>[k,unread.reduce((a,r)=>a+r[k],0)]));
+  const ids=esc(JSON.stringify(unread.map(r=>r.id)));
+  return '<article class="idle177-receipt idle186-combined" aria-label="'+unread.length+' resumos de treino offline"><header><div><span class="eyebrow">TREINO DE CAMPO · '+unread.length+' RETORNOS</span><h3>'+(total.wins?'Bem-vindo de volta!':'Retorno à jornada')+'</h3></div>'+icon65('hourglass',35)+'</header><p>Desde a última leitura: <b>'+displayDuration177(total.used)+'</b> de treino contabilizado em '+unread.length+' sessões. Limite de 8 horas por ausência.</p><div class="idle177-stats"><div><b>'+total.wins+'/'+total.attempts+'</b><small>Práticas concluídas</small></div><div><b>+'+fmt(total.xp)+'</b><small>EXP já recebido</small></div><div><b>+₽ '+fmt(total.coins)+'</b><small>Moedas já recebidas</small></div><div><b>+'+total.levels+'</b><small>Níveis conquistados</small></div></div><div class="idle186-actions"><button class="primary" data-act="idleAckAll186" data-ids="'+ids+'">Entendi, continuar</button><button class="mini" data-tab="settings">Histórico completo</button></div><small>Recompensas já registradas no save. Nenhuma nova captura, insígnia ou etapa é concedida por fechar este resumo.</small><details id="idle186-unread" '+(unreadDetailsOpen?'open':'')+'><summary>Consultar as '+unread.length+' sessões separadamente</summary>'+unread.slice().reverse().map(r=>receipt177(r,true)).join('')+'</details></article>';
+ }
+ function unreadReceipt186(){
+  if(ackOwner!==state){ackOwner=state;ackQueued.clear();unreadDetailsOpen=false;}
+  const unread=idleState177().receipts.filter(r=>!r.ack&&!ackQueued.has(r.id));
+  return combinedReceipt186(unread);
+ }
+ function queueAck186(ids){
+  if(ackOwner!==state){ackOwner=state;ackQueued.clear();}
+  const known=new Set(idleState177().receipts.filter(r=>!r.ack).map(r=>r.id));
+  for(const id of ids)if(typeof id==='string'&&known.has(id))ackQueued.add(id);
+  if(!ackQueued.size)return;
+  unreadDetailsOpen=false;
+  // Immediate visual dismissal; the next stable save acknowledges only the
+  // receipts visible when clicked, never an arriving/replayed reward.
+  if(!busy&&battleActionTimer12==null&&captureTimer15==null)save();
+  render();
+ }
+ document.addEventListener('toggle',e=>{if(e.target?.id==='idle186-unread')unreadDetailsOpen=!!e.target.open;},true);
  function offlineSettings177(){
   const d=idleState177();
   return '<section class="card idle177-settings"><h2>Treino de campo offline</h2><p>Quando a jornada comum está ativa, uma ausência de pelo menos 3 minutos pode render EXP e moedas. Até 8 horas por ausência; uma prática a cada 3 minutos, recompensas reduzidas conforme força e rota. Atividades especiais, encontros prioritários, chefes, histórias e etapas exigem o jogo aberto. Um treinador comum só é retomado ao voltar; o resumo offline aparece depois do confronto.</p><button data-act="idleToggle177" aria-pressed="'+d.enabled+'">'+(d.enabled?'Treino offline ligado':'Treino offline desligado')+'</button><p class="muted small">O recurso começa a contar após atualizar o jogo. Recuperações, pesquisas, patrulhas e outros temporizadores existentes usam o próprio prazo. Este save local usa o relógio do aparelho; não é à prova de edição externa.</p>'+(d.receipts.length?'<details><summary>Histórico de treino offline ('+d.receipts.length+')</summary>'+d.receipts.slice().reverse().map(r=>receipt177(r,true)).join('')+'</details>':'')+'</section>';
@@ -235,10 +259,20 @@
   if(!valid(state))return savePrior(...args);ensureProfile();
   const d=idleState177(),oldStamp=d.stamp,next=stamp177();
   d.stamp=next;
+  if(ackOwner!==state){ackOwner=state;ackQueued.clear();unreadDetailsOpen=false;}
+  for(const id of ackQueued)if(!d.receipts.some(r=>r.id===id&&!r.ack))ackQueued.delete(id);
+  const ids=!busy&&battleActionTimer12==null&&captureTimer15==null?[...ackQueued]:[];
+  for(const r of d.receipts)if(ids.includes(r.id))r.ack=true;
   const priorWrite=SAVE99.lastWrite;
   const out=savePrior(...args);
-  if(!SAVE99.detail&&SAVE99.lastWrite>=priorWrite&&SAVE99.lastWrite>0)setHigh177(next.owner,next.at);
+  const ok=!SAVE99.detail&&SAVE99.lastWrite>=priorWrite&&SAVE99.lastWrite>0;
+  if(ok)setHigh177(next.owner,next.at);
   else d.stamp=oldStamp;
+  if(ids.length){
+   const raw=ok?parseSave99(readRaw99(KEY)):null;
+   if(raw&&ids.every(id=>raw.idle177?.receipts?.some(r=>r.id===id&&r.ack))){for(const id of ids)ackQueued.delete(id);}
+   else {for(const r of d.receipts)if(ids.includes(r.id))r.ack=false;ackQueued.clear();notify('O recibo ainda não foi confirmado no save. Seu progresso permanece intacto.');}
+  }
   return out;
  };
  const schedulePrior=schedule;
@@ -248,8 +282,7 @@
  };
  const advPrior=adventure;
  adventure=function(...args){
-  const d=idleState177(),unread=d.receipts.filter(r=>!r.ack);
-  return (pending?'<section class="card idle177-note">Treino offline registrado. O resumo aparecerá ao concluir o encontro atual, sem modificar esta batalha.</section>':'')+unread.map(r=>receipt177(r)).join('')+advPrior(...args);
+  return (pending?'<section class="card idle177-note">Treino offline registrado. O resumo aparecerá ao concluir o encontro atual, sem modificar esta batalha.</section>':'')+unreadReceipt186()+advPrior(...args);
  };
  const settingsPrior=settings;
  settings=function(...args){return offlineSettings177()+settingsPrior(...args);};
@@ -259,9 +292,8 @@
   if(a==='idleToggle177'){
    const d=idleState177();d.enabled=!d.enabled;pending=null;d.queued=null;save();render();schedule();return;
   }
-  if(a==='idleAck177'){
-   const d=idleState177(),r=d.receipts.find(x=>x.id===el.dataset.id);if(r){r.ack=true;save();render();schedule();}return;
-  }
+  if(a==='idleAck177'){queueAck186([el.dataset.id]);return;}
+  if(a==='idleAckAll186'){try{const ids=JSON.parse(el.dataset.ids||'[]');if(Array.isArray(ids))queueAck186(ids.slice(0,MAX_RECEIPTS));}catch(_){}return;}
   return actionPrior(el);
  };
  function closeCheckpoint177(){
