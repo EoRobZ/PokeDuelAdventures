@@ -1,9 +1,9 @@
 {
   "project": "Pokémon Laços — Gameplay Híbrido",
-  "version": "1.0.75",
+  "version": "1.0.76",
   "build": "2026-12-30",
   "base": "0.65.0",
-  "focus": "Planejamento: prévia e aplicação segura de golpes já aprendidos",
+  "focus": "Formação do treinador: progressão justa de Kanto, opções de treino e pesquisa",
   "saveCompatibility": "Save v1: migração determinística dos três IVs legados para seis mantendo a porcentagem anterior; PV atual migrado proporcionalmente; CP recalculado; EV iniciado em zero. Progresso e UID mantidos.",
   "arenaProfiles": {
     "forest": "assets/scenery/ecos64_bosque.webp",

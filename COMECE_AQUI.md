@@ -1,16 +1,9 @@
-# Pokémon Laços Alpha 1.0.75 — Preparação de golpes
+# Pokémon Laços Alpha 1.0.76
+Patch cumulativo para quem está na Alpha 1.0.72, .73, .74 ou .75. Exporte seu save antes de atualizar. Extraia na pasta do jogo, confirme a substituição de arquivos e recarregue com Ctrl+F5. Não apague saves nem assets.
 
-Patch cumulativo pequeno: serve para Alpha 1.0.72, 1.0.73 ou 1.0.74. Se ainda não instalou as anteriores, basta este ZIP: inclui resumo offline e fila segura de genética. Não extrair arquivos DEV ou QA sobre o jogo.
-
-1. Exporte o seu save por Configurações como precaução.
-2. Extraia os arquivos na pasta onde está o index.html, permita substituir os arquivos de mesmo nome.
-3. Recarregue com Ctrl+F5. O topo deve mostrar ALPHA 1.0.75.
-4. Abra **Equipe e coleção → Preparação dos golpes → Ver sugestões** entre combates.
-5. Compare os quatro golpes por companheiro; o jogo estima dano contra o próximo oponente. Se quiser manter sua escolha, cancele; se quiser trocar, clique em **Aplicar golpes recomendados**. Pós-história, a sugestão considera o habitat atual.
-
-## O que muda
-- Sugestões baseadas em golpes já aprendidos, com a arte individual dos golpes e a estimativa do modelo de seis atributos; não compra nem aprende TMs, não consome moeda, não altera Pokémon, nem muda golpes sem sua confirmação.
-- A confirmação é única e transacional. Prévia vencida, combate em andamento, Pokémon indisponível ou falha de armazenamento não substituem golpes.
-- Combate, preços, recompensas, história, Pokédex, evolução e saves mantêm a compatibilidade. A curva de mérito, novas regiões e outras funções experimentais continuam separadas e NÃO foram ativadas.
-- Inclui reparos de genética da 1.0.74 e do resumo offline da 1.0.73.
-- Testes funcionais e regressão do motor local; navegador visual desktop/mobile indisponível nesse ambiente no momento, portanto não declaramos validação visual em aparelho físico.
+- Kanto agora exige domínio acumulado, obtido por combate real, pesquisa e formação de campo. A equipe pode treinar sem o jogo aberto. Quatro especialidades aceleram até 20% do domínio, todas opcionais.
+- O jogador mantém as insígnias já conquistadas e o desafio atual de saves antigos; a formação começa a contar a partir do próximo desafio. Endgame existente não é bloqueado.
+- Pesquisa comum usa as regras de captura existentes. Treino não concede Pokémon, insígnias, vitórias de campanha nem conquistas artificiais.
+- A derrota em chefe já qualificado preserva a travessia concluída; recuperação e vitória real do chefe ainda são necessárias.
+- Inclui o planejamento de golpes já aprendidos (.75), correções de fósseis e recibo offline anteriores.
+- A temporada Johto permanece em desenvolvimento, sem ativação nesta atualização.

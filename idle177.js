@@ -10,12 +10,12 @@
  function clock(){return n(Date.now());}
  function profileID(s=state){return typeof s?.profile?.id==='string'&&s.profile.id.length<=120?s.profile.id:'';}
  function normalizeStamp(v,s){
-  if(!v||v.version!==VERSION||!Number.isSafeInteger(v.at)||v.at<=0||typeof v.eligible!=='boolean'||v.owner!==profileID(s))return null;
-  return {version:VERSION,owner:v.owner,at:v.at,eligible:v.eligible,route:typeof v.route==='string'?v.route:'',stage:typeof v.stage==='string'?v.stage:'',reason:typeof v.reason==='string'?v.reason.slice(0,160):''};
+  if(!v||(v.region??'kanto')!==regionId188(s)||v.version!==VERSION||!Number.isSafeInteger(v.at)||v.at<=0||typeof v.eligible!=='boolean'||v.owner!==profileID(s))return null;
+  return {version:VERSION,region:v.region??'kanto',owner:v.owner,at:v.at,eligible:v.eligible,route:typeof v.route==='string'?v.route:'',stage:typeof v.stage==='string'?v.stage:'',reason:typeof v.reason==='string'?v.reason.slice(0,160):''};
  }
  function record177(x){
   if(!x||typeof x.id!=='string'||!Number.isSafeInteger(x.from)||!Number.isSafeInteger(x.until)||x.until<x.from)return null;
-  return {id:x.id.slice(0,160),from:x.from,until:x.until,elapsed:n(x.elapsed),used:n(x.used,MAX),attempts:n(x.attempts,MAX/STEP),wins:n(x.wins,MAX/STEP),xp:n(x.xp,1e8),coins:n(x.coins,1e7),levels:n(x.levels,600),ack:!!x.ack,reason:typeof x.reason==='string'?x.reason.slice(0,240):'',rows:Array.isArray(x.rows)?x.rows.filter(r=>r&&Number.isInteger(r.n)&&DB[r.n]).slice(0,6).map(r=>({uid:String(r.uid||'').slice(0,120),n:r.n,name:String(r.name||DB[r.n].name).slice(0,80),xp:n(r.xp,1e8),lv:n(r.lv,100),levels:n(r.levels,100)})):[]};
+  return {id:x.id.slice(0,160),region:x.region??'kanto',stage:typeof x.stage==='string'&&/^(gym:[0-7]|league:[0-4]|postgame:0)$/.test(x.stage)?x.stage:'',from:x.from,until:x.until,elapsed:n(x.elapsed),used:n(x.used,MAX),attempts:n(x.attempts,MAX/STEP),wins:n(x.wins,MAX/STEP),xp:n(x.xp,1e8),coins:n(x.coins,1e7),levels:n(x.levels,600),ack:!!x.ack,reason:typeof x.reason==='string'?x.reason.slice(0,240):'',rows:Array.isArray(x.rows)?x.rows.filter(r=>r&&Number.isInteger(r.n)&&DB[r.n]).slice(0,6).map(r=>({uid:String(r.uid||'').slice(0,120),n:r.n,name:String(r.name||DB[r.n].name).slice(0,80),xp:n(r.xp,1e8),lv:n(r.lv,100),levels:n(r.levels,100)})):[]};
  }
  function idleState177(s=state){
   const old=s.idle177;
@@ -25,14 +25,14 @@
  }
  function queueSnapshot177(q){
   if(!q)return null;
-  return {version:VERSION,id:q.id,from:q.from,until:q.until,elapsed:q.elapsed,used:q.used,stamp:q.stamp,eligible:!!q.eligible,reason:q.reason,team:copy(q.team),seen:[...q.seen],stage:q.stage,route:q.route};
+  return {version:VERSION,region:q.region??'kanto',id:q.id,from:q.from,until:q.until,elapsed:q.elapsed,used:q.used,stamp:q.stamp,eligible:!!q.eligible,reason:q.reason,team:copy(q.team),seen:[...q.seen],stage:q.stage,route:q.route};
  }
  function restoreQueue177(){
   const d=idleState177(),q=d.queued,id=profileID(),h=high177(id);
-  if(!q||q.version!==VERSION||q.id!==id||!Number.isSafeInteger(q.from)||!Number.isSafeInteger(q.until)||q.until<=q.from||q.until>clock()||h===null||h<q.until||!Number.isSafeInteger(q.elapsed)||q.elapsed!==q.until-q.from||q.used!==Math.min(MAX,q.elapsed)||q.elapsed<STEP||typeof q.eligible!=='boolean'||!Array.isArray(q.team)||q.team.length>6||q.team.some(p=>!p||!DB[p.n]||typeof p.uid!=='string'||!Number.isInteger(p.lv)||p.lv<1||p.lv>100||!Number.isFinite(p.hp)||p.hp<=0)||!Array.isArray(q.seen)||q.seen.length>151||q.seen.some(n=>!DB[n])||d.receipts.some(r=>r.id===id+'@'+q.until)||SAVE99.status==='recovered'||SAVE99.status==='imported'){
+  if(!q||(q.region??'kanto')!==regionId188(state)||q.version!==VERSION||q.id!==id||!Number.isSafeInteger(q.from)||!Number.isSafeInteger(q.until)||q.until<=q.from||q.until>clock()||h===null||h<q.until||!Number.isSafeInteger(q.elapsed)||q.elapsed!==q.until-q.from||q.used!==Math.min(MAX,q.elapsed)||q.elapsed<STEP||typeof q.eligible!=='boolean'||!Array.isArray(q.team)||q.team.length>6||q.team.some(p=>!p||!DB[p.n]||typeof p.uid!=='string'||!Number.isInteger(p.lv)||p.lv<1||p.lv>100||!Number.isFinite(p.hp)||p.hp<=0)||!Array.isArray(q.seen)||q.seen.length>playableSpeciesIds181().length||new Set(q.seen).size!==q.seen.length||q.seen.some(n=>!DB[n]||!regionContentEnabled181(n))||d.receipts.some(r=>r.id===id+'@'+q.until)||SAVE99.status==='recovered'||SAVE99.status==='imported'){
    d.queued=null;return false;
   }
-  pending={...q,owner:state,reason:String(q.reason||'').slice(0,240)};return true;
+  pending={...q,region:q.region??'kanto',owner:state,reason:String(q.reason||'').slice(0,240)};return true;
  }
  function ledgerRead177(){
   try{const raw=localStorage.getItem(STORAGE);if(raw==null)return Object.create(null);const d=JSON.parse(raw);
@@ -50,6 +50,7 @@
  }
  function high177(id){const d=ledgerRead177();return d?d[id]||0:null;}
  function ordinaryBlock177(s=state,{ignoreTransient=false}={}){
+  if(typeof window.fieldActive192==='function'&&window.fieldActive192(s))return 'A equipe está em formação de campo; esta sessão tem recibo próprio.';
   if(!s?.team?.length||!s.journey)return 'Jornada indisponível.';
   if(s.captureRules16?.awaitingStock)return 'Captura prioritária protegida.';
   if(!s.settings?.chain||s.journey.paused)return 'Jornada pausada.';
@@ -57,13 +58,14 @@
   if(s.story97?.separationReady128&&!s.story97.separated||s.story97?.separationScene128?.status==='pending'||s.story97?.returnPending||s.finalQueue108)return 'Há uma cena ou reencontro pendente.';
   if(s.investigation91||s.raid124?.current||s.tower100?.queued||s.rematch103?.queued!=null&&s.rematch103.queued!==null)return 'Há uma atividade especial pendente.';
   if(s===state&&typeof storyActivity128==='function'&&storyActivity128())return 'Há uma atividade especial pendente.';
-  if(s.journey.progress>=s.journey.total)return 'Há um desafio de campanha pendente.';
+  if(s.journey.progress>=s.journey.total&&!(typeof qualificationPending184==='function'&&qualificationPending184(s)))return 'Há um desafio de campanha pendente.';
   const b=s.battle;
   if(!b&&['rare','boss'].includes(s.journey.nodes?.[s.journey.progress]?.event))return 'Há uma etapa rara ou chefe pendente.';
   if(b){
    const regularTrainer=b.kind==='wild'&&b.journeyNode&&b.journeyEvent==='trainer'&&trainerEncounter168(b,s);
    const ordinaryWild=b.kind==='wild'&&b.journeyNode&&b.journeyEvent==='wild'&&!trainerEncounter168(b,s)&&b.enemy&&s.caught.includes(b.enemy.n)&&!EXCLUDED.has(b.enemy.n)&&!s.captureSpecies24?.always?.includes(b.enemy.n)&&!b.captureProtected18;
-   if(!(regularTrainer||ordinaryWild)||!b.enemy||b.enemy.shiny||b.events85||b.investigation91||b.storyFinal97||b.raid124Token||b.rematch103||b.tower100||b.paused)return 'Há um encontro prioritário ou desafio especial.';
+   const prep=typeof verifiedPractice184==='function'&&verifiedPractice184(b,s);
+   if(!(regularTrainer||ordinaryWild||prep)||!b.enemy||b.enemy.shiny||b.events85||b.investigation91||b.storyFinal97||b.raid124Token||b.rematch103||b.tower100||b.paused)return 'Há um encontro prioritário ou desafio especial.';
   }
   if(!ignoreTransient&&s===state&&(window.PokemonLacosEntry111?.pending()||['team','center','minigames'].includes(tab)||tab==='powers'&&typeof safePowers79!=='undefined'&&safePowers79||typeof modalOpen128==='function'&&modalOpen128()||busy||captureFx15||battleActionTimer12!=null))return 'A sessão estava em edição, recuperação ou decisão.';
   return '';
@@ -71,7 +73,7 @@
  function stamp177(s=state){
   const d=idleState177(s),id=profileID(s),h=high177(id),at=Math.max(clock(),d.stamp?.at||0,h||0);
   const reason=!d.enabled?'Treino offline desativado.':ordinaryBlock177(s);
-  return {version:VERSION,owner:id,at,eligible:!!id&&h!==null&&!reason,route:s.route||'',stage:s.journey?.stageKey||'',reason};
+  return {version:VERSION,region:regionId188(s),owner:id,at,eligible:!!id&&h!==null&&!reason,route:s.route||'',stage:s.journey?.stageKey||'',reason};
  }
  function captureWindow177(){
   if(applying||capturing||pending||owner!==state||!state.team?.length||SAVE99.blocked)return false;
@@ -84,10 +86,10 @@
   // checkpoint. Reserve before credit; failure favours safety, not duplication.
   if(!setHigh177(id,now))return false;
   const raw=parseSave99(readRaw99(KEY)),saved=raw&&profileID(raw)===id?raw:state;
-  const validStart=stamp.eligible&&saved.journey?.stageKey===stamp.stage&&saved.route===stamp.route;
+  const validStart=stamp.eligible&&(stamp.region??'kanto')===regionId188(saved)&&regionId188(saved)===regionId188(state)&&saved.journey?.stageKey===stamp.stage&&saved.route===stamp.route;
   // Do NOT recheck chain=false at initial boot; it is deliberately normalized
   // by load(). Authority is the last recorded eligible checkpoint.
-  pending={owner:state,id,from:start,until:now,elapsed,used:Math.min(MAX,elapsed),stamp,eligible:!!validStart,reason:validStart?'':stamp.reason||'O checkpoint não estava em jornada comum.',team:copy(saved.team).filter(p=>p.hp>0),seen:[...saved.seen],stage:saved.journey?.stageKey,route:saved.route};
+  pending={owner:state,id,from:start,until:now,elapsed,used:Math.min(MAX,elapsed),stamp,eligible:!!validStart,reason:validStart?'':stamp.reason||'O checkpoint não estava em jornada comum.',region:regionId188(saved),team:copy(saved.team).filter(p=>p.hp>0),seen:[...saved.seen],stage:saved.journey?.stageKey,route:saved.route};
   // Persist reservation alongside the real saved state. A refresh during the
   // unfinished ordinary battle resumes exactly this queued window, not a new
   // one. Import clears the queue and clock; it cannot replay old reservations.
@@ -149,7 +151,7 @@
   return Math.max(0,n(net));
  }
  function simulate177(q){
-  const result={id:q.id+'@'+q.until,from:q.from,until:q.until,elapsed:q.elapsed,used:q.eligible?q.used:0,attempts:0,wins:0,xp:0,coins:0,levels:0,ack:false,reason:q.reason||'',rows:[]};
+  const result={id:q.id+'@'+q.until,region:q.region??'kanto',stage:q.stage,from:q.from,until:q.until,elapsed:q.elapsed,used:q.eligible?q.used:0,attempts:0,wins:0,xp:0,coins:0,levels:0,ack:false,reason:q.reason||'',rows:[]};
   if(!q.eligible)return result;
   const r=ROUTES.find(r=>r.id===q.route),desc=stageDescriptor13();
   if(!r||!q.team.length){result.reason='Nenhum campo de treinamento disponível.';return result;}
@@ -157,7 +159,7 @@
   if(!pool.length){result.reason='Conheça primeiro adversários comuns desta rota.';return result;}
   const range=desc.type==='postgame'?[95,99]:journeyRange105(r,desc);
   const lo=Math.max(1,Math.min(levelCap105(state),n(range[0]))),hi=Math.max(lo,Math.min(levelCap105(state),n(range[1])));
-  const count=Math.floor(q.used/STEP),old=q.team.map(p=>({...p})),credits=new Map();
+  const rate=q.field192===true?.15:.25,count=Math.floor(q.used/STEP),old=q.team.map(p=>({...p})),credits=new Map();
   // No RNG, captures, win counter, quest, item, trail progress, EV or friendship.
   // The same saved team must be healthy enough; practice/rests are virtual.
   // Cache the outcome for each fixed opponent/level: max 96 distinct sets.
@@ -169,11 +171,17 @@
    if(!winner)continue;
    result.wins++;
    // 25% of the ordinary non-trainer reward; excludes travel bonuses and drops.
-   result.coins+=Math.floor((35+lv*8)*.25);
+   result.coins+=Math.floor((35+lv*8)*rate);
    for(const p of old){
-    const leader=p.uid===winner,base=Math.floor((18+lv*10)*.25*(leader?1:.4)*xpBattleFactor105(p,{lv}));
+    const leader=p.uid===winner,base=Math.floor((18+lv*10)*rate*(leader?1:.4)*xpBattleFactor105(p,{lv}));
     credits.set(p.uid,(credits.get(p.uid)||0)+Math.max(0,base));
    }
+  }
+  // DEV195 dry-run: exact deterministic outcomes before any XP, ledger or
+  // currency mutation. No encounter rolls or time reservations.
+  if(q.preview195===true){
+   result.coins=Math.min(20000,n(result.coins));
+   return result;
   }
   for(const [uid,xp] of credits){
    const p=state.team.find(p=>p.uid===uid);
@@ -196,7 +204,7 @@
   if(['team','center','minigames'].includes(tab))return false;
   // If normal gameplay changed stages/started a special while catching up,
   // preserve that outcome, don't retroactively train through it.
-  if(q.eligible&&(q.stage!==state.journey?.stageKey||typeof storyActivity128==='function'&&storyActivity128()||state.story97?.separationReady128&&!state.story97.separated||state.story97?.separationScene128?.status==='pending'||state.story97?.returnPending)){
+  if(q.eligible&&((q.region??'kanto')!==regionId188(state)||q.stage!==state.journey?.stageKey||typeof storyActivity128==='function'&&storyActivity128()||state.story97?.separationReady128&&!state.story97.separated||state.story97?.separationScene128?.status==='pending'||state.story97?.returnPending)){
    q.eligible=false;q.reason='A jornada chegou a uma decisão ou atividade especial.';
   }
   pending=null;const before=copy(state),raw=readRaw99(KEY),beforeLog=log.slice();
@@ -304,6 +312,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)closeCheckpoint177();else{captureWindow177();schedule();}},true);
  window.addEventListener('pagehide',closeCheckpoint177);
  window.addEventListener('pageshow',()=>{captureWindow177();schedule();});
+ if(typeof window.registerFieldEvaluator192==='function')window.registerFieldEvaluator192(q=>simulate177(q));
  window.PokemonLacosIdle177={capture:()=>captureWindow177(),apply:()=>applyPending177(),state:()=>copy(idleState177()),pending:()=>!!pending,limit:MAX,cadence:STEP,block:()=>ordinaryBlock177()};
  // Initialize from the exact saved stamp only. The first release cannot infer
  // historical absences; it starts from now. Do not bypass the existing login.
