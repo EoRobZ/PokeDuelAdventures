@@ -8,7 +8,11 @@ const TYPE_KEYS74=Object.freeze(['N','F','W','G','E','I','L','P','T','V','S','B'
 chart.V.E=.5;chart.K.L=.5;
 const TYPE_MATRIX74=Object.freeze(Object.fromEntries(TYPE_KEYS74.map(a=>[a,Object.freeze(Object.fromEntries(TYPE_KEYS74.map(d=>[d,chart[a]?.[d]??1])))])));
 function typeMultiplier74(t,defTypes){return [...new Set(typeof defTypes==='string'?[...defTypes]:defTypes||[])].reduce((n,d)=>n*(TYPE_MATRIX74[t]?.[d]??1),1);}
-function abilityKey74(p){return (typeof ability27==='function'&&DB[p?.n])?ability27(p.n):p?.ability27;}
+function abilityKey74(p){if(shedinjaRule320(p))return 'wonderGuard';return (typeof ability27==='function'&&DB[p?.n])?ability27(p.n):p?.ability27;}
+// The type chart itself stays factual. Status moves must not inherit this direct-damage immunity.
+function wonderGuardBlocks320(e,t,m=null){
+ return shedinjaRule320(e)&&m?.category!=='status'&&(m?.id==='emergency-bite'||mult(t,e)<=1);
+}
 mult=function(t,e){if(!e||!DB[e.n])return 1;if(t==='T'&&abilityKey74(e)==='levitate')return 0;return typeMultiplier74(t,DB[e.n].code);};
 function movePower74(m,power=m?.power){if(m?.category==='status')return 0;const x=Number(m?.basePower??power);if(!Number.isFinite(x)||x<=0)return 0;return Math.max(1,Math.round(m?.basePower!=null||x>2?x:x*70));}
 // Factual core move data, loaded before this module. Preserve existing Laços effects/learnsets.
@@ -75,13 +79,16 @@ function modifiersDamage74(a,e,t,m,opts={}){const special=m?.category==='special
 }
 function damageSetup74(a,e,m,opts={}){
  const t=m.t,category=m.category||'physical',power=movePower74(m),effectiveness=mult(t,e),crit=!!opts.critical;
- if(category==='status'||effectiveness===0)return {baseDamage:0,m:effectiveness,critical:false,power};
+ if(category==='status')return {baseDamage:0,m:effectiveness,critical:false,power};
+ if(wonderGuardBlocks320(e,t,m))return {baseDamage:0,m:0,critical:false,power,abilityBlocked:'wonderGuard',typeEffectiveness:effectiveness};
+ if(effectiveness===0)return {baseDamage:0,m:effectiveness,critical:false,power};
  if(m.fixedDamage74){const fixed=m.fixedDamage74==='level'?Math.max(1,Math.trunc(Number(a.lv)||1)):Math.max(1,Math.trunc(Number(m.fixedDamage74)||1));return {baseDamage:fixed,fixed,m:effectiveness,critical:false,power};}
  if(!power)return {baseDamage:0,m:effectiveness,critical:false,power};
  const special=category==='special',ak=special?'spa':'atk',dk=special?'spd':'def',ast=stagesDamage74(a,opts,'attacker'),dst=stagesDamage74(e,opts,'defender');
  const as=Number(ast[ak])||0,ds=Number(dst[dk])||0;
  const attack=Math.max(1,Math.floor(statsDamage74(a,ak)*stageD74(crit?Math.max(0,as):as)));
- const defense=Math.max(1,Math.floor(statsDamage74(e,dk)*stageD74(crit?Math.min(0,ds):ds)));
+ const sandBonus=window.PokemonLacosJohtoSandbox221===true&&window.PokemonLacosJohtoMoves234===true&&state?.battle?.region188==='johto'&&special&&(opts.weather??state.battle?.weather)==='Areia'&&DB[e.n].code.includes('R')?1.5:1;
+ const defense=Math.max(1,Math.floor(statsDamage74(e,dk)*stageD74(crit?Math.min(0,ds):ds)*sandBonus));
  const mod=modifiersDamage74(a,e,t,m,opts),level=Math.max(1,Math.floor(Number(a.lv)||1));
  // Floor each fundamental order; game-specific ability, equipment and campaign applied once after mainline modifiers.
  let d=Math.floor(Math.floor(Math.floor(2*level/5+2)*power*attack/defense)/50)+2;
@@ -97,7 +104,7 @@ function captureClamp74(e,damage,notify=false){
 }
 function damagePreview74(a,e,m,opts={}){
  const valid=a&&e&&m&&DB[a.n]&&DB[e.n];if(!valid)return {min:0,max:0,average:0,expected:0,accuracy:0,multiplier:1,type:m?.t,category:m?.category};
- const power=movePower74(m),accuracy=moveAccuracyD74(a,e,m,opts),multiplier=mult(m.t,e),critChance=critChance74(a,m,opts);
+ const power=movePower74(m),accuracy=moveAccuracyD74(a,e,m,opts),guarded=wonderGuardBlocks320(e,m.t,m),multiplier=guarded?0:mult(m.t,e),critChance=guarded?0:critChance74(a,m,opts);
  const hitMin=Math.max(1,Math.floor(Number(Array.isArray(m.hits)?m.hits[0]:m.hits)||1)),hitMax=Math.max(hitMin,Math.floor(Number(Array.isArray(m.hits)?m.hits[1]:m.hits)||1));
  const single={min:0,max:0,average:0,critMin:0,critMax:0,critAverage:0};let count=0;
  // Integer range matches the same 16 equiprobable rolls as damage(). All crit and normal rolls enumerated, no RNG consumed.
@@ -110,14 +117,15 @@ function damagePreview74(a,e,m,opts={}){
  let effectiveMin=min,effectiveMax=max,protectedTarget=false;
  if(Number.isFinite(e.hp)){effectiveMin=Math.min(e.hp,min);effectiveMax=Math.min(e.hp,max);}
  if(opts.captureGuard||opts.actual){const clamped=captureClamp74(e,effectiveMax);protectedTarget=clamped<effectiveMax;effectiveMax=clamped;effectiveMin=captureClamp74(e,effectiveMin);}
- return {min,max,average,expected,accuracy,multiplier,effectiveness:multiplier,type:m.t,category:m.category||'physical',power,fixedDamage:m.fixedDamage74||null,variablePower:!!m.variablePower74,critChance,critMin,critMax,critAverage,single,hitMin,hitMax,effectiveMin,effectiveMax,protectedTarget};
+ return {min,max,average,expected,accuracy,multiplier,effectiveness:multiplier,type:m.t,category:m.category||'physical',power,fixedDamage:m.fixedDamage74||null,variablePower:!!m.variablePower74,critChance,critMin,critMax,critAverage,single,hitMin,hitMax,effectiveMin,effectiveMax,protectedTarget,...(guarded?{abilityBlocked:'wonderGuard',typeEffectiveness:mult(m.t,e)}:{})};
 }
 // Replaces obsolete stacked wrappers because they had distinct IV/nature/weather adjustments.
 // Original hit() still calculates secondary effects, messages, FX and metrics, and capture guards are preserved here.
 damage=function(a,e,t,power,move=null){
- const m={...move,t,power},critical=mult(t,e)>0&&movePower74(m)>0&&Math.random()<critChance74(a,m);
+ const m={...move,t,power},critical=!wonderGuardBlocks320(e,t,m)&&mult(t,e)>0&&movePower74(m)>0&&Math.random()<critChance74(a,m);
  const r=damageCore74(a,e,m,{critical,roll:rand(85,100)});
- const d=captureClamp74(e,Math.min(Number.isFinite(e.hp)?Math.max(0,e.hp):r.d,r.d),true);
+ const cap=window.PokemonLacosMoves282?.noFaint(m)===true?Math.max(0,e.hp-1):(Number.isFinite(e.hp)?Math.max(0,e.hp):r.d);
+ const d=captureClamp74(e,Math.min(cap,r.d),true);
  return {...r,d,rawDamage:r.d};
 };
 estimatedDamage11=function(a,e,m){return damagePreview74(a,e,m).expected;};

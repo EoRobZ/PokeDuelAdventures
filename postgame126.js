@@ -2,7 +2,7 @@
 // Circuito do Campeão. Apenas a jornada principal após a Liga.
 const CIRCUIT126=['hidden','forest','marsh','granite','celeste','volcano','grove','port','temple','lake','earth','victory','petals','cave'];
 const LEVEL126=[95,98];
-const postChampion126=s=>s?.campaign?.badges===8&&s?.campaign?.league===5;
+const postChampion126=s=>regionId188(s)==='kanto'&&s?.campaign?.badges===8&&s?.campaign?.league===5;
 function postHistory126(s=state){
  const h=s.postgame126&&typeof s.postgame126==='object'?s.postgame126:{};
  const ids=v=>Array.isArray(v)?v.filter(n=>Number.isInteger(n)&&DB[n]&&!LEGENDARY_IDS_13.has(n)&&n!==149).slice(-24):[];
@@ -15,10 +15,10 @@ function postHistory126(s=state){
 const stageBase126=stageDescriptor13;
 stageDescriptor13=function(s=state){
  const d=stageBase126(s);
- return d.type==='postgame'?{...d,routes:CIRCUIT126.filter(id=>ROUTES.some(r=>r.id===id)),goals:CIRCUIT126.map(()=>0),label:'Circuito do Campeão'}:d;
+ return d.type==='postgame'&&d.region==='kanto'?{...d,routes:CIRCUIT126.filter(id=>ROUTES.some(r=>r.id===id)),goals:CIRCUIT126.map(()=>0),label:'Circuito do Campeão'}:d;
 };
 const buildCircuitBase126=buildJourneyNodes13;
-buildJourneyNodes13=function(d){return buildCircuitBase126(d.type==='postgame'?{...d,routes:['hidden'],goals:[5]}:d);};
+buildJourneyNodes13=function(d){return buildCircuitBase126(d.type==='postgame'&&d.region==='kanto'?{...d,routes:['hidden'],goals:[5]}:d);};
 function circuitRoutes126(s){
  const start=(Math.max(0,Math.floor(Number(s.polish30?.postRuns)||0))*6)%CIRCUIT126.length;
  return Array.from({length:6},(_,i)=>CIRCUIT126[(start+i)%CIRCUIT126.length]);
@@ -80,7 +80,7 @@ routeForNode13=function(node){
  return {...r,level:LEVEL126.slice(),circuit126:true};
 };
 const rangeBase126=journeyRange105;
-journeyRange105=function(r,d){return d?.type==='postgame'?LEVEL126.slice():rangeBase126(r,d);};
+journeyRange105=function(r,d){return d?.type==='postgame'&&d.region==='kanto'?LEVEL126.slice():rangeBase126(r,d);};
 function safePool126(pool){return [...new Set(pool)].filter(n=>DB[n]&&!LEGENDARY_IDS_13.has(n)&&n!==149);}
 function avoid126(pool,history,used=[],minimum=1){
  const clean=safePool126(pool).filter(n=>!used.includes(n));
@@ -104,7 +104,7 @@ rarePool85=function(r){
 const trainerMetaBase126=routeTrainerMeta86;
 routeTrainerMeta86=function(node,r,d){
  const m=trainerMetaBase126(node,r,d);
- if(d?.type!=='postgame')return m;
+ if(d?.type!=='postgame'||d.region!=='kanto')return m;
  const h=postHistory126(),history=h.trainers,used=[];
  // Retain the original base roll (and RNG consumption) and switch only
  // an already-seen portrait to the other existing local trainer class.

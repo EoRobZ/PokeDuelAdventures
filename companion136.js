@@ -35,7 +35,7 @@
  expeditionPage106=function(){
   const list=COMPANION_EXP136.filter(a=>companionEligible136(a));
   const count=list.filter(a=>received(a)).length;
-  return '<section class="link136-section"><header class="link136-header"><div><span class="eyebrow">VALE DOS ECOS · CRÔNICAS DOS ENCONTROS</span><h1>Expedições de Laços</h1><p>Histórias especiais, não capturas aleatórias. Proteja os habitats, percorra o caminho e permita que um novo amigo escolha viajar com você.</p></div><div class="link136-score"><b>'+count+'/'+list.length+'</b><small>Laços conquistados</small></div></header><div class="link136-grid">'+list.map(card).join('')+'</div><p class="muted small">As expedições do seu inicial original ficam ocultas, mesmo que ele esteja evoluído, no PC ou protegido pela história. Repetir uma visita não concede outro parceiro.</p></section>'+priorPage();
+  return '<section class="link136-section"><header class="link136-header"><div><span class="eyebrow">'+(sandboxRegion221(state)?'JOHTO · CRÔNICAS DOS ENCONTROS':'VALE DOS ECOS · CRÔNICAS DOS ENCONTROS')+'</span><h1>Expedições de Laços</h1><p>Histórias especiais, não capturas aleatórias. Proteja os habitats, percorra o caminho e permita que um novo amigo escolha viajar com você.</p></div><div class="link136-score"><b>'+count+'/'+list.length+'</b><small>Laços conquistados</small></div></header><div class="link136-grid">'+list.map(card).join('')+'</div><p class="muted small">As expedições do seu inicial original ficam ocultas, mesmo que ele esteja evoluído, no PC ou protegido pela história. Repetir uma visita não concede outro parceiro.</p></section>'+priorPage();
  };
  let open=null;
  function scene(a,kind,idx=0){

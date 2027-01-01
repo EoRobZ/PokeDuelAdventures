@@ -23,6 +23,7 @@ function trainerName108(v){
  return Array.from(v.normalize('NFC').replace(/[<>\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim()).slice(0,48).join('');
 }
 const ORIGIN_METHOD108={initial:'Companheiro inicial',capture:'Captura selvagem',hatch:'Eclosão de ovo',fossil:'Restauração genética',migration:'Origem local · save migrado',imported:'Origem registrada em save importado'};
+if(window.PokemonLacosShedShell322===true)ORIGIN_METHOD108.shedShell='Casca de evolução de Nincada';
 function originRecord108(p){
  const o=p?.origin108,id=trainerId108(o?.trainerId);
  if(id){
@@ -42,6 +43,8 @@ function stampOrigin108(p,method,s=state){
  const profile=s.profile||ensureProfile(s),id=trainerId108(profile?.id);
  if(!id)return p;
  const validMethod=Object.hasOwn(ORIGIN_METHOD108,method)?method:'migration';
+ if(window.PokemonLacosJohtoSandbox221===true&&regionId188(s)==='johto')p.originRegion187='johto';
+ if(hoennEnabled260()&&regionId188(s)==='hoenn')p.originRegion187='hoenn';
  p.origin108={version:1,trainerId:id,trainerName:trainerName108(profile.name),method:validMethod,verified:['initial','capture','hatch','fossil'].includes(validMethod),recordedAt:validMethod==='migration'?null:Date.now()};
  // A companion joining through a new capture/initial/hatch has not earned
  // earlier experience in this game. Ancient saves begin an honest new ledger.

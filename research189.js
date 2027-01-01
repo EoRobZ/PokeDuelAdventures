@@ -19,9 +19,10 @@ function researchActive189(s=state){return Math.max(0,Math.floor(s.trainer183?.s
 function researchRouteOpen189(r,s=state){
  return !!r&&r.id!=='hidden'&&(stageDescriptor13(s).routes.includes(r.id)||(r.badge!==undefined?(s.campaign.badges>=r.badge&&s.campaign.league>=(r.league||0)):s.stats.wins>=r.unlock));
 }
-function researchSpecies189(n,s=state){return !!DB[n]&&regionContentEnabled181(n)&&!LEGENDARY_IDS_13.has(n)&&n!==149&&!isPatrolFossil129(n)&&storyWildUnlocked143(n,s);}
+function researchSpecies189(n,s=state){return !!DB[n]&&regionContentEnabled181(n,s)&&!LEGENDARY_IDS_13.has(n)&&n!==149&&!isPatrolFossil129(n)&&storyWildUnlocked143(n,s);}
 function researchPool189(r,s=state){
  // Never borrow another habitat's fallback or use rare/event tables.
+ if(sandboxRegion221(s))return window.PokemonLacosJohtoSandboxApi221.pool(r,s).filter(n=>researchSpecies189(n,s));
  const native=new Set([...(r.day||[]),...(r.night||[]),...(r.rain||[])]);
  return [...new Set(normalPool85(r).filter(n=>native.has(n)&&researchSpecies189(n,s)))];
 }
@@ -31,8 +32,8 @@ function verifiedHunt189(b,s=state){
  const x=b?.prep184,cat=regionCatalog188(s),r=cat?.routes.find(r=>r.id===x?.route),rec=s.research189?.stages?.[x?.stage];
  if(!(x?.mode==='hunt'&&qualificationEnabled184(s)&&s.journey.progress>=s.journey.total&&x.stage===s.journey.stageKey&&x.route===s.route&&researchRouteOpen189(r,s)&&b.kind==='wild'&&b.journeyTrainer===false&&!b.journeyNode&&!b.events85&&!b.investigation91&&!b.storyFinal97&&!b.raid124Token&&!b.rematch103&&!b.tower100&&researchSpecies189(b.enemy?.n,s)&&Number.isInteger(x.speed)&&x.speed>=1&&x.speed<=3&&Number.isSafeInteger(x.ordinal)&&x.ordinal>=1&&rec?.spawned===x.ordinal))return false;
  // Check base species and its level-dependent, legitimate natural form.
- const pool=[...(r.day||[]),...(r.night||[]),...(r.rain||[])];
- return pool.includes(x.base)&&researchSpecies189(x.base,s)&&naturalStage86(x.base,x.naturalLevel)===b.enemy.n&&Number.isInteger(x.naturalLevel)&&x.naturalLevel>=1&&x.naturalLevel<=100;
+ const pool=sandboxRegion221(s)?johtoHabitat214(r.id,{rehearsal:true,region:'johto',badges:s.campaign.badges,league:s.campaign.league,hour:b.johtoSource221?.hour,initialId:s.sandbox221.initialId,completedQuests:JOHTO_COMPANION223.filter(a=>s.companion136?.claimed?.[a.id]?.n===a.n).map(a=>a.id)},b.weather,'wild',s)?.species||[]:[...(r.day||[]),...(r.night||[]),...(r.rain||[])];
+ return pool.includes(x.base)&&researchSpecies189(x.base,s)&&(sandboxRegion221(s)?x.base:naturalStage86(x.base,x.naturalLevel))===b.enemy.n&&Number.isInteger(x.naturalLevel)&&x.naturalLevel>=1&&x.naturalLevel<=100;
 }
 const researchPracticeBase189=verifiedPractice184;verifiedPractice184=function(b,s=state){return researchPracticeBase189(b,s)||verifiedHunt189(b,s);};
 const researchRecordBase189=recordPractice184;
@@ -45,12 +46,12 @@ function researchEncounter189(){
  if(!lead){visitCenter(true);return true;}
  const r=researchSelected189(),pool=researchPool189(r),cap=levelCap();
  if(!pool.length)return false;
- const base=choice(pool),lo=Math.max(1,Math.min(cap,r.level[0])),hi=Math.max(lo,Math.min(cap,r.level[1])),lv=rand(lo,hi),n=naturalStage86(base,lv);
+ const base=choice(pool),lo=Math.max(1,Math.min(cap,r.level[0])),hi=Math.max(lo,Math.min(cap,r.level[1])),lv=rand(lo,hi),n=sandboxRegion221(state)?base:naturalStage86(base,lv);
  if(!researchSpecies189(n))return false;
  const before=copy(state),beforeLog=log.slice(),raw=readRaw99(KEY),now=Date.now(),shiny=Math.random()<shinyChance85(n,r.id,state,now),e=make(n,minWildLevel85(n,lv,hi),shiny),rec=researchStage189();
  rec.spawned++;rec.next=researchActive189()+RESEARCH_STEP189;
  state.active=lead.uid;state.route=r.id;
- state.battle={enemy:e,kind:'wild',turn:0,lastAllyMove:null,lastEnemyMove:null,paused:false,weather:weather(),stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,autoSwitchCount:0,prep184:{mode:'hunt',stage:state.journey.stageKey,route:r.id,speed:state.speed,base,naturalLevel:lv,ordinal:rec.spawned}};
+ state.battle={enemy:e,kind:'wild',region188:regionId188(state),...(sandboxRegion221(state)?{johtoSource221:{method:'wild',route:r.id,hour:new Date(Date.now()+state.clockOffset).getHours()}}:{}),turn:0,lastAllyMove:null,lastEnemyMove:null,paused:false,weather:weather(),stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,autoSwitchCount:0,prep184:{mode:'hunt',stage:state.journey.stageKey,route:r.id,speed:state.speed,base,naturalLevel:lv,ordinal:rec.spawned}};
  seen(n);if(shiny){ensureProfile();state.profile.metrics.shinySeen++;state.battle.encounter85={started:now,kind:'shiny',label:'Pokémon Shiny'};}
  state.journey.lastEvent='Pesquisa de campo · '+DB[n].name+(shiny?' Shiny':'');
  addLog(state.journey.lastEvent+' · encontro selvagem, captura permitida.');save();
@@ -77,5 +78,7 @@ action=function(el){const a=el?.dataset?.act;
  return researchActionBase189(el);
 };
 const researchProgress189=progression;
-progression=function(...a){const h=researchProgress189(...a);if(!qualificationPending184())return h;const d=researchData189(),r=researchSelected189(),s=researchStage189(),remaining=Math.max(0,s.next-researchActive189());return '<section class="card trainer183-panel"><div class="eyebrow">PESQUISA DE CAMPO</div><h2>Escolha como preparar a equipe</h2><p>Escolha treino automático ou pesquisa: um encontro selvagem comum a cada 90 segundos de atividade real. Captura com suas próprias bolas e ganhos reduzidos.</p><div class="row between"><button class="'+(d.mode==='practice'?'primary':'mini')+'" data-act="researchMode189" data-id="practice">Treinar</button><button class="'+(d.mode==='hunt'?'primary':'mini')+'" data-act="researchMode189" data-id="hunt">Pesquisar habitat</button><small>'+ (remaining?Math.ceil(remaining/1000)+'s de atividade até novo encontro':'Encontro disponível ao concluir a travessia')+'</small></div>'+(d.mode==='hunt'?'<div class="row" style="flex-wrap:wrap;gap:5px">'+regionCatalog188(state).routes.filter(x=>researchRouteOpen189(x)).map(x=>'<button class="'+(r?.id===x.id?'primary':'mini')+'" data-act="researchRoute189" data-id="'+esc(x.id)+'">'+esc(routeTitle85(x.id))+'</button>').join('')+'</div>':'')+'<small>'+s.spawned+' encontros · '+s.captures+' capturas neste trecho</small></section>'+h;};
+function publicResearchPanel335(h){if(!qualificationPending184())return h;const d=researchData189(),r=researchSelected189(),s=researchStage189(),remaining=Math.max(0,s.next-researchActive189());return '<section class="card trainer183-panel"><div class="eyebrow">PESQUISA DE CAMPO</div><h2>Escolha como preparar a equipe</h2><p>Escolha treino automático ou pesquisa: um encontro selvagem comum a cada 90 segundos de atividade real. Captura com suas próprias bolas e ganhos reduzidos.</p><div class="row between"><button class="'+(d.mode==='practice'?'primary':'mini')+'" data-act="researchMode189" data-id="practice">Treinar</button><button class="'+(d.mode==='hunt'?'primary':'mini')+'" data-act="researchMode189" data-id="hunt">Pesquisar habitat</button><small>'+ (remaining?Math.ceil(remaining/1000)+'s de atividade até novo encontro':'Encontro disponível ao concluir a travessia')+'</small></div>'+(d.mode==='hunt'?'<div class="row" style="flex-wrap:wrap;gap:5px">'+regionCatalog188(state).routes.filter(x=>researchRouteOpen189(x)).map(x=>'<button class="'+(r?.id===x.id?'primary':'mini')+'" data-act="researchRoute189" data-id="'+esc(x.id)+'">'+esc(routeTitle85(x.id))+'</button>').join('')+'</div>':'')+'<small>'+s.spawned+' encontros · '+s.captures+' capturas neste trecho</small></section>'+h;};
+
+progression=function(...a){const h=researchProgress189(...a);if(publicKanto335(state))return publicResearchPanel335(h);if(!qualificationEnabled184())return h;const d=researchData189(),r=researchSelected189(),s=researchStage189(),remaining=Math.max(0,s.next-researchActive189());return '<section class="card trainer183-panel"><div class="eyebrow">PESQUISA DE CAMPO · PRÉVIA</div><h2>Escolha como preparar a equipe</h2><p>O treino mantém a equipe ativa. A pesquisa libera um encontro selvagem comum a cada 90 segundos de atividade real, não de relógio parado. Você pode capturá-lo com suas próprias bolas; não há chefes, fósseis ou atalhos de história. Os ganhos de combate são reduzidos durante a qualificação.</p><div class="row between"><button class="'+(d.mode==='practice'?'primary':'mini')+'" data-act="researchMode189" data-id="practice">Treinar</button><button class="'+(d.mode==='hunt'?'primary':'mini')+'" data-act="researchMode189" data-id="hunt">Pesquisar habitat</button><small>'+ (remaining?Math.ceil(remaining/1000)+'s de atividade até novo encontro':'Encontro disponível ao concluir a travessia')+'</small></div><div class="row" style="flex-wrap:wrap;gap:5px">'+regionCatalog188(state).routes.filter(x=>researchRouteOpen189(x)).map(x=>'<button class="'+(r?.id===x.id?'primary':'mini')+'" data-act="researchRoute189" data-id="'+esc(x.id)+'">'+esc(routeTitle85(x.id))+'</button>').join('')+'</div><small>'+s.spawned+' encontros · '+s.captures+' capturas neste trecho</small></section>'+h;};
 window.PokemonLacosResearch189=Object.freeze({inspect:()=>({mode:researchData189().mode,route:researchSelected189()?.id,ready:researchReady189(),active:researchActive189(),stage:copy(researchStage189())})});

@@ -9,6 +9,7 @@ function readyStock66(){
  return !b||!state.settings.autoCapture||b.skipCapture24||!shouldAutoCapture16(b.enemy)||((state.team.length<6||state.box.length<1000)&&!!chooseCaptureBall16(b.enemy));
 }
 function releaseStock66(){
+ if((typeof hoennRevisitState286==='function'&&hoennRevisitState286(state)||typeof hoennFieldActive290==='function'&&hoennFieldActive290(state)))return false;
  if(!state.captureRules16?.awaitingStock||!readyStock66())return false;
  state.captureRules16.awaitingStock=false;
  if(state.battle)state.battle.paused=false;
@@ -17,7 +18,14 @@ function releaseStock66(){
  addLog('Suprimentos disponíveis. Jornada retomada automaticamente.');
  save();render();return true;
 }
+// DEV332: the actual region-arrival checkpoint is paused, with no encounter,
+// zero progression, no badge and untouched route wins. Auto-resume is not
+// user intent at this boundary. Once started explicitly, ordinary idle resumes.
+function johtoArrivalWait332(s=state){return !!(window.PokemonLacosJohtoBoot332===true&&sandboxRegion221(s)&&!s.battle&&s.campaign?.badges===0&&s.campaign?.league===0&&s.journey?.stageKey==='gym:0'&&s.journey.progress===0&&s.journey.paused===true&&s.settings.chain===false&&Object.values(s.routeWins||{}).every(x=>x===0));}
 function resumeJourney66(){
+ if(johtoArrivalWait332())return;
+ if(window.PokemonLacosDuel298===true&&(state?.hoenn260?.chapter299?.duel298||(state?.hoenn260?.chapter299?.gymClear?.format==='double-2x2'&&!(typeof hoennWallace301==='function'&&hoennWallace301(state)))))return;
+ if((typeof hoennRevisitState286==='function'&&hoennRevisitState286(state)||typeof hoennFieldActive290==='function'&&hoennFieldActive290(state)))return;
  if(!state?.team?.length||tab==='center'||tab==='team'||teamReturn46||postgameStop66())return;
  if(state.captureRules16?.awaitingStock&&!readyStock66())return;
  if(state.captureRules16?.awaitingStock)releaseStock66();
@@ -25,6 +33,7 @@ function resumeJourney66(){
 }
 const scheduleBase66=schedule;
 schedule=function(){
+ if((typeof hoennRevisitState286==='function'&&hoennRevisitState286(state)||typeof hoennFieldActive290==='function'&&hoennFieldActive290(state)))return scheduleBase66();
  if(!state?.team?.length||busy)return scheduleBase66();
  if(state.captureRules16?.awaitingStock&&readyStock66()&&canRunJourney66())releaseStock66();
  if(state?.battle?.paused&&!state.captureRules16?.awaitingStock&&canRunJourney66())state.battle.paused=false;
@@ -35,6 +44,7 @@ adventure=function(){
  let h=adventureBase66();
  h=h.replace(/<button[^>]*data-act="(?:startExpedition|pauseExpedition|toggleBattlePause)"[^>]*>[\s\S]*?<\/button>/g,'');
  h=h.replace('Percurso pausado',state.captureRules16?.awaitingStock?'Proteção de captura ativa':postgameStop66()?'Campanha concluída':'Preparando próxima etapa');
+ if(johtoArrivalWait332())h='<section class="card"><h2>Uma nova jornada em Johto</h2><p>Seu novo companheiro está pronto. Inicie quando quiser; o combate seguirá automaticamente.</p><button class="primary" data-act="johtoArrivalStart332">Começar jornada de Johto</button></section>'+h;
  return h;
 };
 const teamBase66=team;team=function(){
@@ -72,6 +82,14 @@ const settingsBase66=settings;settings=function(){
 };
 const actionBase66=action;action=function(el){
  const a=el.dataset.act;
+ if(a==='johtoArrivalStart332'){
+  if(!johtoArrivalWait332()||busy||centerVisit||SAVE99.blocked||modalOpen128()||!valid(state))return false;
+  const before=copy(state),raw=readRaw99(KEY),logs=log.slice();if(!raw||!parseSave99(raw)||!beforeReplace99())return false;
+  state.settings.chain=true;state.journey.paused=false;
+  try{save();const saved=parseSave99(readRaw99(KEY));if(!saved||!valid(state)||saved.settings.chain!==true||saved.journey.paused!==false||saved.journey.progress!==0||saved.battle||saved.active!==before.active)throw Error('Falha ao iniciar jornada');}
+  catch(_){state=before;ledgerObject103=before;log=logs;clearTimeout(timer);timer=null;if(readRaw99(KEY)!==raw&&!preserve99(KEY,raw)){SAVE99.blocked=true;SAVE99.detail='Não foi possível preservar o progresso inicial.';}render();return false;}
+  render();schedule();return true;
+ }
  if(a==='themeChoice66'){setTheme66(el.dataset.id);return;}
  if(a==='themeCycle66'){setTheme66(({night:'classic',classic:'crimson',crimson:'night'})[theme66]);return;}
  if(['startExpedition','pauseExpedition','toggleBattlePause'].includes(a)){resumeJourney66();save();render();schedule();return;}

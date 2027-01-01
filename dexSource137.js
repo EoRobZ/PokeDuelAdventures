@@ -3,7 +3,7 @@
 (function(){
  const labels={route:'Selvagem',rare:'Encontro raro',exp:'Expedição',story:'Crônica',initial:'Inicial',legend:'Investigação',fossil:'Restauração',evolution:'Evolução',nursery:'Creche',record:'Registrado'};
  function catalogue(s=state){
-  const map=Object.fromEntries(Object.keys(DB).map(n=>[n,[]]));
+  const map=Object.fromEntries(regionSpeciesIds181('kanto').map(n=>[n,[]]));
   const add=(n,kind,text,from=0)=>{if(!map[n]||map[n].some(x=>x.kind===kind&&x.text===text))return;map[n].push({kind,text,from});};
   const field=(n,kind,text)=>{
    const a=typeof storyArea143==='function'?storyArea143(n):null;
@@ -31,25 +31,25 @@
   for(const [from,[level,to]] of Object.entries(EVOS))add(to,'evolution',DB[from].name+' · Nv. '+level,Number(from));
   for(const [from,raw] of Object.entries(STONE_EVOS_10))for(const e of [].concat(raw))add(e.to,'evolution',DB[from].name+' · '+ITEMS[e.item].name,Number(from));
   for(const [from,to] of Object.entries(LINK27))add(to,'evolution',DB[from].name+' · Cabo de ligação',Number(from));
-  for(const n of Object.keys(DB).map(Number)){
+  for(const n of regionSpeciesIds181('kanto')){
    if(n===132||NURSERY_BANNED.has(n)||isPatrolFossil129(n))continue;
    const root=baseSpecies(n);if(root!==n&&!isPatrolFossil129(root))add(root,'nursery',DB[n].name+' + Ditto (creche)',n);
   }
-  for(const n of s.caught||[])if(!map[n].length)add(n,'record','Registro histórico desta jornada');
+  for(const n of regionIds181(s.caught))if(map[n]&&!map[n].length)add(n,'record','Registro histórico desta jornada');
   return map;
  }
  function coverage(s=state){
-  const map=catalogue(s),reached=new Set(s.caught||[]);
+  const map=catalogue(s),reached=new Set(regionIds181(s.caught));
   for(const [n,paths] of Object.entries(map))if(paths.some(x=>!x.from&&x.kind!=='record'))reached.add(Number(n));
   let old=-1;while(reached.size!==old){
    old=reached.size;
    for(const [n,paths] of Object.entries(map))if(paths.some(x=>x.from&&reached.has(x.from)&&(x.kind!=='nursery'||reached.has(132))))reached.add(Number(n));
   }
-  return {total:reached.size,missing:Object.keys(DB).map(Number).filter(n=>!reached.has(n)),map};
+  return {total:reached.size,missing:regionSpeciesIds181('kanto').filter(n=>!reached.has(n)),map};
  }
  let guideOpen=false,query='',filter='missing',page=0;
  function resultHtml(){
-  const cov=coverage(),lines=Object.keys(DB).map(Number).filter(n=>(filter!=='missing'||!state.caught.includes(n))&&(!query||DB[n].name.toLowerCase().includes(query.toLowerCase())||String(n).includes(query)));
+  const cov=coverage(),lines=regionSpeciesIds181('kanto').filter(n=>(filter!=='missing'||!state.caught.includes(n))&&(!query||DB[n].name.toLowerCase().includes(query.toLowerCase())||String(n).includes(query)));
   const pages=Math.max(1,Math.ceil(lines.length/15));page=Math.min(page,pages-1);
   const rows=lines.slice(page*15,page*15+15).map(n=>{
    const sources=cov.map[n], main=sources.filter(x=>x.kind!=='rare'&&x.kind!=='nursery'),other=sources.filter(x=>!main.includes(x)),list=[...main,...other];
@@ -59,7 +59,7 @@
  }
  function panel(){
   const cov=coverage();
-  return '<section class="dex137"><header><span class="eyebrow">PROFESSOR CARVALHO · PLANO DE COLEÇÃO</span><h1>Guia de obtenção</h1><p>Confira como conquistar cada espécie. Este guia revela nomes e possíveis caminhos, inclusive Pokémon ainda não avistados. As raridades e as condições da jornada continuam valendo.</p><div class="dex137-summary"><span><b>'+cov.total+'/151</b> caminhos alcançáveis em teoria</span><span><b>'+state.caught.length+'/151</b> registrados</span></div></header><div class="dex137-controls"><input id="dex137Query" value="'+esc(query)+'" placeholder="Buscar Pokémon ou número" aria-label="Buscar espécie"><button data-act="dex137Filter" data-id="missing" '+(filter==='missing'?'class="selected"':'')+'>Faltam</button><button data-act="dex137Filter" data-id="all" '+(filter==='all'?'class="selected"':'')+'>Todos</button><button data-act="dex137Close">Voltar à Pokédex</button></div><div id="dex137Results">'+resultHtml()+'</div></section>';
+  return '<section class="dex137"><header><span class="eyebrow">PROFESSOR CARVALHO · PLANO DE COLEÇÃO</span><h1>Guia de obtenção</h1><p>Confira como conquistar cada espécie. Este guia revela nomes e possíveis caminhos, inclusive Pokémon ainda não avistados. As raridades e as condições da jornada continuam valendo.</p><div class="dex137-summary"><span><b>'+cov.total+'/151</b> caminhos alcançáveis em teoria</span><span><b>'+kantoDexCount181(state)+'/151</b> registrados</span></div></header><div class="dex137-controls"><input id="dex137Query" value="'+esc(query)+'" placeholder="Buscar Pokémon ou número" aria-label="Buscar espécie"><button data-act="dex137Filter" data-id="missing" '+(filter==='missing'?'class="selected"':'')+'>Faltam</button><button data-act="dex137Filter" data-id="all" '+(filter==='all'?'class="selected"':'')+'>Todos</button><button data-act="dex137Close">Voltar à Pokédex</button></div><div id="dex137Results">'+resultHtml()+'</div></section>';
  }
  const priorDex=dex;dex=function(){return guideOpen?panel():'<section class="card dex137-entry"><div><span class="eyebrow">RUMO A 151/151</span><h3>Descubra como completar a coleção</h3><p>Veja caminhos de captura, evolução, expedições e histórias. Contém revelações.</p></div><button data-act="dex137Open" class="primary">Guia de obtenção ›</button></section>'+priorDex();};
  const priorAction=action;action=function(el){

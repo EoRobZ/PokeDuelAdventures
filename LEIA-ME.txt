@@ -1,14 +1,10 @@
-POKÉMON LAÇOS — JOHTO, ACERVO VISUAL E CATÁLOGO RPG
-Material pré-produzido para o proprietário do projeto; NÃO é patch ou desbloqueio de temporada. Nenhuma alteração à base Alpha 1.0.70 ou aos saves.
-100 espécies #152–251. 100 PNGs de 256x64 com quatro poses: frente normal, costas normal, frente shiny, costas shiny. São poses estáticas, não animações quadro a quadro, como as folhas de quatro poses do acervo Kanto; a animação de combate é feita pelo motor.
-Origem dos sprites: cópia Pokémon FireRed inglesa fornecida pelo usuário. O cabeçalho e os ponteiros confirmam revisão 1 (apesar do nome original dizer 1.0). Decodificação local de quatro tabelas GBA LZ77, sem áudio. O conversor reproduziu 151/151 sprites existentes de Kanto com exatamente a mesma máscara alpha e 100% dos pixels RGBA visíveis. Os 100 novos arquivos têm quatro poses transparentes e hashes distintos. O ROM NÃO está incluído; acervo pessoal, não implica autorização para distribuição pública.
-Dados modernos: 600 atributos e EV yields obtidos do PokeAPI CSV, 149 entradas de tipos, 100 alturas/pesos e 100 registros de espécie (ID, taxa-base captura, cadeia, etc.). 14 espécies possuem diferença em stats/EV/taxa frente ao ROM Gen3; o catálogo de jogo proposto usa dados modernos para manter consistência com Kanto. Taxa-base é fato da fonte, não chance nova de captura do Laços.
-Fontes (conferidas 2026-12-30):
-https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_stats.csv
-https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv
-https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv
-https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv
-Estrutura de tabelas de sprite: https://github.com/pret/pokefirered/blob/master/include/data.h
-Estrutura atributos: https://github.com/pret/pokefirered/blob/master/include/pokemon.h
-Abra Johto_Catalogo_RPG_Previa.html para visualizar 100 sprites e alternar as quatro poses, no navegador. Filtro e cards autocontidos. HTML estrutura/tag/data, JS sintaxe verificados; o navegador local da máquina de produção estava indisponível.
-Rotas e métodos de obtenção continuam proposta; não foram testados no motor. A lista de golpes RPG/learnsets, arquitetura regional, balanceamento, histórias, cenários e testes de compatibilidade ainda são pendentes antes de liberar Johto.
+POKÉMON LAÇOS · 2.17 — TEMPORADA 07: O CÉU QUE NINGUÉM POSSUI
+Patch cumulativo sobre Johto 2.4/2.5 e atualizações 2.6–2.16.
+1. Exporte um backup do progresso e feche a aba do jogo.
+2. Copie o conteúdo para a pasta que contém index.html, substituindo arquivos.
+3. Reabra o jogo (Ctrl+F5).
+A chave do save permanece a mesma. Nenhum save de jogador acompanha este patch.
+Alola: quatro ilhas, oito provas de Pokémon Totem com batalha real e quatro Grandes Provas dos Kahunas, em sequência; Liga com cinco treinadores, 24 habitats ilustrados, 12 variações noturnas, 24 cenas narrativas, 88 espécies com caminhos de obtenção registrados no motor, 16 guardiões, incluindo Tapu e Ultra Beasts.
+O passaporte permite embarcar após a Liga de Kalos. Escolha Rowlet, Litten ou Popplio; a formação local, inventário, Pokémon e progresso anteriores ficam preservados.
+Cosmog tem investigação repetível e dois ramos explícitos de Cosmoem. O laboratório prepara evoluções especiais; Melmetal usa 400 unidades de ressonância conquistadas por vitórias em Blush Mountain após desbloquear Meltan. Quatro espécies sem animação (normal/Shiny) usam a arte estática original.
+Permanecem pendentes cristais Z, variantes regionais/formas individuais, apoios específicos dos Totem, Mega Ressonância de Kalos, progresso offline das regiões novas, efeitos não suportados e QA integral. Testes rápidos do motor com estados controlados; não foi feita campanha completa ou ensaio no save real.

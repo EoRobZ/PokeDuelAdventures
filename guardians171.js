@@ -35,7 +35,7 @@ const guardianArenaBase171=arena;
 arena=function(...args){const html=guardianArenaBase171(...args);if(state.battle?.events85?.kind==='dragon'&&!/class="arena [^"]*illustrated64/.test(html))return html.replace(/<div class="arena ([^"]*)"/,'<div class="arena $1 illustrated64" data-illustrated64="day"');return html;};
 const guardianRaidPanelBase171=raidRealPanel124;
 raidRealPanel124=function(x){
- const n=x.enemy.n,old=guardianRaidPanelBase171(x),art=x.run?.config?.art,html=art?old.replaceAll(art,guardianArt171(n)):old;
+ const n=x.enemy.n,old=guardianRaidPanelBase171(x);if(!GUARDIAN_LORE171[n])return old;const art=x.run?.config?.art,html=art?old.replaceAll(art,guardianArt171(n)):old;
  const step=x.phase==='capture'?'victory':'path'+Math.max(0,Math.min(4,x.run?.trail123?.index??0));
  const lore=guardianDialogue171(n,step,x.phase==='capture'?'GUARDIÃO SUPERADO':'TRAVESSIA · '+(Math.min(4,x.run?.trail123?.index??0)+1)+'/5');
  return html.replace('<section class="card raid-panel122"',lore+'<section class="card raid-panel122"');
@@ -44,7 +44,7 @@ const guardianBannerBase171=raidBanner124;
 raidBanner124=function(){
  const x=raidCurrent124(),h=guardianBannerBase171(),last=raidState124().last;
  if(!h)return h;
- if(x&&['ready','queued'].includes(x.phase))return h.replace('</p></div><div class="raid-real-buttons124">','</p><small class="guardian-banner-clue171">'+esc(GUARDIAN_LORE171[x.enemy.n].trace[1])+'</small></div><div class="raid-real-buttons124">');
+ if(x&&GUARDIAN_LORE171[x.enemy.n]&&['ready','queued'].includes(x.phase))return h.replace('</p></div><div class="raid-real-buttons124">','</p><small class="guardian-banner-clue171">'+esc(GUARDIAN_LORE171[x.enemy.n].trace[1])+'</small></div><div class="raid-real-buttons124">');
  if(!x&&last&&GUARDIAN_LORE171[last.n]){
   const b=guardianBeat171(last.n,last.outcome);if(b)return h.replace('</b></div><button','</b><small class="guardian-banner-clue171">'+esc(b[1])+'</small></div><button');
  }

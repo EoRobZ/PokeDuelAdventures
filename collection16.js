@@ -43,6 +43,7 @@ function shouldAutoCapture16(enemy){
  const r=state.captureRules16,b=state.battle;
  if(b?.enemy===enemy&&b.skipCapture24)return false;
  if(b?.enemy===enemy&&((b.captureAttempts24||0)>=(priorityCapture24(enemy)?r.priorityAttempts:r.attemptLimit)))return false;
+ if(b?.enemy===enemy&&typeof hoennRevisitBattle286==='function'&&hoennRevisitBattle286(b,state)&&state.hoenn260.revisit286.captureAll)return true;
  if(state.captureSpecies24?.always?.includes(enemy.n))return true;
  if(enemy.shiny&&r.captureShiny)return true;
  if(LEGENDARY_IDS_13.has(enemy.n)&&r.captureLegendary)return true;
@@ -69,12 +70,15 @@ function pauseForStock16(message){
  if(!state.captureRules16.awaitingStock){state.captureRules16.awaitingStock=true;addLog(message);notify(message);save();render();}return true;
 }
 function restockItems24(keys,urgent=false){
+ if(typeof hoennFieldActive290==='function'&&hoennFieldActive290(state)||typeof hoennRevisitState286==='function'&&hoennRevisitState286(state))return 0;
  const r=state.captureRules16;if(!r.autoRestock)return 0;let count=0;const detail=[];
  for(const item of keys){const cap=item==='ball'?'Ball':item==='great'?'Great':'Ultra',target=r['restock'+cap+'Target'],trigger=r['restock'+cap+'Trigger'];
  if(target>0&&(urgent||state.items[item]<=trigger)){const n=buyUpTo16(item,target,count?null:()=>{if(typeof ledgerBeforeAutoDebit173==='function')ledgerBeforeAutoDebit173();});if(n){count+=n;detail.push(n+' × '+ITEMS[item].name);}}if(urgent&&state.items[item]>0)break;}
  if(count){addLog('Mercado automático: '+detail.join(' · ')+'.');if(typeof ledgerWith103==='function')ledgerWith103('Reposição automática',()=>save(),'capture',detail.join(' · '));else save();}return count;
 }
 function tryAutoRestock16(){
+ // Private Hoenn blocks commerce; enforce before its late adapter installs.
+ if(typeof hoennEnabled260==='function'&&hoennEnabled260()&&state?.activeRegion188==='hoenn')return false;
  if(!state?.team?.length||!canRunJourney66()||busy||restockBusy16)return false;
  const r=state.captureRules16,b=state.battle;
  if(b||!state.settings.autoCapture||!state.settings.chain||state.journey?.paused||!r.autoRestock)return false;
@@ -118,7 +122,13 @@ function dex16(){
 }
 
 const blankBase16=blank;
-blank=function(){const out=blankBase16();out.shinyCaught=[];out.dexNew=[];out.captureRules16=normalizeCaptureRules16();return out;};
+// DEV335: Kanto public .77 compatibility only; private rules untouched.
+function publicKanto335(s){return window.PokemonLacosPublicCompat335===true&&regionId188(s)==='kanto';}
+function gentleCaptureProfile268(raw){
+ const r=normalizeCaptureRules16(raw);
+ return normalizeCaptureRules16({...r,restockReserve:Math.max(300,r.restockReserve),restockBallTrigger:Math.min(r.restockBallTrigger,1),restockBallTarget:Math.min(r.restockBallTarget,6),restockGreatTrigger:0,restockGreatTarget:Math.min(r.restockGreatTarget,2)});
+}
+blank=function(){const out=blankBase16();out.shinyCaught=[];out.dexNew=[];out.captureRules16=publicKanto335(out)?gentleCaptureProfile268(normalizeCaptureRules16()):normalizeCaptureRules16();return out;};
 const normalizeBase16=normalize;
 normalize=function(s){const out=normalizeBase16(s);ensureDexData16(out);return out;};
 const caughtBase16=caught;
@@ -196,7 +206,7 @@ document.addEventListener('change',e=>{if(updateCaptureRule16(e.target))return;}
 document.addEventListener('click',e=>{
   const tabButton=e.target.closest('[data-tab]');
   if(tabButton?.dataset.tab==='adventure')setTimeout(()=>{
-    if(state?.captureRules16?.awaitingStock&&(!state.battle||chooseCaptureBall16(state.battle.enemy))&&(state.team.length<6||state.box.length<1000)){
+    if(!(typeof hoennRevisitState286==='function'&&hoennRevisitState286(state)||typeof hoennFieldActive290==='function'&&hoennFieldActive290(state))&&state?.captureRules16?.awaitingStock&&(!state.battle||chooseCaptureBall16(state.battle.enemy))&&(state.team.length<6||state.box.length<1000)){
       state.captureRules16.awaitingStock=false;
       if(state.battle)state.battle.paused=false;
       if(state.journey)state.journey.paused=false;

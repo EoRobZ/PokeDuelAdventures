@@ -1,0 +1,12 @@
+Pokémon Laços | Prévia jogável de Johto | 31/12/2026
+
+1. Extraia o ZIP inteiro em uma pasta nova. Mantenha a instalação da Alpha separada.
+2. Abra index.html no Chrome ou Edge, fora do ZIP. Permita o armazenamento local.
+3. Escolha Chikorita, Cyndaquil ou Totodile. A tela recarrega após a viagem.
+4. Clique em “Começar jornada de Johto”. O primeiro desafio é Falkner.
+5. Para viajar, pause fora de combate, encerre atividades pendentes e use Regiões ao lado de Salvar no cabeçalho da versão para computador.
+
+A prévia usa o campeão de Kanto dos testes do projeto. Equipe, dinheiro, histórico e datas simuladas vêm desse perfil. A aventura em Johto começa com um inicial. A escolha fica gravada. Use outro perfil de navegador para experimentar outro inicial sem perder o progresso.
+Reabra o mesmo index.html, no mesmo caminho e navegador. O progresso local pode se perder se você limpar os dados do navegador ou mover a pasta. Não importe seu save pessoal nem transfira este perfil para a Alpha.
+
+Base regional DEV348 com alterações de boletins DEV345 e evolução DEV349. O plano DEV352 orientou a seleção. Esta prévia não reúne todos os ramos de desenvolvimento. Hoenn e Sinnoh não foram liberadas como campanhas nesta entrega. Atividades de campo, relógios, evoluções, eventos e a campanha inteira ainda precisam de testes. O motor foi testado em ambiente simulado, sem validação visual.

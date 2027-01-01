@@ -55,7 +55,7 @@ getMoves=function(p){
  const safe=moves.filter(m=>allowed(m)||m.category==='status'&&phase>0&& !m.effect||m.fixedDamage74==='level'&&p.lv<=fixedCap);
  if(safe.some(allowed))return safe;
  // Fallback to species-themed lower-power moves from its catalog, then ordinary attacks.
- const themed=Object.values(MOVE_DB_12).filter(m=>allowed(m)&&DB[p.n].code.includes(m.t)&&!m.hits&&!m.recoil&&!m.effect).sort((a,b)=>movePower74(a)-movePower74(b));
+ const themed=Object.values(MOVE_DB_12).filter(m=>(!m.johtoOnly234||p.n>=152&&johtoRow199(p.n)?.levelUp.some(x=>x.id===m.id&&x.level<=p.lv))&&allowed(m)&&DB[p.n].code.includes(m.t)&&!m.hits&&!m.recoil&&!m.effect).sort((a,b)=>movePower74(a)-movePower74(b));
  return [...safe,...(themed.length?[themed[0]]:[MOVE_DB_12.tackle||MOVE_DB_12.scratch])].filter(Boolean);
 };
 // Support is tied to actual completed steps (not timers, repeated rendering or opening menus).

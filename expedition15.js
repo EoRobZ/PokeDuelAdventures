@@ -143,6 +143,8 @@ capture = function(item){
         }finally{
           deferCaptureCounter15 = false;
         }
+        // DEV317 rare-source rollback cancels the film and restores the last durable encounter.
+        if(window.PokemonLacosRare317===true&&(token!==captureToken15||!captureFx15)){busy=false;return;}
         const captured = [...state.team, ...state.box].find(p => !before.has(p.uid));
         const success = !!captured;
         const shouldCounter = queuedCaptureCounter15;

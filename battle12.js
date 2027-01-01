@@ -117,7 +117,7 @@ applyStages11=function(user,foe,m){
 function ensureBattle12State(){
   const b=state?.battle;
   if(!b)return;
-  if(!['Sol','Nublado','Chuva'].includes(b.weather))b.weather=weather();
+  if(!['Sol','Nublado','Chuva'].includes(b.weather)&&!(window.PokemonLacosJohtoSandbox221===true&&window.PokemonLacosJohtoMoves234===true&&b.region188==='johto'&&b.weather==='Areia'&&b.weather235?.kind==='Areia'&&Number.isInteger(b.weather235.until)&&b.weather235.until>=b.turn))b.weather=weather();
   if(!b.stages)b.stages=freshBattleStages12();
   for(const side of ['ally','enemy']){
     if(!b.stages[side])b.stages[side]={};
@@ -156,19 +156,32 @@ function performActor12(side,battleRef,moveHint=null,expectedUid=null){
   }
   // Se o Pokémon ativo mudou após a primeira ação, a IA escolhe novamente para o substituto.
   const move=(moveHint&&(!expectedUid||actor.uid===expectedUid))?moveHint:chooseAutoMove(actor,target,side);
-  const usable=canUseMove11(actor,target,move)?move:chooseAutoMove(actor,target,side);
+  let usable=canUseMove11(actor,target,move)?move:chooseAutoMove(actor,target,side);
+  if(window.PokemonLacosEnemy284&&side==='enemy')usable=window.PokemonLacosEnemy284.correct(actor,target,usable,battleRef,side);
   const key=side==='ally'?'lastAllyMove':'lastEnemyMove';
-  battleRef[key]=usable.id;
-  ensureProfile();state.profile.metrics.movesUsed++;
-  if(Math.random()>moveAccuracy11(actor,target,usable)){
-    addLog(`${DB[actor.n].name} tentou ${usable.name}, mas errou!`);
+  if(usable?.id==='wait-enemy284'&&window.PokemonLacosEnemy284?.canWait(actor,battleRef)){
+    addLog(DB[actor.n].name+' aguarda: nenhuma técnica disponível neste turno.');
+  }else if(usable?.id==='wait-sketch270'&&window.PokemonLacosSketch270?.canWait(actor,target,battleRef)){
+    // No fake attack, no action-history entry, no consumption of opportunity.
+    // Status residual and faint handling below remain native.
+    addLog(DB[actor.n].name+' aguarda uma técnica válida para Esboço.');
   }else{
-    hit(actor,target,usable.t,usable.power,usable.name,usable);
+    battleRef[key]=usable.id;
+    ensureProfile();state.profile.metrics.movesUsed++;
+    if(Math.random()>moveAccuracy11(actor,target,usable)){
+      addLog(`${DB[actor.n].name} tentou ${usable.name}, mas errou!`);
+    }else{
+      hit(actor,target,usable.t,usable.power,usable.name,usable);
+    }
   }
   tickStatus(actor);
   if(state.battle!==battleRef||battleRef.enemy!==enemyRef)return {stop:true};
   if(target.hp<=0){
     if(side==='ally'){
+      if(actor.hp<=0&&window.PokemonLacosFate259?.mutualKO(battleRef,actor,target)&&!autoSwitchFainted(battleRef.enemy)){
+        endBattle(false);
+        return {stop:true};
+      }
       endBattle(true);
       return {stop:true};
     }

@@ -16,7 +16,7 @@ function panel154(id,content,open){
  return '<div id="'+id+'" class="ui-content154" '+(open?'':'hidden')+'>'+content+'</div>';
 }
 function compactDexHeader154(){
- const shiny=dexTab24==='shiny',known=(shiny?state.shinyCaught:state.caught).length,seen=(shiny?state.shinySeen24:state.seen).length,pct=Math.round(known/151*1000)/10;
+ const shiny=dexTab24==='shiny',stats=regionDexStats181(state,'kanto',shiny),known=stats.count,seen=stats.seenCount,pct=stats.percent;
  return '<section class="dex-hero50 dex-compact154 '+(shiny?'dex-hero-shiny50':'')+'"><div class="dex154-head"><div>'+icon65(shiny?'shiny':'dex',35)+'<div><h1>Pokédex '+(shiny?'Shiny':'')+'</h1><small>Kanto · '+seen+' avistados</small></div></div><div class="dex154-total"><strong>'+known+'<small>/151</small></strong><small>'+pct.toLocaleString('pt-BR')+'% concluído</small></div></div><div class="dex-progress50" role="progressbar" aria-label="Progresso de '+(shiny?'Shiny':'espécies')+' da Pokédex" aria-valuemin="0" aria-valuemax="151" aria-valuenow="'+known+'"><i style="width:'+pct+'%"></i></div></section>';
 }
 const dexBefore154=dex;

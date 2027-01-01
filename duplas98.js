@@ -15,7 +15,7 @@ function duoTargets98(a,m,primary){const foes=duoAlive98(duoOther98(a.duoSide98)
 function duoLog98(msg){duo98.log.push(msg);if(duo98.log.length>32)duo98.log.shift();}
 function duoMoves98(a){
  const foes=duoAlive98(duoOther98(a.duoSide98));if(!foes.length)return null;
- const moves=getMoves(a);let best=null;
+ const moves=getMoves(a).filter(m=>!(m.johtoOnly234===true&&(m.charge282===true||m.revenge297===true||m.pain297===true)));let best=null;
  for(const m of moves)for(const e of foes){
   let score=0;
   if(m.category!=='status'){
@@ -45,7 +45,8 @@ function duoAct98(order){
  if(['sleep','freeze'].includes(a.status?.kind)){a.status.turns--;if(a.status.turns>0){duoLog98(duoName98(a)+' não conseguiu agir.');return;}a.status=null;duoLog98(duoName98(a)+' voltou a agir.');}
  if(a.status?.kind==='confusion'){a.status.turns--;if(a.status.turns<=0)a.status=null;else if(Math.random()<1/3){const loss=Math.max(1,Math.floor(maxhp(a)/10));a.hp=Math.max(0,a.hp-loss);duoLog98(duoName98(a)+' se feriu na confusão ('+loss+' PV).');return;}}
  if(a.status?.kind==='paralysis'&&Math.random()<.25){duoLog98(duoName98(a)+' ficou paralisado neste turno.');return;}
- if(!m){const loss=Math.max(1,Math.floor(maxhp(e)/20));e.hp=Math.max(0,e.hp-loss);a.hp=Math.max(0,a.hp-Math.max(1,Math.floor(maxhp(a)/25)));duoLog98(duoName98(a)+' usou Esforço de treino ('+loss+' PV).');return;}
+ if(m?.johtoOnly234===true&&(m.charge282===true||m.revenge297===true||m.pain297===true)||!m&&getMoves(a).some(x=>x.johtoOnly234===true&&(x.charge282===true||x.multi282===true||x.noFaint282===true||x.reversal290===true||x.octa290===true||x.revenge297===true||x.pain297===true||x.egg297===true))){duoLog98(duoName98(a)+' · sem técnica compatível neste ensaio de duplas.');return;}
+ if(!m){const loss=shedinjaRule320(e)?0:Math.max(1,Math.floor(maxhp(e)/20));e.hp=Math.max(0,e.hp-loss);a.hp=Math.max(0,a.hp-Math.max(1,Math.floor(maxhp(a)/25)));duoLog98(duoName98(a)+' usou Esforço de treino ('+loss+' PV).');return;}
  if(m.category==='status'){
   if(Math.random()>moveAccuracyD74(a,e,m,duoOpts98(a,e))){duoLog98(duoName98(a)+' errou '+m.name+'.');return;}
   if(m.drain<0){const v=Math.min(maxhp(a)-a.hp,Math.max(1,Math.round(-m.drain*maxhp(a))));a.hp+=v;duoLog98(duoName98(a)+' recuperou '+v+' PV com '+m.name+'.');return;}
@@ -57,10 +58,10 @@ function duoAct98(order){
   if(t.hp<=0)continue;
   const opts=duoOpts98(a,t);
   if(Math.random()>moveAccuracyD74(a,t,m,opts)){duoLog98(duoName98(a)+' errou '+m.name+' em '+duoName98(t)+'.');continue;}
-  const n=Array.isArray(m.hits)?Math.floor(m.hits[0]+Math.random()*(m.hits[1]-m.hits[0]+1)):Math.max(1,m.hits||1);
-  let sum=0;for(let i=0;i<n&&t.hp>0;i++){const hit=damageCore74(a,t,m,{...opts,critical:Math.random()<critChance74(a,m,opts),roll:85+Math.floor(Math.random()*16)});const d=Math.min(t.hp,hit.d>0?Math.max(1,Math.floor(hit.d*(spread?.75:1))):0);t.hp-=d;sum+=d;}
+  const exact=window.PokemonLacosMoves282?.multi(m)===true;const n=exact?(mult(m.t,t)>0?window.PokemonLacosMoves282.rollHits(Math.random):0):(Array.isArray(m.hits)?Math.floor(m.hits[0]+Math.random()*(m.hits[1]-m.hits[0]+1)):Math.max(1,m.hits||1));
+  let sum=0;for(let i=0;i<n&&t.hp>0;i++){const hit=damageCore74(a,t,m,{...opts,critical:Math.random()<critChance74(a,m,opts),roll:85+Math.floor(Math.random()*16)});const cap=window.PokemonLacosMoves282?.noFaint(m)===true?Math.max(0,t.hp-1):t.hp;const d=Math.min(cap,hit.d>0?Math.max(1,Math.floor(hit.d*(spread?.75:1))):0);t.hp-=d;sum+=d;}
   dealt+=sum;duoLog98(duoName98(a)+' · '+m.name+' → '+duoName98(t)+(sum?' −'+sum+' PV':' · imune')+(t.hp===0?' • derrotado':'')+(t.duoSide98===a.duoSide98?' • aliado atingido':'')+'.');
-  if(sum&&t.hp>0)duoApplyStatus98(a,t,m);
+  if(sum&&t.hp>0){if(m.johtoOnly234===true&&m.octa290===true&&Math.random()<.5){t.duoStages98.acc=Math.max(-6,(t.duoStages98.acc||0)-1);duoLog98(duoName98(t)+' perdeu um estágio de precisão.');}duoApplyStatus98(a,t,m);}
  }
  if(m.drain>0&&dealt)a.hp=Math.min(maxhp(a),a.hp+Math.max(1,Math.floor(dealt*m.drain)));if(m.recoil>0&&dealt&&!['explosion','self-destruct'].includes(m.id)){const d=Math.min(a.hp,Math.max(1,Math.floor(dealt*m.recoil)));a.hp-=d;duoLog98(duoName98(a)+' sofreu '+d+' PV de recuo.');}
  if(['explosion','self-destruct'].includes(m.id))a.hp=0;

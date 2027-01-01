@@ -1,0 +1,7 @@
+/* Clip the approved portrait card presentation, keeping title and dossier copy out of the scene. */
+.danzetsu244 .portrait-art106{display:grid;place-items:center;min-height:0;min-width:0}
+.dossier-window244{position:relative;overflow:hidden;width:min(100%,clamp(75px,18vw,170px));max-height:100%;aspect-ratio:720/770;border:1px solid #9881ad8c;border-radius:12px;background:#211c32;box-shadow:0 6px 22px #06070dcc}
+.danzetsu244 .dossier-window244>img{position:absolute;width:133.333%;max-width:none;height:auto;left:-16.667%;top:50%;object-fit:unset;transform:translateY(-50%);filter:none;animation:none}
+.dossier-window244[hidden]{display:none!important}
+.danzetsu244 .portrait-art106:has(.dossier-window244:not([hidden])) .portrait-fallback106{visibility:hidden}
+@media(max-width:560px){.dossier-window244{width:min(100%,120px);border-radius:8px}}

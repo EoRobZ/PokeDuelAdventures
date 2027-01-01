@@ -31,6 +31,7 @@ function clock91(ms){const sec=Math.max(0,Math.ceil(ms/1000));return Math.floor(
 function noticeImage91(id){const key=worldKey42({routeId:id,index:0},id),art=WORLD_ART42[key]||WORLD_ART42.forest;return scenePath64('assets/scenery/'+art[0],isNight()&&!art[2]);}
 function requestInvestigation91(period){
  const a=newsReport85(),r=routeBy91(a.route);
+ if(newsBoot345()&&!persistedNews345(a)){notify('Não foi possível salvar este boletim. Tente novamente após liberar espaço ou terminar o turno.');return false;}
  if(!a.active||String(a.period)!==String(period)||!availableRoute91(state,r)){notify('Este avistamento não está disponível ou a rota ainda não foi desbloqueada.');return false;}
  if(investigation91()){notify('Conclua a investigação atual primeiro.');return false;}
  if(state.newsResult91?.period===a.period&&state.newsResult91?.found){notify('Você já encontrou o Shiny anunciado neste boletim.');return false;}
@@ -115,11 +116,11 @@ function newsHero91(fromDex=false){
  }
  if(!fromDex&&x)return '';
  if(!fromDex&&state.newsDismiss91===a.period)return '<div class="news-collapsed91">'+icon65('dex',23)+'<span>Boletim ativo · '+esc(DB[a.n].name)+' Shiny · <b data-news-until91="'+a.ends+'">'+clock91(a.ends-Date.now())+'</b></span><button class="mini" data-act="reopenNews91">Ver notícia</button></div>';
- const remaining=clock91(a.ends-Date.now()),name=esc(DB[a.n].name),routeName=esc(routeTitle85(a.route)),blocked=x||!available||done;
+ const remaining=clock91(a.ends-Date.now()),name=esc(DB[a.n].name),routeName=esc(routeTitle85(a.route)),blocked=x||!available||done||!!a.pendingStorage;
  return '<section class="bulletin91 '+(fromDex?'bulletin-dex91':'')+'" style="--news-art91:url(\''+noticeImage91(a.route)+'\')">'+
- '<div class="bulletin-top91"><span>'+icon65('dex',24)+' BOLETIM DO VALE · POKÉDEX</span><span class="bulletin-live91"><i></i> '+(done?'CONFIRMADO':'AO VIVO')+'</span></div>'+
+ '<div class="bulletin-top91"><span>'+icon65('dex',24)+' BOLETIM DO VALE · POKÉDEX</span><span class="bulletin-live91"><i></i> '+(done?'CONFIRMADO':a.pendingStorage?'SALVAMENTO PENDENTE':'AO VIVO')+'</span></div>'+
  '<div class="bulletin-body91"><div class="bulletin-mon91">'+spr({n:a.n,shiny:true},1.8)+'<span>'+icon65('shiny',25)+'</span></div><div class="bulletin-copy91"><div class="eyebrow">REDE DE PESQUISA · AVISTAMENTO RELATADO</div><h2>'+name+' <em>Shiny</em></h2><p>Pesquisadores relataram uma variante Shiny na região <b>'+routeName+'</b>. Deseja ir até a rota para procurá-la?</p><div class="bulletin-pills91"><span>'+icon65('wild',22)+' '+routeName+'</span><span>'+icon65('hourglass',21)+' <b data-news-until91="'+a.ends+'">'+remaining+'</b> restantes</span><span>'+icon65('shiny',21)+' 1 em 48 da espécie</span></div></div></div>'+
- '<div class="bulletin-footer91"><p>'+(done?'Avistamento confirmado: você capturou o Shiny deste boletim.':x?'Já existe uma investigação em andamento.':!available?'Rota bloqueada · '+esc(routeLockText(r)): 'Na investigação, 35% de chance de encontrar a espécie anunciada; entre seus encontros, 1 em 48 pode ser Shiny. A campanha fica guardada.')+'</p><div class="bulletin-actions91"><button class="primary" data-act="investigate91" data-id="'+a.period+'" '+(blocked?'disabled':'')+'>'+icon65('adventure',24)+' Investigar rota</button>'+(!fromDex?'<button class="mini" data-act="dismissNews91" data-id="'+a.period+'">Agora não</button>':'')+'</div></div></section>';
+ '<div class="bulletin-footer91"><p>'+(done?'Avistamento confirmado: você capturou o Shiny deste boletim.':a.pendingStorage?'Não foi possível salvar este boletim. Libere espaço ou aguarde o fim do turno.':x?'Já existe uma investigação em andamento.':!available?'Rota bloqueada · '+esc(routeLockText(r)): 'Na investigação, 35% de chance de encontrar a espécie anunciada; entre seus encontros, 1 em 48 pode ser Shiny. A campanha fica guardada.')+'</p><div class="bulletin-actions91"><button class="primary" data-act="investigate91" data-id="'+a.period+'" '+(blocked?'disabled':'')+'>'+icon65('adventure',24)+' Investigar rota</button>'+(!fromDex?'<button class="mini" data-act="dismissNews91" data-id="'+a.period+'">Agora não</button>':'')+'</div></div></section>';
 }
 newsPanel85=function(){return newsHero91(true);};
 const journeyBefore91=journeyTrack13;

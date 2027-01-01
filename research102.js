@@ -84,7 +84,7 @@ function researchTasks102(n,s=state){
  return t.map(([label,desc,v,goal,points,icon])=>({label,desc,v:Math.min(goal,v),goal,points,done:v>=goal,icon}));
 }
 function researchScore102(n,s=state){const tasks=researchTasks102(n,s),points=tasks.reduce((sum,t)=>sum+(t.done?t.points:0),0);return {tasks,points,complete:points>=6};}
-function researchCompleted102(s=state){return Object.keys(DB).map(Number).filter(n=>researchScore102(n,s).complete).length;}
+function researchCompleted102(s=state){return regionSpeciesIds181('kanto').filter(n=>researchScore102(n,s).complete).length;}
 function claimResearch102(goal){
  const rank=RESEARCH_RANKS102.find(x=>x[0]===Number(goal)),d=state.research102;if(!rank||!d||d.claimed.includes(rank[0])||researchCompleted102()<rank[0])return false;
  d.claimed.push(rank[0]);state.money+=rank[2];state.items.ultra=(state.items.ultra||0)+rank[3];addLog('Pesquisa de campo · '+rank[1]+' reconhecido.');save();render();notify(rank[1]+' · recompensa recebida!');return true;
@@ -105,7 +105,7 @@ function researchCard102(n){
 }
 function researchPanel102(){
  if(Date.now()-researchLastScan102>=3000){researchOwned102();researchLastScan102=Date.now();}const done=researchCompleted102();
- const ids=Object.keys(DB).map(Number).filter(n=>{
+ const ids=regionSpeciesIds181('kanto').filter(n=>{
   const known=state.seen.includes(n)||state.caught.includes(n),s=researchScore102(n);
   const search=researchQuery102.trim().toLowerCase();
   return (!search||String(n).includes(search)||known&&DB[n].name.toLowerCase().includes(search))&&(researchFilter102==='all'||researchFilter102==='complete'&&s.complete||researchFilter102==='ongoing'&&known&&!s.complete||researchFilter102==='unknown'&&!known);
@@ -114,7 +114,7 @@ function researchPanel102(){
  return '<section class="research-panel102"><header class="research-hero102"><div><span class="eyebrow">ARQUIVO DO PROFESSOR · POKÉDEX</span><h1>Pesquisa de Campo</h1><p>Conheça cada espécie além da captura. Registre encontros, comportamento, condições de campo e potencial genético. Complete uma pesquisa com 6 dos 8 pontos possíveis.</p><button class="mini" data-act="researchToggle102">Voltar à Pokédex</button></div><div class="research-count102"><b>'+done+'/151</b><small>PESQUISAS CONCLUÍDAS</small></div></header><div class="research-toolbar102"><label>Buscar<input id="researchQuery102" value="'+esc(researchQuery102)+'" placeholder="Nome ou número"></label><nav>'+[['all','Todas'],['ongoing','Em estudo'],['complete','Concluídas'],['unknown','Não descobertas']].map(([k,label])=>'<button class="mini '+(researchFilter102===k?'primary':'')+'" data-act="researchFilter102" data-id="'+k+'" aria-pressed="'+(researchFilter102===k)+'">'+label+'</button>').join('')+'</nav></div><p class="muted small">Registros anteriores são aproveitados quando comprovados pela Pokédex, coleção e histórico. Observações de campo são contadas a partir desta atualização.</p><div class="research-grid102">'+(ids.length?ids.slice(researchPage102*24,(researchPage102+1)*24).map(researchCard102).join(''):'<p>Nenhum resultado para esta seleção.</p>')+'</div><div class="research-pagination102"><button class="mini" data-act="researchPage102" data-n="-1" '+(!researchPage102?'disabled':'')+'>Anterior</button><span>Página '+(researchPage102+1)+' de '+pageCount+'</span><button class="mini" data-act="researchPage102" data-n="1" '+(researchPage102>=pageCount-1?'disabled':'')+'>Próxima</button></div><div class="research-reward-head102"><h2>Reconhecimento da Guilda</h2><button class="mini primary" data-act="researchClaimAll102" '+(RESEARCH_RANKS102.some(r=>done>=r[0]&&!state.research102.claimed.includes(r[0]))?'':'disabled')+'>Resgatar tudo</button></div>'+researchRankPanel102(done)+'</section>';
 }
 function researchDetails102(n){
- const d=DB[n];if(!d||(!state.seen.includes(n)&&!state.caught.includes(n)))return false;
+ const d=DB[n];if(!d||!inRegion181(n,'kanto')||(!state.seen.includes(n)&&!state.caught.includes(n)))return false;
  const result=researchScore102(n),routes=ROUTES.filter(r=>[...r.day,...r.night,...r.rain].includes(n)&&routeOpen(r));
  showModal('<section class="research-modal102"><header><div>'+spr({n,shiny:false},2)+'</div><div><span class="eyebrow">PESQUISA · #'+String(n).padStart(3,'0')+'</span><h2>'+esc(d.name)+'</h2>'+type({n})+'<b>'+result.points+'/11 pontos · '+(result.complete?'Pesquisa concluída':'Meta: 6 pontos')+'</b></div></header><div class="research-tasks102">'+result.tasks.map(t=>'<article class="'+(t.done?'done':'')+'">'+icon65(t.done?'check':t.icon,26)+'<div><b>'+esc(t.label)+'</b><small>'+esc(t.desc)+'</small></div><span>'+t.v+'/'+t.goal+'</span><strong>+'+t.points+' pt</strong></article>').join('')+'</div><p class="muted small">'+(routes.length?'Áreas desbloqueadas com registros comuns: '+routes.map(r=>esc(routeTitle85(r.id))).join(' · '):'Não consta nas listas comuns das rotas desbloqueadas. Procure evoluções, ovos, eventos ou regiões futuras.')+'</p><button class="primary" data-act="cancel">Voltar à pesquisa</button></section>');return true;
 }

@@ -2,12 +2,12 @@
 // Only discovered species have interactive details; normal and shiny records stay separate.
 const dex50Base=dex;
 dex=function(){
- const shiny=dexTab24==='shiny',seen50=shiny?state.shinySeen24:state.seen,caught50=shiny?state.shinyCaught:state.caught,n=caught50.length,pct=Math.round(n/151*1000)/10;
+ const shiny=dexTab24==='shiny',stats=regionDexStats181(state,'kanto',shiny),seen50=stats.seen,caught50=stats.caught,n=stats.count,pct=stats.percent;
  return '<section class="dex-hero50 '+(shiny?'dex-hero-shiny50':'')+'"><div><div class="eyebrow">ARQUIVO DA JORNADA · KANTO</div><h1>Pokédex '+(shiny?'Shiny':'')+'</h1><p>Uma coleção construída descoberta por descoberta.</p><div class="dex-progress50"><i style="width:'+pct+'%"></i></div><small>'+n+' de 151 espécies registradas · '+seen50.length+' vistas</small></div><div class="dex-emblem50"><span>◇</span><b>'+pct.toLocaleString('pt-BR')+'%</b><small>COMPLETUDE</small></div></section><div class="dex-content50">'+dex50Base()+'</div>';
 };
 function dexDetails50(num){
  const d=DB[num],shiny=dexTab24==='shiny',seen50=shiny?state.shinySeen24:state.seen,caught50=shiny?state.shinyCaught:state.caught;
- if(!d||!seen50.includes(num))return false;
+ if(!d||!inRegion181(num,'kanto')||!seen50.includes(num))return false;
  const owned=allMons().filter(p=>p.n===num&&!!p.shiny===shiny);
  const best=owned.slice().sort((a,b)=>ivPercent13(b)-ivPercent13(a)||cp13(b)-cp13(a))[0];
  const label=caught50.includes(num)?'Registrado':'Visto';

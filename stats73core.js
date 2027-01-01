@@ -31,7 +31,10 @@ function evsFor73(p){
 }
 function baseStat73(p,key){const i=STAT_KEYS73.indexOf(key),row=SPECIES_STATS73[Number(p?.n)-1];return i>=0&&row?row[i]:0;}
 function natureFactor73(p,key){return (STAT_NATURE73[p?.nature27]||{})[key]||1;}
+// DEV320 substrate only: no species or ownership registration. Early bootstrap uses this same math.
+function shedinjaRule320(p){return typeof window!=='undefined'&&window.PokemonLacosShedinja320===true&&p?.n===292;}
 function valueStat73(p,key,ivs,evs){
+ if(key==='hp'&&shedinjaRule320(p))return 1;
  const base=baseStat73(p,key);if(!base)return 1;
  const lv=Math.max(1,Math.min(100,Math.floor(Number(p?.lv)||1))),ev=Math.floor(evs[key]/4),iv=ivs[key];
  const core=Math.floor((2*base+iv+ev)*lv/100);
@@ -44,17 +47,19 @@ function combatStat73(p,key){
 }
 function maxHp73(p){return combatStat73(p,'hp');}
 function legacyHp73(p){
+ if(shedinjaRule320(p))return 1;
  const d=DB[p.n],iv=isIV73(p?.ivs?.hp)?p.ivs.hp:0;
  return Math.round(d.hp*.65+p.lv*3.2)+Math.round(iv*.25);
 }
 function validHp73(p){
  if(!p||!Number.isFinite(p.hp)||p.hp<0||!SPECIES_STATS73[p.n-1])return false;
+ if(shedinjaRule320(p)&&p.hp!==0&&p.hp!==1)return false;
  if(p.stats73===1)return allIV73(p.ivs)&&allEV73(p.evs)&&p.hp<=maxHp73(p);
  return p.hp<=legacyHp73(p);
 }
 function ensureStats73(p){
  if(!p||!SPECIES_STATS73[p.n-1])return p;
- if(p.stats73===1&&allIV73(p.ivs)&&allEV73(p.evs)&&Number.isFinite(p.hp)&&p.hp>=0&&p.hp<=valueStat73(p,'hp',p.ivs,p.evs))return p;
+ if(p.stats73===1&&allIV73(p.ivs)&&allEV73(p.evs)&&Number.isFinite(p.hp)&&p.hp>=0&&p.hp<=valueStat73(p,'hp',p.ivs,p.evs)&&(!shedinjaRule320(p)||p.hp===0||p.hp===1))return p;
  const old=p.stats73!==1,from=old?legacyHp73(p):maxHp73(p),before=Number.isFinite(p.hp)?p.hp:from;
  if(!allIV73(p.ivs))p.ivs=ivsFor73(p);
  if(!allEV73(p.evs))p.evs=evsFor73(p);

@@ -47,6 +47,15 @@ const ledgerCare103=autoCare93;autoCare93=function(...args){return ledgerWith103
 const ledgerEnd103=endBattle;endBattle=function(...args){return ledgerWith103('Combate',()=>ledgerEnd103(...args));};
 const ledgerAction103=action;action=function(el){
  const a=el?.dataset?.act;
+ // The initial state is created at game.js boot before later blank wrappers.
+ // Apply starter profile only to untouched, never-saved first selection.
+ if(publicKanto335(state)&&a==='starter'&&START.includes(Number(el.dataset.n))&&!state.team.length&&!state.box.length&&!state.battle&&!SAVE99.blocked&&!readRaw99(KEY)&&state.campaign.badges===0&&state.campaign.league===0){
+  const r=state.captureRules16||normalizeCaptureRules16();
+  const defaults=normalizeCaptureRules16();
+  const keys=['restockReserve','restockBallTrigger','restockBallTarget','restockGreatTrigger','restockGreatTarget'];
+  if(keys.every(k=>r[k]===defaults[k])&&r.autoRestock===defaults.autoRestock)state.captureRules16=gentleCaptureProfile268(r);
+ }
+
  if(a==='healPurchaseStop178'){
   if(!state.aiItems95?.autoRestock)return;
   return ledgerAction103({dataset:{act:'aiHealRestock105'}});
@@ -55,6 +64,20 @@ const ledgerAction103=action;action=function(el){
   healDismiss178={owner:state,until:Date.now()+30*60*1000};render();return;
  }
  if(a==='ledgerToggle103'){ledgerOpen103=!ledgerOpen103;render();return;}
+ if(a==='ledgerGentle268'){
+  if(!publicKanto335(state))return false;
+  if(busy||SAVE99.blocked||state.battle||!state.team?.length){notify('Aguarde o próximo ponto seguro para ajustar a reposição.');return;}
+  const old=state.captureRules16, next=gentleCaptureProfile268(old);
+  const keys=['restockReserve','restockBallTrigger','restockBallTarget','restockGreatTrigger','restockGreatTarget'];
+  if(keys.every(k=>old[k]===next[k])){notify('A reposição leve já está configurada.');return;}
+  state.captureRules16=next;
+  save();
+  const saved=parseSave99(readRaw99(KEY));
+  if(!saved||!keys.every(k=>saved.captureRules16?.[k]===next[k])){
+   state.captureRules16=old;notify('Não foi possível confirmar o salvamento. Configuração anterior preservada.');render();return;
+  }
+  notify('Reposição leve aplicada. Seus filtros de captura continuam iguais.');render();schedule();return;
+ }
  if(a==='ledgerEco173'){
   if(busy){notify('Aguarde a próxima ação antes de alterar os suprimentos.');return;}
   applyEco173();save();render();schedule();notify('Modo econômico aplicado. Revise seus alvos em Configurações quando desejar.');return;
@@ -79,9 +102,17 @@ function applyEco173(){
  r.restockReserve=p.reserve;r.restockBallTarget=p.ball;r.restockBallTrigger=p.ballTrigger;r.restockGreatTarget=p.great;r.restockGreatTrigger=p.greatTrigger;r.restockUltraTarget=p.ultra;r.restockUltraTrigger=p.ultraTrigger;
  c.maxPerFight=p.maxHeal;c.restockTarget=1;c.autoRestock=false;
 }
+function gentleCaptureNotice268(){
+ if(!publicKanto335(state))return "";
+ const r=state.captureRules16;
+ if(!r?.autoRestock||Number(state.campaign?.badges)>=2)return '';
+ const next=gentleCaptureProfile268(r);
+ if(['restockReserve','restockBallTrigger','restockBallTarget','restockGreatTrigger','restockGreatTarget'].every(k=>r[k]===next[k]))return '';
+ return '<div class="ledger-eco173"><b>Reposição leve para iniciantes</b><small>Limita a reposição a '+next.restockBallTarget+' Poké / '+next.restockGreatTarget+' Great, reserva ₽ '+fmt(next.restockReserve)+'. Filtros e ajustes de cura/creche preservados. A reserva compartilhada pode alterar quando as compras automáticas acontecem.</small><button class="mini" data-act="ledgerGentle268">Usar reposição leve</button></div>';
+}
 function ledgerReservePanel103(){
  const reserve=Math.max(0,Number(state.captureRules16?.restockReserve)||0),eco=ecoPlan173();
- return '<div class="ledger-reserve103"><div><b>Meta de economia</b><small>Reserva atual: ₽ '+fmt(reserve)+'. Protege o saldo somente da reposição e do cuidado automático; compras manuais continuam disponíveis.</small></div><div class="controls">'+[1000,35000,150000,500000].map(n=>'<button class="mini '+(reserve===n?'primary':'')+'" data-act="ledgerReserve103" data-n="'+n+'" aria-pressed="'+(reserve===n)+'">₽ '+fmt(n)+'</button>').join('')+'</div><small>Se o saldo estiver abaixo da meta, a reposição pode aguardar. Altere em Configurações quando desejar.</small><div class="ledger-eco173"><b>Modo econômico (opcional)</b><small>Reserva de ₽ '+fmt(eco.reserve)+'; reposição de bolas até '+eco.ball+' Poké / '+eco.great+' Great / '+eco.ultra+' Ultra (quando restarem '+eco.ballTrigger+' Poké, ou nenhuma Great/Ultra). Usa até '+eco.maxHeal+' item de cura por combate; compra automática de cura desligada. Capturas prioritárias e regras de captura não mudam.</small><button class="mini" data-act="ledgerEco173">Aplicar modo econômico</button><small>Não é automático. Se faltar estoque e saldo acima da reserva, uma captura prioritária pode aguardar; use o Centro Pokémon gratuitamente. Alterável em Configurações.</small></div></div>';
+ return '<div class="ledger-reserve103"><div><b>Meta de economia</b><small>Reserva atual: ₽ '+fmt(reserve)+'. Protege o saldo somente da reposição e do cuidado automático; compras manuais continuam disponíveis.</small></div><div class="controls">'+[1000,35000,150000,500000].map(n=>'<button class="mini '+(reserve===n?'primary':'')+'" data-act="ledgerReserve103" data-n="'+n+'" aria-pressed="'+(reserve===n)+'">₽ '+fmt(n)+'</button>').join('')+'</div><small>Se o saldo estiver abaixo da meta, a reposição pode aguardar. Altere em Configurações quando desejar.</small><div class="ledger-eco173"><b>Modo econômico (opcional)</b><small>Reserva de ₽ '+fmt(eco.reserve)+'; reposição de bolas até '+eco.ball+' Poké / '+eco.great+' Great / '+eco.ultra+' Ultra (quando restarem '+eco.ballTrigger+' Poké, ou nenhuma Great/Ultra). Usa até '+eco.maxHeal+' item de cura por combate; compra automática de cura desligada. Capturas prioritárias e regras de captura não mudam.</small><button class="mini" data-act="ledgerEco173">Aplicar modo econômico</button><small>Não é automático. Se faltar estoque e saldo acima da reserva, uma captura prioritária pode aguardar; use o Centro Pokémon gratuitamente. Alterável em Configurações.</small></div>'+gentleCaptureNotice268()+'</div>';
 }
 function healingSpendAlert178(){
  if(!state.team?.length||!state.aiItems95?.enabled||!state.aiItems95.autoRestock)return 0;

@@ -1,7 +1,7 @@
 'use strict';
 // UI only. Existing actions and all task state remain in their original modules.
 const VIEW155={open:new Set(),closed:new Set(),kanto:true,mon:'',settings:'capture',exp:'links'};
-const FUTURE155=Object.freeze(['Johto','Hoenn','Sinnoh','Unova','Kalos']);
+const FUTURE155=Object.freeze(REGIONS181.slice(1).map(r=>r.name));
 function fold155(id,label,content,force=false,note=''){
  if(!content)return '';
  const open=VIEW155.open.has(id)||force&&!VIEW155.closed.has(id);
@@ -14,7 +14,7 @@ function take155(h,keys){
 function top155(){if(typeof window.scrollTo==='function')window.scrollTo({top:0,left:0,behavior:'instant'});}
 function regionDex155(h){
  const {html,controls}=take155(h,[['controls','dex-controls154','div']]);
- const shiny=dexTab24==='shiny',count=(shiny?state.shinyCaught:state.caught).length;
+ const shiny=dexTab24==='shiny',count=kantoDexCount181(state,shiny);
  return '<section class="dex-regions155" aria-label="Regiões da Pokédex">'+controls+'<button type="button" class="region155 kanto155" data-act="region155" data-id="kanto" aria-expanded="'+VIEW155.kanto+'" aria-controls="regionKanto155"><span><b>Kanto</b><small> '+(shiny?'Shiny':'Normal')+'</small></span><span class="region-progress155"><i style="width:'+(100*count/151)+'%"></i></span><strong>'+count+'/151</strong><span aria-hidden="true">'+(VIEW155.kanto?'▾':'▸')+'</span></button><div id="regionKanto155" class="ui-content154" '+(VIEW155.kanto?'':'hidden')+'>'+html+'</div><div class="region-future155">'+FUTURE155.map((n,i)=>'<div class="region155 future155 color'+i+'" aria-label="'+n+' — região futura, não disponível nesta Alpha"><span><b>'+n+'</b></span><span>'+icon65('lock',17)+' <small>Região futura</small></span></div>').join('')+'</div></section>';
 }
 // Reduce card chrome while retaining every operation, including touch transfer.

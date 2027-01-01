@@ -29,7 +29,7 @@ function journeyLength86(d){
  const gym=[22,24,27,30,33,36,39,42],league=[44,47,50,53,56];
  return d.type==='gym'?(gym[d.index]||22):d.type==='league'?(league[d.index]||44):48;
 }
-const LEGENDARY_IDS_13 = new Set([144,145,146,150,151]);
+const LEGENDARY_IDS_13 = new Set([144,145,146,150,151,...(window.PokemonLacosJohtoSandbox221===true?[243,244,245,249,250,251]:[])]);
 let pendingSellUid13 = null;
 let teamCpMin13 = '';
 let teamCpMax13 = '';
@@ -48,10 +48,14 @@ normalize=function(s){const out=normalizeBase13(s);for(const p of [...(out.team|
 blank=function(){const out=blankBase13();out.journey=freshJourney13(out);out.settings.chain=true;return out};
 
 function stageDescriptor13(s=state){
-  const badges=s?.campaign?.badges||0,league=s?.campaign?.league||0;
-  if(badges<8){const g=GYMS[badges];return {key:`gym:${badges}`,type:'gym',index:badges,label:g?`${g.leader} · Insígnia ${g.badge}`:'Próximo ginásio',routes:g?.routes||['forest'],goals:g?.goals||[3],leader:g?.leader||'Líder'}};
-  if(league<5){const g=LEAGUE[league];return {key:`league:${league}`,type:'league',index:league,label:`Liga · ${g?.leader||'Desafio'}`,routes:['victory'],goals:[12],leader:g?.leader||'Liga'}};
-  return {key:'postgame:0',type:'postgame',index:0,label:'Desafios especiais',routes:['hidden'],goals:[5],leader:'Vale dos Ecos'};
+  const badges=s?.campaign?.badges||0,league=s?.campaign?.league||0,c=regionCatalog188(s);
+  if(!c)throw Error('Região indisponível para a jornada.');
+  if(hoennLeague303(s))return hoennLeagueDescriptor303(s);
+  // Closed Hoenn preview: keep every completed regional node valid on reload.
+  if(c.id==='hoenn'&&hoennTerminal271(s)&&hoennStageProof276(s)){const ids=hoennStageRoutes276(s);const last=ids.at(-1),leader=hoennStageLeader276(s);return {region:c.id,key:'postgame:0',type:'postgame',index:0,label:leader+(['Roxanne','Flannery'].includes(leader)?' vencida':' vencido')+' · fim da prévia',routes:[last,...ids.filter(id=>id!==last)],goals:[0,0,0],leader:c.title};}
+  if(badges<c.gyms.length){const g=c.gyms[badges];return {region:c.id,key:`gym:${badges}`,type:'gym',index:badges,label:g?`${g.leader} · Insígnia ${g.badge}`:'Próximo ginásio',routes:g?.routes||[c.initialRoute],goals:g?.goals||[3],leader:g?.leader||'Líder'}};
+  if(league<c.league.length){const g=c.league[league];return {region:c.id,key:`league:${league}`,type:'league',index:league,label:`Liga · ${g?.leader||'Desafio'}`,routes:[c.leagueRoute],goals:[c.leagueGoal],leader:g?.leader||'Liga'}};
+  return {region:c.id,key:'postgame:0',type:'postgame',index:0,label:'Desafios especiais',routes:[c.postgameRoute],goals:[c.postgameGoal],leader:c.title};
 }
 function allocate13(total,weights){
   const sum=weights.reduce((a,b)=>a+b,0)||weights.length;
@@ -142,12 +146,12 @@ function buildJourneyNodes13(desc){
 }
 function freshJourney13(s=state){
   const d=stageDescriptor13(s);
-  return journeySupport105({version:1,stageKey:d.key,stageType:d.type,stageIndex:d.index,label:d.label,progress:0,total:journeyLength86(d),nodes:buildJourneyNodes13(d),attempts:0,paused:false,lastEvent:'O percurso está pronto. A próxima etapa será iniciada automaticamente.',startedAt:Date.now()},s);
+  return journeySupport105({version:1,region:d.region,stageKey:d.key,stageType:d.type,stageIndex:d.index,label:d.label,progress:0,total:journeyLength86(d),nodes:buildJourneyNodes13(d),attempts:0,paused:false,lastEvent:'O percurso está pronto. A próxima etapa será iniciada automaticamente.',startedAt:Date.now()},s);
 }
 function ensureJourney13(s=state){
   const d=stageDescriptor13(s),j=s.journey;
-  if(!j||j.version!==1||j.stageKey!==d.key||!Array.isArray(j.nodes)||j.nodes.length<1||j.nodes.length>100){s.journey=freshJourney13(s);return s.journey}
-  j.total=j.nodes.length;j.progress=Math.max(0,Math.min(j.total,Math.floor(Number(j.progress)||0)));j.attempts=Math.max(0,Math.floor(Number(j.attempts)||0));j.paused=!!j.paused;j.label=d.label;
+  if(!j||j.version!==1||j.stageKey!==d.key||!Array.isArray(j.nodes)||j.nodes.length<1||j.nodes.length>(d.region==='hoenn'&&hoennFlannery283(s)?104:100)){s.journey=freshJourney13(s);return s.journey}
+  j.region=d.region;j.total=j.nodes.length;j.progress=Math.max(0,Math.min(j.total,Math.floor(Number(j.progress)||0)));j.attempts=Math.max(0,Math.floor(Number(j.attempts)||0));j.paused=!!j.paused;j.label=d.label;
   j.nodes=j.nodes.map((n,i)=>({index:i,type:n?.type==='battle'?'battle':'event',event:typeof n?.event==='string'?n.event:'mystery',routeId:descRoute13(n?.routeId,d.routes),done:i<j.progress}));
   if(j.retry105?.index!==j.progress||!Number.isInteger(j.retry105?.count)||j.retry105.count<1)delete j.retry105;
   return journeySupport105(j,s);
@@ -167,7 +171,7 @@ function resetJourney13(reason='A equipe foi derrotada. O percurso voltou ao in�
   state.settings.chain=true;
   return state.journey;
 }
-function routeForNode13(node){const r=ROUTES.find(x=>x.id===node?.routeId);return r||ROUTES[0]}
+function routeForNode13(node){const routes=regionCatalog188(state).routes,r=routes.find(x=>x.id===node?.routeId);return r||routes[0]}
 function randomPool13(r){const pool=weather()==='Chuva'?r.rain:isNight()?r.night:r.day;return pool?.length?pool:[...r.day,...r.night,...r.rain]}
 function addBattleNode13(node){
   const r=routeForNode13(node),pool=randomPool13(r),isWild=node.event==='wild';
@@ -208,14 +212,14 @@ function eventNode13(node){
   save();render();schedule();
 }
 function startCampaignChallenge13(){
-  const d=stageDescriptor13();
-  const ready=d.type==='gym'?GYMS[d.index]&&gymReadyBase13(GYMS[d.index]):d.type==='league'&&leagueReadyBase13();
+  const d=stageDescriptor13(),c=regionCatalog188(state);
+  const ready=d.type==='gym'?c.gyms[d.index]&&gymReadyBase13(c.gyms[d.index]):d.type==='league'&&leagueReadyBase13();
   if(ready&&state.tactics39?.prep!==false&&state.team.some(p=>p.hp<maxhp(p)||p.status)){
     state.journey.lastEvent='Último posto de apoio: recuperação completa antes do líder.';
     visitCenter(true);return true;
   }
   if(d.type==='gym'){
-    const g=GYMS[d.index];
+    const g=c.gyms[d.index];
     if(g&&gymReadyBase13(g)){
       state.settings.chain=false;
       campaignAction('campaignGym',{dataset:{id:String(d.index)}});
@@ -361,6 +365,11 @@ endBattle=function(win){
     retryJourney105();
     endBattleBase13(false);
     return;
+  }
+  if(hoennLeague303(state)&&b.kind==='league'){
+    // The League receipt transaction owns the stage switch. Preserve completed
+    // native preparation on loss and do not run the generic stage reset twice.
+    endBattleBase13(win);return;
   }
   if(campaignBattle(b)){
     const oldBadges=state.campaign.badges,oldLeague=state.campaign.league;

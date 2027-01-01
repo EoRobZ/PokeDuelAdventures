@@ -1,7 +1,7 @@
 'use strict';
 // Raid real · checkpoint transacional, sem reinterpretar o motor 1 × 1.
 // O rastro é uma oportunidade persistente. A campanha continua até a partida.
-const RAID_REAL_IDS124=new Set([144,145,146,150,151]);
+const RAID_REAL_IDS124=new Set([144,145,146,150,151,...(window.PokemonLacosJohtoSandbox221===true?[243,244,245,249,250,251]:[])]);
 let raidFailure124=false,raidSettling124=false;
 function raidState124(s=state){
  if(!s.raid124||s.raid124.version!==1)s.raid124={version:1,manual:false,current:null,last:null,found:0,wins:0,losses:0,captures:0};
@@ -20,11 +20,19 @@ function raidRunValid124(r,x,s){
  if(x.phase==='active'&&r.result)return false;
  return true;
 }
+// Regional found records require an authenticated method, elapsed real search
+// and verified encounter count. Existing Kanto raids keep their legacy shape.
+function raidRegionSourceValid231(x,s=state){
+ if(window.PokemonLacosJohtoSandbox221!==true)return true;
+ if(x?.enemy?.n<=151)return regionId188(s)==='kanto';
+ const limits={243:[15,12],244:[20,15],245:[20,15],249:[30,20],250:[30,20],251:[40,24]},v=limits[x?.enemy?.n],q=x?.source231;
+ return !!(v&&regionId188(s)==='johto'&&x.region231==='johto'&&q?.quest===johtoRow199(x.enemy.n)?.source?.quest&&Number.isSafeInteger(q.wins)&&q.wins>=v[1]&&Number.isFinite(q.started)&&Number.isFinite(x.foundAt)&&q.started>=0&&x.foundAt-q.started>=v[0]*60000&&x.foundAt<=Date.now());
+}
 function normalizeRaid124(s){
  const l=raidState124(s),x=l.current;
  l.manual=!!l.manual;for(const k of ['found','wins','losses','captures'])l[k]=Math.max(0,Math.min(1e8,Math.floor(Number(l[k])||0)));
- if(l.last&&(!RAID_REAL_IDS124.has(l.last.n)||typeof l.last.text!=='string'))l.last=null;
- if(!x||!raidEnemyValid124(x.enemy)||x.token!==x.enemy.uid||!['ready','queued','active','capture'].includes(x.phase)||!Number.isInteger(x.seed)||x.seed<0||x.seed>0xffffffff){
+ if(l.last&&(!RAID_REAL_IDS124.has(l.last.n)||typeof l.last.text!=='string'||window.PokemonLacosJohtoSandbox221===true&&((l.last.n>151)!==(regionId188(s)==='johto'))))l.last=null;
+ if(!x||!raidEnemyValid124(x.enemy)||!raidRegionSourceValid231(x,s)||x.token!==x.enemy.uid||!['ready','queued','active','capture'].includes(x.phase)||!Number.isInteger(x.seed)||x.seed<0||x.seed>0xffffffff){
   l.current=null;if(s.battle?.raid124Token)s.battle=null;return s;
  }
  if(['active','capture'].includes(x.phase)){
@@ -85,7 +93,7 @@ function raidQueue124(){
  navigate77('adventure');schedule();return true;
 }
 function raidStartReal124(){
- const x=raidCurrent124();if(x?.phase!=='queued'||!raidReadyToStart124())return false;
+ const x=raidCurrent124();if(x?.phase!=='queued'||!raidReadyToStart124()||!raidRegionSourceValid231(x))return false;
  const r=raidCreate122(x.enemy.n,state.team,true);if(!r)return false;
  // O posto de preparação da investigação fornece PV cheios na entrada, não no chefe.
  // O desgaste de todos os duelos é transportado à raid e só é aplicado ao time de verdade ao liquidar.
@@ -94,7 +102,7 @@ function raidStartReal124(){
  const partyIds=state.team.map(p=>p.uid);
  if(!raidTx124(()=>{
   x.enemy=e;x.run=r;x.partyIds=partyIds;x.phase='active';if(typeof guardianPath171==='function')guardianPath171(x);
-  state.battle={enemy:copy(e),kind:'wild',turn:0,paused:false,weather:r.config.weather,stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,raid124Token:x.token,events85:{kind:'legend',id:e.n,routeId:state.route}};
+  state.battle={enemy:copy(e),kind:'wild',...(x.region231==='johto'?{region188:'johto'}:{}),turn:0,paused:false,weather:r.config.weather,stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,raid124Token:x.token,events85:{kind:'legend',id:e.n,routeId:state.route}};
   addLog('Travessia de '+DB[e.n].name+' iniciada. Jornada normal guardada no mesmo ponto.');
  },s=>raidInCombat124(s)&&s.raid124.current.phase==='active'))return false;
  clearTimeout(raidTimer122);raidTimer122=null;raid122=null;render();return true;

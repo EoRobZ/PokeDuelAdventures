@@ -1,7 +1,7 @@
 'use strict';
 // Campeonato concluído não significa que um jogo automático deve parar.
 // Endless ordinary postgame route; optional excursions continue to use their own queue/snapshot.
-function champion108(s=state){return s?.campaign?.badges===8&&s.campaign?.league===5;}
+function champion108(s=state){return regionId188(s)==='kanto'&&s?.campaign?.badges===8&&s.campaign?.league===5;}
 function resumeChampion108(s){
  if(!champion108(s)||s.battle||s.recovery90||s.captureRules16?.awaitingStock||s.journey?.stageKey!=='postgame:0')return s;
  s.journey.paused=false;s.settings.chain=true;return s;
@@ -10,7 +10,12 @@ const championNormalizeBase108=normalize;
 normalize=function(s){const out=resumeChampion108(championNormalizeBase108(s));out.finalQueue108=champion108(out)&&!out.story97?.finalWon&&!out.battle?.storyFinal97&&out.finalQueue108===true;return out;};
 resumeChampion108(state);
 // Previously this function blocked the resume logic and liveness monitor.
-postgameStop66=function(){return false;};
+postgameStop66=function(){
+ // Preserve the closed private Hoenn League terminal during cold bootstrap.
+ // Kanto and Johto still use their existing repeatable postgame traversals.
+ const s=state,j=s?.journey,c=s?.hoenn260?.chapter303;
+ return !!(window.PokemonLacosLeague303===true&&s?.activeRegion188==='hoenn'&&c?.version===1&&Array.isArray(c.clears)&&c.clears.length===5&&s.campaign?.badges===8&&s.campaign?.league===5&&j?.stageKey==='postgame:0'&&j.stageType==='postgame'&&j.progress===j.total&&j.paused===true&&s.settings?.chain===false&&!s.battle);
+};
 const championStartBase108=startCampaignChallenge13;
 startCampaignChallenge13=function(){
  const j=ensureJourney13(),d=stageDescriptor13();

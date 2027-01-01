@@ -77,7 +77,7 @@ function aiRoster75(b){
    return r;
  }
  r={reserve:g.team.map(([n,lv],i)=>i>b.index?makeCampaignOpponent30(n,lv,b.kind,b.stage):null),defeated:Array.from({length:b.index},(_,i)=>i),switches:0,lastSwitch:-99};
- b.aiRoster75=r;return r;
+ b.aiRoster75=r;window.PokemonLacosEnemy284?.initReserve(b,r);return r;
 }
 function aiSendOut75(b,i){
  const r=aiRoster75(b),p=r?.reserve[i];if(!p||p.hp<=0)return false;

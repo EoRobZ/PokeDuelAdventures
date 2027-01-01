@@ -37,13 +37,33 @@ function questRoute85(q,s=state){
 }
 function questLocation85(q,s=state){return s.campaign?.badges===8&&s.campaign?.league===5?'Circuito do Campeão · todos os habitats':routeTitle85(questRoute85(q,s));}
 function routeTitle85(id){const r=ROUTES.find(r=>r.id===id),key=typeof worldKey42==='function'?worldKey42({routeId:id,index:0},id):null;return (r?.name||id)+(key&&WORLD_ART42[key]?' · '+WORLD_ART42[key][1]:'');}
+function newsBoot345(){return window.PokemonLacosUnified345===true&&window.PokemonLacosNewsBoot339===true;}
+function persistedNews345(a){
+ try{const n=JSON.parse(readRaw99(KEY)||'null')?.events85?.news;return !!n&&n.period===a.period&&n.route===a.route&&n.n===a.n;}catch(_){return false;}
+}
 function newsReport85(s=state,now=Date.now()){
  const e=initEvents85(s,now);const period=Math.max(0,Math.floor((now-e.epoch)/EVENT_NEWS_PERIOD85)),starts=e.epoch+period*EVENT_NEWS_PERIOD85;
  if(e.news?.period!==period||typeof storyWildUnlocked143==='function'&&!storyWildUnlocked143(e.news?.n,s)){
   const accessible=ROUTES.filter(r=>r.badge!==undefined?(s.campaign?.badges||0)>=r.badge&&(s.campaign?.league||0)>=(r.league||0):(s.stats?.wins||0)>=(r.unlock||0)).map(r=>r.id);const ids=accessible.length?accessible:phaseRoutes85(s),rng=hash85(e.seed+period),id=ids[rng%Math.max(1,ids.length)]||'forest';
   const r=ROUTES.find(r=>r.id===id)||ROUTES[0],pool=typeof storyNewsPool143==='function'?storyNewsPool143(r,s):[...new Set([...r.day,...r.night,...r.rain])].filter(n=>DB[n]&&!LEGENDARY_IDS_13.has(n)&&n!==149);
-  e.news={period,route:id,n:pool[hash85(rng+1)%pool.length]||16};
-  if(s===state&&s.team?.length)save();
+  const next={period,route:id,n:pool[hash85(rng+1)%pool.length]||16};
+  // The early boot renderer can read a provisional bulletin, but must not
+  // persist a new bulletin drawn before companion/story availability is loaded.
+  if(newsBoot345()&&typeof storyNewsPool143!=='function'){
+   return {...next,starts,ends:starts+EVENT_NEWS_WINDOW85,nextAt:starts+EVENT_NEWS_PERIOD85,active:false,pendingBoot:true};
+  }
+  const old=e.news;
+  e.news=next;
+  if(s===state&&s.team?.length){
+   save();
+   // Native save is void and may refuse a transition or exhausted storage.
+   // A deterministic preview is allowed, but a failed write must not become
+   // a committed report in RAM or serve as an accepted new investigation.
+   if(newsBoot345()&&!persistedNews345(next)){
+    e.news=old;
+    return {...next,starts,ends:starts+EVENT_NEWS_WINDOW85,nextAt:starts+EVENT_NEWS_PERIOD85,active:now<starts+EVENT_NEWS_WINDOW85,pendingStorage:true};
+   }
+  }
  }
  return {...e.news,starts,ends:starts+EVENT_NEWS_WINDOW85,nextAt:starts+EVENT_NEWS_PERIOD85,active:now<starts+EVENT_NEWS_WINDOW85};
 }

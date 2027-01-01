@@ -36,7 +36,12 @@
    const b=state.battle;
    // Only a combat actor can request this phase. Synthetic settlement, retreat,
    // capture success, and field events keep their previous immediate behavior.
-   if(actionDepth>0&&busy&&b&&visible()&&!captureFx15){
+   // DEV322: a verified rare-source KO must settle within its synchronous native
+   // receipt transaction. The previous deferred closure would outlive the
+   // transaction, clearing the battle without its encounter receipt. All other
+   // entries and all ordinary battles keep the original final-KO visual hold.
+   const rareNativeSettlement=window.PokemonLacosRare322===true&&b&&((typeof hoennRareBattle322==='function'&&hoennRareBattle322(b,state))||(typeof hoennRareBattle317==='function'&&hoennRareBattle317(b,state)));
+   if(actionDepth>0&&busy&&b&&visible()&&!captureFx15&&!rareNativeSettlement){
      const e=b.enemy;
      frameHold(b,e,780,()=>endBase112(win));
      return;

@@ -21,6 +21,7 @@
   const old=s.idle177;
   if(!old||old.version!==VERSION){s.idle177={version:VERSION,enabled:true,stamp:null,receipts:[],queued:null};}
   else {old.enabled=old.enabled!==false;old.stamp=normalizeStamp(old.stamp,s);old.receipts=Array.isArray(old.receipts)?old.receipts.map(record177).filter(Boolean).slice(-MAX_RECEIPTS):[];}
+  if(hoennEnabled260()&&regionId188(s)==='hoenn'){s.idle177.enabled=false;s.idle177.queued=null;}
   return s.idle177;
  }
  function queueSnapshot177(q){
@@ -28,17 +29,37 @@
   return {version:VERSION,region:q.region??'kanto',id:q.id,from:q.from,until:q.until,elapsed:q.elapsed,used:q.used,stamp:q.stamp,eligible:!!q.eligible,reason:q.reason,team:copy(q.team),seen:[...q.seen],stage:q.stage,route:q.route};
  }
  function restoreQueue177(){
-  const d=idleState177(),q=d.queued,id=profileID(),h=high177(id);
-  if(!q||(q.region??'kanto')!==regionId188(state)||q.version!==VERSION||q.id!==id||!Number.isSafeInteger(q.from)||!Number.isSafeInteger(q.until)||q.until<=q.from||q.until>clock()||h===null||h<q.until||!Number.isSafeInteger(q.elapsed)||q.elapsed!==q.until-q.from||q.used!==Math.min(MAX,q.elapsed)||q.elapsed<STEP||typeof q.eligible!=='boolean'||!Array.isArray(q.team)||q.team.length>6||q.team.some(p=>!p||!DB[p.n]||typeof p.uid!=='string'||!Number.isInteger(p.lv)||p.lv<1||p.lv>100||!Number.isFinite(p.hp)||p.hp<=0)||!Array.isArray(q.seen)||q.seen.length>playableSpeciesIds181().length||new Set(q.seen).size!==q.seen.length||q.seen.some(n=>!DB[n]||!regionContentEnabled181(n))||d.receipts.some(r=>r.id===id+'@'+q.until)||SAVE99.status==='recovered'||SAVE99.status==='imported'){
+  const d=idleState177(),q=d.queued,id=profileID(),h=high177(id),oldClock=predecessorIdle305();
+  if(!q||oldClock===null||window.PokemonLacosUnified305===true&&(oldClock[id]||0)>=q.until||(q.region??'kanto')!==regionId188(state)||q.version!==VERSION||q.id!==id||!Number.isSafeInteger(q.from)||!Number.isSafeInteger(q.until)||q.until<=q.from||q.until>clock()||h===null||h<q.until||!Number.isSafeInteger(q.elapsed)||q.elapsed!==q.until-q.from||q.used!==Math.min(MAX,q.elapsed)||q.elapsed<STEP||typeof q.eligible!=='boolean'||!Array.isArray(q.team)||q.team.length>6||q.team.some(p=>!p||!DB[p.n]||typeof p.uid!=='string'||!Number.isInteger(p.lv)||p.lv<1||p.lv>100||!Number.isFinite(p.hp)||p.hp<=0)||!Array.isArray(q.seen)||q.seen.length>playableSpeciesIds181().length||new Set(q.seen).size!==q.seen.length||q.seen.some(n=>!DB[n]||!regionContentEnabled181(n))||d.receipts.some(r=>r.id===id+'@'+q.until)||SAVE99.status==='recovered'||SAVE99.status==='imported'){
    d.queued=null;return false;
   }
   pending={...q,region:q.region??'kanto',owner:state,reason:String(q.reason||'').slice(0,240)};return true;
  }
+ function ledgerOne177(key){
+  const raw=localStorage.getItem(key);if(raw==null)return Object.create(null);const d=JSON.parse(raw);
+  if(!d||d.version!==VERSION||!Array.isArray(d.rows))return null;const out=Object.create(null);
+  for(const r of d.rows){if(Array.isArray(r)&&typeof r[0]==='string'&&r[0].length<=120&&Number.isSafeInteger(r[1])&&r[1]>0)out[r[0]]=Math.max(out[r[0]]||0,r[1]);}
+  return out;
+ }
+ function predecessorIdle305(){
+  const out=Object.create(null);
+  const keys=window.PokemonLacosUnified315===true?['pokemon-lacos-hoenn-sandbox-301-v1-idle177-clock','pokemon-lacos-hoenn-sandbox-300-v1-idle177-clock','pokemon-lacos-hoenn-league-303-private-v1-idle177-clock','pokemon-lacos-hoenn-storage304-private-v1-idle177-clock','pokemon-lacos-hoenn-sandbox-305-v1-idle177-clock','pokemon-lacos-hoenn-unified-311-private-v1-idle177-clock','pokemon-lacos-hoenn-acq-310-private-v1-idle177-clock','pokemon-lacos-hoenn-acq-310-r2-private-v1-idle177-clock','pokemon-lacos-hoenn-storage-313-private-v1-idle177-clock','pokemon-lacos-hoenn-unified-314-private-v1-idle177-clock',...(window.PokemonLacosRare317===true?['pokemon-lacos-hoenn-unified-315-private-v1-idle177-clock']:[]),...(window.PokemonLacosRare322===true?['pokemon-lacos-hoenn-rare-317-private-v1-idle177-clock']:[])]:window.PokemonLacosAcq310===true?['pokemon-lacos-hoenn-sandbox-301-v1-idle177-clock','pokemon-lacos-hoenn-sandbox-300-v1-idle177-clock','pokemon-lacos-hoenn-league-303-private-v1-idle177-clock','pokemon-lacos-hoenn-storage304-private-v1-idle177-clock','pokemon-lacos-hoenn-sandbox-305-v1-idle177-clock','pokemon-lacos-hoenn-unified-311-private-v1-idle177-clock','pokemon-lacos-hoenn-acq-310-private-v1-idle177-clock','pokemon-lacos-hoenn-acq-310-r2-private-v1-idle177-clock']:window.PokemonLacosUnified311===true?['pokemon-lacos-hoenn-sandbox-301-v1-idle177-clock','pokemon-lacos-hoenn-sandbox-300-v1-idle177-clock','pokemon-lacos-hoenn-league-303-private-v1-idle177-clock','pokemon-lacos-hoenn-storage304-private-v1-idle177-clock','pokemon-lacos-hoenn-sandbox-305-v1-idle177-clock',...(window.PokemonLacosIntegratedStorage313===true?['pokemon-lacos-hoenn-unified-311-private-v1-idle177-clock']:[])]:window.PokemonLacosUnified305===true?['pokemon-lacos-hoenn-sandbox-301-v1-idle177-clock','pokemon-lacos-hoenn-sandbox-300-v1-idle177-clock']:window.PokemonLacosLeague303===true?['pokemon-lacos-hoenn-sandbox-301-v1-idle177-clock']:[];
+  if(window.PokemonLacosShedShell322===true)keys.push("pokemon-lacos-hoenn-rare-317-private-v1-idle177-clock");
+  if(window.PokemonLacosComposed322===true)keys.push("pokemon-lacos-hoenn-unified-316-private-v1-idle177-clock","pokemon-lacos-hoenn-rare-317-private-v1-idle177-clock");
+  if(window.PokemonLacosUnified326===true)keys.push("pokemon-lacos-hoenn-unified-316-private-v1-idle177-clock","pokemon-lacos-hoenn-composed-322-private-v1-idle177-clock","pokemon-lacos-hoenn-rare-322-private-v1-idle177-clock","pokemon-lacos-hoenn-shed-shell-322-private-v1-idle177-clock");
+  if(window.PokemonLacosUnified331===true)keys.push("pokemon-lacos-hoenn-integrated-326-private-v1-idle177-clock");
+  if(window.PokemonLacosUnified334===true)keys.push("pokemon-lacos-hoenn-own-entry-331-private-v1-idle177-clock");
+  if(window.PokemonLacosPublicCompat335===true)keys.push("pokemon-lacos-hibrido-01-v1-idle177-clock");
+  if(window.PokemonLacosUnified348===true)keys.push("pokemon-lacos-hoenn-johto-rehearsal-334-private-v1-idle177-clock");
+  try{for(const key of new Set(keys)){
+   const d=ledgerOne177(key);if(!d)return null;
+   for(const [id,at] of Object.entries(d))out[id]=Math.max(out[id]||0,at);
+  }return out;}catch(_){return null;}
+ }
  function ledgerRead177(){
-  try{const raw=localStorage.getItem(STORAGE);if(raw==null)return Object.create(null);const d=JSON.parse(raw);
-   if(!d||d.version!==VERSION||!Array.isArray(d.rows))return null;const out=Object.create(null);
-   for(const r of d.rows){if(Array.isArray(r)&&typeof r[0]==='string'&&r[0].length<=120&&Number.isSafeInteger(r[1])&&r[1]>0)out[r[0]]=Math.max(out[r[0]]||0,r[1]);}
-   return out;
+  try{const d=ledgerOne177(STORAGE),old=predecessorIdle305();if(!d||!old)return null;
+   for(const [id,at] of Object.entries(old))d[id]=Math.max(d[id]||0,at);
+   return d;
   }catch(_){return null;}
  }
  function setHigh177(id,at){
@@ -153,9 +174,10 @@
  function simulate177(q){
   const result={id:q.id+'@'+q.until,region:q.region??'kanto',stage:q.stage,from:q.from,until:q.until,elapsed:q.elapsed,used:q.eligible?q.used:0,attempts:0,wins:0,xp:0,coins:0,levels:0,ack:false,reason:q.reason||'',rows:[]};
   if(!q.eligible)return result;
-  const r=ROUTES.find(r=>r.id===q.route),desc=stageDescriptor13();
+  if((q.region??'kanto')!==regionId188(state)){result.reason='A sessão pertence a outra região.';return result;}
+  const r=regionCatalog188(state)?.routes.find(r=>r.id===q.route),desc=stageDescriptor13();
   if(!r||!q.team.length){result.reason='Nenhum campo de treinamento disponível.';return result;}
-  const pool=[...new Set([...(r.day||[]),...(r.night||[]),...(r.rain||[])])].filter(n=>DB[n]&&q.seen.includes(n)&&!EXCLUDED.has(n)).sort((a,b)=>a-b);
+  const pool=(sandboxRegion221(state)?johtoOfflinePool221(r,state):[...new Set([...(r.day||[]),...(r.night||[]),...(r.rain||[])])]).filter(n=>DB[n]&&q.seen.includes(n)&&!EXCLUDED.has(n)).sort((a,b)=>a-b);
   if(!pool.length){result.reason='Conheça primeiro adversários comuns desta rota.';return result;}
   const range=desc.type==='postgame'?[95,99]:journeyRange105(r,desc);
   const lo=Math.max(1,Math.min(levelCap105(state),n(range[0]))),hi=Math.max(lo,Math.min(levelCap105(state),n(range[1])));

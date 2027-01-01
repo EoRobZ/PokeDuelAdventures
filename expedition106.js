@@ -19,7 +19,7 @@ function expRecord106(a,s=state){
  return d.records[a.id]={visits:expCount106(r.visits),completions:expCount106(r.completions),best:expCount106(r.best,a.limit),observed:[...new Set([...observed,...captured])],captured,surveyClaimed:r.surveyClaimed===true,captureClaimed:r.captureClaimed===true};
 }
 function expRestore106(s,x){
- if(ROUTES.some(r=>r.id===x?.snapshot?.route))s.route=x.snapshot.route;
+ if(regionCatalog188(s)?.routes.some(r=>r.id===x?.snapshot?.route))s.route=x.snapshot.route;
  if(typeof x?.snapshot?.paused==='boolean'&&s.journey)s.journey.paused=x.snapshot.paused;
  if(typeof x?.snapshot?.chain==='boolean')s.settings.chain=x.snapshot.chain;
 }
@@ -28,7 +28,7 @@ function normalizeExp106(s){
  for(const a of allExpeditions136)expRecord106(a,s);
  if(!expArea106(d.queued))d.queued=null;
  const x=d.active,a=expArea106(x?.id),b=s.battle,tag=b?.expedition106;
- const valid=!!(x&&a&&Number.isInteger(x.visit)&&x.visit>0&&x.visit===d.records[a.id].visits&&Number.isInteger(x.resolved)&&x.resolved>=0&&x.resolved<=a.limit&&Number.isInteger(x.encounters)&&x.encounters>=x.resolved&&x.encounters<=Math.min(a.limit,x.resolved+1)&&ROUTES.some(r=>r.id===x.snapshot?.route)&&typeof x.snapshot?.chain==='boolean'&&typeof x.snapshot?.paused==='boolean'&&((!b&&x.encounters===x.resolved)||tag&&tag.id===x.id&&tag.visit===x.visit&&tag.slot===x.encounters&&x.encounters===x.resolved+1&&b.kind==='wild'&&!b.journeyNode&&!b.journeyTrainer&&expSpecies106(a).includes(b.enemy?.n)));
+ const valid=!!(x&&a&&Number.isInteger(x.visit)&&x.visit>0&&x.visit===d.records[a.id].visits&&Number.isInteger(x.resolved)&&x.resolved>=0&&x.resolved<=a.limit&&Number.isInteger(x.encounters)&&x.encounters>=x.resolved&&x.encounters<=Math.min(a.limit,x.resolved+1)&&regionCatalog188(s)?.routes.some(r=>r.id===x.snapshot?.route)&&typeof x.snapshot?.chain==='boolean'&&typeof x.snapshot?.paused==='boolean'&&((!b&&x.encounters===x.resolved)||tag&&tag.id===x.id&&tag.visit===x.visit&&tag.slot===x.encounters&&x.encounters===x.resolved+1&&b.kind==='wild'&&!b.journeyNode&&!b.journeyTrainer&&expSpecies106(a).includes(b.enemy?.n)));
  if(!valid){
   if(x&&(!b||tag))expRestore106(s,x);
   if(tag)s.battle=null;
@@ -88,6 +88,7 @@ function finishExp106(){
  return true;
 }
 function expPool106(a){
+ if(a.region==='johto'&&sandboxRegion221(state))return window.PokemonLacosJohtoSandboxApi221.pool(regionCatalog188(state).routes.find(r=>r.id===a.route),state);
  const pool=weather()==='Chuva'?a.rain:isNight()?a.night:a.day;
  return storyFilter143([...new Set([...pool,...(a.story&&storyWildUnlocked143(a.n)?[a.n]:[])])]).filter(n=>DB[n]);
 }
@@ -99,7 +100,7 @@ function spawnExp106(){
  if(!p){visitCenter(true);return false;}
  const n=choice(expPool106(a)),upper=Math.min(levelCap(),a.levels[1]),lower=Math.min(upper,a.levels[0]),lv=minWildLevel85(n,rand(lower,upper),upper),shiny=Math.random()<EVENT_SHINY_BASE85,e=make(n,lv,shiny),r=expRecord106(a);
  state.active=p.uid;state.route=a.route;x.encounters++;
- state.battle={enemy:e,kind:'wild',turn:0,paused:false,weather:weather(),stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,investigation91:{expedition106:true},autoSwitchCount:0,lastAllyMove:null,lastEnemyMove:null,expedition106:{id:a.id,visit:x.visit,slot:x.encounters}};
+ state.battle={enemy:e,kind:'wild',region188:regionId188(state),...(a.region==='johto'?{johtoSource221:{method:'wild',route:a.route,hour:new Date(Date.now()+state.clockOffset).getHours()}}:{}),turn:0,paused:false,weather:weather(),stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,investigation91:{expedition106:true},autoSwitchCount:0,lastAllyMove:null,lastEnemyMove:null,expedition106:{id:a.id,visit:x.visit,slot:x.encounters}};
  seen(n);if(!r.observed.includes(n))r.observed.push(n);
  if(shiny){ensureProfile();state.profile.metrics.shinySeen++;state.battle.encounter85={started:Date.now(),kind:'shiny',label:'Pokémon Shiny'};notify(DB[n].name+' Shiny encontrado!');}
  addLog(a.name+' · '+DB[n].name+' encontrado.');save();render();schedule();return true;

@@ -82,13 +82,13 @@
   cache={key,result};return result;
  }
  recommend39=function(){
-  if(window.PokemonLacosMeritEnabled210!==true||busy||state.battle)return prior();
+  if(!qualificationFlag335(state)||busy||state.battle)return prior();
   const p=stagePlan202();return p?.ids?.length?p.ids.slice():prior();
  };
  const panel=tacticsPanel39;tacticsPanel39=function(){
-  const h=panel();if(window.PokemonLacosMeritEnabled210!==true||busy||state.battle)return h;
+  const h=panel();if(!qualificationFlag335(state)||busy||state.battle)return h;
   const p=stagePlan202();if(!p)return h;
   return h.replace('<h3>Sugestão para o próximo desafio</h3>','<h3>Sugestão para '+esc(p.target)+'</h3><small class="muted">Estimativa de dano, resistência, velocidade e cobertura contra a equipe inteira; não garante vitória. Recupere os companheiros antes do confronto.</small>');
  };
- window.PokemonLacosAdvisor202=Object.freeze({target:()=>{const t=target202();return t?copy(t):null;},inspect:()=>{if(window.PokemonLacosMeritEnabled210!==true||busy||state.battle)return null;const p=stagePlan202();return p?copy(p):null;}});
+ window.PokemonLacosAdvisor202=Object.freeze({target:()=>{const t=target202();return t?copy(t):null;},inspect:()=>{if(!qualificationFlag335(state)||busy||state.battle)return null;const p=stagePlan202();return p?copy(p):null;}});
 })();

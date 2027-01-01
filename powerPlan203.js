@@ -5,6 +5,7 @@
  let pending=null;
  const options={ignoreStages:true,ignoreCampaign:true,weather:'Nublado',roll:92};
  function target203(){
+  if(!publicKanto335(state)&&window.PokemonLacosDev184Enabled===true&&window.PokemonLacosAdvisor202?.target){const t=window.PokemonLacosAdvisor202.target();if(t)return t;}
   const d=stageDescriptor13();
   if(d.type==='gym'||d.type==='league'){
    const g=(d.type==='gym'?GYMS:LEAGUE)[d.index];
@@ -33,14 +34,14 @@
  }
  function proposal203(p,foes){
   const record=p.moves79;
-  if(!record||!Array.isArray(record.learned)||!Array.isArray(record.equipped)||record.equipped.length!==4||new Set(record.equipped).size!==4)return null;
-  const valid=moveIds79(record.learned);if(valid.length<4||!record.equipped.every(x=>valid.includes(x)))return null;
+  if(!record||!Array.isArray(record.learned)||!Array.isArray(record.equipped)||!validSlotSet264(p,record,record.equipped))return null;
+  const valid=moveIds79(record.learned),goal=shortSlots264(p)?record.equipped.length:4;if(valid.length<goal||!record.equipped.every(x=>valid.includes(x)))return null;
   const all=valid.map(id=>evaluate203(p,MOVE_DB_12[id],foes)).filter(Boolean),existing=all.filter(x=>record.equipped.includes(x.id));
   if(!all.length)return null;
   // Keep one existing useful recovery or tactical status slot; don't replace
   // the player's chosen control with damage if it may be strategically useful.
-  const useful=record.equipped.find(id=>{const m=MOVE_DB_12[id];return m?.category==='status'&&(m.drain<0||m.stages||m.effect);});
-  const wanted=useful?3:4,selected=[],covered=foes.map(()=>0);
+  const useful=goal>1&&record.equipped.find(id=>{const m=MOVE_DB_12[id];return m?.category==='status'&&(m.drain<0||m.stages||m.effect);});
+  const wanted=useful?Math.max(0,goal-1):goal,selected=[],covered=foes.map(()=>0);
   while(selected.length<Math.min(wanted,all.length)){
    let best=null,score=-Infinity;
    for(const c of all){
@@ -52,8 +53,8 @@
    if(!best)break;selected.push(best);best.scores.forEach((v,i)=>covered[i]=Math.max(covered[i],v*best.penalty));
   }
   const ids=selected.map(x=>x.id);if(useful&&!ids.includes(useful))ids.push(useful);
-  for(const id of [...record.equipped,...valid])if(ids.length<4&&!ids.includes(id))ids.push(id);
-  if(ids.length!==4||!ids.some(isDamageMove79)||!ids.every(id=>valid.includes(id)))return null;
+  for(const id of [...record.equipped,...valid])if(ids.length<goal&&!ids.includes(id))ids.push(id);
+  if(ids.length!==goal||!validSlotSet264(p,record,ids))return null;
   const calc=arr=>foes.map((_,i)=>Math.max(0,...arr.map(x=>x.scores[i]*x.penalty)));
   const old=calc(existing),next=calc(all.filter(x=>ids.includes(x.id)));
   const sum=a=>a.reduce((x,y)=>x+y,0);
@@ -81,8 +82,8 @@
   try{
    for(const x of p.plans){
     const mon=state.team.find(z=>z.uid===x.uid),r=mon?.moves79;
-    if(!canEditMoves79(mon)||!eligible39(mon)||JSON.stringify(r.equipped)!==JSON.stringify(x.before)||!x.after.every(id=>r.learned.includes(id))||new Set(x.after).size!==4||!x.after.some(isDamageMove79))throw Error('Prévia vencida');
-    r.equipped=x.after.slice();
+    if(!canEditMoves79(mon)||!eligible39(mon)||JSON.stringify(r.equipped)!==JSON.stringify(x.before)||!validSlotSet264(mon,r,x.after)||x.after.length!==x.before.length)throw Error('Prévia vencida');
+    r.equipped=x.after.slice();if(shortSlots264(mon))r.manualSlots264=true;
    }
    save();const check=parseSave99(readRaw99(KEY));
    if(!check||SAVE99.detail||!p.plans.every(x=>JSON.stringify(check.team.find(z=>z.uid===x.uid)?.moves79?.equipped)===JSON.stringify(x.after))||JSON.stringify(check.items)!==JSON.stringify(before.items)||check.money!==before.money||JSON.stringify(check.moves79?.tm)!==JSON.stringify(before.moves79?.tm))throw Error('Falha de armazenamento');

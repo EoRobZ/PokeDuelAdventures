@@ -20,3 +20,6 @@
 .power-note79.power-pending92{border-color:#e6ca8a;background:linear-gradient(120deg,#b6934f33,var(--panel66,#1b2940));box-shadow:0 0 0 1px #d8bb7644}.power-pending92 b{color:#ffe1a4}
 .power-card79 button:focus-visible,.power-guide92 button:focus-visible{outline:2px solid var(--accent66,#c9b18b);outline-offset:2px}
 @media(max-width:620px){.power-guide92{padding:10px;gap:8px}.power-guide92 b{font-size:16px}.power-guide92 p{font-size:11px}.power-guide-icon92{display:none}.power-guide92 button{max-width:110px;font-size:11px}.power-card79.power-slot92 .slot-select79,.power-learned-actions92 button{min-height:43px}}
+
+/* Private Johto short-slot cards use the existing grid at every viewport. */
+.power-empty-slot264{border-style:dashed;opacity:.92;min-height:128px;display:grid;align-content:center;gap:.55rem;padding:1rem;position:relative}.power-empty-slot264 small{opacity:.8}.power-empty-slot264 .slot-number79{position:absolute;top:.6rem;right:.7rem}.slot-remove264{width:100%;margin-top:.35rem}.slot-remove264:disabled{opacity:.45}
