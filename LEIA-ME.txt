@@ -1,10 +1,47 @@
-POKÉMON LAÇOS · 2.17 — TEMPORADA 07: O CÉU QUE NINGUÉM POSSUI
-Patch cumulativo sobre Johto 2.4/2.5 e atualizações 2.6–2.16.
-1. Exporte um backup do progresso e feche a aba do jogo.
-2. Copie o conteúdo para a pasta que contém index.html, substituindo arquivos.
-3. Reabra o jogo (Ctrl+F5).
-A chave do save permanece a mesma. Nenhum save de jogador acompanha este patch.
-Alola: quatro ilhas, oito provas de Pokémon Totem com batalha real e quatro Grandes Provas dos Kahunas, em sequência; Liga com cinco treinadores, 24 habitats ilustrados, 12 variações noturnas, 24 cenas narrativas, 88 espécies com caminhos de obtenção registrados no motor, 16 guardiões, incluindo Tapu e Ultra Beasts.
-O passaporte permite embarcar após a Liga de Kalos. Escolha Rowlet, Litten ou Popplio; a formação local, inventário, Pokémon e progresso anteriores ficam preservados.
-Cosmog tem investigação repetível e dois ramos explícitos de Cosmoem. O laboratório prepara evoluções especiais; Melmetal usa 400 unidades de ressonância conquistadas por vitórias em Blush Mountain após desbloquear Meltan. Quatro espécies sem animação (normal/Shiny) usam a arte estática original.
-Permanecem pendentes cristais Z, variantes regionais/formas individuais, apoios específicos dos Totem, Mega Ressonância de Kalos, progresso offline das regiões novas, efeitos não suportados e QA integral. Testes rápidos do motor com estados controlados; não foi feita campanha completa ou ensaio no save real.
+POKÉMON LAÇOS — Atualização cumulativa 2.30
+01/01/2027
+
+PACOTE FINAL CUMULATIVO DAS NOVE TEMPORADAS — inclui os assets regionais
+da 2.19 e o index.html consolidado 2.30, para aplicar sobre sua pasta
+existente do Pokémon Laços. Não exige instalar 2.19–2.29 separadamente.
+Não é uma instalação autônoma: mantenha os arquivos do jogo original.
+As artes originais necessárias continuam na pasta assets.
+
+1. Exporte seu save JSON em Configurações e guarde o index.html atual.
+2. Feche o jogo e extraia o conteúdo deste ZIP diretamente na pasta que contém
+   o index.html original. Confirme a mesclagem de assets e substituição do index.
+3. Preserve assets e .git. Abra novamente com Ctrl+F5.
+4. Se usar GitHub Pages, publique pela sua rotina habitual.
+5. Se aparecer um aviso de proteção de save, não inicie outro jogo; guarde
+   o backup e informe o problema. Não volte a uma versão antiga durante
+   um combate Dinamax, pois seus PV temporários exigem o novo motor.
+
+NOVIDADES
+- Galar: após três insígnias, desbloqueie a Pulseira Dinamax por ₽ 10.000.
+  Escolha um parceiro local com golpe equipado compatível. Ativação automática
+  quando ele pode atacar em um ginásio ou Copa de Wyndon. Até três rodadas,
+  +50% de PV temporários, golpe Max de dano, efeitos de atributos e sol/chuva.
+  Custo único, uma ativação por desafio, recarga de 45 min. Sem novas formas
+  Gigantamax, Max Guard, terrenos, granizo ou areia nesta versão.
+  A forma original do sprite aumenta de tamanho, sem modificar CP, IV ou espécie.
+  PV voltam à escala normal ao encerrar, trocar, desmaiar ou evoluir.
+  Não funciona em Hisui, encontros selvagens ou guardiões.
+- Hoenn: após a Liga, abra uma revisita de habitat e inicie o Circuito do
+  Campeão. São 25 habitats concluídos com encontros comuns contínuos e treino
+  offline quando elegível. Não repete a Liga, não concede insígnias nem mérito
+  de campanha, não usa Poké Bolas automaticamente. Para em Shiny ou derrota.
+  Encerre o circuito antes de iniciar outra atividade ou viajar.
+- Alola: a pulseira Z utiliza o golpe compatível escolhido, em ação válida
+  de desafio, recarga de 45 minutos. Cristais das provas.
+- Paldea: Orbe Teracristal altera realmente o tipo defensivo e bônus ofensivo,
+  recarga de 60 minutos. Sem alteração de formas especiais.
+- Pós-Liga: os nove circuitos/revisitas mantêm a progressão opcional.
+  Encontros comuns e treino offline não duplicam prêmios de campanha.
+- Mantém as tarifas progressivas, treino offline de 70–180 moedas por
+  exercício seguro (3 min, até 8h), encontros locais, missões, patrulhas,
+  laboratório, creche, projetos, minigames e ateliê.
+- As nove temporadas têm campanhas, Pokédex e sistemas integrados.
+  Melhorias futuras opcionais: Mega evoluções e formas alternativas não
+  verificadas, expansão de golpes Max e Z especiais, animações faltantes,
+  artes adicionais e equilíbrio fino com o feedback dos jogadores.
+  Não equivale a validação integral de todas as rotas ou de todos os aparelhos.
