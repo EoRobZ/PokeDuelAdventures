@@ -1,47 +1,25 @@
-POKÉMON LAÇOS — Atualização cumulativa 2.30
-01/01/2027
+POKÉMON LAÇOS 2.32 — JORNADA ESSENCIAL
+Revisão da interface 2.31, sobre a campanha cumulativa 2.30 (nove regiões).
 
-PACOTE FINAL CUMULATIVO DAS NOVE TEMPORADAS — inclui os assets regionais
-da 2.19 e o index.html consolidado 2.30, para aplicar sobre sua pasta
-existente do Pokémon Laços. Não exige instalar 2.19–2.29 separadamente.
-Não é uma instalação autônoma: mantenha os arquivos do jogo original.
-As artes originais necessárias continuam na pasta assets.
+Exporte seu save JSON em Configurações e faça backup do index.html anterior.
+Substitua somente o index.html da pasta PokeLacos; preserve assets e .git.
+Recarregue com Ctrl+F5.
 
-1. Exporte seu save JSON em Configurações e guarde o index.html atual.
-2. Feche o jogo e extraia o conteúdo deste ZIP diretamente na pasta que contém
-   o index.html original. Confirme a mesclagem de assets e substituição do index.
-3. Preserve assets e .git. Abra novamente com Ctrl+F5.
-4. Se usar GitHub Pages, publique pela sua rotina habitual.
-5. Se aparecer um aviso de proteção de save, não inicie outro jogo; guarde
-   o backup e informe o problema. Não volte a uma versão antiga durante
-   um combate Dinamax, pois seus PV temporários exigem o novo motor.
+A tela inicial mostra objetivo, batalha e controles essenciais.
+- O retrato decorativo de duelo foi movido para Detalhes; o cenário não salta
+  quando alternam treinadores e Pokémon selvagens.
+- Detalhes abre um único painel sob demanda, incluindo o mapa, região,
+  travessia, formação, observatório, histórico e outras atividades.
+- Alertas de captura que exigem uma decisão continuam disponíveis.
+- A lateral mantém equipe, estoque compacto e um único Mais informações.
+  Suprimentos táticos, encontros e resumo ficam recolhidos.
+- O cabeçalho desktop tem Opções em lugar dos controles repetidos de tema e
+  volume; todos continuam disponíveis em Configurações. O mobile preserva
+  a navegação original.
+- A interface usa a cor do tema selecionado, incluindo Rubi.
+- Interface clássica permanece disponível no menu.
 
-NOVIDADES
-- Galar: após três insígnias, desbloqueie a Pulseira Dinamax por ₽ 10.000.
-  Escolha um parceiro local com golpe equipado compatível. Ativação automática
-  quando ele pode atacar em um ginásio ou Copa de Wyndon. Até três rodadas,
-  +50% de PV temporários, golpe Max de dano, efeitos de atributos e sol/chuva.
-  Custo único, uma ativação por desafio, recarga de 45 min. Sem novas formas
-  Gigantamax, Max Guard, terrenos, granizo ou areia nesta versão.
-  A forma original do sprite aumenta de tamanho, sem modificar CP, IV ou espécie.
-  PV voltam à escala normal ao encerrar, trocar, desmaiar ou evoluir.
-  Não funciona em Hisui, encontros selvagens ou guardiões.
-- Hoenn: após a Liga, abra uma revisita de habitat e inicie o Circuito do
-  Campeão. São 25 habitats concluídos com encontros comuns contínuos e treino
-  offline quando elegível. Não repete a Liga, não concede insígnias nem mérito
-  de campanha, não usa Poké Bolas automaticamente. Para em Shiny ou derrota.
-  Encerre o circuito antes de iniciar outra atividade ou viajar.
-- Alola: a pulseira Z utiliza o golpe compatível escolhido, em ação válida
-  de desafio, recarga de 45 minutos. Cristais das provas.
-- Paldea: Orbe Teracristal altera realmente o tipo defensivo e bônus ofensivo,
-  recarga de 60 minutos. Sem alteração de formas especiais.
-- Pós-Liga: os nove circuitos/revisitas mantêm a progressão opcional.
-  Encontros comuns e treino offline não duplicam prêmios de campanha.
-- Mantém as tarifas progressivas, treino offline de 70–180 moedas por
-  exercício seguro (3 min, até 8h), encontros locais, missões, patrulhas,
-  laboratório, creche, projetos, minigames e ateliê.
-- As nove temporadas têm campanhas, Pokédex e sistemas integrados.
-  Melhorias futuras opcionais: Mega evoluções e formas alternativas não
-  verificadas, expansão de golpes Max e Z especiais, animações faltantes,
-  artes adicionais e equilíbrio fino com o feedback dos jogadores.
-  Não equivale a validação integral de todas as rotas ou de todos os aparelhos.
+Nenhuma regra de batalha, captura, evolução, economia ou save foi modificada.
+Nenhum asset novo. A mecânica de renascimento não foi incluída nesta rodada.
+Verificação de sintaxe e preservação dos scripts e do HTML original.
+Validação visual deverá ser feita no navegador do jogador.
