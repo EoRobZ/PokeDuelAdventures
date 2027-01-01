@@ -7167,7 +7167,7 @@ function johtoRegistry199(){
 const NURSERY_BREED_MS=90000, NURSERY_HATCH_MS=120000, NURSERY_COST=2500;
 const NURSERY_BANNED=new Set([144,145,146,150,151]);
 function freshNursery(){return {pairs:[{parents:[],job:null}],incubators:[null],fed:{}}}
-function nurseryHas(uid){return !!state.nursery?.pairs.some(p=>p.parents.includes(uid))}
+function nurseryHas(uid){return rebirthReserved239(uid)||!!state.nursery?.pairs.some(p=>p.parents.includes(uid))}
 function baseSpecies(n){const extra={26:25,31:29,34:32,36:35,38:37,40:39,45:43,59:58,62:60,65:63,68:66,71:69,76:74,78:77,80:79,82:81,85:84,87:86,89:88,91:90,94:92,97:96,101:100,103:102,105:104,110:109,112:111,117:116,121:120,134:133,135:133,136:133,139:138,141:140,148:147,149:147};let steps=0;while(steps++<10){const prev=extra[n]||Number(Object.keys(EVOS).find(k=>EVOS[k][1]===n));if(!prev)break;n=prev}return n}
 function nurseryChildLegacy27(a,b){if(!a||!b||a.uid===b.uid||NURSERY_BANNED.has(a.n)||NURSERY_BANNED.has(b.n)||a.n===132&&b.n===132)return 0;if(a.n===132||b.n===132)return baseSpecies(a.n===132?b.n:a.n);return baseSpecies(a.n)===baseSpecies(b.n)?baseSpecies(a.n):0}
 // Compatibilidade simplificada por família, gênero e Ditto; mantém ovos antigos em andamento.
@@ -7522,7 +7522,7 @@ function valueStat73(p,key,ivs,evs){
 function combatStat73(p,key){
  if(!STAT_KEYS73.includes(key))return 1;
  const ivs=allIV73(p?.ivs)?p.ivs:ivsFor73(p),evs=allEV73(p?.evs)?p.evs:evsFor73(p);
- return valueStat73(p,key,ivs,evs);
+ return rebirthPower239(p,key,valueStat73(p,key,ivs,evs));
 }
 function maxHp73(p){return combatStat73(p,'hp');}
 // 2.30 pure, early save gate: boosted health is valid only on a proven
@@ -7924,7 +7924,7 @@ function save(announce=false){
  }catch(e){SAVE99.detail='Salvamento local indisponível; exporte o JSON.';if(label)label.textContent=SAVE99.detail;if(announce)notify('Use Exportar save nas configurações.')}
 }
 function valid(s){if(!dmaxShape230(s)||!futurePassportValid29(s))return false;if(s?.hoennTravel26&&(!validParkedHoenn26(s)))return false;if(window.PokemonLacosEnemySchema284&&!window.PokemonLacosEnemySchema284.valid(s))return false;const mon=p=>p&&Number.isInteger(p.n)&&DB[p.n]&&regionContentEnabled181(p.n,s)&&Number.isInteger(p.lv)&&p.lv>=1&&p.lv<=100&&typeof p.uid==='string'&&/^[a-z0-9]{1,100}$/.test(p.uid)&&Number.isFinite(p.hp)&&p.hp>=0&&validHp73(p,dmaxFactor230(p,s))&&Number.isFinite(p.xp)&&p.xp>=0&&Number.isFinite(p.bond)&&p.bond>=0&&p.bond<=Number.MAX_SAFE_INTEGER&&typeof p.shiny==='boolean'&&(!p.status||(STATUS_NAMES_10[p.status.kind]&&(p.status.turns==null||Number.isInteger(p.status.turns)&&p.status.turns>=0&&p.status.turns<=5)));return s&&s.version===1&&validateArchive196(s)&&validRegionIdentity188(s)&&!hasLockedRegionalRecords181(s)&&Number.isFinite(s.clockOffset)&&Array.isArray(s.team)&&s.team.length>=1&&s.team.length<=6&&s.team.every(mon)&&Array.isArray(s.box)&&s.box.length<=1000&&s.box.every(mon)&&new Set([...s.team,...s.box].map(p=>p.uid)).size===s.team.length+s.box.length&&s.team.some(p=>p.uid===s.active)&&Array.isArray(s.seen)&&Array.isArray(s.caught)&&[...s.seen,...s.caught].every(n=>DB[n]&&regionContentEnabled181(n,s))&&Number.isFinite(s.money)&&s.money>=0&&['ball','great','potion'].every(k=>Number.isInteger(s.items?.[k])&&s.items[k]>=0)&&['wins','captures','badges','defeats'].every(k=>Number.isInteger(s.stats?.[k])&&s.stats[k]>=0)&&Array.isArray(s.claimed)&&s.claimed.every(k=>QUESTS.some(q=>q.id===k))&&regionCatalog188(s)?.routes.some(r=>r.id===s.route)&&s.settings&&['autoBattle','autoCapture','chain'].every(k=>typeof s.settings[k]==='boolean')&&(!s.battle||mon(s.battle.enemy)&&s.battle.enemy.hp>0&&s.team.find(p=>p.uid===s.active)?.hp>0&&['wild','trainer','gym','league'].includes(s.battle.kind)&&validCampaignBattle(s))&&(!s.training||Number.isFinite(s.training.end)&&s.box.some(p=>p.uid===s.training.uid))}
-function normalize(s){if(s.activeRegion188==null)s.activeRegion188='kanto';repairEncounter168(s);ensureProfile(s,true);normalizeNursery(s);normalizeCampaign(s);s.settings.autoBattle=true;const defaults={ball:0,great:0,potion:0,fireStone:0,waterStone:0,thunderStone:0,leafStone:0,moonStone:0,...Object.fromEntries(Object.keys(STATUS_MEDICINES_10).map(k=>[k,0]))};s.items=Object.fromEntries(Object.keys(ITEMS).map(k=>[k,Number.isInteger(s.items?.[k])&&s.items[k]>=0?s.items[k]:defaults[k]??0]));for(const p of [...s.team,...s.box,...(s.battle?[s.battle.enemy]:[])]){ensureStats73(p,dmaxFactor230(p,s));if(!p.status||!STATUS_NAMES_10[p.status.kind])p.status=null;else p.status={kind:p.status.kind,turns:Number.isInteger(p.status.turns)?Math.max(0,Math.min(5,p.status.turns)):null}}if(s.battle){if(s.battle.enemy.shiny&&typeof s.battle.paused!=='boolean')s.battle.paused=true;s.battle.turn=Math.max(0,Math.floor(Number(s.battle.turn)||0));s.battle.lastAllyMove=typeof s.battle.lastAllyMove==='string'?s.battle.lastAllyMove:null;s.battle.lastEnemyMove=typeof s.battle.lastEnemyMove==='string'?s.battle.lastEnemyMove:null;}s.speed=[1,2,3].includes(s.speed)?s.speed:1;s.routeWins=Object.fromEntries(regionCatalog188(s).routes.map(r=>[r.id,Math.max(0,Math.floor(Number(s.routeWins?.[r.id])||0))]));s.favorites=Array.isArray(s.favorites)?s.favorites.filter(x=>typeof x==='string'):[];s.history=Array.isArray(s.history)?s.history.filter(x=>typeof x==='string').slice(-80):[];return s;}
+function normalize(s){if(s.activeRegion188==null)s.activeRegion188='kanto';repairEncounter168(s);ensureProfile(s,true);normalizeNursery(s);normalizeRebirth239(s);normalizeCampaign(s);s.settings.autoBattle=true;const defaults={ball:0,great:0,potion:0,fireStone:0,waterStone:0,thunderStone:0,leafStone:0,moonStone:0,...Object.fromEntries(Object.keys(STATUS_MEDICINES_10).map(k=>[k,0]))};s.items=Object.fromEntries(Object.keys(ITEMS).map(k=>[k,Number.isInteger(s.items?.[k])&&s.items[k]>=0?s.items[k]:defaults[k]??0]));for(const p of [...s.team,...s.box,...(s.battle?[s.battle.enemy]:[])]){ensureStats73(p,dmaxFactor230(p,s));if(!p.status||!STATUS_NAMES_10[p.status.kind])p.status=null;else p.status={kind:p.status.kind,turns:Number.isInteger(p.status.turns)?Math.max(0,Math.min(5,p.status.turns)):null}}if(s.battle){if(s.battle.enemy.shiny&&typeof s.battle.paused!=='boolean')s.battle.paused=true;s.battle.turn=Math.max(0,Math.floor(Number(s.battle.turn)||0));s.battle.lastAllyMove=typeof s.battle.lastAllyMove==='string'?s.battle.lastAllyMove:null;s.battle.lastEnemyMove=typeof s.battle.lastEnemyMove==='string'?s.battle.lastEnemyMove:null;}s.speed=[1,2,3].includes(s.speed)?s.speed:1;s.routeWins=Object.fromEntries(regionCatalog188(s).routes.map(r=>[r.id,Math.max(0,Math.floor(Number(s.routeWins?.[r.id])||0))]));s.favorites=Array.isArray(s.favorites)?s.favorites.filter(x=>typeof x==='string'):[];s.history=Array.isArray(s.history)?s.history.filter(x=>typeof x==='string').slice(-80):[];return s;}
 function load(){
  const raw=readRaw99(KEY),primary=parseSave99(raw);
  if(primary){try{if(primary.battle?.enemyLoadout284&&(window.PokemonLacosUnified326===true||window.PokemonLacosComposed322===true)){window.PokemonLacosEnemyPending284=true;window.PokemonLacosEnemyLoaded284=JSON.stringify(primary.battle.enemyLoadout284);}state=normalize(primary);log=state.history.slice();state.settings.chain=false;state.settings.autoBattle=true;return}catch(_){/* fall through to recovery */}}
@@ -8008,7 +8008,124 @@ function ordinaryFirstCapturePay222(b,s=state){
  if(!b?.enemy||b.kind!=='wild'||!b.journeyNode||b.journeyEvent!=='wild'||trainerEncounter168(b,s)||s.caught.includes(b.enemy.n)||b.prep184||b.investigation91||b.raid124Token||b.storyFinal97||b.events85||b.rematch103||b.tower100||b.hoennSource260?.method&&b.hoennSource260.method!=='wild'||b.futureSource29?.method&&b.futureSource29.method!=='wild')return 0;
  return Math.min(350,Math.max(60,Math.floor((ITEMS.ball.cost||100)*.65)));
 }
-function endBattle(win){const b=state.battle;if(!b)return;const p=current();ensureProfile();if(campaignBattle(b)){finishCampaignBattle(win,b,p);return}if(b.enemy.shiny)state.profile.metrics.shinyMissed++;if(win){const practice=typeof verifiedPractice184==='function'&&verifiedPractice184(b,state);if(practice)recordPractice184(b,state);else state.stats.wins++;state.profile.metrics.knockouts++;if(!practice&&b.kind==='wild'&&!b.investigation91&&!(typeof hoennRevisitBattle286==='function'&&hoennRevisitBattle286(b,state)))state.routeWins[state.route]=(state.routeWins[state.route]||0)+1;const reward=practice?practiceReward184(b,'coins'):b.kind==='trainer'?450:b.journeyNode&&['wild','trainer'].includes(b.journeyEvent)&&!b.events85&&!b.investigation91&&!b.raid124Token&&!b.storyFinal97?ordinaryFieldPay222(b.enemy.lv):35+b.enemy.lv*8;state.money+=reward;if(b.kind==='trainer')state.stats.badges=1;awardTeamXP(p,practice?practiceReward184(b,'xp'):18+b.enemy.lv*10);addBond108(p,practice?1:2);if(b.kind==='trainer'){state.stats.badges=1;state.settings.chain=false;}addLog(`Vitória! +₽ ${reward} · experiência e amizade.`)}else{if(typeof verifiedPractice184==='function'&&verifiedPractice184(b,state))recordPractice184(b,state,false);else state.stats.defeats++;addLog('Equipe sem condições de continuar. A recuperação será necessária.')}state.battle=null;busy=false;save();render();schedule()}
+// 2.39 — Creche: same individual, egg incubation by completed field victories.
+// The creature remains in the reserve with the native nurseryHas lock, not a
+// second copy or a different species. Rank changes only when the egg hatches.
+function rebirthRank239(p){const r=p?.rebirthRank239;return Number.isInteger(r)&&r>=1&&r<=5?r:0;}
+function rebirthPower239(p,key,value){const rank=rebirthRank239(p);return rank&&['atk','spa'].includes(key)?Math.max(1,Math.floor(value*(100+2*rank)/100)):value;}
+function freshRebirth239(){return {version:1,slots:1,queue:0,helper:0,jobs:[]};}
+function rebirthData239(s=state,create=false){
+ const d=s?.rebirth239;
+ if(d&&d.version===1&&Array.isArray(d.jobs))return d;
+ const next=freshRebirth239();if(create&&s)s.rebirth239=next;return next;
+}
+function normalizeRebirth239(s){
+ if(!s?.rebirth239)return;
+ const raw=rebirthData239(s),d=freshRebirth239(),seen=new Set();
+ d.slots=Number.isInteger(raw.slots)?Math.min(3,Math.max(1,raw.slots)):1;
+ d.queue=[0,2,4].includes(raw.queue)?raw.queue:0;d.helper=Number.isInteger(raw.helper)?Math.min(3,Math.max(0,raw.helper)):0;
+ for(const j of raw.jobs){
+  if(!j||typeof j.uid!=='string'||!/^[a-z0-9]{1,100}$/.test(j.uid)||seen.has(j.uid)||d.jobs.length>=7||!Number.isInteger(j.goal)||j.goal<1||j.goal>2000||!Number.isInteger(j.rank)||j.rank<1||j.rank>5)continue;
+  const p=s.box?.find(p=>p.uid===j.uid);
+  // An old region may park an individual; keep its entry until it returns.
+  if(p&&rebirthRank239(p)>=j.rank)continue;
+  const done=Number.isSafeInteger(j.done)?Math.min(j.goal,Math.max(0,j.done)):0;
+  const phase=done>=j.goal?'ready':j.phase==='active'?'active':'queued';
+  d.jobs.push({uid:j.uid,rank:j.rank,goal:j.goal,done,phase});seen.add(j.uid);
+ }
+ s.rebirth239=d;
+}
+function rebirthReserved239(uid,s=state){return !!uid&&rebirthData239(s).jobs.some(j=>j?.uid===uid);}
+function rebirthCategory239(p){
+ const total=['hp','atk','def','spa','spd','spe'].reduce((v,k)=>v+(Number(baseStat73(p,k))||0),0);
+ return total>=480?{name:'Raro',base:200}:total>=340?{name:'Avançado',base:150}:{name:'Comum',base:100};
+}
+function rebirthGoal239(p,helper=0){return Math.ceil((rebirthCategory239(p).base+50*rebirthRank239(p))*[1,.9,.8,.65][helper]);}
+function rebirthBadges239(s=state){return (s.activeRegion188||'kanto')==='kanto'?Math.max(0,Number(s.campaign?.badges)||0):8;}
+function rebirthEligible239(p,s=state){
+ return !!(p&&s.box?.includes(p)&&p.lv>=20&&rebirthRank239(p)<5&&
+ (!p.originRegion187||p.originRegion187===(s.activeRegion188||'kanto'))&&!rebirthReserved239(p.uid,s)&&
+ !s.nursery?.pairs?.some(q=>q.parents?.includes(p.uid))&&s.training?.uid!==p.uid&&!s.progress37?.trade?.includes(p.uid)&&
+ !(typeof patrolMonBusy129==='function'&&patrolMonBusy129(p.uid,s))&&!(typeof patrolBusy129==='function'&&patrolBusy129(p.uid,s))&&
+ !(typeof sinnohLabLocked211==='function'&&sinnohLabLocked211(p.uid,s))&&!(typeof sinnohEvoLocked212==='function'&&sinnohEvoLocked212(p.uid,s))&&
+ !(typeof futureWorkshopLocked215==='function'&&futureWorkshopLocked215(p.uid,s))&&
+ !(typeof sinnohEvoProtected212==='function'&&sinnohEvoProtected212(p.uid,s)));
+}
+function rebirthActive239(d){return d.jobs.filter(j=>j.phase!=='queued').length;}
+function rebirthPromote239(d,s){
+ let open=d.slots-rebirthActive239(d);
+ for(const j of d.jobs){if(open<=0)break;if(j.phase==='queued'&&s.box?.some(p=>p.uid===j.uid&&rebirthRank239(p)===j.rank-1)){j.phase=j.done>=j.goal?'ready':'active';open--;}}
+}
+function rebirthHatch239(uid,s=state){
+ const d=rebirthData239(s),j=d.jobs.find(j=>j.uid===uid&&j.phase==='ready'&&j.done>=j.goal);
+ const p=s?.box?.find(p=>p.uid===uid);
+ if(!j||!p||rebirthRank239(p)!==j.rank-1||j.rank>5)return false;
+ p.rebirthRank239=j.rank;d.jobs=d.jobs.filter(x=>x!==j);rebirthPromote239(d,s);return true;
+}
+function rebirthQueue239(uid,s=state){
+ const p=s.box?.find(p=>p.uid===uid);if(!rebirthEligible239(p,s))return false;
+ const d=rebirthData239(s,true),active=rebirthActive239(d),queued=d.jobs.length-active;
+ if(active>=d.slots&&queued>=d.queue)return false;
+ d.jobs.push({uid,rank:rebirthRank239(p)+1,goal:rebirthGoal239(p,d.helper),done:0,phase:active<d.slots?'active':'queued'});return true;
+}
+function rebirthCancel239(uid,s=state){const d=rebirthData239(s),i=d.jobs.findIndex(j=>j.uid===uid);if(i<0)return false;d.jobs.splice(i,1);rebirthPromote239(d,s);return true;}
+function rebirthCredit239(qty,s=state){
+ if(!s?.rebirth239||!Number.isSafeInteger(qty)||qty<0)return;
+ const d=rebirthData239(s);if(!d.jobs.length)return;
+ // Each real win contributes one step to every running incubator. A hired
+ // breeder hatches ready eggs automatically, safely carrying excess progress
+ // through the explicitly queued individuals rather than multiplying steps.
+ const settle=()=>{if(d.helper>0){for(const j of [...d.jobs])if(j.phase==='ready')rebirthHatch239(j.uid,s);}rebirthPromote239(d,s);};
+ settle();
+ let left=qty,guard=0;
+ while(left>0&&guard++<20){
+  const active=d.jobs.filter(j=>j.phase==='active'&&Number.isSafeInteger(j.done)&&Number.isSafeInteger(j.goal)&&j.done<j.goal&&s.box?.some(p=>p.uid===j.uid&&rebirthRank239(p)===j.rank-1));
+  if(!active.length)break;
+  const step=Math.min(left,...active.map(j=>j.goal-j.done));if(step<=0)break;
+  for(const j of active){j.done+=step;if(j.done===j.goal)j.phase='ready';}
+  left-=step;settle();
+ }
+}
+function rebirthOffer239(kind,d){
+ if(kind==='slots')return d.slots===1?{next:2,badges:2,cost:5000}:d.slots===2?{next:3,badges:5,cost:15000}:null;
+ if(kind==='queue')return d.queue===0?{next:2,badges:1,cost:2000}:d.queue===2?{next:4,badges:4,cost:8000}:null;
+ if(kind==='helper')return [{next:1,badges:2,cost:8000},{next:2,badges:4,cost:20000},{next:3,badges:8,cost:50000}][d.helper]||null;
+ return null;
+}
+function rebirthBuy239(kind,s=state){
+ const d=rebirthData239(s),o=rebirthOffer239(kind,d);
+ if(!o||rebirthBadges239(s)<o.badges||!Number.isFinite(s.money)||s.money<o.cost)return false;
+ const target=rebirthData239(s,true);s.money-=o.cost;target[kind]=o.next;
+ rebirthCredit239(0,s);return true;
+}
+
+// 2.38 — Códex: optional mastery by species, scoped to ordinary field combat.
+function codexCount238(n,s=state){
+ const v=s?.codex238?.[String(n)];
+ return Number.isSafeInteger(v)&&v>=0?Math.min(v,100000000):0;
+}
+function codexRank238(n,s=state){
+ const k=codexCount238(n,s);
+ return k>=5000?{name:'Platina',bonus:4,next:0}:k>=1000?{name:'Ouro',bonus:2,next:5000}:k>=500?{name:'Prata',bonus:1,next:1000}:k>=100?{name:'Bronze',bonus:0,next:500}:{name:'Em estudo',bonus:0,next:100};
+}
+function codexCredit238(n,qty=1,s=state){
+ if(!Number.isInteger(n)||!DB[n]||!Number.isSafeInteger(qty)||qty<=0||!s)return false;
+ if(!s.codex238||typeof s.codex238!=='object'||Array.isArray(s.codex238))s.codex238={};
+ s.codex238[n]=Math.min(100000000,codexCount238(n,s)+qty);rebirthCredit239(qty,s);return true;
+}
+function codexField238(b,s=state){
+ if(!b?.enemy||b.kind!=='wild'||!DB[b.enemy.n]||b.enemy.shiny||b.events85||b.investigation91||b.raid124Token||b.storyFinal97||b.rematch103||b.tower100||b.expedition106||b.journeyEvent==='boss'||s?.raid124?.current)return false;
+ if(b.hoennSource260?.method&&b.hoennSource260.method!=='wild'||b.futureSource29?.method&&b.futureSource29.method!=='wild')return false;
+ if(b.prep184)return typeof verifiedPractice184==='function'&&verifiedPractice184(b,s);
+ return !trainerEncounter168(b,s);
+}
+function codexFactor238(a,e,s=state){
+ const b=s?.battle;
+ if(!codexField238(b,s)||b.enemy!==e||!s.team?.some(p=>p===a||p.uid===a?.uid))return 1;
+ return 1+codexRank238(e.n,s).bonus/100;
+}
+
+function endBattle(win){const b=state.battle;if(!b)return;const p=current();ensureProfile();if(campaignBattle(b)){finishCampaignBattle(win,b,p);return}if(b.enemy.shiny)state.profile.metrics.shinyMissed++;if(win){const practice=typeof verifiedPractice184==='function'&&verifiedPractice184(b,state);if(practice)recordPractice184(b,state);else state.stats.wins++;state.profile.metrics.knockouts++;if(!practice&&b.kind==='wild'&&!b.investigation91&&!(typeof hoennRevisitBattle286==='function'&&hoennRevisitBattle286(b,state)))state.routeWins[state.route]=(state.routeWins[state.route]||0)+1;const reward=practice?practiceReward184(b,'coins'):b.kind==='trainer'?450:b.journeyNode&&['wild','trainer'].includes(b.journeyEvent)&&!b.events85&&!b.investigation91&&!b.raid124Token&&!b.storyFinal97?ordinaryFieldPay222(b.enemy.lv):35+b.enemy.lv*8;state.money+=reward;if(b.kind==='trainer')state.stats.badges=1;awardTeamXP(p,practice?practiceReward184(b,'xp'):18+b.enemy.lv*10);addBond108(p,practice?1:2);if(b.kind==='trainer'){state.stats.badges=1;state.settings.chain=false;}addLog(`Vitória! +₽ ${reward} · experiência e amizade.`);if(b.enemy.hp<=0&&codexField238(b))codexCredit238(b.enemy.n)}else{if(typeof verifiedPractice184==='function'&&verifiedPractice184(b,state))recordPractice184(b,state,false);else state.stats.defeats++;addLog('Equipe sem condições de continuar. A recuperação será necessária.')}state.battle=null;busy=false;save();render();schedule()}
 function counter(){const b=state.battle;if(!b)return;const e=b.enemy;if(!canAct(e,'enemy')){tickStatus(e);if(e.hp<=0){endBattle(true);return}busy=false;save();render();schedule();return}const p=current();if(!p||p.hp<=0){if(!autoSwitchFainted(e)){endBattle(false);return}}const active=current(),m=chooseAutoMove(e,active,'enemy');b.lastEnemyMove=m.id;ensureProfile();state.profile.metrics.movesUsed++;allyHit=true;if(Math.random()>moveAccuracy11(e,active,m)){addLog(`${DB[e.n].name} tentou ${m.name}, mas errou!`)}else hit(e,active,m.t,m.power,m.name,m);tickStatus(e);if(e.hp<=0){endBattle(true);return}if(active.hp<=0&&!autoSwitchFainted(e)){endBattle(false);return}busy=false;save();render();schedule()}
 function attack(mode=null){if(!state.battle||busy||!current()||current().hp<=0)return;const b=state.battle,p=current(),e=b.enemy,m=mode?getMoves(p).find(x=>x.id===mode)||chooseAutoMove(p,e,'ally'):chooseAutoMove(p,e,'ally');if(!canUseMove11(p,e,m))return attackFallback(p,e);b.turn=(b.turn||0)+1;b.lastAllyMove=m.id;ensureProfile();state.profile.metrics.battleTurns++;state.profile.metrics.movesUsed++;busy=true;attackFlash=true;enemyFlash=true;if(!canAct(p,'ally')){tickStatus(p);if(e.hp<=0)endBattle(true);else if(p.hp<=0&&!autoSwitchFainted(e))endBattle(false);else counter()}else{if(Math.random()>moveAccuracy11(p,e,m)){addLog(`${DB[p.n].name} tentou ${m.name}, mas errou!`)}else hit(p,e,m.t,m.power,m.name,m);tickStatus(p);if(e.hp<=0)endBattle(true);else if(p.hp<=0&&!autoSwitchFainted(e))endBattle(false);else counter()}attackFlash=false;enemyFlash=false;allyHit=false}
 function attackFallback(p,e){const m={id:'emergency-bite',t:'K',name:'Mordida de emergência',power:.65,accuracy:1};const b=state.battle;if(!b)return;b.turn=(b.turn||0)+1;b.lastAllyMove=m.id;ensureProfile();state.profile.metrics.battleTurns++;state.profile.metrics.movesUsed++;busy=true;hit(p,e,m.t,m.power,m.name,m);tickStatus(p);if(e.hp<=0)endBattle(true);else if(p.hp<=0&&!autoSwitchFainted(e))endBattle(false);else counter();attackFlash=false;enemyFlash=false;allyHit=false}
@@ -12504,7 +12621,7 @@ function modifiersDamage74(a,e,t,m,opts={}){const special=m?.category==='special
   held*=defGear.guard||1;held*=special?(defGear.specialGuard||1):(defGear.physGuard||1);
  }
  const b=state?.battle;if(!opts.ignoreCampaign&&typeof campaignBattle==='function'&&campaignBattle(b)&&b.enemy===a&&typeof challengeMeta30==='function')campaign=challengeMeta30(b.kind,b.stage)[2];
- return {weather:weatherD74(t,opts.weather??b?.weather??weather()),ability,held,campaign,burn:(a.status?.kind==='burn'&&!special)?0.5:1,stab:battleStab227(a,t),zGuard:(window.PokemonLacosZ228?.guardFactor(a,e,m)||1)*(window.PokemonLacosDmax230?.guardFactor(a,e,m)||1)};
+ return {weather:weatherD74(t,opts.weather??b?.weather??weather()),ability,held,campaign:campaign*codexFactor238(a,e),burn:(a.status?.kind==='burn'&&!special)?0.5:1,stab:battleStab227(a,t),zGuard:(window.PokemonLacosZ228?.guardFactor(a,e,m)||1)*(window.PokemonLacosDmax230?.guardFactor(a,e,m)||1)};
 }
 function damageSetup74(a,e,m,opts={}){
  const t=m.t,category=m.category||'physical',power=movePower74(m),effectiveness=mult(t,e),crit=!!opts.critical;
@@ -25744,7 +25861,7 @@ function idleCoin227(lv){return Math.min(180,Math.max(70,Math.floor(ordinaryFiel
   if(!pool.length){result.reason='Conheça primeiro adversários comuns desta rota.';return result;}
   const range=q.stamp?.hoennCircuit229?hoennOrdinaryRange295(hoennRoute255(q.route),state,0):desc.type==='postgame'&&!futureActive29(state)?[95,99]:journeyRange105(r,desc);if(!range){result.reason='Nenhum nível de treino disponível.';return result;}
   const lo=Math.max(1,Math.min(levelCap105(state),n(range[0]))),hi=Math.max(lo,Math.min(levelCap105(state),n(range[1])));
-  const rate=q.field192===true?.15:.45,count=Math.floor(q.used/STEP),old=q.team.map(p=>({...p})),credits=new Map();
+  const rate=q.field192===true?.15:.45,count=Math.floor(q.used/STEP),old=q.team.map(p=>({...p})),credits=new Map(),codexWins238=new Map();
   // No RNG, captures, win counter, quest, item, trail progress, EV or friendship.
   // The same saved team must be healthy enough; practice/rests are virtual.
   // Cache the outcome for each fixed opponent/level: max 96 distinct sets.
@@ -25754,7 +25871,7 @@ function idleCoin227(lv){return Math.min(180,Math.max(70,Math.floor(ordinaryFiel
    if(!cache.has(key)){const e=enemy177(n,lv,i);cache.set(key,practice177(old,e)?.uid||null);}
    const winner=cache.get(key);result.attempts++;
    if(!winner)continue;
-   result.wins++;
+   result.wins++;codexWins238.set(n,(codexWins238.get(n)||0)+1);
    // An offline practice still requires a survivable victory; no captures, drops or journey clear. Field192 unchanged.
    result.coins+=q.field192===true?Math.floor((35+lv*8)*rate):idleCoin227(lv);
    for(const p of old){
@@ -25778,6 +25895,7 @@ function idleCoin227(lv){return Math.min(180,Math.max(70,Math.floor(ordinaryFiel
   if(!result.wins)result.reason='O grupo não concluiu nenhum treino seguro nesta rota.';
   // Bound reward by successful exercises, not by times opening the game; no market/auto purchase.
   result.coins=Math.min(q.field192===true?20000:180*result.wins,n(result.coins));state.money+=result.coins;
+  for(const [species,qty] of codexWins238)codexCredit238(species,qty);
   return result;
  }
  function displayDuration177(ms){
@@ -25797,10 +25915,10 @@ function idleCoin227(lv){return Math.min(180,Math.max(70,Math.floor(ordinaryFiel
   try{
    const result=simulate177(q),d=idleState177();d.queued=null;d.receipts.push(result);d.receipts=d.receipts.slice(-MAX_RECEIPTS);
    if(result.xp||result.coins)addLog('Treino offline: '+result.wins+' práticas, +'+result.xp+' EXP, +₽ '+result.coins+'.');
-   const expected=state.money,receiptId=result.id;
+   const expected=state.money,receiptId=result.id,expectedCodex=JSON.stringify(state.codex238||{}),expectedRebirth=JSON.stringify(state.rebirth239||{}),expectedRanks=JSON.stringify(state.box.map(p=>[p.uid,rebirthRank239(p)]));
    ledgerWith103('Treinamento offline',()=>save());
    const written=parseSave99(readRaw99(KEY));
-   if(!written||written.money!==expected||!written.idle177?.receipts?.some(x=>x.id===receiptId&&x.xp===result.xp&&x.coins===result.coins))throw Error('Não foi possível confirmar crédito offline');
+   if(!written||written.money!==expected||JSON.stringify(written.codex238||{})!==expectedCodex||JSON.stringify(written.rebirth239||{})!==expectedRebirth||JSON.stringify(written.box.map(p=>[p.uid,rebirthRank239(p)]))!==expectedRanks||!written.idle177?.receipts?.some(x=>x.id===receiptId&&x.xp===result.xp&&x.coins===result.coins))throw Error('Não foi possível confirmar crédito offline');
    try{render();}catch(_){}
    return true;
   }catch(err){
@@ -31842,7 +31960,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    put(more,group('extra','Regiões, atividades e informações',[...extra,...textNodes]));
    const all=group('all','Detalhes da jornada',[more]);all.classList.add('clean-all-details231');wrap.append(all);
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.37: jornada original preservada',e);return h;}
+  }catch(e){console.warn('Interface 2.39: jornada original preservada',e);return h;}
  };
  const oldRight=rightPanel;
  rightPanel=function(...args){
@@ -31865,7 +31983,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    }
    put(wrap,group('rightSupport','Mais informações',support));
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.37: apoio original preservado',e);return h;}
+  }catch(e){console.warn('Interface 2.39: apoio original preservado',e);return h;}
  };
  const nav=document.getElementById('mainNav120');
  let tools=null;
@@ -31874,7 +31992,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const navList=[['adventure','Aventura','adventure.webp'],['team','Equipe','team.webp'],['dex','Pokédex','dex.webp'],['bag','Mochila','bag.webp'],['quests','Missões','quests.webp']];
   for(const [id,label,asset] of navList){const b=button(label,'tab',id),img=el('img');img.src='assets/ui/icons65/'+asset;img.width=23;img.height=23;img.alt='';b.prepend(img);tools.append(b);}
   const more=button('Todas as áreas','cleanMenu231');more.classList.add('clean-all231');more.setAttribute('aria-expanded','false');tools.append(more);nav.insertBefore(tools,nav.querySelector('#navProgress'));
-  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.37'));
+  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.39'));
  }
  const header=document.querySelector('.headright');if(header){const options=button('Opções','tab','settings');options.classList.add('clean-header-options231');header.insertBefore(options,header.querySelector('#saveBtn'));}
  const sync=()=>{
@@ -31912,8 +32030,8 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const d=summary.parentElement;if(!d?.dataset.cleanFold231)return;
   e.preventDefault();d.open=!d.open;if(d.open)OPEN.add(d.dataset.cleanFold231);else OPEN.delete(d.dataset.cleanFold231);
  },true);
- window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.37'});
- try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.37: atualização visual protegida",e)}
+ window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.39'});
+ try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.39: atualização visual protegida",e)}
 })();
 
 </script><script id="cleanBoot234-release-js">
@@ -32060,12 +32178,152 @@ document.documentElement.removeAttribute('data-clean-boot234');
    if(!state.battle&&!busy&&tab==='team'){state.settings.chain=false;state.journey.paused=true;save();render();schedule();}
    return true;
  }if(a==='battleRetry233'){if(terminal(state.battle)){if(!resumeTerminal(state.battle,'botão')){notify('O último save válido foi preservado. Recarregue a página.');}return true;}if(retry()){lastNotice='Retomando o combate…';paint()}return true;}if(a==='battleDiag233'){
-   const b=state?.battle;const info={versao:'2.37',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
+   const b=state?.battle;const info={versao:'2.39',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
    const detail=JSON.stringify(info,null,2);try{navigator.clipboard.writeText(detail).then(()=>notify('Diagnóstico copiado.'),()=>prompt('Copie o diagnóstico:',detail))}catch(_){prompt('Copie o diagnóstico:',detail)}return true;
   }return actionBefore(el)};
  setInterval(watch,1500);
  window.PokemonLacosRecovery233=Object.freeze({check:watch,retry,status:()=>({errors:errors.slice(),notice:lastNotice,eligible:eligible()})});
  try{watch()}catch(_){}
+})();
+
+</script><style>
+.codex-page238{max-width:920px;margin-inline:auto}
+.codex-head238,.codex-paging238{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.codex-head238 h2{margin:0}.codex-page238 input{width:100%;margin:10px 0}
+.codex-page238 details{padding:7px 0}
+.codex-row238{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,1.3fr) minmax(64px,.55fr);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #9a86644a}
+.codex-row238 small{display:block;font-size:.78rem;opacity:.85}.codex-row238 strong{text-align:right;font-size:.85rem;color:var(--gold,#e6c983)}
+.codex-meter238{height:6px;border-radius:5px;overflow:hidden;background:#8196a640;margin:3px 0}
+.codex-meter238 i{display:block;height:100%;background:#91be9a;border-radius:5px}.codex-paging238{padding-top:12px}
+.codex-entry238{white-space:nowrap}.codex-entry-wrap238{margin-bottom:8px}
+@media(max-width:500px){.codex-row238{gap:6px;grid-template-columns:minmax(78px,1fr) minmax(72px,1fr) minmax(48px,.6fr)}.codex-entry238{white-space:normal}.dex154-access-line{flex-wrap:wrap}}
+
+</style><script>
+// Keep the Códex behind one optional entry in the Pokédex; no new journey panels.
+(function(){
+ let opened=false, query='', page=0;
+ const size=24;
+ function speciesList(){
+   const keys=new Set([...(state.seen||[]),...(state.caught||[]),...Object.keys(state.codex238||{}).map(Number)]);
+   const q=query.trim().toLocaleLowerCase('pt-BR');
+   return [...keys].filter(n=>Number.isInteger(n)&&DB[n]&&(codexCount238(n)>0||regionContentEnabled181(n,state))&&(!q||String(n).includes(q)||String(DB[n].name).toLocaleLowerCase('pt-BR').includes(q)))
+    .sort((a,b)=>codexCount238(b)-codexCount238(a)||a-b);
+ }
+ function rows(){
+   const list=speciesList(),max=Math.max(0,Math.ceil(list.length/size)-1);
+   page=Math.min(max,Math.max(0,page));
+   const html=list.slice(page*size,(page+1)*size).map(n=>{
+     const count=codexCount238(n),rank=codexRank238(n),next=rank.next;
+     const label=next?fmt(count)+' / '+fmt(next):fmt(count)+' · máximo';
+     const pct=next?Math.min(100,100*count/next):100;
+     return '<div class="codex-row238"><div><b>'+esc(DB[n].name)+'</b><small>#'+n+' · '+esc(rank.name)+'</small></div><div><div class="codex-meter238" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.floor(pct)+'"><i style="width:'+pct+'%"></i></div><small>'+esc(label)+' vitórias</small></div><strong>'+(rank.bonus?'+'+rank.bonus+'% dano':'—')+'</strong></div>';
+   }).join('');
+   return (html||'<p>Nenhum Pokémon encontrado. Descubra espécies durante a jornada.</p>')+
+    '<div class="codex-paging238"><button data-act="codexPrev238" '+(page===0?'disabled':'')+'>Anterior</button><small>'+(page+1)+' / '+(max+1)+'</small><button data-act="codexNext238" '+(page===max?'disabled':'')+'>Próxima</button></div>';
+ }
+ function panel(){
+   return '<section class="card codex-page238"><header class="codex-head238"><div><h2>Códex</h2><small>Domínio de combate por espécie</small></div><button data-act="codexClose238">Voltar à Pokédex</button></header><p>Vitórias de campo e treinos concluídos desde a versão 2.38. O bônus vale apenas contra a mesma espécie em confrontos comuns.</p><details><summary>Marcos de domínio</summary><p>Bronze: 100 · Prata: 500 (+1%) · Ouro: 1.000 (+2%) · Platina: 5.000 (+4%). Só o maior bônus fica ativo.</p></details><input id="codexSearch238" type="search" maxlength="60" placeholder="Buscar Pokémon ou número" value="'+esc(query)+'" aria-label="Buscar espécie no Códex"><div id="codexRows238">'+rows()+'</div></section>';
+ }
+ const prevDex=dex;
+ dex=function(...a){
+   if(opened)return panel();
+   const h=prevDex.apply(this,a),entry='<button data-act="codexOpen238" class="codex-entry238">Códex · Domínio</button>';
+   const target='<div class="dex154-access-line">';
+   return h.includes(target)?h.replace(target,target+entry):'<div class="codex-entry-wrap238">'+entry+'</div>'+h;
+ };
+ const prevAction=action;
+ action=function(el){
+   switch(el?.dataset?.act){
+     case 'codexOpen238': opened=true; query='';page=0;render();return true;
+     case 'codexClose238': opened=false;render();return true;
+     case 'codexPrev238': if(page>0)page--;render();return true;
+     case 'codexNext238': page++;render();return true;
+   }
+   return prevAction(el);
+ };
+ document.addEventListener('input',e=>{
+   if(e.target?.id!=='codexSearch238')return;
+   query=e.target.value.slice(0,60);page=0;
+   const target=document.getElementById('codexRows238');if(target)target.innerHTML=rows();
+ });
+})();
+
+</script><style>
+.rebirth-page239{max-width:900px;margin:auto}.rebirth-head239,.rebirth-status239{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rebirth-head239 h2{margin:0}.rebirth-status239{padding:8px 0;border-bottom:1px solid #ac96734a}.rebirth-egg239{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ac96734a}.rebirth-job239{flex:1;min-width:0}.rebirth-job239 small,.rebirth-select239 small,.rebirth-upgrade239 small{display:block;opacity:.85;font-size:.82rem}.rebirth-meter239{height:7px;background:#80929a40;border-radius:5px;overflow:hidden;margin:5px 0}.rebirth-meter239 i{display:block;height:100%;background:#91be9a;border-radius:5px}.rebirth-actions239{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.rebirth-select239{display:grid;gap:8px;padding:12px 0}.rebirth-select239 select{width:100%}.rebirth-upgrade239{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ac96734a;padding:10px 0}.rebirth-entry239{margin-bottom:8px}.rebirth-page239 details{margin:0 0 10px}.rebirth-egg-list239{min-height:60px;padding-top:8px}
+@media(max-width:500px){.rebirth-egg-icon239{display:none}.rebirth-egg239{gap:6px}.rebirth-actions239{flex-direction:column}.rebirth-head239{align-items:flex-start}.rebirth-upgrade239{align-items:flex-start}}
+
+</style><script>
+(function(){
+ let opened=false,selected='';
+ const helperName=['Sem criador','Aprendiz','Criador experiente','Mestre criador'];
+ const helperPercent=[0,10,20,35];
+ const safe=()=>!busy&&!SAVE99.blocked&&battleActionTimer12==null&&captureTimer15==null&&!captureFx15&&!centerVisit;
+ function commit(fn){
+  if(!safe()){notify('Aguarde o turno atual e tente novamente.');return false;}
+  const before=copy(state),raw=readRaw99(KEY),logs=log.slice();
+  try{
+   if(!fn())return false;
+   const expected=JSON.stringify(state.rebirth239),money=state.money,ranks=JSON.stringify(state.box.map(p=>[p.uid,rebirthRank239(p)]));
+   ledgerWith103('Creche',()=>save());
+   const written=parseSave99(readRaw99(KEY));
+   if(!written||JSON.stringify(written.rebirth239)!==expected||written.money!==money||JSON.stringify(written.box.map(p=>[p.uid,rebirthRank239(p)]))!==ranks)throw Error('Falha ao confirmar incubação');
+   return true;
+  }catch(_){
+   state=before;ledgerObject103=state;log=logs;
+   if(raw&&readRaw99(KEY)!==raw&&!preserve99(KEY,raw)){SAVE99.blocked=true;SAVE99.detail='Não foi possível confirmar a creche. Exporte seu progresso.';}
+   notify('Não foi possível salvar a creche. Progresso anterior mantido.');return false;
+  }
+ }
+ function jobRow(j){
+  const p=state.box.find(p=>p.uid===j.uid),name=p?monName88(p):'Companheiro em outra região';
+  const desc=j.phase==='queued'?'Na fila':j.phase==='ready'?'Pronto para nascer':'Incubando';
+  const pct=Math.floor(100*j.done/j.goal);
+  return '<article class="rebirth-egg239"><div class="rebirth-egg-icon239">'+icon65('egg',50)+'</div><div class="rebirth-job239"><b>'+esc(name)+'</b><small>'+esc(desc)+' · Renascimento '+j.rank+'/5</small><div class="rebirth-meter239" role="progressbar" aria-label="Incubação" aria-valuemin="0" aria-valuemax="'+j.goal+'" aria-valuenow="'+j.done+'"><i style="width:'+pct+'%"></i></div><small>'+fmt(j.done)+'/'+fmt(j.goal)+' vitórias · +'+(j.rank*2)+'% ATQ/MAG após nascer</small></div><div class="rebirth-actions239">'+(j.phase==='ready'&&p?'<button class="primary" data-act="rebirthHatch239" data-uid="'+esc(j.uid)+'">Chocar</button>':'')+'<button class="mini" data-act="rebirthCancel239" data-uid="'+esc(j.uid)+'">Liberar</button></div></article>';
+ }
+ function upgrade(kind,d){
+  const offer=rebirthOffer239(kind,d),title=kind==='slots'?'Incubadoras':kind==='queue'?'Fila de ovos':'Criador';
+  const current=kind==='slots'?d.slots+'/3':kind==='queue'?d.queue+'/4':helperName[d.helper];
+  const target=kind==='helper'&&offer?helperName[offer.next]:'Ampliar para '+offer?.next;
+  const unlocked=offer&&rebirthBadges239()>=offer.badges;
+  return '<div class="rebirth-upgrade239"><div><b>'+title+' · '+esc(current)+'</b>'+(kind==='helper'?'<small>'+(d.helper?helperPercent[d.helper]+'% menos vitórias · choca automaticamente':'Chocagem manual')+'</small>':'')+'</div>'+(offer?'<button data-act="rebirthBuy239" data-id="'+kind+'" '+(!unlocked||state.money<offer.cost?'disabled':'')+'>'+esc(target)+' · ₽ '+fmt(offer.cost)+'</button>'+(unlocked?'':'<small>Requer '+offer.badges+' insígnias</small>'):'<small>Máximo</small>')+'</div>';
+ }
+ function page(){
+  const d=rebirthData239(),active=rebirthActive239(d),free=active<d.slots||d.jobs.length-active<d.queue;
+  const eligible=state.box.filter(p=>rebirthEligible239(p)).sort((a,b)=>monName88(a).localeCompare(monName88(b),'pt-BR')||b.lv-a.lv);
+  let p=eligible.find(p=>p.uid===selected);if(!p){p=eligible[0];selected=p?.uid||'';}
+  const choose=eligible.map(p=>'<option value="'+esc(p.uid)+'" '+(p.uid===selected?'selected':'')+'>'+esc(monName88(p))+' · Nv. '+p.lv+' · '+rebirthRank239(p)+'/5</option>').join('');
+  return '<section class="card rebirth-page239"><header class="rebirth-head239"><div><h2>Renascimento</h2><small>Um laço, uma nova força.</small></div><button data-act="rebirthClose239">Voltar à creche</button></header><p>Transforme um Pokémon da reserva em ovo. Ele volta com o mesmo nível, espécie, IVs e vínculo, e ganha +2% de Ataque e Ataque Especial por renascimento (até +10%).</p><div class="rebirth-status239"><b>Incubadoras '+active+'/'+d.slots+'</b><b>Fila '+(d.jobs.length-active)+'/'+d.queue+'</b></div>'+
+   '<div class="rebirth-egg-list239">'+(d.jobs.length?d.jobs.map(jobRow).join(''):'<small>Nenhum ovo incubando. Escolha um Pokémon abaixo.</small>')+'</div>'+
+   '<div class="rebirth-select239"><label for="rebirthSelect239">Pokémon da reserva (nível 20+)</label><select id="rebirthSelect239" '+(!eligible.length?'disabled':'')+'>'+(!eligible.length?'<option>Nenhum disponível</option>':choose)+'</select>'+
+   (p?'<small>Ovo '+esc(rebirthCategory239(p).name)+' · '+fmt(rebirthGoal239(p,d.helper))+' vitórias para o próximo renascimento'+(rebirthRank239(p)?' · bônus atual +'+2*rebirthRank239(p)+'% ATQ/MAG':'')+'.</small>':'')+
+   '<button data-act="rebirthStart239" class="primary" '+(!p||!free?'disabled':'')+'>'+(active<d.slots?'Incubar':'Entrar na fila')+'</button></div>'+
+   '<details><summary>Melhorar a creche</summary>'+['slots','queue','helper'].map(k=>upgrade(k,d)).join('')+'</details><small>Vitórias de campo e treinos offline concluídos incubam os ovos mesmo sem abrir esta tela. Nenhum Pokémon é consumido. Capturas e chefes não contam.</small></section>';
+ }
+ // Expose the permanent bonus alongside the existing stat sheet, not on the journey.
+ if(typeof statSheet73==='function'){
+  const statBefore=statSheet73;
+  statSheet73=function(p,...args){
+   const h=statBefore(p,...args),rank=rebirthRank239(p),target='<div class="stats-summary73">';
+   return rank&&h.includes(target)?h.replace(target,'<small class="rebirth-stat239">Renascimento '+rank+'/5 · +'+rank*2+'% ATQ/MAG</small>'+target):h;
+  };
+ }
+ const previous=daycarePage;
+ daycarePage=function(...a){return opened?page():'<div class="rebirth-entry239"><button data-act="rebirthOpen239">Renascimento · Incubadora</button></div>'+previous.apply(this,a);};
+ const oldAction=action;
+ action=function(el){
+  const a=el?.dataset?.act;
+  if(a==='rebirthOpen239'){opened=true;render();return true;}
+  if(a==='rebirthClose239'){opened=false;render();return true;}
+  if(a==='rebirthStart239'){
+   const uid=document.getElementById('rebirthSelect239')?.value||selected;
+   if(commit(()=>rebirthQueue239(uid))){notify('Ovo registrado! As vitórias fazem a incubação avançar.');selected='';}render();return true;
+  }
+  if(a==='rebirthHatch239'){if(commit(()=>rebirthHatch239(el.dataset.uid)))notify('Renascimento concluído! Seu companheiro está mais forte.');render();return true;}
+  if(a==='rebirthCancel239'){if(confirm('Liberar este Pokémon? O progresso deste ovo será descartado, mas o Pokémon permanece intacto.')){if(commit(()=>rebirthCancel239(el.dataset.uid)))notify('Companheiro liberado.');render();}return true;}
+  if(a==='rebirthBuy239'){const k=el.dataset.id;if(!['slots','queue','helper'].includes(k))return true;if(commit(()=>rebirthBuy239(k)))notify('Melhoria da creche adquirida!');render();return true;}
+  return oldAction(el);
+ };
+ document.addEventListener('change',e=>{if(e.target?.id==='rebirthSelect239'){selected=e.target.value;render();}});
 })();
 
 </script></body></html>
