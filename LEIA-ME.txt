@@ -1,24 +1,7 @@
-POKEMON LACOS 2.33 - COMBATE E ENTRADAS REGIONAIS
-1. Se possivel exporte o save em Opcoes antes da atualizacao. Feche outras abas do mesmo jogo.
-2. Extraia os arquivos deste ZIP na pasta atual do jogo, onde ja esta index.html e assets.
-   Substitua index.html. Nao mova a pasta e nao limpe dados do navegador.
-3. Execute ATUALIZAR_JOHTO.bat uma vez (opcional se voce so tem index.html).
-   Ele procura somente entradas antigas conhecidas de Johto na mesma pasta.
-   Se encontrar, copia a mesma versao 2.33 mantendo o nome, modo de entrada e slot de save original.
-   Os HTML anteriores sao guardados como .bak. Nenhuma partida e apagada.
-4. Abra o mesmo arquivo que usava antes (ou index.html para a campanha unificada).
-   Ctrl+F5. As regioes sao escolhidas dentro do jogo, em Regioes.
-
-O que mudou:
-- A interface leve de 2.32 foi preservada.
-- O segundo golpe de um turno e agendado antes da pintura da interface.
-- Uma excecao visual nao deve mais interromper o agendamento de combate.
-- Os timers de jornada deixam de ficar sinalizados como ativos apos dispararem.
-- Caso uma batalha normal fique sem evolucao por 15 segundos, aparece aviso e,
-  apenas se seguro, retomada pelo agendador original e botao Diagnostico.
-- Protecoes de shiny, captura, save, atividades e batalhas especiais continuam.
-- Nenhuma alteracao de economia, danos, taxas, encontros, historia, mapa ou chaves de save.
-
-Validacao: sintaxe dos scripts e simulacao focal de temporizadores. O relato do
-jogador ainda necessita confirmacao na partida real; se persistir, clique em
-Diagnostico e envie o texto ou um print do console F12. Nao apague seu save.
+POKEMON LACOS 2.34
+- Fecha o turno de nocaute imediatamente pelo motor nativo, sem espera da interface.
+- Se uma batalha normal ficar ocupada com PV zero e sem callbacks, conclui o resultado, troca o Pokemon desmaiado ou restaura o ultimo checkpoint valido em caso de falha confirmada, sem duplicar recompensas.
+- Interface limpa preparada antes de aparecer. Login e janelas especiais continuam.
+- Mantem todas as regioes, regras, chaves de save e a interface 2.33.
+Extraia na mesma pasta do jogo, substitua index.html. Execute o BAT para atualizar apenas entradas antigas Johto existentes, se tiver. Ctrl+F5, sem limpar dados do navegador.
+Sintaxe e testes focais de nocaute, troca, erro com checkpoint, protecao Shiny, timer ativo e inicializacao aprovados. Falta confirmar com o save e navegador reais.

@@ -6,7 +6,7 @@ if (!(Test-Path -LiteralPath $main -PathType Leaf)) { throw 'Coloque os arquivos
 $src = [System.IO.File]::ReadAllText($main)
 $oldSwitch = 'window.demo354=false;'
 $demoSwitch = "window.demo354=!new URLSearchParams(location.search).has('campanha');"
-if (!$src.Contains('id="recovery233-js"') -or !$src.Contains($oldSwitch)) { throw 'O index principal nao corresponde a versao 2.33. Substitua pelo index.html deste pacote primeiro.' }
+if (!$src.Contains('id="recovery233-js"') -or !$src.Contains($oldSwitch)) { throw 'O index principal nao corresponde a versao 2.34. Substitua pelo index.html deste pacote primeiro.' }
 $new = $src.Replace($oldSwitch,$demoSwitch)
 $names = @('JOGAR_JOHTO.html','JOHTO_2_1.html','JOHTO_2_2.html','index-johto.html','index_johto.html')
 $count = 0
@@ -19,7 +19,7 @@ foreach($name in $names) {
    Write-Host "$name nao tem a mesma assinatura conhecida; preservado sem alteracao."
    continue
  }
- $back=$p+'.antes-2.33.bak'
+ $back=$p+'.antes-2.34.bak'
  if (!(Test-Path -LiteralPath $back)){Copy-Item -LiteralPath $p -Destination $back}
  # Windows PowerShell 5.1 can convert a null File.Replace backup into an
  # invalid empty path. Use an ordinary verified copy, with rollback.
@@ -34,7 +34,7 @@ foreach($name in $names) {
    if ([System.IO.File]::ReadAllText($p) -cne $new) {throw "Falha ao verificar $name"}
    $success=$true
    $count++
-   Write-Host "$name agora usa a interface e motor 2.33; mesmo nome e slot de save."
+   Write-Host "$name agora usa a interface e motor 2.34; mesmo nome e slot de save."
  } catch {
    $problem=$_
    try { [System.IO.File]::Copy($rollback,$p,$true) }
