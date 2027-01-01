@@ -1,7 +1,7 @@
-POKEMON LACOS 2.34
-- Fecha o turno de nocaute imediatamente pelo motor nativo, sem espera da interface.
-- Se uma batalha normal ficar ocupada com PV zero e sem callbacks, conclui o resultado, troca o Pokemon desmaiado ou restaura o ultimo checkpoint valido em caso de falha confirmada, sem duplicar recompensas.
-- Interface limpa preparada antes de aparecer. Login e janelas especiais continuam.
-- Mantem todas as regioes, regras, chaves de save e a interface 2.33.
-Extraia na mesma pasta do jogo, substitua index.html. Execute o BAT para atualizar apenas entradas antigas Johto existentes, se tiver. Ctrl+F5, sem limpar dados do navegador.
-Sintaxe e testes focais de nocaute, troca, erro com checkpoint, protecao Shiny, timer ativo e inicializacao aprovados. Falta confirmar com o save e navegador reais.
+POKEMON LACOS 2.35 - EQUIPE SEM TRAVAS
+Preserva a interface limpa e a correcao de nocaute da 2.34.
+- Reordenar os titulares durante uma batalha comum aplica na proxima pausa segura, sem trocar o Pokemon ativo nem alterar o combate.
+- Trocas com PC permanecem protegidas.
+- Opcao de encerrar confronto comum como derrota, sem premio, e organizar equipe; nao vale para encontros protegidos, lideres, Liga ou raids.
+- A recuperacao de turno tambem funciona na tela de equipe.
+Extraia na pasta atual, substitua index.html; execute BAT se usa as entradas antigas de Johto e Ctrl+F5. Nao apague dados do navegador.

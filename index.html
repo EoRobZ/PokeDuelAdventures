@@ -12752,6 +12752,12 @@ function movable78(p){
  return !!p&&!nurseryHas(p.uid)&&state.training?.uid!==p.uid&&!state.progress37?.trade?.includes(p.uid);
 }
 function movementWindow78(){if(typeof recoveryEditBlocked90==='function'&&recoveryEditBlocked90())return false;return !state.battle&&!busy;}
+function reorderWindow235(plan){
+ const b=state.battle;
+ return !!(b&&tab==='team'&&!busy&&battleActionTimer12==null&&captureTimer15==null&&!captureFx15&&!SAVE99.blocked&&!b.raid124Token&&!b.storyFinal97&&!b.investigation91&&!b.enemy?.shiny&&!b.paused&&!state.captureRules16?.awaitingStock&&
+    !recoveryEditBlocked90()&&['reorder','reorderEnd'].includes(plan?.kind)&&current()?.hp>0&&b.enemy?.hp>0);
+}
+function moveWindow235(plan){return movementWindow78()||reorderWindow235(plan);}
 function queueAllowed78(){return tab==='team'&&!!state.battle&&!teamSafe63;}
 function planResult78(uid,zone,toUid='',slot=-1){
  const from=location78(uid),to=toUid?location78(toUid):null;
@@ -12779,9 +12785,9 @@ function planResult78(uid,zone,toUid='',slot=-1){
 }
 function movementLabel78(kind){return ({reorder:'Ordem da equipe atualizada',reorderEnd:'Ordem da equipe atualizada',swap:'Companheiros trocados',withdraw:'Pokémon adicionado à equipe',deposit:'Pokémon enviado ao PC'})[kind]||'Equipe atualizada';}
 function executeMove78(uid,zone,toUid='',slot=-1,quiet=false){
- if(!movementWindow78())return false;
  const plan=planResult78(uid,zone,toUid,slot);
  if(!plan.ok){if(!quiet)notify(plan.msg);return false;}
+ if(!moveWindow235(plan))return false;
  const team=state.team.slice(),box=state.box.slice(),a=plan.from,b=plan.to;
  if(plan.kind==='swap'){
   const source=a.zone==='team'?team:box,dest=b.zone==='team'?team:box;
@@ -12816,10 +12822,10 @@ function executeMove78(uid,zone,toUid='',slot=-1,quiet=false){
 function requestMove78(uid,zone,toUid='',slot=-1){
  const plan=planResult78(uid,zone,toUid,slot);
  if(!plan.ok){notify(plan.msg);return false;}
- if(movementWindow78())return executeMove78(uid,zone,toUid,slot);
+ if(moveWindow235(plan))return executeMove78(uid,zone,toUid,slot);
  if(queueAllowed78()){
   pendingMove78={uid,zone,toUid,slot,when:Date.now()};selectedMove78=null;
-  notify('Troca agendada para o fim do confronto.');render();schedule();return true;
+  notify(['reorder','reorderEnd'].includes(plan.kind)?'Ordem agendada para a próxima ação segura.':'Troca agendada para o fim do confronto.');render();schedule();return true;
  }
  notify('Aguarde a conclusão do confronto para reorganizar.');return false;
 }
@@ -12831,7 +12837,7 @@ function movementBanner78(){
  const queued=pendingMove78,selected=selectedMove78,loc=location78((queued||selected)?.uid);
  if(queued&&loc){
   const dst=queued.toUid?location78(queued.toUid):null;
-  return '<section class="transfer-banner78 is-queued78" aria-live="polite"><div><small>TROCA AGENDADA</small><b>'+esc(DB[loc.p.n].name)+' → '+(dst?esc(DB[dst.p.n].name):queued.zone==='team'?'equipe':'PC')+'</b><p>A mudança será aplicada ao fim do confronto, se os Pokémon continuarem disponíveis. Você pode cancelar ou sair desta tela.</p></div><button data-act="cancelMove78">Cancelar troca</button></section>';
+  return '<section class="transfer-banner78 is-queued78" aria-live="polite"><div><small>TROCA AGENDADA</small><b>'+esc(DB[loc.p.n].name)+' → '+(dst?esc(DB[dst.p.n].name):queued.zone==='team'?'equipe':'PC')+'</b><p>A ordem da equipe muda na próxima pausa segura. Trocas com o PC aguardam o fim do confronto. Você pode cancelar ou sair desta tela.</p></div><button data-act="cancelMove78">Cancelar troca</button></section>';
  }
  if(selected&&loc){
   return '<section class="transfer-banner78 is-picking78" aria-live="polite"><div><small>MODO DE TROCA</small><b>'+esc(DB[loc.p.n].name)+' selecionado</b><p>Toque em “Trocar aqui”, em um espaço livre da equipe ou escolha a área de destino.</p></div><button data-act="cancelMove78">Cancelar seleção</button></section>';
@@ -12943,7 +12949,7 @@ schedule=function(){
  if(tab!=='team'){selectedMove78=null;pendingMove78=null;dragMove78=null;clearHover78();}
  if(pendingMove78&&!applyingMove78){
   if(tab!=='team')pendingMove78=null;
-  else if(movementWindow78()){
+  else if(moveWindow235(planResult78(pendingMove78.uid,pendingMove78.zone,pendingMove78.toUid,pendingMove78.slot))){
    const q=pendingMove78;pendingMove78=null;applyingMove78=true;
    try{if(!executeMove78(q.uid,q.zone,q.toUid,q.slot))render();}finally{applyingMove78=false;}
   }
@@ -31819,7 +31825,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    put(more,group('extra','Regiões, atividades e informações',[...extra,...textNodes]));
    const all=group('all','Detalhes da jornada',[more]);all.classList.add('clean-all-details231');wrap.append(all);
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.34: jornada original preservada',e);return h;}
+  }catch(e){console.warn('Interface 2.35: jornada original preservada',e);return h;}
  };
  const oldRight=rightPanel;
  rightPanel=function(...args){
@@ -31842,7 +31848,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    }
    put(wrap,group('rightSupport','Mais informações',support));
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.34: apoio original preservado',e);return h;}
+  }catch(e){console.warn('Interface 2.35: apoio original preservado',e);return h;}
  };
  const nav=document.getElementById('mainNav120');
  let tools=null;
@@ -31851,7 +31857,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const navList=[['adventure','Aventura','adventure.webp'],['team','Equipe','team.webp'],['dex','Pokédex','dex.webp'],['bag','Mochila','bag.webp'],['quests','Missões','quests.webp']];
   for(const [id,label,asset] of navList){const b=button(label,'tab',id),img=el('img');img.src='assets/ui/icons65/'+asset;img.width=23;img.height=23;img.alt='';b.prepend(img);tools.append(b);}
   const more=button('Todas as áreas','cleanMenu231');more.classList.add('clean-all231');more.setAttribute('aria-expanded','false');tools.append(more);nav.insertBefore(tools,nav.querySelector('#navProgress'));
-  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.34'));
+  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.35'));
  }
  const header=document.querySelector('.headright');if(header){const options=button('Opções','tab','settings');options.classList.add('clean-header-options231');header.insertBefore(options,header.querySelector('#saveBtn'));}
  const sync=()=>{
@@ -31889,8 +31895,8 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const d=summary.parentElement;if(!d?.dataset.cleanFold231)return;
   e.preventDefault();d.open=!d.open;if(d.open)OPEN.add(d.dataset.cleanFold231);else OPEN.delete(d.dataset.cleanFold231);
  },true);
- window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.34'});
- try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.34: atualização visual protegida",e)}
+ window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.35'});
+ try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.35: atualização visual protegida",e)}
 })();
 
 </script><script id="cleanBoot234-release-js">
@@ -31925,7 +31931,7 @@ document.documentElement.removeAttribute('data-clean-boot234');
  const ordinary=b=>!!(b&&['kanto','johto'].includes(state.activeRegion188||'kanto')&&
   ['wild','trainer','gym','league'].includes(b.kind)&&!b.raid124Token&&!b.storyFinal97&&!b.investigation91&&!b.expedition106&&!b.tower100&&!b.rematch103&&
   !b.enemy?.shiny&&!b.enemyLoadout284?.protectedPause&&!state.captureRules16?.awaitingStock&&!state.raid124?.current&&!SAVE99.blocked&&!captureFx15&&!centerVisit);
- const canRecover=b=>ordinary(b)&&tab==='adventure'&&!document.hidden&&!b.paused&&!window.lacosDock353&&!window.PokemonLacosEntry111?.pending()&&!autoScene128&&!modalOpen128();
+ const canRecover=b=>ordinary(b)&&(tab==='adventure'||tab==='team')&&!document.hidden&&!b.paused&&!window.lacosDock353&&!window.PokemonLacosEntry111?.pending()&&!autoScene128&&!modalOpen128();
  const endNative=endBattle;
  endBattle=function(win,...args){
    const b=state.battle,e=b?.enemy,tracked=terminal(b)&&ordinary(b);
@@ -31972,7 +31978,7 @@ document.documentElement.removeAttribute('data-clean-boot234');
   return [state?.profile?.id,state?.activeRegion188,tab,b?.enemy?.uid,b?.turn,b?.enemy?.hp,p?.uid,p?.hp,busy,!!captureFx15,!!b?.paused,!!SAVE99.blocked].join('|');
  }
  function reason(){
-  if(!state?.team?.length||tab!=='adventure'||!state.battle)return '';
+  if(!state?.team?.length||!['adventure','team'].includes(tab)||!state.battle)return '';
   const b=state.battle;
   if(SAVE99.blocked)return 'Save protegido. Exporte uma cópia em Opções.';
   if(state.captureRules16?.awaitingStock&&!readyStock66())return 'Captura protegida: confira as Pokébolas ou o espaço no PC.';
@@ -31986,7 +31992,7 @@ document.documentElement.removeAttribute('data-clean-boot234');
  }
  function eligible(){
   const b=state?.battle;
-  return !!(b&&b.enemy?.hp>0&&current()?.hp>0&&tab==='adventure'&&!document.hidden&&!busy&&!b.paused&&!SAVE99.blocked&&
+  return !!(b&&b.enemy?.hp>0&&current()?.hp>0&&['adventure','team'].includes(tab)&&!document.hidden&&!busy&&!b.paused&&!SAVE99.blocked&&
     !b.enemyLoadout284?.protectedPause&&!state.captureRules16?.awaitingStock&&!captureFx15&&battleActionTimer12==null&&captureTimer15==null&&
     !centerVisit&&!autoScene128&&!modalOpen128()&&!window.lacosDock353&&!window.PokemonLacosEntry111?.pending()&&
     !b.investigation91&&!b.storyFinal97&&!b.expedition106&&!b.tower100&&!b.rematch103&&!state.raid124?.current&&canRunJourney66());
@@ -31995,7 +32001,7 @@ document.documentElement.removeAttribute('data-clean-boot234');
  function retry(){if(!eligible())return false;clearTimeout(timer);timer=null;lastRetry=Date.now();try{baseSchedule();return true;}catch(e){note('retomada 2.33',e);return false;}}
  schedule=function(...args){try{return baseSchedule.apply(this,args)}catch(e){note('agendamento 2.34',e);clearTimeout(timer);timer=null;}};
  function paint(){
-  const stage=document.querySelector('#main .stage-card');if(!stage)return;
+  const stage=document.querySelector(tab==='team'?'#main .team-guard63, #main .team-notice46, #main .transfer-banner78':'#main .stage-card');if(!stage)return;
   const text=lastNotice;
   let n=document.getElementById('battleRecovery233');
   if(!text){n?.remove();lastPaintKey='';return;}
@@ -32010,15 +32016,34 @@ document.documentElement.removeAttribute('data-clean-boot234');
    const key=snapshot(),now=Date.now();
    if(key!==lastKey){lastKey=key;lastChange=now;lastNotice='';paint();return}
    if(terminal(state.battle)&&canRecover(state.battle)&&now-lastChange>=4000&&timer==null&&battleActionTimer12==null&&captureTimer15==null){if(now-lastRetry>=5000){lastRetry=now;resumeTerminal(state.battle,'monitor');}}
-   if(now-lastChange<15000||!state?.battle||tab!=='adventure')return;
+   if(now-lastChange<15000||!state?.battle||!['adventure','team'].includes(tab))return;
    if(eligible()&&timer==null&&now-lastRetry>=12000)retry();
    // No repeated cancellation of a valid live timer. The native watchdog is still active.
    lastNotice=reason();paint();
   }catch(e){note('monitor 2.33',e)}
  }
  const after=render;render=function(...args){const out=after.apply(this,args);try{paint()}catch(e){note('aviso 2.33',e)}return out};
- const actionBefore=action;action=function(el){const a=el?.dataset?.act;if(a==='battleRetry233'){if(terminal(state.battle)){if(!resumeTerminal(state.battle,'botão')){notify('O último save válido foi preservado. Recarregue a página.');}return true;}if(retry()){lastNotice='Retomando o combate…';paint()}return true;}if(a==='battleDiag233'){
-   const b=state?.battle;const info={versao:'2.34',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
+ function canExitTeam235(){
+   const b=state.battle;
+   return tab==='team'&&ordinary(b)&&!busy&&!b.paused&&battleActionTimer12==null&&captureTimer15==null&&!captureFx15&&b.enemy?.hp>0&&current()?.hp>0&&
+    ['wild','trainer'].includes(b.kind)&&!!b.journeyNode&&!b.events85&&!autoScene128&&!modalOpen128();
+ }
+ const teamBefore235=team;
+ team=function(...args){
+   const h=teamBefore235.apply(this,args);
+   if(!state.battle||!ordinary(state.battle))return h;
+   return '<section class="card team-release235"><b>Organizar sem esperar uma luta inteira</b><p>Reordenar os titulares não troca o Pokémon que está lutando. Para trocar com o PC, você pode encerrar um confronto comum sem ganhar prêmio.</p><button data-act="teamExit235" '+(!canExitTeam235()?'disabled':'')+'>Encerrar confronto e editar equipe</button></section>'+h;
+ };
+ const actionBefore=action;action=function(el){const a=el?.dataset?.act;
+ if(a==='teamExit235'){
+   if(!canExitTeam235())return true;
+   if(!confirm('Encerrar este confronto como derrota, sem XP nem recompensa? As etapas concluídas permanecem.'))return true;
+   clearTimeout(timer);timer=null;state.settings.chain=false;state.journey.paused=true;
+   const b=state.battle;try{endBattle(false);}catch(e){note('saída de confronto',e);return true;}
+   if(!state.battle&&!busy&&tab==='team'){state.settings.chain=false;state.journey.paused=true;save();render();schedule();}
+   return true;
+ }if(a==='battleRetry233'){if(terminal(state.battle)){if(!resumeTerminal(state.battle,'botão')){notify('O último save válido foi preservado. Recarregue a página.');}return true;}if(retry()){lastNotice='Retomando o combate…';paint()}return true;}if(a==='battleDiag233'){
+   const b=state?.battle;const info={versao:'2.35',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
    const detail=JSON.stringify(info,null,2);try{navigator.clipboard.writeText(detail).then(()=>notify('Diagnóstico copiado.'),()=>prompt('Copie o diagnóstico:',detail))}catch(_){prompt('Copie o diagnóstico:',detail)}return true;
   }return actionBefore(el)};
  setInterval(watch,1500);
