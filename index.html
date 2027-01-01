@@ -7802,6 +7802,15 @@ const QUESTS=[{id:'first',name:'Primeiros passos',desc:'Vença sua primeira bata
 function canRunJourney66(){if(window.PokemonLacosEntry111?.pending()||window.lacosDock353&&!state?.battle)return false;return tab!=='center'&&(tab!=='team'||!!state?.battle);}
 let bootComplete77=false;
 let state,tab='adventure',log=[],busy=false,timer=null,toastTimer=null,dexFilter='',dexMode='all',teamQuery='',teamFilter='all',teamSort='recent',selectedMon=null,attackFlash=false,enemyFlash=false,allyHit=false,centerVisit=null;
+function lacosJourneyTimer233(fn,delay){
+ let id=setTimeout(()=>{
+  if(timer!==id)return;
+  timer=null;
+  try{fn()}catch(e){if(window.PokemonLacosRecovery233Note)window.PokemonLacosRecovery233Note('turno agendado',e);else console.error('Laços: turno agendado',e);}
+ },delay);
+ return id;
+}
+
 // Capture safety: the historical kind="wild" is shared by NPC duels. Independent
 // ownership evidence is authoritative even when the legacy flag is absent.
 function trainerEncounter168(b,s=state){
@@ -7978,7 +7987,7 @@ function attack(mode=null){if(!state.battle||busy||!current()||current().hp<=0)r
 function attackFallback(p,e){const m={id:'emergency-bite',t:'K',name:'Mordida de emergência',power:.65,accuracy:1};const b=state.battle;if(!b)return;b.turn=(b.turn||0)+1;b.lastAllyMove=m.id;ensureProfile();state.profile.metrics.battleTurns++;state.profile.metrics.movesUsed++;busy=true;hit(p,e,m.t,m.power,m.name,m);tickStatus(p);if(e.hp<=0)endBattle(true);else if(p.hp<=0&&!autoSwitchFainted(e))endBattle(false);else counter();attackFlash=false;enemyFlash=false;allyHit=false}
 function capture(item){const b=state.battle,p=current();if(!captureEncounter168(b)||busy||!current()||!['ball','great','ultra','master'].includes(item)||!state.items[item]||(state.team.length>=6&&state.box.length>=1000))return;busy=true;ensureProfile();state.profile.metrics.balls++;state.items[item]--;const e=b.enemy,chance=typeof captureChance24==='function'?captureChance24(e,item):Math.min(.94,Math.max(.08,(.18+.68*(1-e.hp/maxhp(e)))*(item==='great'?1.45:1)));b.captureAttempts24=(b.captureAttempts24||0)+1;if(Math.random()<chance){const surveyPay222=ordinaryFirstCapturePay222(b);const newP=make(e.n,e.lv,e.shiny);if(e.ivs&&["atk","def","hp"].every(k=>Number.isInteger(e.ivs[k])&&e.ivs[k]>=0&&e.ivs[k]<=31)){newP.ivs={...e.ivs};newP.evs=evsFor73(e);newP.nature27=e.nature27;ensureStats73(newP);}newP.hp=Math.min(maxhp(newP),Math.max(1,e.hp));const target=state.team.length<6?state.team:state.box;if(typeof stampOrigin108==="function")stampOrigin108(newP,"capture",state);target.push(newP);caught(e.n);if(surveyPay222){state.money+=surveyPay222;addLog('Primeiro registro de campo: +₽ '+fmt(surveyPay222)+'.');}if(typeof recordCapture24==='function')recordCapture24(newP,e,item,chance);state.stats.captures++;if(e.shiny)state.profile.metrics.shinyCaught++;addBond108(p,1);awardTeamXP(p,10+e.lv*4);addLog(`${DB[e.n].name} capturado! ${target===state.box?'Enviado à reserva.':'Entrou na equipe.'}`);state.battle=null;busy=false;save();render();schedule()}else{addLog('O Pokémon escapou da Poké Bola!');if(state.battle){state.battle.turn=(state.battle.turn||0)+1;ensureProfile();state.profile.metrics.battleTurns++}counter()}}
 function heal(){const p=current();if(!p||busy||!state.items.potion||p.hp<=0||p.hp>=maxhp(p)){notify('Não é possível usar a poção agora.');return}state.items.potion--;p.hp=Math.min(maxhp(p),p.hp+healAmount105(p,'potion'));addLog(`${DB[p.n].name} recuperou PV.`);if(state.battle){state.battle.turn=(state.battle.turn||0)+1;ensureProfile();state.profile.metrics.battleTurns++;busy=true;counter()}else{save();render()}}
-function schedule(){if(!bootComplete77)return;clearTimeout(timer);if(!state.team.length||busy)return;if(tab==='center'){if(centerVisit&&centerVisit.phase==='travel'){timer=setTimeout(()=>{if(tab!=='center'||!centerVisit)return;const cured=state.team.filter(p=>p.status).length;state.team.forEach(p=>{p.hp=maxhp(p);p.status=null});if(!current()||current().hp<=0)state.active=state.team[0].uid;ensureProfile();state.profile.metrics.heals++;state.profile.metrics.statusCured+=cured;centerVisit.phase='healed';addLog('Enfermeira: PV restaurados e condições de status curadas!');save();render();schedule()},1500/state.speed)}else if(centerVisit?.phase==='healed'&&centerVisit.resume&&state.settings.chain){timer=setTimeout(()=>{if(tab==='center'&&centerVisit?.resume&&state.settings.chain){centerVisit=null;tab='adventure';addLog('Equipe recuperada. Retomando as batalhas.');commit()}},900/state.speed)}return}if(tab!=='adventure')return;let p=current(),b=state.battle;if(b){if(b.paused)return;if(!p||p.hp<=0){if(!autoSwitchFainted(b.enemy)){endBattle(false);return}p=current()}timer=setTimeout(()=>{if(!state.battle||state.battle.paused||tab!=='adventure')return;const e=state.battle.enemy;if(state.settings.autoCapture&&state.battle.kind==='wild'&&e.hp/maxhp(e)<=.36&&(state.items.ball||state.items.great)){capture(state.items.ball?'ball':'great');return}const active=current(),tactical=tacticalSwitch11(active,e);if(tactical){state.active=tactical.uid;state.battle.autoSwitchCount=(state.battle.autoSwitchCount||0)+1;state.battle.lastAutoSwitchTurn=state.battle.turn||0;ensureProfile();state.profile.metrics.autoSwitches++;addLog(`${DB[tactical.n].name} entrou automaticamente para evitar um nocaute e melhorar o confronto.`);counter();return}const best=chooseAutoMove(active,e);attack(best.id)},850/state.speed);return}if(!p||p.hp<=0||p.hp/maxhp(p)<=.25){const next=chooseBestSwitch(null,p?.uid);if(next){state.active=next.uid;addLog(`${DB[next.n].name} assumiu a linha de frente por estar em melhores condições.`);save();render()}else{visitCenter(state.settings.chain);return}}if(state.settings.chain){timer=setTimeout(()=>{if(state.settings.chain&&tab==='adventure'&&!state.battle)encounter()},1200/state.speed)}}
+function schedule(){if(!bootComplete77)return;clearTimeout(timer);if(!state.team.length||busy)return;if(tab==='center'){if(centerVisit&&centerVisit.phase==='travel'){timer=lacosJourneyTimer233(()=>{if(tab!=='center'||!centerVisit)return;const cured=state.team.filter(p=>p.status).length;state.team.forEach(p=>{p.hp=maxhp(p);p.status=null});if(!current()||current().hp<=0)state.active=state.team[0].uid;ensureProfile();state.profile.metrics.heals++;state.profile.metrics.statusCured+=cured;centerVisit.phase='healed';addLog('Enfermeira: PV restaurados e condições de status curadas!');save();render();schedule()},1500/state.speed)}else if(centerVisit?.phase==='healed'&&centerVisit.resume&&state.settings.chain){timer=lacosJourneyTimer233(()=>{if(tab==='center'&&centerVisit?.resume&&state.settings.chain){centerVisit=null;tab='adventure';addLog('Equipe recuperada. Retomando as batalhas.');commit()}},900/state.speed)}return}if(tab!=='adventure')return;let p=current(),b=state.battle;if(b){if(b.paused)return;if(!p||p.hp<=0){if(!autoSwitchFainted(b.enemy)){endBattle(false);return}p=current()}timer=lacosJourneyTimer233(()=>{if(!state.battle||state.battle.paused||tab!=='adventure')return;const e=state.battle.enemy;if(state.settings.autoCapture&&state.battle.kind==='wild'&&e.hp/maxhp(e)<=.36&&(state.items.ball||state.items.great)){capture(state.items.ball?'ball':'great');return}const active=current(),tactical=tacticalSwitch11(active,e);if(tactical){state.active=tactical.uid;state.battle.autoSwitchCount=(state.battle.autoSwitchCount||0)+1;state.battle.lastAutoSwitchTurn=state.battle.turn||0;ensureProfile();state.profile.metrics.autoSwitches++;addLog(`${DB[tactical.n].name} entrou automaticamente para evitar um nocaute e melhorar o confronto.`);counter();return}const best=chooseAutoMove(active,e);attack(best.id)},850/state.speed);return}if(!p||p.hp<=0||p.hp/maxhp(p)<=.25){const next=chooseBestSwitch(null,p?.uid);if(next){state.active=next.uid;addLog(`${DB[next.n].name} assumiu a linha de frente por estar em melhores condições.`);save();render()}else{visitCenter(state.settings.chain);return}}if(state.settings.chain){timer=lacosJourneyTimer233(()=>{if(state.settings.chain&&tab==='adventure'&&!state.battle)encounter()},1200/state.speed)}}
 function visitCenter(resume=false){if(state.battle||busy)return;clearTimeout(timer);const previous=tab==='center'?'adventure':tab;centerVisit={phase:'travel',resume:typeof resumeJourney66==='function'?true:resume,returnTab66:previous};if(typeof resumeJourney66==='function'&&previous!=='team'&&!(typeof teamReturn46!=='undefined'&&teamReturn46))state.settings.chain=true;tab='center';addLog('A equipe está a caminho do Centro Pokémon.');save();render();schedule()}
 function centerPage(){const healed=centerVisit?.phase==='healed';return title('Recuperação da equipe','Atendimento gratuito para restaurar PV e curar condições de status.','SUPORTE')+`<div class="card center-card"><div class="center-scene"><img src="assets/scenery/pokemon_center_clean.png" alt="Estação de recuperação"><div class="center-nurse" aria-hidden="true">✚</div></div><div class="center-message"><span class="eyebrow">RECUPERAÇÃO</span><h2>${healed?'Equipe totalmente recuperada!':'Estamos cuidando dos seus Pokémon.'}</h2><p>${healed?'Todos os PV foram restaurados e as condições de status removidas.':'Aguarde um instante enquanto restauramos a equipe.'}</p>${healed?'':'<div class="heal-progress"><i></i></div>'}</div><div class="center-team">${state.team.map(p=>`<div class="itemcard">${spr(p,.9)}<b>${DB[p.n].name} ${statusBadge(p)}</b>${hp(p)}<small>${p.hp}/${maxhp(p)} PV</small></div>`).join('')}</div><div class="controls"><button class="primary" data-act="returnRoute" ${healed?'':'disabled'}>Voltar às etapas</button>${centerVisit?.resume&&state.settings.chain?'<button data-act="pauseExpedition">Pausar batalhas contínuas</button>':''}</div><p class="muted small">${centerVisit?.resume&&state.settings.chain?'As batalhas contínuas serão retomadas após o atendimento.':'Você escolhe quando iniciar a próxima batalha.'}</p></div>`}
 function commit(){save();render();schedule()}
@@ -8162,7 +8171,7 @@ function finishRound12(battleRef,enemyRef){
   battleActionTimer12=null;
   if(state.battle!==battleRef||battleRef.enemy!==enemyRef)return;
   busy=false;attackFlash=false;enemyFlash=false;allyHit=false;
-  save();render();schedule();
+  save();try{render()}catch(err){if(window.PokemonLacosRecovery233Note)window.PokemonLacosRecovery233Note('visual do fim do turno',err);else console.warn('Laços: visual do fim do turno',err);}finally{schedule();}
 }
 
 function performActor12(side,battleRef,moveHint=null,expectedUid=null){
@@ -8253,7 +8262,6 @@ attack=function(){
   busy=true;attackFlash=firstSide==='ally';enemyFlash=firstSide==='enemy';allyHit=false;
   const first=performActor12(firstSide,b,firstMove,firstActor.uid);
   if(first.stop)return;
-  render();
   const delay=typeof battleDelay109==='function'?battleDelay109(1200):Math.max(120,Math.round(220/state.speed));
   clearTimeout(battleActionTimer12);
   battleActionTimer12=setTimeout(()=>{
@@ -8263,6 +8271,7 @@ attack=function(){
     if(second.stop)return;
     finishRound12(b,e);
   },delay);
+  try{render()}catch(err){if(window.PokemonLacosRecovery233Note)window.PokemonLacosRecovery233Note('visual do primeiro golpe',err);else console.warn('Laços: visual do primeiro golpe',err);}
 };
 
 // Resposta única do adversário após captura malsucedida, poção ou troca preventiva.
@@ -8852,14 +8861,14 @@ schedule=function(){
   clearTimeout(timer);
   if(!state?.team?.length||busy)return;
   if(tab==='center'){scheduleBase13();return;}
-  if(state.battle?.journeyTrainer){const b=state.battle;if(b.paused||tab!=='adventure')return;timer=setTimeout(()=>{if(state.battle!==b||b.paused||tab!=='adventure')return;const active=current(),enemy=b.enemy;if(!active||active.hp<=0){if(!autoSwitchFainted(enemy)){endBattle(false);return}}const tactical=tacticalSwitch11(current(),enemy);if(tactical){state.active=tactical.uid;b.autoSwitchCount=(b.autoSwitchCount||0)+1;ensureProfile();state.profile.metrics.autoSwitches++;addLog(`${DB[tactical.n].name} entrou automaticamente para enfrentar o treinador.`);counter();return}const best=chooseAutoMove(current(),enemy);attack(best.id)},850/state.speed);return;}
+  if(state.battle?.journeyTrainer){const b=state.battle;if(b.paused||tab!=='adventure')return;timer=lacosJourneyTimer233(()=>{if(state.battle!==b||b.paused||tab!=='adventure')return;const active=current(),enemy=b.enemy;if(!active||active.hp<=0){if(!autoSwitchFainted(enemy)){endBattle(false);return}}const tactical=tacticalSwitch11(current(),enemy);if(tactical){state.active=tactical.uid;b.autoSwitchCount=(b.autoSwitchCount||0)+1;ensureProfile();state.profile.metrics.autoSwitches++;addLog(`${DB[tactical.n].name} entrou automaticamente para enfrentar o treinador.`);counter();return}const best=chooseAutoMove(current(),enemy);attack(best.id)},850/state.speed);return;}
   if(state.battle){scheduleBase13();return;}
   if(tab!=='adventure')return;
   const j=ensureJourney13();
   if(j.paused||!state.settings.chain)return;
   if(!state.team.some(p=>p.hp>0)){visitCenter(true);return;}
-  if(j.progress>=j.total){timer=setTimeout(()=>{if(tab==='adventure'&&!state.battle&&!j.paused)startCampaignChallenge13()},650/state.speed);return;}
-  timer=setTimeout(()=>{if(tab==='adventure'&&!state.battle&&!busy&&state.settings.chain&&!j.paused)processJourneyNode13()},900/state.speed);
+  if(j.progress>=j.total){timer=lacosJourneyTimer233(()=>{if(tab==='adventure'&&!state.battle&&!j.paused)startCampaignChallenge13()},650/state.speed);return;}
+  timer=lacosJourneyTimer233(()=>{if(tab==='adventure'&&!state.battle&&!busy&&state.settings.chain&&!j.paused)processJourneyNode13()},900/state.speed);
 };
 
 routeOpen=function(r){return !!r&&(stageDescriptor13().routes.includes(r.id)||routeOpenBase13(r))};
@@ -9117,7 +9126,7 @@ schedule = function(){
 
   if(tab==='center'){
     if(centerVisit?.phase==='travel'){
-      timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
+      timer=lacosJourneyTimer233(()=>{if(token===scheduleToken14)timer=null;
         if(token!==scheduleToken14||tab!=='center'||!centerVisit)return;
         const cured=state.team.filter(p=>p.status).length;
         state.team.forEach(p=>{p.hp=maxhp(p);p.status=null;});
@@ -9130,7 +9139,7 @@ schedule = function(){
         save();render();schedule();
       },Math.max(2800,Math.round(3600/state.speed)));
     }else if(centerVisit?.phase==='healed'&&centerVisit.resume){
-      timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
+      timer=lacosJourneyTimer233(()=>{if(token===scheduleToken14)timer=null;
         if(token!==scheduleToken14||tab!=='center'||!centerVisit?.resume)return;
         const back=centerVisit.returnTab66||'adventure';centerVisit=null;tab=back==='center'?'adventure':back;
         if(state.journey)state.journey.paused=tab==='team';
@@ -9147,7 +9156,7 @@ schedule = function(){
   if(state.battle){
     const b=state.battle;
     if(b.paused)return;
-    timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
+    timer=lacosJourneyTimer233(()=>{if(token===scheduleToken14)timer=null;
       if(token!==scheduleToken14||state.battle!==b||b.paused||!canRunJourney66())return;
       const enemy=b.enemy;
       let active=current();
@@ -9178,10 +9187,10 @@ schedule = function(){
   if(j.paused||!state.settings.chain)return;
   if(!state.team.some(p=>p.hp>0)){visitCenter(true);return;}
   if(j.progress>=j.total){
-    timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!j.paused&&state.settings.chain)startCampaignChallenge13();},typeof journeyWait109==='function'?journeyWait109(j):Math.max(150,Math.round(250/state.speed)));
+    timer=lacosJourneyTimer233(()=>{if(token===scheduleToken14)timer=null;if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!j.paused&&state.settings.chain)startCampaignChallenge13();},typeof journeyWait109==='function'?journeyWait109(j):Math.max(150,Math.round(250/state.speed)));
     return;
   }
-  timer=setTimeout(()=>{if(token===scheduleToken14)timer=null;
+  timer=lacosJourneyTimer233(()=>{if(token===scheduleToken14)timer=null;
     if(token===scheduleToken14&&canRunJourney66()&&tab!=='team'&&!state.battle&&!busy&&state.settings.chain&&!j.paused)processJourneyNode13();
   },typeof journeyWait109==='function'?journeyWait109(j):Math.max(130,Math.round(250/state.speed)));
 };
@@ -15029,7 +15038,7 @@ schedule=function(){
  clearTimeout(timer);timer=null;++scheduleToken14;
  if(state.battle||busy)return;
  const next=r.phase==='travel'?r.healAt90:r.returnAt90;
- timer=setTimeout(()=>{timer=null;if(!recoveryActive90()||centerVisit!==r)return;if(r.phase==='travel')completeRecovery90(r);else finishRecovery90(r);},Math.max(20,next-Date.now()));
+ timer=lacosJourneyTimer233(()=>{timer=null;if(!recoveryActive90()||centerVisit!==r)return;if(r.phase==='travel')completeRecovery90(r);else finishRecovery90(r);},Math.max(20,next-Date.now()));
 };
 const centerVisualBase90=centerPage;
 centerPage=function(){
@@ -15169,7 +15178,7 @@ schedule=function(){
  if(!state.team.some(p=>p.hp>0)){visitCenter(true);return;}
  if(state.route!==x.route)state.route=x.route;
  clearTimeout(timer);timer=null;const token=++scheduleToken14;
- timer=setTimeout(()=>{if(token!==scheduleToken14)return;timer=null;if(state.battle||busy||investigation91()!==x)return;spawnInvestigation91(x);},Math.max(140,Math.round(330/state.speed)));
+ timer=lacosJourneyTimer233(()=>{if(token!==scheduleToken14)return;timer=null;if(state.battle||busy||investigation91()!==x)return;spawnInvestigation91(x);},Math.max(140,Math.round(330/state.speed)));
 };
 function newsHero91(fromDex=false){
  if(state.activeRegion188==='johto')return '';
@@ -16926,7 +16935,7 @@ schedule=function(){
  if(towerState100().queued&&safeBoundary97()&&!editing91()&&canQueueTower100(tier100(towerState100().queued))){
   // Defer automatic entry until every wrapper of the previous encounter has returned.
   clearTimeout(timer);timer=null;const ticket=++scheduleToken14;
-  timer=setTimeout(()=>{timer=null;if(ticket!==scheduleToken14)return;if(!beginTower100())schedule();},Math.max(100,Math.round(300/state.speed)));
+  timer=lacosJourneyTimer233(()=>{timer=null;if(ticket!==scheduleToken14)return;if(!beginTower100())schedule();},Math.max(100,Math.round(300/state.speed)));
   return;
  }
  return towerSchedule100();
@@ -17260,7 +17269,7 @@ schedule=function(){
   // Existing campaign wrappers may still advance a stage or restore a checkpoint after endBattle.
   // Defer leaving for the report until those wrappers have all finished.
   clearTimeout(timer);timer=null;const token=++scheduleToken14;
-  timer=setTimeout(()=>{timer=null;if(token===scheduleToken14)schedule();},Math.max(100,Math.round(250/state.speed)));
+  timer=lacosJourneyTimer233(()=>{timer=null;if(token===scheduleToken14)schedule();},Math.max(100,Math.round(250/state.speed)));
   return;
  }
  return huntSchedule102();
@@ -17368,7 +17377,7 @@ const rematchSchedule103=schedule;schedule=function(){
  if(x&&!busy&&state.battle.turn-(x.waveStartTurn||0)>=120)return finishRematch103(false,'Limite de 120 turnos');
  if(!bootComplete77)return rematchSchedule103();
  if(q!==null&&safeBoundary97()&&!editing91()&&canRematch103(q)){
-  clearTimeout(timer);timer=null;const token=++scheduleToken14;timer=setTimeout(()=>{timer=null;if(token===scheduleToken14&&!beginRematch103())schedule();},Math.max(100,Math.round((rematchEnding103?250:350)/state.speed)));return;
+  clearTimeout(timer);timer=null;const token=++scheduleToken14;timer=lacosJourneyTimer233(()=>{timer=null;if(token===scheduleToken14&&!beginRematch103())schedule();},Math.max(100,Math.round((rematchEnding103?250:350)/state.speed)));return;
  }
  return rematchSchedule103();
 };
@@ -18395,7 +18404,7 @@ schedule=function(){
  }
  clearTimeout(timer);timer=null;const token=++scheduleToken14;
  if(captureFx15||editing91()&&!(x?.returnRequested||x?.lost))return;
- timer=setTimeout(()=>{
+ timer=lacosJourneyTimer233(()=>{
   if(token!==scheduleToken14||state.battle||busy||!expBoundary106())return;
   timer=null;
   const current=expeditionActive106(),area=expArea106(current?.id);
@@ -20543,8 +20552,8 @@ schedule=function(...args){
  }
  if(raidInCombat124()){
   clearTimeout(timer);timer=null;
-  if(x.phase==='active')timer=setTimeout(()=>{timer=null;if(raidCurrent124()?.token===x.token)raidTickReal124();},Math.max(400,Math.round(1700/Math.max(1,state.speed))));
-  else if(x.phase==='capture'&&raidCaptureAuto124())timer=setTimeout(()=>{timer=null;if(raidCurrent124()?.token===x.token){const ball=raidCaptureAuto124();if(ball)raidBall124(ball);}},Math.max(100,x.captureAt-Date.now()));
+  if(x.phase==='active')timer=lacosJourneyTimer233(()=>{timer=null;if(raidCurrent124()?.token===x.token)raidTickReal124();},Math.max(400,Math.round(1700/Math.max(1,state.speed))));
+  else if(x.phase==='capture'&&raidCaptureAuto124())timer=lacosJourneyTimer233(()=>{timer=null;if(raidCurrent124()?.token===x.token){const ball=raidCaptureAuto124();if(ball)raidBall124(ball);}},Math.max(100,x.captureAt-Date.now()));
   return;
  }
  return raidNormalSchedule124(...args);
@@ -27010,7 +27019,7 @@ function johtoProgression219(s){
    // boundary. Keep the field session paused, then resume from adventure.
    if(tab==='powers'&&safePowers79&&!busy&&pendingPower92)return oldSchedule(...args);
    clearTimeout(timer);timer=null;
-   if(tab==='adventure'&&safe())timer=setTimeout(()=>{timer=null;if(field()===x)spawn();},Math.max(300,700/state.speed));
+   if(tab==='adventure'&&safe())timer=lacosJourneyTimer233(()=>{timer=null;if(field()===x)spawn();},Math.max(300,700/state.speed));
    return;
   }
   return oldSchedule(...args);
@@ -27328,8 +27337,8 @@ function johtoProgression219(s){
   if(!p||!safe(p))return oldSchedule(...args);
   clearTimeout(timer);timer=null;
   if(tab==='adventure'&&state.settings.chain&&!state.journey.paused){
-   if(p.choice===0||p.choice===1)timer=setTimeout(()=>{timer=null;if(safe(validPending())){state.route=p.route;oldEvent(state.journey.nodes[p.index]);settle();save();render();schedule();}},50);
-   else timer=setTimeout(()=>{timer=null;resolve(0,true);},Math.max(50,p.deadline-Date.now()));
+   if(p.choice===0||p.choice===1)timer=lacosJourneyTimer233(()=>{timer=null;if(safe(validPending())){state.route=p.route;oldEvent(state.journey.nodes[p.index]);settle();save();render();schedule();}},50);
+   else timer=lacosJourneyTimer233(()=>{timer=null;resolve(0,true);},Math.max(50,p.deadline-Date.now()));
   }
   return;
  };
@@ -29222,7 +29231,7 @@ function johtoProgression219(s){
  const oldValid229=valid;valid=function(s){const r=s?.hoenn260?.revisit286;if(r?.repeat229!=null&&(typeof r.repeat229!=='boolean'||r.repeat229&&(!champion(s)||r.captureAll!==false)))return false;return oldValid229(s);};
  const schedule229=schedule;schedule=function(...args){
   if(canRepeat()){
-   clearTimeout(timer);timer=setTimeout(()=>{if(canRepeat()){if(!find())repeatMode(false);}},1200/Math.max(1,state.speed));return;
+   clearTimeout(timer);timer=lacosJourneyTimer233(()=>{if(canRepeat()){if(!find())repeatMode(false);}},1200/Math.max(1,state.speed));return;
   }
   return schedule229(...args);
  };
@@ -30429,7 +30438,7 @@ function hoennGuardSettle28(x,outcome,ball=null){const a=state.hoenn260.guard28;
  const basePanel=raidRealPanel124;raidRealPanel124=function(x){const h=basePanel(x);if(x?.region231!=='hoenn')return h;const g=hoennGuardian255(x.enemy.n),story=x.phase==='capture'?g.story.boss:x.run?.trail123?.done?g.story.traverse:g.story.clue;return '<section class="card"><small>AS MARÉS DO DESTINO · '+esc(g.name)+'</small><h3>'+esc(g.title)+'</h3><p>'+esc(story)+'</p></section>'+h;};
  const adv=adventure;adventure=function(...v){if(on()&&raidInCombat124())return raidRealPanel124(raidCurrent124());const h=adv(...v);return on()?h+board():h;};
  const actionBefore=action;action=function(el){const d=el?.dataset||{},k=d.act;if(on()){if(k==='hoennGuardStart28'){const ok=start(+d.id);if(ok)render();return ok;}if(k==='hoennGuardCancel28'){const ok=cancel();if(ok)render();return ok;}if(k==='hoennGuardReveal28'){const ok=reveal();if(ok)render();return ok;}if(k==='raidQueue124')return safe()&&raidQueue124();if(k==='raidBall124')return raidBall124(d.item);if(k==='raidAbandon124')return raidAbandon124();if(k==='raidRetry124'){raidFailure124=false;schedule();return true;}if(k==='raidDismiss124'){const ok=raidTx124(()=>raidState124().last=null,s=>!s.raid124.last);if(ok)render();return ok;}if(raidInCombat124()&&!['save','export','exportSave','speed','details','cancel','close'].includes(k))return false;}return actionBefore(el);};
- const scheduleBefore=schedule;schedule=function(...v){if(on()&&!raidSettling124&&!raidFailure124){const x=raidCurrent124();if(x?.region231==='hoenn'){if(x.phase==='queued'&&raidReadyToStart124()){clearTimeout(timer);timer=null;if(raidStartReal124())return schedule();}if(raidInCombat124()){clearTimeout(timer);timer=null;if(x.phase==='active')timer=setTimeout(()=>{timer=null;if(raidCurrent124()?.token===x.token)raidTickReal124();},Math.max(400,Math.round(1700/Math.max(1,state.speed))));return;}}}return scheduleBefore(...v);};
+ const scheduleBefore=schedule;schedule=function(...v){if(on()&&!raidSettling124&&!raidFailure124){const x=raidCurrent124();if(x?.region231==='hoenn'){if(x.phase==='queued'&&raidReadyToStart124()){clearTimeout(timer);timer=null;if(raidStartReal124())return schedule();}if(raidInCombat124()){clearTimeout(timer);timer=null;if(x.phase==='active')timer=lacosJourneyTimer233(()=>{timer=null;if(raidCurrent124()?.token===x.token)raidTickReal124();},Math.max(400,Math.round(1700/Math.max(1,state.speed))));return;}}}return scheduleBefore(...v);};
  if(on()){render();schedule();}
 })();
 
@@ -30587,7 +30596,7 @@ function futureSourcePanel210(){
  const oldResolve210=resolveCaptureWithBall15;resolveCaptureWithBall15=function(item){const b=state.battle,out=oldResolve210(item);if(here()&&b?.futureSource29?.revisit&&!state.battle){state.settings.chain=false;state.journey.paused=true;clearTimeout(timer);timer=null;save();}return out};
  const oldResumeAllowed210=resumeAllowed77;resumeAllowed77=function(...a){if(here())return !!state.settings.chain&&!state.journey.paused&&tab==='adventure';return oldResumeAllowed210(...a)};
  const oldSchedule=schedule;schedule=function(...a){if(here()&&futureSourceState210(state)?.auto&&!state.battle&&!busy&&!centerVisit&&tab==='adventure'&&!window.lacosDock353&&!SAVE99.blocked){
-  const x=futureSourceState210(state),t=x.tasks[x.auto];if(t){clearTimeout(timer);timer=setTimeout(()=>{if(here()&&futureSourceState210(state)?.auto===t.n&&!state.battle&&!window.lacosDock353)window.PokemonLacosFuture29.revisit(t.route,true)},900/state.speed);return}
+  const x=futureSourceState210(state),t=x.tasks[x.auto];if(t){clearTimeout(timer);timer=lacosJourneyTimer233(()=>{if(here()&&futureSourceState210(state)?.auto===t.n&&!state.battle&&!window.lacosDock353)window.PokemonLacosFuture29.revisit(t.route,true)},900/state.speed);return}
  }return oldSchedule(...a)};
  const oldAction=action;action=function(el){const d=el?.dataset||{},n=Number(d.n);if(!here())return oldAction(el);
   if(d.act==='futureTask210')return begin(n);if(d.act==='futureFinish210')return finish(n);if(d.act==='futureHunt210')return hunt(n);if(d.act==='futureTrain210')return train(n);if(d.act==='futureStop210')return stop();
@@ -30719,7 +30728,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   if((a()?.active||raidCurrent124())&&['sinnohLabStart211','sinnohEvoStart212','futureTask210','futureTrain210','futureStart29','workshopStart215'].includes(k))return false;
   return prior(el);
  };
- const baseSchedule=schedule;schedule=function(...v){if(on()&&!raidSettling124&&!raidFailure124){const x=raidCurrent124();if(FUTURE_REGIONS29[x?.region231]){if(x.phase==='queued'&&raidReadyToStart124()){clearTimeout(timer);timer=null;if(raidStartReal124())return schedule();}if(raidInCombat124()){clearTimeout(timer);timer=null;if(x.phase==='active')timer=setTimeout(()=>{timer=null;if(raidCurrent124()?.token===x.token)raidTickReal124();},Math.max(400,Math.round(1700/Math.max(1,state.speed))));return;}}}return baseSchedule(...v)};
+ const baseSchedule=schedule;schedule=function(...v){if(on()&&!raidSettling124&&!raidFailure124){const x=raidCurrent124();if(FUTURE_REGIONS29[x?.region231]){if(x.phase==='queued'&&raidReadyToStart124()){clearTimeout(timer);timer=null;if(raidStartReal124())return schedule();}if(raidInCombat124()){clearTimeout(timer);timer=null;if(x.phase==='active')timer=lacosJourneyTimer233(()=>{timer=null;if(raidCurrent124()?.token===x.token)raidTickReal124();},Math.max(400,Math.round(1700/Math.max(1,state.speed))));return;}}}return baseSchedule(...v)};
  if(on()){render();schedule();}
 })();
 (function(){
@@ -31702,7 +31711,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
  window.PokemonLacosDmax230=Object.freeze({resolve,finish:()=>execution=null,authorizedHit,guardFactor,roundEnd,live,power,ready:enabled,shape:dmaxShape230,panel});
 })();
 </script><script id="clean231-js">
-/* POKEMON LACOS 2.32 — interface only, existing game and save untouched. */
+/* POKEMON LACOS 2.32 — interface preserved, render isolation. */
 (function(){
  'use strict';
  if(window.PokemonLacosClean231)return;
@@ -31787,7 +31796,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    put(more,group('extra','Regiões, atividades e informações',[...extra,...textNodes]));
    const all=group('all','Detalhes da jornada',[more]);all.classList.add('clean-all-details231');wrap.append(all);
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.32: jornada original preservada',e);return h;}
+  }catch(e){console.warn('Interface 2.33: jornada original preservada',e);return h;}
  };
  const oldRight=rightPanel;
  rightPanel=function(...args){
@@ -31810,7 +31819,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    }
    put(wrap,group('rightSupport','Mais informações',support));
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.32: apoio original preservado',e);return h;}
+  }catch(e){console.warn('Interface 2.33: apoio original preservado',e);return h;}
  };
  const nav=document.getElementById('mainNav120');
  let tools=null;
@@ -31819,7 +31828,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const navList=[['adventure','Aventura','adventure.webp'],['team','Equipe','team.webp'],['dex','Pokédex','dex.webp'],['bag','Mochila','bag.webp'],['quests','Missões','quests.webp']];
   for(const [id,label,asset] of navList){const b=button(label,'tab',id),img=el('img');img.src='assets/ui/icons65/'+asset;img.width=23;img.height=23;img.alt='';b.prepend(img);tools.append(b);}
   const more=button('Todas as áreas','cleanMenu231');more.classList.add('clean-all231');more.setAttribute('aria-expanded','false');tools.append(more);nav.insertBefore(tools,nav.querySelector('#navProgress'));
-  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.32'));
+  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.33'));
  }
  const header=document.querySelector('.headright');if(header){const options=button('Opções','tab','settings');options.classList.add('clean-header-options231');header.insertBefore(options,header.querySelector('#saveBtn'));}
  const sync=()=>{
@@ -31831,9 +31840,9 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
  render=function(...args){
   const right=document.getElementById('right'),y=right?.scrollTop||0;
   const was=previousTab;previousTab=typeof tab==='string'?tab:'';
-  sync();const result=oldRender.apply(this,args);sync();
-  // The container keeps its own scroll position instead of chasing battle updates.
-  if(enabled&&was===previousTab&&right&&Math.abs(right.scrollTop-y)>1)right.scrollTop=y;
+  try{sync()}catch(e){window.PokemonLacosRecovery233Note?.('sincronização visual',e)}
+  const result=oldRender.apply(this,args);
+  try{sync();if(enabled&&was===previousTab&&right&&Math.abs(right.scrollTop-y)>1)right.scrollTop=y;}catch(e){window.PokemonLacosRecovery233Note?.('sincronização visual',e)}
   return result;
  };
  const oldAction=action;
@@ -31857,8 +31866,88 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const d=summary.parentElement;if(!d?.dataset.cleanFold231)return;
   e.preventDefault();d.open=!d.open;if(d.open)OPEN.add(d.dataset.cleanFold231);else OPEN.delete(d.dataset.cleanFold231);
  },true);
- window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.32'});
- sync();if(state?.team?.length)render();
+ window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.33'});
+ try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.33: atualização visual protegida",e)}
+})();
+
+</script><style id="recovery233-css">
+.battle-recovery233{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:9px;background:var(--panel,#17323b);border:1px solid rgba(220,180,100,.45);font-size:13px;color:inherit;margin-top:7px}
+.battle-recovery233 span{flex:1 1 180px}.battle-recovery233 button{font-size:12px;padding:6px 10px}.battle-recovery233 button[hidden]{display:none!important}
+</style><script id="recovery233-js">
+/* 2.33: recovery stays out of capture, story, save protection and special battles. */
+(function(){
+ 'use strict';
+ const errors=[], MAX=12;
+ function note(area,err){const msg=String(err?.message||err||'Falha inesperada').slice(0,180);if(errors.at(-1)?.message!==msg||errors.at(-1)?.area!==area){errors.push({area,message:msg,time:Date.now()});if(errors.length>MAX)errors.shift();}try{recordRuntime77(area,err)}catch(_){}}
+ window.PokemonLacosRecovery233Note=note;
+ const before=render;
+ render=function(...args){
+  try{return before.apply(this,args);}
+  catch(e){note('interface 2.33',e); // a presentation failure must never prevent a scheduled turn
+   try{if(bootComplete77&&state?.team?.length){
+     const m=$('main'),r=$('right');if(m){m.innerHTML=renderPage77(tab);panelCache30.set(m,m.innerHTML);}
+     if(r){r.innerHTML=renderSection77('painel lateral',rightPanel);panelCache30.set(r,r.innerHTML);}
+   }}catch(f){note('interface alternativa 2.33',f);}
+  }
+ };
+ const baseSchedule=schedule;
+ let lastKey='',lastChange=Date.now(),lastRetry=0,lastNotice='',lastPaintKey='';
+ function snapshot(){
+  const b=state?.battle,p=current();
+  return [state?.profile?.id,state?.activeRegion188,tab,b?.enemy?.uid,b?.turn,b?.enemy?.hp,p?.uid,p?.hp,busy,!!captureFx15,!!b?.paused,!!SAVE99.blocked].join('|');
+ }
+ function reason(){
+  if(!state?.team?.length||tab!=='adventure'||!state.battle)return '';
+  const b=state.battle;
+  if(SAVE99.blocked)return 'Save protegido. Exporte uma cópia em Opções.';
+  if(state.captureRules16?.awaitingStock&&!readyStock66())return 'Captura protegida: confira as Pokébolas ou o espaço no PC.';
+  if(b.enemyLoadout284?.protectedPause)return 'Confronto protegido: troque o Pokémon ativo ou confira a captura.';
+  if(b.paused&&b.enemy?.shiny)return 'Encontro Shiny protegido. Confira a captura.';
+  if(b.paused)return 'Batalha pausada. Confira os controles.';
+  if(window.PokemonLacosEntry111?.pending()||window.lacosDock353||autoScene128||modalOpen128())return '';
+  if(b.enemy?.hp<=0||!current()||current().hp<=0)return 'A batalha aguarda a conclusão do turno.';
+  if(errors.length&&Date.now()-errors.at(-1).time<60000)return 'O combate encontrou uma falha. Tente retomar com segurança.';
+  return 'O combate está sem avanço. Tente retomar com segurança.';
+ }
+ function eligible(){
+  const b=state?.battle;
+  return !!(b&&b.enemy?.hp>0&&current()?.hp>0&&tab==='adventure'&&!document.hidden&&!busy&&!b.paused&&!SAVE99.blocked&&
+    !b.enemyLoadout284?.protectedPause&&!state.captureRules16?.awaitingStock&&!captureFx15&&battleActionTimer12==null&&captureTimer15==null&&
+    !centerVisit&&!autoScene128&&!modalOpen128()&&!window.lacosDock353&&!window.PokemonLacosEntry111?.pending()&&
+    !b.investigation91&&!b.storyFinal97&&!b.expedition106&&!b.tower100&&!b.rematch103&&!state.raid124?.current&&canRunJourney66());
+ }
+ // Resume through existing native scheduler only; never award damage or XP directly.
+ function retry(){if(!eligible())return false;clearTimeout(timer);timer=null;lastRetry=Date.now();try{baseSchedule();return true;}catch(e){note('retomada 2.33',e);return false;}}
+ schedule=function(...args){try{return baseSchedule.apply(this,args)}catch(e){note('agendamento 2.33',e);clearTimeout(timer);timer=null;}};
+ function paint(){
+  const stage=document.querySelector('#main .stage-card');if(!stage)return;
+  const text=lastNotice;
+  let n=document.getElementById('battleRecovery233');
+  if(!text){n?.remove();lastPaintKey='';return;}
+  const first=!n;
+  if(!n){n=document.createElement('div');n.id='battleRecovery233';n.className='battle-recovery233';n.setAttribute('role','status');const msg=document.createElement('span');msg.className='recovery-label233';const btn=document.createElement('button');btn.type='button';btn.dataset.act='battleRetry233';btn.textContent='Retomar batalha';const diag=document.createElement('button');diag.type='button';diag.dataset.act='battleDiag233';diag.textContent='Diagnóstico';n.append(msg,btn,diag);stage.after(n);}
+  const permitted=eligible();
+  if(first||lastPaintKey!==text+'|'+permitted){n.querySelector('span').textContent=text;n.querySelector('[data-act="battleRetry233"]').hidden=!permitted;lastPaintKey=text+'|'+permitted;}
+ }
+ function watch(){
+  try{
+   if(document.hidden)return;
+   const key=snapshot(),now=Date.now();
+   if(key!==lastKey){lastKey=key;lastChange=now;lastNotice='';paint();return}
+   if(now-lastChange<15000||!state?.battle||tab!=='adventure')return;
+   if(eligible()&&timer==null&&now-lastRetry>=12000)retry();
+   // No repeated cancellation of a valid live timer. The native watchdog is still active.
+   lastNotice=reason();paint();
+  }catch(e){note('monitor 2.33',e)}
+ }
+ const after=render;render=function(...args){const out=after.apply(this,args);try{paint()}catch(e){note('aviso 2.33',e)}return out};
+ const actionBefore=action;action=function(el){const a=el?.dataset?.act;if(a==='battleRetry233'){if(retry()){lastNotice='Retomando o combate…';paint()}return true;}if(a==='battleDiag233'){
+   const b=state?.battle;const info={versao:'2.33',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
+   const detail=JSON.stringify(info,null,2);try{navigator.clipboard.writeText(detail).then(()=>notify('Diagnóstico copiado.'),()=>prompt('Copie o diagnóstico:',detail))}catch(_){prompt('Copie o diagnóstico:',detail)}return true;
+  }return actionBefore(el)};
+ setInterval(watch,1500);
+ window.PokemonLacosRecovery233=Object.freeze({check:watch,retry,status:()=>({errors:errors.slice(),notice:lastNotice,eligible:eligible()})});
+ try{watch()}catch(_){}
 })();
 
 </script></body></html>

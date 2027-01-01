@@ -1,25 +1,24 @@
-POKÉMON LAÇOS 2.32 — JORNADA ESSENCIAL
-Revisão da interface 2.31, sobre a campanha cumulativa 2.30 (nove regiões).
+POKEMON LACOS 2.33 - COMBATE E ENTRADAS REGIONAIS
+1. Se possivel exporte o save em Opcoes antes da atualizacao. Feche outras abas do mesmo jogo.
+2. Extraia os arquivos deste ZIP na pasta atual do jogo, onde ja esta index.html e assets.
+   Substitua index.html. Nao mova a pasta e nao limpe dados do navegador.
+3. Execute ATUALIZAR_JOHTO.bat uma vez (opcional se voce so tem index.html).
+   Ele procura somente entradas antigas conhecidas de Johto na mesma pasta.
+   Se encontrar, copia a mesma versao 2.33 mantendo o nome, modo de entrada e slot de save original.
+   Os HTML anteriores sao guardados como .bak. Nenhuma partida e apagada.
+4. Abra o mesmo arquivo que usava antes (ou index.html para a campanha unificada).
+   Ctrl+F5. As regioes sao escolhidas dentro do jogo, em Regioes.
 
-Exporte seu save JSON em Configurações e faça backup do index.html anterior.
-Substitua somente o index.html da pasta PokeLacos; preserve assets e .git.
-Recarregue com Ctrl+F5.
+O que mudou:
+- A interface leve de 2.32 foi preservada.
+- O segundo golpe de um turno e agendado antes da pintura da interface.
+- Uma excecao visual nao deve mais interromper o agendamento de combate.
+- Os timers de jornada deixam de ficar sinalizados como ativos apos dispararem.
+- Caso uma batalha normal fique sem evolucao por 15 segundos, aparece aviso e,
+  apenas se seguro, retomada pelo agendador original e botao Diagnostico.
+- Protecoes de shiny, captura, save, atividades e batalhas especiais continuam.
+- Nenhuma alteracao de economia, danos, taxas, encontros, historia, mapa ou chaves de save.
 
-A tela inicial mostra objetivo, batalha e controles essenciais.
-- O retrato decorativo de duelo foi movido para Detalhes; o cenário não salta
-  quando alternam treinadores e Pokémon selvagens.
-- Detalhes abre um único painel sob demanda, incluindo o mapa, região,
-  travessia, formação, observatório, histórico e outras atividades.
-- Alertas de captura que exigem uma decisão continuam disponíveis.
-- A lateral mantém equipe, estoque compacto e um único Mais informações.
-  Suprimentos táticos, encontros e resumo ficam recolhidos.
-- O cabeçalho desktop tem Opções em lugar dos controles repetidos de tema e
-  volume; todos continuam disponíveis em Configurações. O mobile preserva
-  a navegação original.
-- A interface usa a cor do tema selecionado, incluindo Rubi.
-- Interface clássica permanece disponível no menu.
-
-Nenhuma regra de batalha, captura, evolução, economia ou save foi modificada.
-Nenhum asset novo. A mecânica de renascimento não foi incluída nesta rodada.
-Verificação de sintaxe e preservação dos scripts e do HTML original.
-Validação visual deverá ser feita no navegador do jogador.
+Validacao: sintaxe dos scripts e simulacao focal de temporizadores. O relato do
+jogador ainda necessita confirmacao na partida real; se persistir, clique em
+Diagnostico e envie o texto ou um print do console F12. Nao apague seu save.
