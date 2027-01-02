@@ -8008,7 +8008,7 @@ function ordinaryFirstCapturePay222(b,s=state){
  if(!b?.enemy||b.kind!=='wild'||!b.journeyNode||b.journeyEvent!=='wild'||trainerEncounter168(b,s)||s.caught.includes(b.enemy.n)||b.prep184||b.investigation91||b.raid124Token||b.storyFinal97||b.events85||b.rematch103||b.tower100||b.hoennSource260?.method&&b.hoennSource260.method!=='wild'||b.futureSource29?.method&&b.futureSource29.method!=='wild')return 0;
  return Math.min(350,Math.max(60,Math.floor((ITEMS.ball.cost||100)*.65)));
 }
-// 2.39 — Creche: same individual, egg incubation by completed field victories.
+// 2.40 — Creche: same individual, egg incubation by completed field victories.
 // The creature remains in the reserve with the native nurseryHas lock, not a
 // second copy or a different species. Rank changes only when the egg hatches.
 function rebirthRank239(p){const r=p?.rebirthRank239;return Number.isInteger(r)&&r>=1&&r<=5?r:0;}
@@ -26783,7 +26783,17 @@ function johtoProgression219(s){
   return out+'<section class="card"><h2>Oficina regional e evoluções de Johto</h2><p>Receitas repetíveis com as amostras da Patrulha; sem compra direta.</p>'+rows+'<details><summary>Transformações dos companheiros</summary>'+evol+'</details></section>';
  };
  const prior=action;action=function(el){const d=el?.dataset||{};if(d.act==='johtoCraft225')return craft(d.id);if(d.act==='johtoEvolve225')return evolve(d.uid,Number(d.n));return prior(el);};
- window.PokemonLacosEvolution225=Object.freeze({inventory,craft,evolve});
+ function quote(p,to){
+  const fail=reason=>({ok:false,reason});
+  if(!sandboxRegion221(state))return fail('A transformação é realizada em Johto; ative a Temporada 2.');
+  if(!p)return fail('Companheiro não encontrado.');
+  const blocked=evolutionBlocked172(p);
+  if(blocked)return fail(typeof blocked==='string'?blocked:'Este companheiro está reservado em outra atividade.');
+  if(!safe())return fail('Encerre a atividade em andamento para evoluir.');
+  if(!Number.isInteger(to))return fail('Evolução incompatível.');
+  return johtoEvolution206(p,to,context(p));
+ }
+ window.PokemonLacosEvolution225=Object.freeze({inventory,craft,evolve,quote});
 })();
 
 </script><script>
@@ -31960,7 +31970,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    put(more,group('extra','Regiões, atividades e informações',[...extra,...textNodes]));
    const all=group('all','Detalhes da jornada',[more]);all.classList.add('clean-all-details231');wrap.append(all);
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.39: jornada original preservada',e);return h;}
+  }catch(e){console.warn('Interface 2.40: jornada original preservada',e);return h;}
  };
  const oldRight=rightPanel;
  rightPanel=function(...args){
@@ -31983,7 +31993,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    }
    put(wrap,group('rightSupport','Mais informações',support));
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.39: apoio original preservado',e);return h;}
+  }catch(e){console.warn('Interface 2.40: apoio original preservado',e);return h;}
  };
  const nav=document.getElementById('mainNav120');
  let tools=null;
@@ -31992,7 +32002,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const navList=[['adventure','Aventura','adventure.webp'],['team','Equipe','team.webp'],['dex','Pokédex','dex.webp'],['bag','Mochila','bag.webp'],['quests','Missões','quests.webp']];
   for(const [id,label,asset] of navList){const b=button(label,'tab',id),img=el('img');img.src='assets/ui/icons65/'+asset;img.width=23;img.height=23;img.alt='';b.prepend(img);tools.append(b);}
   const more=button('Todas as áreas','cleanMenu231');more.classList.add('clean-all231');more.setAttribute('aria-expanded','false');tools.append(more);nav.insertBefore(tools,nav.querySelector('#navProgress'));
-  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.39'));
+  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.40'));
  }
  const header=document.querySelector('.headright');if(header){const options=button('Opções','tab','settings');options.classList.add('clean-header-options231');header.insertBefore(options,header.querySelector('#saveBtn'));}
  const sync=()=>{
@@ -32030,8 +32040,8 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const d=summary.parentElement;if(!d?.dataset.cleanFold231)return;
   e.preventDefault();d.open=!d.open;if(d.open)OPEN.add(d.dataset.cleanFold231);else OPEN.delete(d.dataset.cleanFold231);
  },true);
- window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.39'});
- try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.39: atualização visual protegida",e)}
+ window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.40'});
+ try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.40: atualização visual protegida",e)}
 })();
 
 </script><script id="cleanBoot234-release-js">
@@ -32178,7 +32188,7 @@ document.documentElement.removeAttribute('data-clean-boot234');
    if(!state.battle&&!busy&&tab==='team'){state.settings.chain=false;state.journey.paused=true;save();render();schedule();}
    return true;
  }if(a==='battleRetry233'){if(terminal(state.battle)){if(!resumeTerminal(state.battle,'botão')){notify('O último save válido foi preservado. Recarregue a página.');}return true;}if(retry()){lastNotice='Retomando o combate…';paint()}return true;}if(a==='battleDiag233'){
-   const b=state?.battle;const info={versao:'2.39',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
+   const b=state?.battle;const info={versao:'2.40',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
    const detail=JSON.stringify(info,null,2);try{navigator.clipboard.writeText(detail).then(()=>notify('Diagnóstico copiado.'),()=>prompt('Copie o diagnóstico:',detail))}catch(_){prompt('Copie o diagnóstico:',detail)}return true;
   }return actionBefore(el)};
  setInterval(watch,1500);
@@ -32326,4 +32336,72 @@ document.documentElement.removeAttribute('data-clean-boot234');
  document.addEventListener('change',e=>{if(e.target?.id==='rebirthSelect239'){selected=e.target.value;render();}});
 })();
 
+</script><script>'use strict';
+// 2.40 — Show existing Johto special evolutions at the Pokémon itself.
+// Quotes and mutations share the native workshop's rules/transaction.
+(function(){
+ const api=window.PokemonLacosEvolution225;
+ if(!api||typeof api.quote!=='function')return;
+ const canSee=()=>regionId188(state)==='johto'||!!state.regionRecords196?.records?.kanto;
+ const choices=p=>p&&canSee()?johtoEvolutionRows206(p.n).filter(x=>x.method!=='level'):[];
+ const itemName=k=>JOHTO_ITEMS206[k]?.name||ITEMS[k]?.name||k;
+ const name=n=>DB[n]?.name||johtoRow199(n)?.name||'Pokémon #'+n;
+ const stock=k=>k==='linkCable'?(state.items?.linkCable||0):(api.inventory()[k]||0);
+ const label=x=>(x.items||[]).map(itemName).join(' + ')||'Evolução especial';
+ const requirements=x=>{
+  const list=[];
+  if((x.items||[]).length){
+   const items=Object.fromEntries(x.items.map(k=>[k,x.items.filter(y=>y===k).length]));
+   for(const [k,n] of Object.entries(items))list.push(itemName(k)+' · '+stock(k)+'/'+n);
+   const badge=Math.max(0,...x.items.map(k=>JOHTO_ITEMS206[k]?.badge||0));
+   if(badge)list.push('Johto: '+state.campaign.badges+'/'+badge+' insígnias');
+  }
+  if(x.minLevel)list.push('Nv. '+x.minLevel);
+  if(x.minBond)list.push('Laço '+x.minBond);
+  if(x.time)list.push(x.time==='night'?'À noite':x.time==='day'?'Durante o dia':'Horário: '+x.time);
+  if(['equal-stats','attack-stats','defense-stats'].includes(x.method))list.push('Ataque e Defesa: '+(x.method==='equal-stats'?'iguais':x.method==='attack-stats'?'Ataque maior':'Defesa maior'));
+  return list;
+ };
+ function hint(p){
+  const rows=choices(p);if(!rows.length)return '';
+  const ready=rows.some(x=>api.quote(p,x.id).ok);
+  return '<button type="button" class="evo-hint172 '+(ready?'ready172':'')+'" data-act="regionalEvoOpen240" data-uid="'+esc(p.uid)+'" title="'+esc(rows.map(x=>name(x.id)+' · '+label(x)).join(' / '))+'"><span>'+icon65('xp',16)+(ready?'Evoluir · Johto':'Evolução de Johto')+'</span><small>'+esc(rows.map(x=>name(x.id)).join(' / '))+'</small></button>';
+ }
+ function panel(p){
+  const rows=choices(p);if(!rows.length)return '';
+  const html=rows.map(x=>{
+   const q=api.quote(p,x.id),req=requirements(x);
+   return '<article>'+icon65('xp',32)+'<div><b>→ '+esc(name(x.id))+'</b>'+req.map(t=>'<small>'+esc(t)+'</small>').join('')+'<small role="status">'+esc(q.ok?'Disponível':q.reason)+'</small></div><button type="button" class="'+(q.ok?'primary':'')+'" data-act="regionalEvoCommit240" data-uid="'+esc(p.uid)+'" data-to="'+x.id+'" '+(q.ok?'':'disabled')+'>Evoluir</button></article>';
+  }).join('');
+  return '<section class="evo-panel172" aria-label="Evolução regional"><header><div><span class="eyebrow">TRANSFORMAÇÃO · JOHTO</span><h3>Evolução de '+esc(name(p.n))+'</h3></div>'+icon65('xp',30)+'</header><p>Escolha uma transformação disponível. Os materiais exigidos são consumidos apenas após sua confirmação.</p><div class="evo-options172">'+html+'</div>'+(state.battle&&!state.captureRules16?.awaitingStock?'<button type="button" data-act="evoFinish172">Concluir confronto e voltar à equipe</button>':'')+'<small>Os materiais regionais são fabricados na Oficina de Johto, em Progressão. A evolução conserva o mesmo companheiro.</small></section>';
+ }
+ const oldHint=itemEvolutionHint172;
+ itemEvolutionHint172=function(p){return oldHint(p)+hint(p)};
+ // Preserve the existing item evolution modal and detail panels for Kanto.
+ function open(p){
+  if(!choices(p).length)return false;
+  showModal('<div class="evo-intro172">'+spr(p,1.2)+'<div><h2>'+esc(monName88(p))+(p.shiny?' ✧':'')+'</h2><small>Nv. '+p.lv+'</small></div></div>'+panel(p)+'<button type="button" data-act="cancel">Fechar</button>');
+  return true;
+ }
+ const oldAction=action;
+ action=function(el){
+  const d=el?.dataset||{},p=d.uid?allMons().find(x=>x.uid===d.uid):null;
+  if(d.act==='regionalEvoOpen240')return open(p);
+  if(d.act==='regionalEvoCommit240'){
+   const to=Number(d.to),q=api.quote(p,to);
+   if(!choices(p).some(x=>x.id===to)||!q.ok){notify(q.reason||'Evolução indisponível.');return true;}
+   if(!confirm('Evoluir '+name(p.n)+' para '+name(to)+'? '+(Object.keys(q.items||{}).length?'Os materiais informados serão consumidos. ':'' )+'Esta transformação é permanente.'))return true;
+   // Existing handler revalidates state and exact material balance, then checkpoints.
+   const from=name(p.n);if(api.evolve(p.uid,to)){closeModal();notify(from+' evoluiu para '+name(to)+'!');render();}
+   return true;
+  }
+  const out=oldAction(el);
+  if(d.act==='details'&&p&&choices(p).length){
+   const m=$('modal'),sheet=m?.querySelector?.('.stat-sheet73');
+   if(sheet?.insertAdjacentHTML)sheet.insertAdjacentHTML('beforebegin',panel(p));
+   else if(m?.innerHTML?.includes('<section class="stat-sheet73"'))m.innerHTML=m.innerHTML.replace('<section class="stat-sheet73"',panel(p)+'<section class="stat-sheet73"');
+  }
+  return out;
+ };
+})();
 </script></body></html>
