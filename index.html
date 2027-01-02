@@ -7750,9 +7750,9 @@ window.PokemonLacosEnemyPolicy284={"version":2,"legal":{"152":{"wild":[[1,"legal
   const b=s?.battle,q=b?.enemyLoadout284;
   if(!q)return b?.enemyLoadout284===undefined&&![...(Array.isArray(s?.team)?s.team:[]),...(Array.isArray(s?.box)?s.box:[])].some(p=>p?.enemyLoadout284!==undefined);
   if(s?.activeRegion188!=='johto'||b.region188!=='johto'||b.raid124Token||q.version!==3||!Array.isArray(q.records)||q.records.length<1||q.records.length>6||
-     !['field','journey','practice','campaign'].includes(q.source)||q.route!==s.route||typeof q.reservePending!=='boolean'||
+     !['field','journey','practice','campaign','qualification'].includes(q.source)||q.route!==s.route||typeof q.reservePending!=='boolean'||
      !Array.isArray(s.team)||!Array.isArray(s.box)||!b.enemy||[...s.team,...s.box].some(p=>p.enemyLoadout284!==undefined))return false;
-  const policy=window.PokemonLacosEnemyPolicy284,ctx=q.source==='field'||q.source==='journey'&&q.method!=='trainer'?'wild':'trainer';
+  const policy=window.PokemonLacosEnemyPolicy284,ctx=q.source==='field'||q.source==='qualification'||q.source==='journey'&&q.method!=='trainer'?'wild':'trainer';
   if(policy?.version!==2)return false;
   const own=new Set([...s.team,...s.box].map(p=>p.uid)),seen=new Set(),slots=new Set();
   const actual=[b.enemy,...(Array.isArray(b.aiRoster75?.reserve)?b.aiRoster75.reserve.filter(Boolean):[])];
@@ -7795,6 +7795,7 @@ window.PokemonLacosEnemyPolicy284={"version":2,"legal":{"152":{"wild":[[1,"legal
    if(q.source==='field'&&(!b.johtoField233||q.token!==b.johtoField233.token||q.method!==b.johtoField233.method||b.journeyNode||b.journeyTrainer))return false;
    if(q.source==='journey'&&(!b.journeyNode||q.index!==b.journeyIndex||q.method!==b.johtoSource221?.method||q.route!==b.johtoSource221?.route||q.stage!==s.journey?.stageKey||s.journey?.nodes?.[q.index]?.routeId!==q.route))return false;
    if(q.source==='practice'&&(!b.prep184||q.stage!==b.prep184.stage||q.route!==b.prep184.route||!b.journeyTrainer||b.journeyNode))return false;
+   if(q.source==='qualification'&&(!b.prep184?.mix241||q.stage!==b.prep184.stage||q.route!==b.prep184.route||q.method!==b.johtoSource221?.method||b.journeyTrainer||b.journeyNode||q.sourceProof?.draw!==q.method))return false;
   }
   return true;
  }
@@ -8008,7 +8009,7 @@ function ordinaryFirstCapturePay222(b,s=state){
  if(!b?.enemy||b.kind!=='wild'||!b.journeyNode||b.journeyEvent!=='wild'||trainerEncounter168(b,s)||s.caught.includes(b.enemy.n)||b.prep184||b.investigation91||b.raid124Token||b.storyFinal97||b.events85||b.rematch103||b.tower100||b.hoennSource260?.method&&b.hoennSource260.method!=='wild'||b.futureSource29?.method&&b.futureSource29.method!=='wild')return 0;
  return Math.min(350,Math.max(60,Math.floor((ITEMS.ball.cost||100)*.65)));
 }
-// 2.40 — Creche: same individual, egg incubation by completed field victories.
+// 2.41 — Creche: same individual, egg incubation by completed field victories.
 // The creature remains in the reserve with the native nurseryHas lock, not a
 // second copy or a different species. Rank changes only when the egg hatches.
 function rebirthRank239(p){const r=p?.rebirthRank239;return Number.isInteger(r)&&r>=1&&r<=5?r:0;}
@@ -25174,6 +25175,7 @@ function startPractice184(){
  const lead=state.team.find(p=>p.uid===state.active&&p.hp>0)||state.team.find(p=>p.hp>0);
  if(!lead){visitCenter(true);return true;}
  const {r,n,lv,sourceProof}=practiceRoster184(),enemy=make(n,lv,false);
+ if(mixedQualification241(state)){const rec=researchStage189();rec.cycle241=(qualificationCycle241()+1)%4;}
  state.active=lead.uid;state.route=r.id;
  state.battle={enemy,kind:'wild',region188:regionId188(state),turn:0,lastAllyMove:null,lastEnemyMove:null,paused:false,weather:sourceProof?.weather||weather(),stages:freshBattleStages12(),journeyNode:false,journeyTrainer:true,autoSwitchCount:0,prep184:{stage:state.journey.stageKey,route:r.id,speed:state.speed}};
  window.PokemonLacosEnemy284?.init(state.battle,'practice',sourceProof);
@@ -25203,9 +25205,9 @@ journeyTrack13=function(...a){
  const h=qualifiedJourney185(...a);
  if(!qualificationEnabled184())return h;
  const target=qualificationTarget184(),value=Math.min(target,qualificationEarned184()),remaining=Math.max(0,target-value),active=qualificationPending184(),wins=state.mastery184.practices[state.journey.stageKey]?.wins||0;
- const label=active?'Treino de campo · qualificação':remaining?'Domínio do trecho':'Qualificação conquistada';
+ const label=active?(mixedQualification241(state)?'Qualificação · campo e treinadores':'Treino de campo · qualificação'):remaining?'Domínio do trecho':'Qualificação conquistada';
  const pct=Math.min(100,Math.floor(value/target*100));
- const inline='<div class="mastery185-inline" aria-label="Qualificação '+pct+'%"><div><b>'+label+'</b><small>'+pct+'% · '+(active?'Treinando em campo':'Domínio acumulado')+'</small></div><div class="trainer183-bar"><i style="width:'+pct+'%"></i></div><button class="mini" data-tab="progression">Ver formação</button></div>';
+ const inline='<div class="mastery185-inline" aria-label="Qualificação '+pct+'%"><div><b>'+label+'</b><small>'+pct+'% · '+(active?(mixedQualification241(state)?'3 selvagens / 1 treinador':'Treinando em campo'):'Domínio acumulado')+'</small></div><div class="trainer183-bar"><i style="width:'+pct+'%"></i></div><button class="mini" data-tab="progression">Ver formação</button></div>';
  return h.includes('<div class="journey-footer68">')?h.replace('<div class="journey-footer68">',()=>inline+'<div class="journey-footer68">'):h;
 };
 // READ ONLY diagnostics. The flag cannot be enabled through an ordinary
@@ -25233,7 +25235,7 @@ window.PokemonLacosMastery184=Object.freeze({inspect:()=>({enabled:qualification
 const RESEARCH_STEP189=90000;
 function researchNormalize189(s){
  const x=s.research189||{},clean=v=>Number.isSafeInteger(v)&&v>=0?Math.min(v,1e12):0,stages={};
- for(const key of qualificationKeys217(s)){const y=x.stages?.[key];if(y)stages[key]={next:clean(y.next),spawned:clean(y.spawned),wins:clean(y.wins),losses:clean(y.losses),captures:clean(y.captures)};}
+ for(const key of qualificationKeys217(s)){const y=x.stages?.[key];if(y)stages[key]={next:clean(y.next),spawned:clean(y.spawned),wins:clean(y.wins),losses:clean(y.losses),captures:clean(y.captures),cycle241:clean(y.cycle241)%4};}
  const validRoute=regionCatalog188(s)?.routes.some(r=>r.id===x.route);
  s.research189={version:1,mode:x.mode==='hunt'?'hunt':'practice',route:validRoute?x.route:null,stages};return s;
 }
@@ -25242,7 +25244,7 @@ blank=function(){return researchNormalize189(researchBlank189());};
 normalize=function(s){return researchNormalize189(researchNorm189(s));};
 researchNormalize189(state);
 function researchData189(s=state){return s.research189||researchNormalize189(s).research189;}
-function researchStage189(s=state){const d=researchData189(s),key=s.journey.stageKey;return d.stages[key]||(d.stages[key]={next:0,spawned:0,wins:0,losses:0,captures:0});}
+function researchStage189(s=state){const d=researchData189(s),key=s.journey.stageKey;return d.stages[key]||(d.stages[key]={next:0,spawned:0,wins:0,losses:0,captures:0,cycle241:0});}
 function researchActive189(s=state){return Math.max(0,Math.floor(s.trainer183?.stages?.[s.journey?.stageKey]?.active||0));}
 function researchRouteOpen189(r,s=state){
  return !!r&&r.id!=='hidden'&&(stageDescriptor13(s).routes.includes(r.id)||(r.badge!==undefined?(s.campaign.badges>=r.badge&&s.campaign.league>=(r.league||0)):s.stats.wins>=r.unlock));
@@ -25254,11 +25256,21 @@ function researchPool189(r,s=state){
  const native=new Set([...(r.day||[]),...(r.night||[]),...(r.rain||[])]);
  return [...new Set(normalPool85(r).filter(n=>native.has(n)&&researchSpecies189(n,s)))];
 }
-function researchSelected189(s=state){const d=researchData189(s),cat=regionCatalog188(s);if(!cat)return null;const r=cat.routes.find(r=>r.id===d.route);return researchRouteOpen189(r,s)?r:cat.routes.find(r=>r.id===stageDescriptor13(s).routes[0]&&researchRouteOpen189(r,s))||null;}
-function researchReady189(s=state){return qualificationPending184(s)&&researchData189(s).mode==='hunt'&&researchActive189(s)>=researchStage189(s).next&&!!researchSelected189(s);}
+function mixedQualification241(s=state){return sandboxRegion221(s);}
+function researchSelected189(s=state){const d=researchData189(s),cat=regionCatalog188(s);if(!cat)return null;const r=cat.routes.find(r=>r.id===d.route);if(researchRouteOpen189(r,s))return r;
+ if(mixedQualification241(s)){const routes=stageDescriptor13(s).routes.map(id=>cat.routes.find(r=>r.id===id)).filter(r=>researchRouteOpen189(r,s));if(routes.length)return routes[(researchStage189(s).spawned||0)%routes.length];}
+ return cat.routes.find(r=>r.id===stageDescriptor13(s).routes[0]&&researchRouteOpen189(r,s))||null;}
+function qualificationCycle241(s=state){return (researchStage189(s).cycle241||0)%4;}
+function researchReady189(s=state){return qualificationPending184(s)&&!!researchSelected189(s)&&(mixedQualification241(s)?qualificationCycle241(s)<3:researchData189(s).mode==='hunt'&&researchActive189(s)>=researchStage189(s).next);}
 function verifiedHunt189(b,s=state){
  const x=b?.prep184,cat=regionCatalog188(s),r=cat?.routes.find(r=>r.id===x?.route),rec=s.research189?.stages?.[x?.stage];
  if(!(x?.mode==='hunt'&&qualificationEnabled184(s)&&s.journey.progress>=s.journey.total&&x.stage===s.journey.stageKey&&x.route===s.route&&researchRouteOpen189(r,s)&&b.kind==='wild'&&b.journeyTrainer===false&&!b.journeyNode&&!b.events85&&!b.investigation91&&!b.storyFinal97&&!b.raid124Token&&!b.rematch103&&!b.tower100&&researchSpecies189(b.enemy?.n,s)&&Number.isInteger(x.speed)&&x.speed>=1&&x.speed<=3&&Number.isSafeInteger(x.ordinal)&&x.ordinal>=1&&rec?.spawned===x.ordinal))return false;
+ if(x.mix241===true){
+  if(!mixedQualification241(s)||x.base!==b.enemy.n||x.naturalLevel!==b.enemy.lv||!['wild','rare'].includes(x.method)||!Number.isInteger(x.hour)||x.hour<0||x.hour>23||!['Sol','Chuva','Nublado'].includes(x.weather))return false;
+  const a=b.johtoSource221;if(!a||a.route!==r.id||a.method!==x.method||a.hour!==x.hour||a.weather!==x.weather)return false;
+  const c=window.PokemonLacosEnemySource291?.nativeCtx(s,x.hour)||{rehearsal:true,region:'johto',badges:s.campaign.badges,league:s.campaign.league,hour:x.hour,initialId:s.sandbox221?.initialId,completedQuests:JOHTO_COMPANION223.filter(z=>s.companion136?.claimed?.[z.id]?.n===z.n).map(z=>z.id)};
+  const p=johtoHabitat214(r.id,c,x.weather,x.method,s),cap=levelCap105(s),lo=Math.min(cap,r.level[0]),hi=Math.min(cap,r.level[1]);return !!p&&p.method===x.method&&p.species.includes(b.enemy.n)&&b.enemy.lv>=lo&&b.enemy.lv<=hi;
+ }
  // Check base species and its level-dependent, legitimate natural form.
  const pool=sandboxRegion221(s)?johtoHabitat214(r.id,{rehearsal:true,region:'johto',badges:s.campaign.badges,league:s.campaign.league,hour:b.johtoSource221?.hour,initialId:s.sandbox221.initialId,completedQuests:JOHTO_COMPANION223.filter(a=>s.companion136?.claimed?.[a.id]?.n===a.n).map(a=>a.id)},b.weather,'wild',s)?.species||[]:[...(r.day||[]),...(r.night||[]),...(r.rain||[])];
  return pool.includes(x.base)&&researchSpecies189(x.base,s)&&(sandboxRegion221(s)?x.base:naturalStage86(x.base,x.naturalLevel))===b.enemy.n&&Number.isInteger(x.naturalLevel)&&x.naturalLevel>=1&&x.naturalLevel<=100;
@@ -25272,19 +25284,23 @@ function researchEncounter189(){
  if(!researchReady189()||state.battle||busy||centerVisit||SAVE99.blocked||!state.settings.chain||state.journey.paused)return false;
  const lead=state.team.find(p=>p.uid===state.active&&p.hp>0)||state.team.find(p=>p.hp>0);
  if(!lead){visitCenter(true);return true;}
- const r=researchSelected189(),pool=researchPool189(r),cap=levelCap();
+ const r=researchSelected189(),mixed=mixedQualification241(state),cap=levelCap(),hour=new Date(Date.now()+state.clockOffset).getHours(),w=weather();
+ let pool=mixed?[]:researchPool189(r),method='wild';
+ if(mixed){const c=window.PokemonLacosEnemySource291?.nativeCtx(state,hour)||{rehearsal:true,region:'johto',badges:state.campaign.badges,league:state.campaign.league,hour,initialId:state.sandbox221?.initialId,completedQuests:JOHTO_COMPANION223.filter(z=>state.companion136?.claimed?.[z.id]?.n===z.n).map(z=>z.id)},ordinary=johtoHabitat214(r.id,c,w,'wild',state),rare=johtoHabitat214(r.id,c,w,'rare',state);
+  const selected=rare?.rare?.length&&Math.random()<1/24?rare:ordinary;pool=(selected?.species||[]).filter(n=>researchSpecies189(n));method=selected?.method||'wild';if(!pool.length&&method==='rare'){pool=(ordinary?.species||[]).filter(n=>researchSpecies189(n));method='wild';}}
  if(!pool.length)return false;
- const base=choice(pool),lo=Math.max(1,Math.min(cap,r.level[0])),hi=Math.max(lo,Math.min(cap,r.level[1])),lv=rand(lo,hi),n=sandboxRegion221(state)?base:naturalStage86(base,lv);
+ const base=mixed?regionalDraw220(pool,'johto',regionalPhase220(hour,w)):choice(pool),lo=Math.max(1,Math.min(cap,r.level[0])),hi=Math.max(lo,Math.min(cap,r.level[1])),lv=rand(lo,hi),n=sandboxRegion221(state)?base:naturalStage86(base,lv);
  if(!researchSpecies189(n))return false;
- const before=copy(state),beforeLog=log.slice(),raw=readRaw99(KEY),now=Date.now(),shiny=Math.random()<shinyChance85(n,r.id,state,now),e=make(n,minWildLevel85(n,lv,hi),shiny),rec=researchStage189();
- rec.spawned++;rec.next=researchActive189()+RESEARCH_STEP189;
+ const before=copy(state),beforeLog=log.slice(),raw=readRaw99(KEY),now=Date.now(),shiny=Math.random()<(mixed?1/128:shinyChance85(n,r.id,state,now)),e=make(n,mixed?lv:minWildLevel85(n,lv,hi),shiny),rec=researchStage189();
+ rec.spawned++;rec.next=researchActive189()+RESEARCH_STEP189;if(mixed)rec.cycle241=(qualificationCycle241()+1)%4;
  state.active=lead.uid;state.route=r.id;
- state.battle={enemy:e,kind:'wild',region188:regionId188(state),...(sandboxRegion221(state)?{johtoSource221:{method:'wild',route:r.id,hour:new Date(Date.now()+state.clockOffset).getHours()}}:{}),turn:0,lastAllyMove:null,lastEnemyMove:null,paused:false,weather:weather(),stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,autoSwitchCount:0,prep184:{mode:'hunt',stage:state.journey.stageKey,route:r.id,speed:state.speed,base,naturalLevel:lv,ordinal:rec.spawned}};
+ state.battle={enemy:e,kind:'wild',region188:regionId188(state),...(sandboxRegion221(state)?{johtoSource221:{method,route:r.id,hour,weather:w,drawMethod:method}}:{}),turn:0,lastAllyMove:null,lastEnemyMove:null,paused:mixed&&shiny,weather:w,stages:freshBattleStages12(),journeyNode:false,journeyTrainer:false,autoSwitchCount:0,prep184:{mode:'hunt',stage:state.journey.stageKey,route:r.id,speed:state.speed,base,naturalLevel:lv,ordinal:rec.spawned,...(mixed?{mix241:true,hour,weather:w,method}:{})}};
+ if(mixed)window.PokemonLacosEnemy284?.init(state.battle,'qualification');
  seen(n);if(shiny){ensureProfile();state.profile.metrics.shinySeen++;state.battle.encounter85={started:now,kind:'shiny',label:'Pokémon Shiny'};}
  state.journey.lastEvent='Pesquisa de campo · '+DB[n].name+(shiny?' Shiny':'');
  addLog(state.journey.lastEvent+' · encontro selvagem, captura permitida.');save();
  const persisted=parseSave99(readRaw99(KEY));
- if(!persisted||persisted.battle?.enemy?.uid!==e.uid||persisted.research189?.stages?.[state.journey.stageKey]?.next!==rec.next||persisted.research189?.stages?.[state.journey.stageKey]?.spawned!==rec.spawned){
+ if(!persisted||persisted.battle?.enemy?.uid!==e.uid||persisted.research189?.stages?.[state.journey.stageKey]?.next!==rec.next||persisted.research189?.stages?.[state.journey.stageKey]?.spawned!==rec.spawned||(mixed&&persisted.research189?.stages?.[state.journey.stageKey]?.cycle241!==rec.cycle241)){
   // No reroll from storage failure, no unsaved encounter or debit.
   state=before;log=beforeLog;if(raw&&readRaw99(KEY)!==raw&&parseSave99(raw))preserve99(KEY,raw);
   state.journey.paused=true;state.settings.chain=false;notify('Pesquisa não salva. A jornada foi pausada para preservar seu progresso.');render();return true;
@@ -25762,7 +25778,7 @@ function idleCoin227(lv){return Math.min(180,Math.max(70,Math.floor(ordinaryFiel
   if(b){
    const regularTrainer=b.kind==='wild'&&b.journeyNode&&b.journeyEvent==='trainer'&&trainerEncounter168(b,s);
    const ordinaryWild=b.kind==='wild'&&(b.journeyNode&&b.journeyEvent==='wild'||circuit&&hoennRevisitBattle286(b,s)&&b.hoennSource260?.method==='wild'&&!b.hoennRock225)&&!trainerEncounter168(b,s)&&b.enemy&&s.caught.includes(b.enemy.n)&&!EXCLUDED.has(b.enemy.n)&&!s.captureSpecies24?.always?.includes(b.enemy.n)&&!b.captureProtected18;
-   const prep=typeof verifiedPractice184==='function'&&verifiedPractice184(b,s);
+   const prep=typeof verifiedPractice184==='function'&&verifiedPractice184(b,s)&&(!b.prep184?.mix241||(b.johtoSource221?.method==='wild'&&s.caught.includes(b.enemy.n)&&!s.captureSpecies24?.always?.includes(b.enemy.n)&&!b.captureProtected18));
    if(!(regularTrainer||ordinaryWild||prep)||!b.enemy||b.enemy.shiny||b.events85||b.investigation91||b.storyFinal97||b.raid124Token||b.rematch103||b.tower100||b.paused)return 'Há um encontro prioritário ou desafio especial.';
   }
   if(!ignoreTransient&&s===state&&(window.PokemonLacosEntry111?.pending()||['team','center','minigames'].includes(tab)||tab==='powers'&&typeof safePowers79!=='undefined'&&safePowers79||typeof modalOpen128==='function'&&modalOpen128()||busy||captureFx15||battleActionTimer12!=null))return 'A sessão estava em edição, recuperação ou decisão.';
@@ -26598,7 +26614,7 @@ function johtoProgression219(s){
   if(!sandboxRegion221(s))return false;
   if(!previousCaptureAllowed(b,s)||b.region188!=='johto'||!b.johtoSource221||b.johtoSource221.method==='trainer'||b.johtoSource221.route!==s.route)return false;
   const a=b.johtoSource221,c={...context(s),hour:a.hour};
-  const originWeather=b.enemyLoadout284?.version===3&&b.enemyLoadout284.source==='journey'?b.enemyLoadout284.sourceProof?.weather:b.weather;
+  const originWeather=b.enemyLoadout284?.version===3&&['journey','qualification'].includes(b.enemyLoadout284.source)?b.enemyLoadout284.sourceProof?.weather:b.prep184?.mix241===true?a.weather:b.weather;
   const p=johtoHabitat214(a.route,c,originWeather,a.method==='rare'?'rare':'wild',s);return !!p&&p.species.includes(b.enemy.n)&&p.method===a.method;
  };
  // DEV348: a successful cross-region action means a durable, read-back
@@ -26996,7 +27012,7 @@ function johtoProgression219(s){
  const oldEnd=endBattle;
  endBattle=function(win,...v){
   const b=state.battle,a=ledger()?.active;
-  const scoped=unlocked()&&!!a&&win&&!!b&&b.region188==='johto'&&b.journeyNode&&!b.journeyTrainer&&['wild','rare'].includes(b.journeyEvent)&&!b.raid124Token&&captureEncounter168(b)&&b.enemy.hp<=0;
+  const scoped=unlocked()&&!!a&&win&&!!b&&b.region188==='johto'&&!b.journeyTrainer&&!b.raid124Token&&b.enemy.hp<=0&&captureEncounter168(b)&&((b.journeyNode&&['wild','rare'].includes(b.journeyEvent))||window.PokemonLacosField233?.verified(b,state));
   if(scoped)pendingTrace={owner:state,b,target:a.n,wins:state.stats.wins};
   return oldEnd(win,...v);
  };
@@ -27074,9 +27090,9 @@ function johtoProgression219(s){
  const oldPanel=legendPanel85;
  legendPanel85=function(...args){
   if(!sandboxRegion221(state))return oldPanel(...args);
-  return '<section class="guardians-board171"><header class="guardians-head171"><div><span class="eyebrow">JOHTO · INVESTIGAÇÕES ESPECIAIS</span><h2>Guardiões de Johto</h2><p>Um rastro de cada vez. A investigação exige tempo e vitórias selvagens reais; a travessia exige seis companheiros. Não há compra de Pokémon.</p></div><span class="guardians-count171">'+ids.filter(n=>state.caught.includes(n)).length+' / 6 registrados</span></header>'+raidBanner124()+summary()+'<div class="guardians-grid171">'+ids.map(n=>{
+  return '<section class="guardians-board171"><header class="guardians-head171"><div><span class="eyebrow">JOHTO · INVESTIGAÇÕES ESPECIAIS</span><h2>Guardiões de Johto</h2><p>Um rastro de cada vez. Após vencer a Liga e iniciar a investigação, derrote Pokémon selvagens na jornada ou ao revisitar habitats de Johto. Capturas e treinadores não contam como vitórias. Depois, localize o guardião e prepare seis companheiros para a travessia.</p></div><span class="guardians-count171">'+ids.filter(n=>state.caught.includes(n)).length+' / 6 registrados</span></header>'+raidBanner124()+summary()+'<div class="guardians-grid171">'+ids.map(n=>{
    const m=info[n],r=rec(n),c=RAID122_PRESETS[n],open=unlocked(),cool=Math.max(0,r.coolUntil-Date.now()),blocked=!open||!!ledger().active||!!raidCurrent124()||!!cool||!safe();
-   return '<article class="guardian-card171" style="--guardian-art171:url(\''+esc(c.art)+'\');--guardian-tone171:'+c.accent+'"><div class="guardian-heading171"><div><span class="guardian-status171">'+(open?(state.caught.includes(n)?'Registrado':'Disponível'):'Liga necessária')+'</span><h3>'+esc(c.title)+'</h3><b>'+esc(DB[n].name)+'</b></div><div class="guardian-portrait171">'+spr({n,shiny:false},1.7)+'</div></div><div class="guardian-body171"><p>'+esc(m.clue)+'</p><small>'+m.minutes+' min de pesquisa · '+m.wins+' vitórias de campo'+(cool?' · novo rastro em '+time85(cool):'')+'</small><div class="guardian-actions171"><button class="mini primary" data-act="johtoLegendStart231" data-id="'+n+'" '+(blocked?'disabled':'')+'>Iniciar investigação</button></div></div></article>';
+   return '<article class="guardian-card171" style="--guardian-art171:url(\''+esc(c.art)+'\');--guardian-tone171:'+c.accent+'"><div class="guardian-heading171"><div><span class="guardian-status171">'+(open?(state.caught.includes(n)?'Registrado':'Disponível'):'Liga necessária')+'</span><h3>'+esc(c.title)+'</h3><b>'+esc(DB[n].name)+'</b></div><div class="guardian-portrait171">'+spr({n,shiny:false},1.7)+'</div></div><div class="guardian-body171"><p>'+esc(m.clue)+'</p><small>'+m.minutes+' min após iniciar · '+m.wins+' selvagens derrotados em Johto'+(cool?' · novo rastro em '+time85(cool):'')+'</small><div class="guardian-actions171"><button class="mini primary" data-act="johtoLegendStart231" data-id="'+n+'" '+(blocked?'disabled':'')+'>Iniciar investigação</button></div></div></article>';
   }).join('')+'</div><small class="guardian-foot171">Depois da travessia e confronto, uma tentativa de captura. Reinvestigação disponível após 30 minutos. Shiny 1 em 1024.</small></section>';
  };
  const oldAdventure=adventure;adventure=function(...a){
@@ -30036,7 +30052,7 @@ function auditEnemyPlan273(){
  const sourcePool=(r,p,s,request='wild')=>johtoHabitat214(r.id,ctx(p),p.weather,request,s);
  const nonSpecial=n=>!LEGENDARY_IDS_13.has(n)&&![138,139,140,141,142,149].includes(n);
  function levelRange(q,b,s,r){
-  if(q.source==='field'){const cap=levelCap105(s);return r.level.map(v=>Math.min(cap,v));}
+  if(q.source==='field'||q.source==='qualification'){const cap=levelCap105(s);return r.level.map(v=>Math.min(cap,v));}
   if(q.source==='journey')return b.journeyEvent==='boss'?[Math.min(100,r.level[1]+2),Math.min(100,r.level[1]+2)]:r.level.slice();
   if(q.source==='practice'){
    // Pure Johto equivalent of native journeyRange105: beginner107's Kanto
@@ -30056,6 +30072,7 @@ function auditEnemyPlan273(){
   const r=regionCatalog188(s)?.routes?.find(x=>x.id===q.route);if(!r)return undefined;
   let raw,draw,event=null,known=[];
   if(q.source==='field'){raw=b.johtoField233;draw=raw.method;}
+  else if(q.source==='qualification'){raw=b.johtoSource221;draw=raw?.method;}
   else if(q.source==='journey'){raw=b.johtoSource221;draw=raw.drawMethod;event=b.journeyEvent;}
   else if(q.source==='practice'){raw=practice;draw='wild';known=practice?.known||[];}
   if(!raw||!Number.isInteger(raw.hour)||typeof raw.weather!=='string'||!['wild','rare'].includes(draw))return undefined;
@@ -30072,6 +30089,10 @@ function auditEnemyPlan273(){
    const f=b.johtoField233,pool=sourcePool(r,p,s,f?.method);
    return !!f&&p.draw===f.method&&p.event===null&&!p.known.length&&p.hour===f.hour&&p.weather===f.weather&&
       !!pool&&pool.method===p.draw&&pool.species.includes(b.enemy.n);
+  }
+  if(q.source==='qualification'){
+   const origin=b.johtoSource221,pool=sourcePool(r,p,s,origin?.method);
+   return !!origin&&b.prep184?.mix241===true&&!b.journeyTrainer&&!b.journeyNode&&q.stage===s.journey.stageKey&&q.stage===b.prep184.stage&&q.method===p.draw&&p.draw===origin.method&&p.hour===origin.hour&&p.weather===origin.weather&&p.event===null&&!p.known.length&&pool?.method===p.draw&&pool.species.includes(b.enemy.n);
   }
   if(q.source==='journey'){
    const origin=b.johtoSource221,node=s.journey?.nodes?.[q.index],event=node?.event;
@@ -30107,7 +30128,7 @@ function auditEnemyPlan273(){
  if(window.PokemonLacosJohtoSandbox221!==true||window.PokemonLacosJohtoMoves234!==true||(window.PokemonLacosComposed322!==true&&window.PokemonLacosUnified326!==true)||!(KEY===HOENN_INACTIVE_STORAGE260||(hoennEnabled260()&&KEY===HOENN_STORAGE260)))return;
  const legacyGet=getMoves;
  const plan=(p,ctx)=>p&&p.n>=152&&p.n<=251&&johtoRow199(p.n)?planEnemy273(johtoRow199(p.n),p.lv,ctx):null;
- const ctxFor=(q)=>q.source==='field'||q.source==='journey'&&q.method!=='trainer'?'wild':'trainer';
+ const ctxFor=(q)=>q.source==='field'||q.source==='qualification'||q.source==='journey'&&q.method!=='trainer'?'wild':'trainer';
  // Legacy and HOLD records explicitly carry no frozen technique list: native
  // beginner107 and special-case restrictions must remain untouched.
  function slotRecord(p,slot,q){
@@ -30121,6 +30142,7 @@ function auditEnemyPlan273(){
   if(source==='field'&&window.PokemonLacosField233.verified(b,state)){q.token=b.johtoField233.token;q.method=b.johtoField233.method;}
   else if(source==='journey'&&b.journeyNode&&b.johtoSource221?.route===state.route&&(b.journeyTrainer&&b.johtoSource221.method==='trainer'||!b.journeyTrainer&&captureEncounter168(b,state))){q.index=b.journeyIndex;q.stage=state.journey.stageKey;q.method=b.johtoSource221.method;}
   else if(source==='practice'&&verifiedPractice184(b,state)){q.stage=b.prep184.stage;}
+  else if(source==='qualification'&&verifiedHunt189(b,state)){q.stage=b.prep184.stage;q.method=b.johtoSource221.method;}
   else if(source==='campaign'&&campaignBattle(b,state)){q.stage=b.stage;}
   else return;
   q.sourceProof=window.PokemonLacosEnemySource291.create(b,q,state,practiceProof);
@@ -30148,6 +30170,7 @@ function auditEnemyPlan273(){
   if(!window.PokemonLacosEnemySource291.validate(b,q,s))return false;
   if(q.source==='field'&&!window.PokemonLacosField233.verified(b,s))return false;
   if(q.source==='practice'&&!verifiedPractice184(b,s))return false;
+  if(q.source==='qualification'&&(!verifiedHunt189(b,s)||!captureEncounter168(b,s)))return false;
   if(q.source==='journey'&&!(b.journeyTrainer&&q.method==='trainer'&&trainerEncounter168(b,s)||!b.journeyTrainer&&captureEncounter168(b,s)))return false;
   for(const r of q.records){
    const p={n:r.n,lv:r.lv},proposal=plan(p,ctxFor(q));
@@ -31970,7 +31993,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    put(more,group('extra','Regiões, atividades e informações',[...extra,...textNodes]));
    const all=group('all','Detalhes da jornada',[more]);all.classList.add('clean-all-details231');wrap.append(all);
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.40: jornada original preservada',e);return h;}
+  }catch(e){console.warn('Interface 2.41: jornada original preservada',e);return h;}
  };
  const oldRight=rightPanel;
  rightPanel=function(...args){
@@ -31993,7 +32016,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
    }
    put(wrap,group('rightSupport','Mais informações',support));
    return wrap.outerHTML;
-  }catch(e){console.warn('Interface 2.40: apoio original preservado',e);return h;}
+  }catch(e){console.warn('Interface 2.41: apoio original preservado',e);return h;}
  };
  const nav=document.getElementById('mainNav120');
  let tools=null;
@@ -32002,7 +32025,7 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const navList=[['adventure','Aventura','adventure.webp'],['team','Equipe','team.webp'],['dex','Pokédex','dex.webp'],['bag','Mochila','bag.webp'],['quests','Missões','quests.webp']];
   for(const [id,label,asset] of navList){const b=button(label,'tab',id),img=el('img');img.src='assets/ui/icons65/'+asset;img.width=23;img.height=23;img.alt='';b.prepend(img);tools.append(b);}
   const more=button('Todas as áreas','cleanMenu231');more.classList.add('clean-all231');more.setAttribute('aria-expanded','false');tools.append(more);nav.insertBefore(tools,nav.querySelector('#navProgress'));
-  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.40'));
+  const classic=button('Interface clássica','cleanToggle231');classic.classList.add('clean-toggle231');nav.append(classic,el('small','clean-version231','Interface 2.41'));
  }
  const header=document.querySelector('.headright');if(header){const options=button('Opções','tab','settings');options.classList.add('clean-header-options231');header.insertBefore(options,header.querySelector('#saveBtn'));}
  const sync=()=>{
@@ -32040,8 +32063,8 @@ function sinnohGuardSettle213(x,outcome,ball=null){const a=sinnohGuard213(state)
   const d=summary.parentElement;if(!d?.dataset.cleanFold231)return;
   e.preventDefault();d.open=!d.open;if(d.open)OPEN.add(d.dataset.cleanFold231);else OPEN.delete(d.dataset.cleanFold231);
  },true);
- window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.40'});
- try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.40: atualização visual protegida",e)}
+ window.PokemonLacosClean231=Object.freeze({active:()=>enabled,version:'2.41'});
+ try{sync();if(state?.team?.length)render()}catch(e){console.warn("Interface 2.41: atualização visual protegida",e)}
 })();
 
 </script><script id="cleanBoot234-release-js">
@@ -32188,7 +32211,7 @@ document.documentElement.removeAttribute('data-clean-boot234');
    if(!state.battle&&!busy&&tab==='team'){state.settings.chain=false;state.journey.paused=true;save();render();schedule();}
    return true;
  }if(a==='battleRetry233'){if(terminal(state.battle)){if(!resumeTerminal(state.battle,'botão')){notify('O último save válido foi preservado. Recarregue a página.');}return true;}if(retry()){lastNotice='Retomando o combate…';paint()}return true;}if(a==='battleDiag233'){
-   const b=state?.battle;const info={versao:'2.40',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
+   const b=state?.battle;const info={versao:'2.41',regiao:state?.activeRegion188||'kanto',turno:b?.turn||0,pvAtivo:current()?.hp??null,pvAdversario:b?.enemy?.hp??null,ocupado:busy,pausa:!!b?.paused,timer:timer!=null,segundoGolpe:battleActionTimer12!=null,captura:captureTimer15!=null,saveProtegido:!!SAVE99.blocked,erros:[...errors,...(window.PokemonLacosRuntime77?.status()?.errors||[])].slice(-8)};
    const detail=JSON.stringify(info,null,2);try{navigator.clipboard.writeText(detail).then(()=>notify('Diagnóstico copiado.'),()=>prompt('Copie o diagnóstico:',detail))}catch(_){prompt('Copie o diagnóstico:',detail)}return true;
   }return actionBefore(el)};
  setInterval(watch,1500);
@@ -32337,7 +32360,7 @@ document.documentElement.removeAttribute('data-clean-boot234');
 })();
 
 </script><script>'use strict';
-// 2.40 — Show existing Johto special evolutions at the Pokémon itself.
+// 2.41 — Show existing Johto special evolutions at the Pokémon itself.
 // Quotes and mutations share the native workshop's rules/transaction.
 (function(){
  const api=window.PokemonLacosEvolution225;
